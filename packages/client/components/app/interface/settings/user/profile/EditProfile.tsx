@@ -9,14 +9,13 @@ import { useModals } from "@revolt/modal";
 import { Avatar, Column, SettingsRow, SettingsSection } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { TeamTagSetting } from "@revolt/app/interface/teams/TeamTagSetting";
-
 import { useCommunityPermissions } from "./CommunityParts";
 import { CreatorPublicName } from "./CreatorPublicName";
 import { CreatorStudio } from "./CreatorStudio";
 import { CreatorsAdmin } from "./CreatorsAdmin";
 import { ProfileLinksEditor, ProfileSectionsEditor } from "./ProfileExtras";
 import { ReviewQueue } from "./ReviewQueue";
+import { ServerTagSetting } from "./ServerTagSetting";
 import { UserProfileEditor } from "./UserProfileEditor";
 import { can, maySeeStudio } from "./communityApi";
 
@@ -47,7 +46,7 @@ export function EditProfile() {
 
       <ProfileSectionsEditor user={client().user!} profile={profile.data} />
       <ProfileLinksEditor user={client().user!} profile={profile.data} />
-      <TeamTagSetting />
+      <ServerTagSetting />
 
       <Show when={perms()?.creator === "Active"}>
         <CreatorPublicName initial={!!perms()!.show_public_name} />

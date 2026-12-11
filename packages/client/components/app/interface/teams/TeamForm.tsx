@@ -48,14 +48,12 @@ import {
   TextField,
   Toggle,
 } from "@revolt/ui";
-import { ColourWell } from "@revolt/ui/components/design";
 import { TeamBadge } from "@revolt/ui/components/features/profiles/TeamBadge";
 import {
   CREST_COLOURS,
   CREST_SHAPES,
   TeamCrest,
 } from "@revolt/ui/components/features/profiles/TeamCrest";
-import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useTeamLabels } from "./labels";
@@ -302,13 +300,6 @@ export function TeamForm(props: { teamId?: string }) {
     if (value.tagColour && limits().tag_colour)
       body.tag_colour = value.tagColour;
     if (before?.tag_colour && !value.tagColour) remove.push("TagColour");
-    if (
-      before &&
-      limits().badge &&
-      value.tagBadge &&
-      value.tagBadge !== (before.tag_badge ?? "")
-    )
-      body.tag_badge = value.tagBadge;
     if (remove.length) body.remove = remove;
     return body;
   }
@@ -657,108 +648,6 @@ export function TeamForm(props: { teamId?: string }) {
                     data-testid="team-field-tag"
                   />
                 </FormGrid>
-                <Show when={draft().tag && !problems().tag}>
-                  <Note data-testid="team-tag-preview">
-                    <Trans>After your name:</Trans>{" "}
-                    <bdi>{client().user?.displayName}</bdi>{" "}
-                    <TeamTag
-                      team={{
-                        _id: original()?._id,
-                        tag: normaliseTag(draft().tag),
-                        name: draft().name,
-                        tag_badge: limits().badge
-                          ? draft().tagBadge || undefined
-                          : undefined,
-                        tag_colour:
-                          limits().tag_colour && draft().tagColour
-                            ? draft().tagColour
-                            : undefined,
-                      }}
-                      inert
-                      plain={!original()}
-                    />
-                  </Note>
-                </Show>
-                <Show when={original()}>
-                  <FieldGroup>
-                    <span id="team-badge-label">
-                      <Trans>Badge</Trans>
-                    </span>
-                    <Show
-                      when={limits().badge}
-                      fallback={
-                        <LevelLock
-                          level={unlockLevel("badge")}
-                          team={original()}
-                          testId="team-badge-lock"
-                        />
-                      }
-                    >
-                      <BadgePicker
-                        role="radiogroup"
-                        aria-labelledby="team-badge-label"
-                        data-testid="team-badge-picker"
-                        style={
-                          limits().tag_colour && draft().tagColour
-                            ? { "--team-tag": draft().tagColour }
-                            : undefined
-                        }
-                      >
-                        <For each={TEAM_BADGES}>
-                          {(badge) => (
-                            <button
-                              type="button"
-                              role="radio"
-                              aria-checked={
-                                (draft().tagBadge || "shield") === badge
-                              }
-                              aria-label={labels.badge(badge)}
-                              title={labels.badge(badge)}
-                              data-badge={badge}
-                              onClick={() => set("tagBadge", badge)}
-                            >
-                              <TeamBadge name={badge} size={18} />
-                            </button>
-                          )}
-                        </For>
-                      </BadgePicker>
-                    </Show>
-                  </FieldGroup>
-                  <FieldGroup>
-                    <span>
-                      <Trans>Tag colour</Trans>
-                    </span>
-                    <Show
-                      when={limits().tag_colour}
-                      fallback={
-                        <LevelLock
-                          level={unlockLevel("tag_colour")}
-                          team={original()}
-                          testId="team-colour-lock"
-                        />
-                      }
-                    >
-                      <Actions>
-                        <ColourWell
-                          label={t`Tag colour`}
-                          value={draft().tagColour || "#e0195f"}
-                          onInput={(colour) => set("tagColour", colour)}
-                        />
-                        <Show when={draft().tagColour}>
-                          <Button
-                            size="sm"
-                            variant="tonal"
-                            data-testid="team-colour-default"
-                            onPress={() => set("tagColour", "")}
-                          >
-                            <Icon name="arrow-counter-clockwise" size={16} />
-                            <Trans>Default colour</Trans>
-                          </Button>
-                        </Show>
-                      </Actions>
-                    </Show>
-                  </FieldGroup>
-                </Show>
               </Box>
 
               <Box>
@@ -1127,43 +1016,6 @@ const Stack = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "20px",
-  },
-});
-
-/** The badge icons, one button each; the chosen one in the tag colour */
-/** The 24 badges in an even grid: 12 × 2, on phones 8 × 3 */
-const BadgePicker = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(12, 36px)",
-    gap: "6px",
-    justifyContent: "start",
-    "@media (max-width: 640px)": {
-      gridTemplateColumns: "repeat(8, minmax(0, 44px))",
-    },
-    "& button": {
-      display: "grid",
-      placeItems: "center",
-      width: "36px",
-      height: "36px",
-      borderRadius: "10px",
-      border: "1px solid var(--z-btn-surface-border)",
-      background: "var(--z-btn-surface-bg)",
-      color: "var(--z-fg-secondary)",
-      cursor: "pointer",
-      _hover: { color: "var(--z-fg-primary)" },
-      _focusVisible: {
-        outline: "2px solid var(--z-focus)",
-        outlineOffset: "1px",
-      },
-      "&[aria-checked=true]": {
-        color: "var(--team-tag, var(--z-accent))",
-        borderColor: "var(--team-tag, var(--z-accent))",
-        background:
-          "color-mix(in srgb, var(--team-tag, var(--z-accent)) 14%, transparent)",
-      },
-      "@media (max-width: 640px)": { width: "100%", height: "44px" },
-    },
   },
 });
 

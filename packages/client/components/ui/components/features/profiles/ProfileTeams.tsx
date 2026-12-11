@@ -13,7 +13,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ProfileSection } from "./ProfileCard";
 import { TeamAvatar } from "./TeamAvatar";
-import { TeamTag } from "./TeamTag";
+import { TeamShortTag } from "./TeamShortTag";
 
 /**
  * The teams a person is in, with their role (proposal 0008). The server
@@ -77,7 +77,7 @@ export default function ProfileTeams(props: {
                   <strong dir="auto">{entry.team.name}</strong>
                   <small>{role(entry.role)}</small>
                 </span>
-                <TeamTag team={entry.team} inert />
+                <TeamShortTag tag={entry.team.tag} />
                 <Icon name="caret-left" size={16} class={caret} />
               </a>
             )}

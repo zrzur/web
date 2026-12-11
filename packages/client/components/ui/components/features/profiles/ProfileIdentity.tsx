@@ -11,7 +11,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { BotLabel } from "./BotLabel";
 import { ProfileBadges, profileBadgeIds } from "./ProfileBadges";
-import { TeamTag } from "./TeamTag";
+import { ServerTag } from "./ServerTag";
 import { nameRoom } from "./nameRoom";
 import { profileNameStyle } from "./profileNameStyle";
 import { userStyleOf } from "./userStyle";
@@ -62,9 +62,9 @@ export function ProfileIdentity(props: {
           >
             {name()}
           </Name>
-          {/* the tag of the team they wear, after the name */}
+          {/* the server tag they wear, after the name */}
           <Show when={!props.locked}>
-            <TeamTag userId={props.user.id} />
+            <ServerTag userId={props.user.id} />
           </Show>
           <Show when={props.user.official}>
             <span

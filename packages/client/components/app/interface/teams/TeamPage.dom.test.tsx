@@ -195,7 +195,7 @@ describe("TeamPage", () => {
     await settle();
     expect(byTest("team-name")?.textContent).toBe("Zrzur Falcons");
     expect(
-      byTest("team-head")?.querySelector("[data-team-tag]")?.textContent,
+      byTest("team-head")?.querySelector("[data-team-short-tag]")?.textContent,
     ).toBe("ZRZ");
     expect(byTest("team-description")?.textContent).toBe(
       "We play FC every evening.",
@@ -220,6 +220,8 @@ describe("TeamPage", () => {
     expect(rows[1]).toContain("Omar");
     expect(rows[1]).toContain("Co-captain");
     expect(byTest("team-member-count")?.textContent).toBe("2 of 10 members");
+    // no "wear this tag" row: the tag beside names is the server tag now
+    expect(byTest("team-wear")).toBeNull();
   });
 
   it("asks the captain for a new home when the home server is gone", async () => {

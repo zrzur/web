@@ -20,6 +20,7 @@ import { tournamentsOn } from "../../../../src/interface/tournaments/serverSetti
 import { JoinRequests } from "./server/JoinRequests";
 import { LobbySettings } from "./server/LobbySettings";
 import { ServerCard } from "./server/ServerCard";
+import { ServerTagSettings } from "./server/ServerTagSettings";
 import { WingsSettings } from "./server/WingsSettings";
 import {
   canOpenServerSettings,
@@ -106,6 +107,8 @@ function SectionTitle(props: { id: string; page: PageId }) {
       return <Trans>Bots</Trans>;
     case "apps#webhooks":
       return <Trans context="server-settings">Webhooks</Trans>;
+    case "wings#perks":
+      return <Trans>Perks</Trans>;
     default:
       return null;
   }
@@ -135,6 +138,7 @@ const SEARCHABLE = new Set([
   "safety#filters",
   "apps#bots",
   "apps#webhooks",
+  "wings#perks",
 ]);
 
 /** Sections of a page that the search lists under it */
@@ -246,6 +250,8 @@ const Config: SettingsConfiguration<Server> = {
         return <EmojiPage server={server} />;
       case "soundboard":
         return <SoundboardPage server={server} />;
+      case "server-tag":
+        return <ServerTagSettings server={server} />;
       case "members":
         return <MembersPage server={server} />;
       case "roles":
@@ -405,6 +411,13 @@ const Config: SettingsConfiguration<Server> = {
               <Trans>
                 Short sounds members upload and play in voice calls.
               </Trans>,
+            ),
+            page(
+              "server-tag",
+              "identification-badge",
+              <Trans>Server tag</Trans>,
+              <Trans>A short tag members can wear after their name.</Trans>,
+              !manage(),
             ),
           ],
         },

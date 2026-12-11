@@ -15,7 +15,7 @@ import {
 } from "@revolt/client/teams";
 import { useNavigate } from "@revolt/routing";
 import { Button, Header } from "@revolt/ui";
-import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
+import { TeamShortTag } from "@revolt/ui/components/features/profiles/TeamShortTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useTeamLabels } from "./labels";
@@ -166,10 +166,8 @@ export function MyTeams() {
                       />
                       <div data-who>
                         <span data-name>
-                          <Show when={request.team_info?.tag}>
-                            <TeamTag team={request.team_info!} inert />
-                          </Show>
                           <bdi>{request.team_info?.name ?? t`A team`}</bdi>
+                          <TeamShortTag tag={request.team_info?.tag} />
                         </span>
                         <span data-sub>
                           <Trans>
@@ -254,8 +252,8 @@ export function MyTeams() {
                             navigate(`/team/${entry.team._id}`);
                           }}
                         >
-                          <TeamTag team={entry.team} inert />
                           <bdi>{entry.team.name}</bdi>
+                          <TeamShortTag tag={entry.team.tag} />
                         </TeamLink>
                         <span data-sub>{labels.role(entry.role)}</span>
                       </div>

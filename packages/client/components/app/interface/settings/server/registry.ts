@@ -14,6 +14,7 @@ export type PageId =
   | "channels"
   | "emoji"
   | "soundboard"
+  | "server-tag"
   | "insights"
   | "members"
   | "roles"
@@ -77,6 +78,9 @@ export const ALIASES: Record<string, string> = {
   autorole: "joining#on-join",
   welcome: "joining#on-join",
   audit: "log",
+  tag: "server-tag",
+  server_tag: "server-tag",
+  perks: "wings#perks",
   stats: "insights",
   analytics: "insights",
   bots: "apps#bots",
@@ -390,12 +394,30 @@ export const SECTIONS: SectionInfo[] = [
     },
   },
   {
+    id: "server-tag",
+    page: "server-tag",
+    words: {
+      en: "server tag badge colour color label name badge packs wear",
+      ar: "وسم السيرفر شارة لون علامة اسم حزم الشارات ارتداء",
+      de: "server-tag servertag abzeichen farbe kürzel name abzeichenpakete tragen",
+    },
+  },
+  {
     id: "wings",
     page: "wings",
     words: {
       en: "wings level perks boost",
       ar: "الأجنحة المستوى المزايا تعزيز",
       de: "flügel wings stufe vorteile boost",
+    },
+  },
+  {
+    id: "perks",
+    page: "wings",
+    words: {
+      en: "perks extra perks server tag badge packs order turn on off",
+      ar: "المزايا مزايا إضافية وسم السيرفر حزم الشارات الترتيب تفعيل إيقاف",
+      de: "vorteile extra vorteile server-tag abzeichenpakete reihenfolge einschalten ausschalten",
     },
   },
 ];
@@ -413,6 +435,7 @@ const PAGE_WORDS: Record<PageId, string> = {
   channels: "channels القنوات kanäle",
   emoji: "emoji الإيموجي emojis",
   soundboard: "soundboard sounds لوحة الأصوات الأصوات soundboard sounds",
+  "server-tag": "server tag وسم السيرفر server-tag servertag",
   insights: "insights statistics الإحصاءات einblicke statistiken",
   members: "members bans الأعضاء الحظر mitglieder banns sperren",
   roles: "roles الأدوار الرتب rollen",

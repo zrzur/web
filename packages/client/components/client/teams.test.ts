@@ -41,13 +41,14 @@ describe("team limits", () => {
     // 2 Wings unlock every team feature at once (owner, 2026-12-10)
     const one = teamLimits({ level: 1 });
     expect([
-      one.tag,
-      one.badge,
       one.banner,
       one.tag_colour,
       one.animated_logo,
       one.featured,
-    ]).toEqual([true, true, true, true, true, true]);
+    ]).toEqual([true, true, true, true]);
+    // the team tag beside names is gone (server tags, proposal 0025)
+    expect("tag" in one).toBe(false);
+    expect("badge" in one).toBe(false);
     expect([one.members, one.cocaptains, one.questions]).toEqual([50, 5, 3]);
     expect(TEAM_LEVELS.map((entry) => entry.wings)).toEqual([2]);
     expect(teamLevelWings(1)).toBe(2);
@@ -55,18 +56,24 @@ describe("team limits", () => {
   });
 
   it("read the server's perks, flat or under limits", () => {
-    expect(teamLimits({ perks: { level: 0, team_tag: true } }).tag).toBe(true);
+    expect(teamLimits({ perks: { level: 0, team_banner: true } }).banner).toBe(
+      true,
+    );
+    // the old tag switches are ignored
+    expect("tag" in teamLimits({ perks: { level: 0, team_tag: true } })).toBe(
+      false,
+    );
     expect(
       teamLimits({ perks: { level: 3, limits: { team_banner: false } } })
         .banner,
     ).toBe(false);
-    // an older answer (the captain's Plus, no level) keeps tags
-    expect(teamLimits(undefined).tag).toBe(true);
+    // an older answer (the captain's Plus, no level) keeps its banner
+    expect(teamLimits(undefined).banner).toBe(true);
     expect(teamLimits({ plus: true })).toEqual(TOP_TEAM_LIMITS);
   });
 
   it("name the level that unlocks a look", () => {
-    expect(unlockLevel("tag")).toBe(1);
+    expect(unlockLevel("tag_colour")).toBe(1);
     expect(unlockLevel("banner")).toBe(1);
     expect(unlockLevel("featured")).toBe(1);
     expect(
@@ -229,7 +236,7 @@ describe("team Wings (GET /teams/<t>/perks)", () => {
     const perks = readTeamPerks({
       level: 1,
       wings: 3,
-      limits: { team_tag: true, team_banner: false },
+      limits: { team_animated_logo: true, team_banner: false },
       levels: [
         { level: 2, wings: 7, limits: { team_banner: true } },
         { level: 1, wings: 2, limits: { team_tag: true } },
@@ -237,7 +244,7 @@ describe("team Wings (GET /teams/<t>/perks)", () => {
     });
     expect(perks.level).toBe(1);
     expect(perks.wings).toBe(3);
-    expect(perks.limits.tag).toBe(true);
+    expect(perks.limits.animated_logo).toBe(true);
     expect(perks.limits.banner).toBe(false);
     expect(perks.levels.map((entry) => entry.level)).toEqual([1, 2]);
     expect(nextTeamLevel(perks)?.level).toBe(2);

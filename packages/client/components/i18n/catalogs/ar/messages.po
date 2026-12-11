@@ -4284,8 +4284,8 @@ msgid "After you decide you will go to {0}. You can revoke this at any time unde
 msgstr "بعد أن تقرر ستنتقل إلى {0}. يمكنك إلغاء هذا الإذن في أي وقت من «التطبيقات المرتبطة»."
 
 #: components/app/interface/teams/TeamForm.tsx
-msgid "After your name:"
-msgstr "بعد اسمك:"
+#~ msgid "After your name:"
+#~ msgstr "بعد اسمك:"
 
 #. placeholder {0}: name()
 #: src/interface/tournaments/EntryPanel.tsx
@@ -11598,8 +11598,8 @@ msgid "Default (inherit)"
 msgstr "افتراضي (موروث)"
 
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Default colour"
-msgstr "اللون الافتراضي"
+#~ msgid "Default colour"
+#~ msgstr "اللون الافتراضي"
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "Default font"
@@ -18036,8 +18036,8 @@ msgid "Invites sent"
 msgstr "الدعوات المرسلة"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "Invites, applications, and creating a team."
-msgstr "الدعوات وطلبات الانضمام وإنشاء فريق."
+#~ msgid "Invites, applications, and creating a team."
+#~ msgstr "الدعوات وطلبات الانضمام وإنشاء فريق."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Invoice"
@@ -18414,8 +18414,8 @@ msgid "Join muted"
 msgstr "انضم مكتوم الصوت"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "Join or create a team to show its tag."
-msgstr "انضم إلى فريق أو أنشئ فريقًا لإظهار وسمه."
+#~ msgid "Join or create a team to show its tag."
+#~ msgstr "انضم إلى فريق أو أنشئ فريقًا لإظهار وسمه."
 
 #: components/app/interface/settings/server/ServerAccess.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -23914,8 +23914,8 @@ msgid "No team matches these filters."
 msgstr "لا يوجد فريق يطابق هذه المرشحات."
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "No team yet"
-msgstr "لا فريق بعد"
+#~ msgid "No team yet"
+#~ msgstr "لا فريق بعد"
 
 #: src/interface/admin/labels.ts
 msgid "No test address of the provider"
@@ -33775,16 +33775,16 @@ msgstr "إظهار الطبقة فوق الألعاب"
 
 #. placeholder {0}: props.team.name
 #: components/app/interface/teams/TeamTagWear.tsx
-msgid "Show the tag of {0}"
-msgstr "أظهر وسم {0}"
+#~ msgid "Show the tag of {0}"
+#~ msgstr "أظهر وسم {0}"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #~ msgid "Show these on my profile too."
 #~ msgstr "اعرض هذه أيضًا في ملفي الشخصي."
 
 #: components/app/interface/teams/TeamTagWear.tsx
-msgid "Show this tag"
-msgstr "أظهر هذا الوسم"
+#~ msgid "Show this tag"
+#~ msgstr "أظهر هذا الوسم"
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "Show webhooks made by"
@@ -36134,8 +36134,8 @@ msgstr "الفريق"
 
 #. placeholder {0}: look()!.name
 #: components/ui/components/features/profiles/TeamTag.tsx
-msgid "Team {0}"
-msgstr "الفريق {0}"
+#~ msgid "Team {0}"
+#~ msgstr "الفريق {0}"
 
 #. placeholder {0}: entry.team
 #: src/interface/tournaments/ProfileTournaments.tsx
@@ -36196,13 +36196,13 @@ msgstr "الفريق غير مكتمل"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
 #: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "Team tag"
-msgstr "وسم الفريق"
+#~ msgid "Team tag"
+#~ msgstr "وسم الفريق"
 
 #. placeholder {0}: look()!.tag
 #: components/ui/components/features/profiles/TeamTag.tsx
-msgid "Team tag {0}"
-msgstr "وسم الفريق {0}"
+#~ msgid "Team tag {0}"
+#~ msgstr "وسم الفريق {0}"
 
 #: components/app/interface/teams/MyTeams.tsx
 #: components/app/interface/teams/TeamsRoutes.tsx
@@ -37954,8 +37954,8 @@ msgid "The strongest swear words; mild cursing is fine."
 msgstr "أقسى الشتائم والألفاظ النابية؛ الألفاظ الخفيفة مسموحة."
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
-msgstr "وسم أحد فرقك بعد اسمك، في الدردشات وقوائم الأعضاء وملفك الشخصي."
+#~ msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+#~ msgstr "وسم أحد فرقك بعد اسمك، في الدردشات وقوائم الأعضاء وملفك الشخصي."
 
 #: components/app/interface/teams/TeamTagSetting.tsx
 #~ msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
@@ -37970,8 +37970,8 @@ msgid "The team chat couldn't be changed."
 msgstr "تعذّر تغيير محادثة الفريق."
 
 #: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "The team colour on the tag"
-msgstr "لون الفريق على الوسم"
+#~ msgid "The team colour on the tag"
+#~ msgstr "لون الفريق على الوسم"
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
@@ -39634,8 +39634,8 @@ msgid "this tag"
 msgstr "هذا الوسم"
 
 #: components/ui/components/features/profiles/TeamTagCard.tsx
-msgid "This team can't be seen."
-msgstr "لا يمكن عرض هذا الفريق."
+#~ msgid "This team can't be seen."
+#~ msgstr "لا يمكن عرض هذا الفريق."
 
 #. placeholder {0}: team.max
 #: components/i18n/errors.tsx
@@ -44095,8 +44095,8 @@ msgid "with {0} others"
 msgstr "مع {0} آخرين"
 
 #: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "With a badge, after members' names"
-msgstr "مع شارة، بعد أسماء الأعضاء"
+#~ msgid "With a badge, after members' names"
+#~ msgstr "مع شارة، بعد أسماء الأعضاء"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "With Feather"
@@ -46289,8 +46289,8 @@ msgid "Your system keeps <0>{keys}</0> for itself. Choose other keys."
 msgstr "يحتفظ نظامك بـ <0>{keys}</0> لنفسه. اختر مفاتيح أخرى."
 
 #: components/app/interface/teams/TeamPage.tsx
-msgid "Your tag"
-msgstr "وسمك"
+#~ msgid "Your tag"
+#~ msgstr "وسمك"
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Your talk key holds these keys while talking from other apps is on."
@@ -48720,3 +48720,270 @@ msgstr "يبقى الفريق مع سيرفره."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
+
+#. placeholder {0}: price("server_tag")
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "{0, plural, one {Costs # Wing} other {Costs # Wings}}"
+msgstr "{0, plural, zero {بلا تكلفة} one {التكلفة: ريشة واحدة} two {التكلفة: ريشتان} few {التكلفة: # ريشات} many {التكلفة: # ريشة} other {التكلفة: # ريشة}}"
+
+#. placeholder {0}: free()
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "{0, plural, one {The server has # Wing free.} other {The server has # Wings free.}}"
+msgstr "{0, plural, zero {ليس لدى السيرفر ريش متاح.} one {لدى السيرفر ريشة واحدة متاحة.} two {لدى السيرفر ريشتان متاحتان.} few {لدى السيرفر # ريشات متاحة.} many {لدى السيرفر # ريشة متاحة.} other {لدى السيرفر # ريشة متاحة.}}"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "A short tag members can wear after their name."
+msgstr "وسم قصير يضعه الأعضاء بعد أسمائهم."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "A short tag of up to 4 characters, with a badge and a colour, that members can wear after their name everywhere in Zrzur."
+msgstr "وسم قصير حتى 4 محارف، مع شارة ولون، يضعه الأعضاء بعد أسمائهم في كل مكان في زرزور."
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Ant"
+msgstr "نملة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Bee"
+msgstr "نحلة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Beetle"
+msgstr "خنفساء"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Butterfly"
+msgstr "فراشة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cactus"
+msgstr "صبّار"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cat"
+msgstr "قطة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Clover"
+msgstr "نفل"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Coin"
+msgstr "عملة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Dog"
+msgstr "كلب"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Fish"
+msgstr "سمكة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Hamster"
+msgstr "هامستر"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Key"
+msgstr "مفتاح"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Laurel"
+msgstr "إكليل غار"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Medal"
+msgstr "ميدالية"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Mushroom"
+msgstr "فطر"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Parrot"
+msgstr "ببغاء"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Rabbit"
+msgstr "أرنب"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Ring"
+msgstr "خاتم"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Rose"
+msgstr "وردة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Snail"
+msgstr "حلزون"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Sparkles"
+msgstr "بريق"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Spider"
+msgstr "عنكبوت"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Tree"
+msgstr "شجرة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Tulip"
+msgstr "توليب"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Critters"
+msgstr "حشرات"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Pets"
+msgstr "حيوانات أليفة"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Plants"
+msgstr "نباتات"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Flex"
+msgstr "فخامة"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Choose a colour."
+msgstr "اختر لوناً."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgctxt "server-access"
+msgid "Closed"
+msgstr "مغلق"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Every change takes the tag off everyone wearing it; they choose it again to show the new look. After a change, the tag can't be changed again for a while."
+msgstr "كل تغيير يُزيل الوسم عن كل من يضعه، فيختارونه من جديد لإظهار الشكل الجديد. بعد أي تغيير، لا يمكن تغيير الوسم مرة أخرى لفترة."
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Extra perks are bought with Wings apart from the level. When Wings fall, the perks at the top of the list stay on."
+msgstr "تُشترى المزايا الإضافية بالريش بشكل منفصل عن المستوى. عندما يقلّ الريش، تبقى المزايا الموجودة في أعلى القائمة مفعّلة."
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Inactive: not enough Wings"
+msgstr "غير نشطة: الريش غير كافٍ"
+
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "No server tags yet"
+msgstr "لا توجد أوسمة سيرفرات بعد"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Perks"
+msgstr "المزايا"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Remove tag"
+msgstr "إزالة الوسم"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/ServerSettings.tsx
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "Server tag"
+msgstr "وسم السيرفر"
+
+#. placeholder {0}: look()!.tag
+#: components/ui/components/features/profiles/ServerTag.tsx
+msgid "Server tag {0}"
+msgstr "وسم السيرفر {0}"
+
+#. placeholder {0}: tag.server_name
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "Stop wearing the tag of {0}"
+msgstr "إزالة وسم {0}"
+
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "The tag of one of your servers after your name, in chats, member lists and your profile."
+msgstr "وسم أحد سيرفراتك بعد اسمك، في المحادثات وقوائم الأعضاء وملفك الشخصي."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "This badge isn't unlocked."
+msgstr "هذه الشارة غير مفتوحة."
+
+#. placeholder {0}: wings.needed
+#. placeholder {1}: wings.free
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "This needs {0} Wings. The server has {1} free."
+msgstr "يحتاج هذا إلى {0} من الريش، ولدى السيرفر {1} متاحة."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "This server can't be seen."
+msgstr "لا يمكن عرض هذا السيرفر."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "This tag can't be used. Try other characters."
+msgstr "لا يمكن استخدام هذا الوسم. جرّب محارف أخرى."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Turn off the server tag? Everyone wearing it loses it, and its badge packs turn off too."
+msgstr "إيقاف وسم السيرفر؟ سيفقده كل من يضعه، وستتوقف حزم الشارات أيضاً."
+
+#. placeholder {0}: labels.perk(perk)
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Turn on {0} first."
+msgstr "فعّل {0} أولاً."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Turned on, but the server's Wings don't pay for it now. Give Wings to bring it back."
+msgstr "مفعّل، لكن ريش السيرفر لا يغطي تكلفته الآن. أهدِ ريشاً لإعادته."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Unlock"
+msgstr "إلغاء القفل"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Use 1 to 4 characters."
+msgstr "استخدم من 1 إلى 4 محارف."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Use letters, digits and ! ? & + - _ . # @ $ * ^ ~ = : only."
+msgstr "استخدم الحروف والأرقام و ! ? & + - _ . # @ $ * ^ ~ = : فقط."
+
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "When a server you are in turns on its tag, you can wear it here."
+msgstr "عندما يفعّل سيرفر أنت فيه وسمه، يمكنك وضعه من هنا."
+
+#. placeholder {0}: cooldownMinutes(wait)
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "You changed the tag recently. You can change it again in {0} min."
+msgstr "غيّرت الوسم مؤخراً. يمكنك تغييره مجدداً بعد {0} دقيقة."

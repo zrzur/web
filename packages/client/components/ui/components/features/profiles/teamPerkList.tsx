@@ -30,25 +30,11 @@ export function useTeamPerkLines() {
     const cocaptains = limits.cocaptains ?? 1;
     return [
       {
-        icon: "seal-check",
-        value: t`Team tag`,
-        short: t`Team tag`,
-        label: t`With a badge, after members' names`,
-        off: !limits.tag,
-      },
-      {
         icon: "image",
         value: t`Banner`,
         short: t`Banner`,
         label: t`On the team page and Discover`,
         off: !limits.banner,
-      },
-      {
-        icon: "palette",
-        value: t`Tag colour`,
-        short: t`Tag colour`,
-        label: t`The team colour on the tag`,
-        off: !limits.tag_colour,
       },
       {
         icon: "gif",

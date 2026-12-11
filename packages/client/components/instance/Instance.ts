@@ -11,6 +11,7 @@ import {
 import { Client, UserLimits } from "@zrzur/sdk/solid";
 
 import { activePlusLimits, myEntitlements } from "@revolt/client/billing";
+import { installServerTagCapture } from "@revolt/client/serverTags";
 import { installTeamCapture } from "@revolt/client/teamTags";
 
 import { DefaultHost } from ".";
@@ -225,12 +226,15 @@ export function _newClient(apiUrl: string, configuration?: RevoltConfig) {
   if (configuration) {
     overrides(configuration);
     const client = new Client(options, configuration);
-    // team tags beside names read a field the SDK does not keep (teamTags.ts)
+    // teams and server tags read fields the SDK does not keep (teamTags.ts,
+    // serverTags.ts)
     installTeamCapture(client);
+    installServerTagCapture(client);
     return client;
   }
   const cli = new Client(options);
   installTeamCapture(cli);
+  installServerTagCapture(cli);
   cli.initConfig(overrides);
   return cli;
 }
