@@ -6352,8 +6352,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/PromoteServer.tsx",
-      "sha256": "87138189d192e7131d59aadf43933b80a73e49d2d8ba099a7c8628d4dc1d5e93",
-      "bytes": 40202,
+      "sha256": "1cb5acf24615328d68680a61277a20fa036ae8da90cbecc5b089ac19fd019825",
+      "bytes": 39049,
       "category": "product-source-or-build-manifest"
     },
     {
