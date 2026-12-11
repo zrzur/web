@@ -48746,3 +48746,7 @@ msgstr "Decision reversed"
 #: src/interface/admin/labels.ts
 msgid "Appeal received"
 msgstr "Appeal received"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} times"

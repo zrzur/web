@@ -47067,3 +47067,7 @@ msgstr "Décision annulée"
 #: src/interface/admin/labels.ts
 msgid "Appeal received"
 msgstr "Recours reçu"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} fois"

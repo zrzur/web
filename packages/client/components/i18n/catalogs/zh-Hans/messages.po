@@ -47067,3 +47067,7 @@ msgstr "决定已撤销"
 #: src/interface/admin/labels.ts
 msgid "Appeal received"
 msgstr "已收到申诉"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} 次"
