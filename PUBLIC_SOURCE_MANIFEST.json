@@ -5314,8 +5314,8 @@
     },
     {
       "path": "packages/client/components/i18n/errors.tsx",
-      "sha256": "6d2d7c1df2247486125861e894501591d63726c3233b19a1ddab0dbf75d9fb6d",
-      "bytes": 60439,
+      "sha256": "a257499ea7cd2fd145863a2b2478babc6f7d38fba625f3270764bde230c288c1",
+      "bytes": 60443,
       "category": "product-source-or-build-manifest"
     },
     {
