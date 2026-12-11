@@ -40510,8 +40510,8 @@
     },
     {
       "path": "packages/client/src/interface/leagues/Leagues.tsx",
-      "sha256": "950f6b2d16aae4c274fcb58e910319419e957ac05e81ddb0ce7e6049e465a574",
-      "bytes": 21173,
+      "sha256": "5ac1ef061165c9300ce0638bdabef1b616e8739684b459d54cf35005550f1da9",
+      "bytes": 21512,
       "category": "product-source-or-build-manifest"
     },
     {
