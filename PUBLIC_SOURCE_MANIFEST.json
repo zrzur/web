@@ -304,8 +304,8 @@
     },
     {
       "path": "NOTICE",
-      "sha256": "bfb0b0f914a162f235c1afa0004024c53b8e4457f522f4fa509dcaacb2d0af0f",
-      "bytes": 2325,
+      "sha256": "da76c016959ca75e7f854a25fca8ea1192efb41e78ea8d39f6657371ed670a9f",
+      "bytes": 2682,
       "category": "license-and-attribution"
     },
     {
@@ -1690,8 +1690,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/ServerTagSettings.tsx",
-      "sha256": "b311f3403c67199242ba06a12dd98e41f1b929e680ec36b1a20d8da0d7780772",
-      "bytes": 20784,
+      "sha256": "0fc1b0df22ffdc1388f9b6312307db5a1dcd00d4bc75e948fde010c75552d4a6",
+      "bytes": 21639,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3052,8 +3052,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/UserProfileEditor.tsx",
-      "sha256": "24512988addd890a061d346bd2aa592578c6d2e355ca7a046ab8692ae0152c6e",
-      "bytes": 41689,
+      "sha256": "23525f631b374c1b5bbe3d2ae314e180e81dd2757a31327c1bb1e68ec744b788",
+      "bytes": 41777,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8848,8 +8848,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ServerTag.dom.test.tsx",
-      "sha256": "4d08c480fe4c8989ca727584a859382840c63aefec37b513dd4ea0053e17bc79",
-      "bytes": 4546,
+      "sha256": "dd9b1712db92a5fd57613e13bac30472b2f3d6076103380c2d3b9223844247ea",
+      "bytes": 4794,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -8860,8 +8860,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ServerTagBadge.tsx",
-      "sha256": "0c597bd726f9c9209e235899b0b2facf5d968c115d8f90260df5755f1e31b8f1",
-      "bytes": 8532,
+      "sha256": "3bd795da578af555550c9bfd5ddad399d509d0df6c9cf792d065009dd637bb4f",
+      "bytes": 2317,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9049,6 +9049,12 @@
       "sha256": "37a5dce39b4572bb3536ccb15e002582637ef1673958b5ee035c0a915c35c46e",
       "bytes": 933,
       "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/profiles/fluent-emoji-LICENSE.md",
+      "sha256": "7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322",
+      "bytes": 1074,
+      "category": "license-and-attribution"
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/frames/CommunityFrameMotion.dom.test.tsx",
@@ -9246,6 +9252,12 @@
       "path": "packages/client/components/ui/components/features/profiles/sections.ts",
       "sha256": "e1cbf3998ab65a44aa1c00c20ff543a1d8da19ec156a4a452df2c84b5790368f",
       "bytes": 5818,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/profiles/serverTagPacks.ts",
+      "sha256": "dc8e14e34be9588b3b68030a94e8c82d0dfdca5b23e0d16f157d4d781d0a8b36",
+      "bytes": 36926,
       "category": "product-source-or-build-manifest"
     },
     {
