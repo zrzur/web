@@ -256,6 +256,23 @@ export function Friends() {
     </Search>
   );
 
+  /** Opens and closes the Spam folder of friend requests */
+  const spamToggle = () => (
+    <SpamToggle
+      type="button"
+      aria-expanded={showSpam()}
+      onClick={() => setShowSpam((value) => !value)}
+    >
+      <Show
+        when={showSpam()}
+        fallback={
+          <Trans>Show spam requests ({matches(lists().spam).length})</Trans>
+        }
+      >
+        <Trans>Hide spam requests</Trans>
+      </Show>
+    </SpamToggle>
+  );
   return (
     <Base ref={base}>
       <Header placement="primary">
@@ -399,7 +416,7 @@ export function Friends() {
                     when={
                       matches(lists().incoming).length ||
                       matches(lists().outgoing).length ||
-                      matches(lists().spam).length
+                      (showSpam() && matches(lists().spam).length)
                     }
                     fallback={
                       <EmptyState
@@ -410,6 +427,12 @@ export function Friends() {
                           <Trans>
                             Friend requests you send or receive wait here.
                           </Trans>
+                        }
+                        action={
+                          // only spam waits: its folder opens from here
+                          <Show when={matches(lists().spam).length}>
+                            {spamToggle()}
+                          </Show>
                         }
                       />
                     }
@@ -429,26 +452,10 @@ export function Friends() {
                       />
                     </Show>
                     <Show when={matches(lists().spam).length}>
-                      <SpamToggle
-                        type="button"
-                        aria-expanded={showSpam()}
-                        onClick={() => setShowSpam((value) => !value)}
-                      >
-                        <Show
-                          when={showSpam()}
-                          fallback={
-                            <Trans>
-                              Show spam requests ({matches(lists().spam).length}
-                              )
-                            </Trans>
-                          }
-                        >
-                          <Trans>Hide spam requests</Trans>
-                        </Show>
-                      </SpamToggle>
+                      {spamToggle()}
                       <Show when={showSpam()}>
                         <Group
-                          title={<Trans>Spam</Trans>}
+                          title={<Trans>Spam requests</Trans>}
                           users={matches(lists().spam)}
                           kind="incoming"
                         />
