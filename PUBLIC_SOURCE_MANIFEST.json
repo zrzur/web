@@ -6508,8 +6508,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeServer.tsx",
-      "sha256": "aef5099911b034472f20c9a4b230062dfe544fc1e34edbf97380988e0b7d71cd",
-      "bytes": 72836,
+      "sha256": "63c2d8caeffe84b98c9a9aeba7fbacf442c000cdc4898aa869334225acfdbe77",
+      "bytes": 72830,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9256,8 +9256,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/serverTagPixels.ts",
-      "sha256": "f7b9c0d41ce1399a10dd91f05cfaf99c6cf6733a15ffbb9892673f77623c7c50",
-      "bytes": 41041,
+      "sha256": "0bc5e3e5f802aa709592a417360f04f52820b7c6b9057afb313a3edb18e3d7ee",
+      "bytes": 40676,
       "category": "product-source-or-build-manifest"
     },
     {
