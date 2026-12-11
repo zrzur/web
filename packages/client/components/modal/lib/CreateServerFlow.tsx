@@ -263,7 +263,7 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
       onClose={props.onClose}
       showClose={!working()}
       persistent={step() === "yours" || step() === "copy"}
-      size={step() === "copy" ? "md" : "sm"}
+      size={step() === "copy" ? "lg" : "sm"}
       phonePage
       isDisabled={working()}
       title={title()}

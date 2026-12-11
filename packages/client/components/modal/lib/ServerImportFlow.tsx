@@ -1069,16 +1069,22 @@ const Fine = styled("p", {
 const FieldLabel = styled("div", {
   base: { ...text13, fontWeight: 600, color: "var(--z-fg-secondary)" },
 });
+/** The three steps, in the app's one box like the list under them
+ *  (owner, 2026-12-11: "fix these boxes") */
 const Steps = styled("ol", {
   base: {
     margin: 0,
-    padding: 0,
+    padding: "14px 16px",
     listStyle: "none",
     counterReset: "step",
     display: "flex",
     flexDirection: "column",
-    gap: "8px",
-    fontSize: "15px",
+    gap: "12px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    boxShadow: "var(--z-box-shadow)",
+    fontSize: "14px",
     lineHeight: "22px",
     color: "var(--z-fg-secondary)",
     "& b": { fontWeight: 600, color: "var(--z-fg-primary)" },
@@ -1097,11 +1103,11 @@ const Steps = styled("ol", {
       display: "grid",
       placeItems: "center",
       borderRadius: "50%",
-      border: "1px solid var(--z-border-subtle)",
+      background: "color-mix(in srgb, var(--z-accent) 16%, transparent)",
       fontSize: "12px",
       lineHeight: 1,
-      fontWeight: 600,
-      color: "var(--z-fg-muted)",
+      fontWeight: 700,
+      color: "var(--z-accent)",
     },
     "& li > span": { minWidth: 0 },
   },
@@ -1109,6 +1115,8 @@ const Steps = styled("ol", {
 const TextLink = styled("button", {
   base: {
     alignSelf: "flex-start",
+    // belongs to the field above it, not a block of its own
+    marginTop: "-10px",
     minHeight: "24px",
     padding: "4px 0",
     border: 0,
