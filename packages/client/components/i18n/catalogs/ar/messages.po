@@ -48904,3 +48904,11 @@ msgstr "ابدأ من جديد بمفاتيح جديدة. لن يستطيع أح
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "ابدأ من جديد"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "الرسائل في هذه المحادثة مشفّرة من طرف إلى طرف. لا يستطيع قراءتها إلا أنت و{name}."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "الرسائل في هذه المجموعة مشفّرة من طرف إلى طرف. لا يستطيع قراءتها إلا أعضاؤها."

@@ -47062,3 +47062,11 @@ msgstr "Empieza de nuevo con claves nuevas. Nadie podrá volver a leer los mensa
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "Empezar de nuevo"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Los mensajes de esta conversación están cifrados de extremo a extremo. Solo tú y {name} pueden leerlos."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Los mensajes de este grupo están cifrados de extremo a extremo. Solo sus miembros pueden leerlos."

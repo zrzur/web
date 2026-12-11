@@ -48743,3 +48743,11 @@ msgstr "Mit neuen Schlüsseln neu beginnen. Verschlüsselte Nachrichten von vorh
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "Neu beginnen"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Nachrichten in dieser Unterhaltung sind Ende-zu-Ende-verschlüsselt. Nur du und {name} könnt sie lesen."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Nachrichten in dieser Gruppe sind Ende-zu-Ende-verschlüsselt. Nur ihre Mitglieder können sie lesen."

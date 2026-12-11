@@ -47062,3 +47062,11 @@ msgstr "Начать заново с новыми ключами. Прежние
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "Начать заново"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Сообщения в этой беседе защищены сквозным шифрованием. Прочитать их можете только вы с {name}."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Сообщения в этой группе защищены сквозным шифрованием. Прочитать их могут только её участники."

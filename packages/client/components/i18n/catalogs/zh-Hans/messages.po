@@ -47062,3 +47062,11 @@ msgstr "使用新密钥重新开始。之前的加密消息将无人能够读取
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "重新开始"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "此对话中的消息已端到端加密。只有你和 {name} 能阅读。"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "此群组中的消息已端到端加密。只有群组成员能阅读。"
