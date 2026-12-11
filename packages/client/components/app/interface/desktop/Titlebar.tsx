@@ -149,7 +149,9 @@ export function Titlebar(props: { bare?: boolean }) {
     >
       {/* room for the macOS traffic lights */}
       <Side data-macos={isMacOS && isNative}>
-        <Show when={ownsFrame()}>
+        {/* with tabs, back and forward stand where the logo was
+            (owner, 2026-12-11) */}
+        <Show when={ownsFrame() && !showTabs()}>
           <img
             src={titlebarMark}
             alt="Zrzur"
@@ -286,13 +288,6 @@ const Base = styled("div", {
       height: "42px",
       gridTemplateColumns: "auto minmax(0, 1fr) auto",
       "& > :nth-child(2)": { maxWidth: "none", justifyContent: "flex-start" },
-      // the logo stands in a column as wide as the server rail, centred
-      // over the rail's icons (owner, 2026-12-11)
-      "& > :first-child:not([data-macos='true'])": {
-        width: "var(--z-rail-width, 72px)",
-        justifyContent: "center",
-        "& > img": { marginInline: "0 !important" },
-      },
     },
 
     "&[data-disconnected='true']": {

@@ -546,12 +546,10 @@ export function TabStrip() {
       // never the browser's
       use:floating={{ contextMenu: barMenu }}
     >
-      {/* no back or forward buttons (owner, 2026-12-11: nobody uses
-          them): the first tab stays where it was,
-          over the sidebar's edge */}
+      {/* back and forward over the server rail, where the logo was
+          (owner, 2026-12-11): the first tab starts at the sidebar's edge */}
       <Nav
         ref={lead}
-        aria-hidden="true"
         style={
           leadWidth() === undefined
             ? undefined
@@ -560,7 +558,29 @@ export function TabStrip() {
                 "margin-inline-end": `${Math.min(0, leadWidth()!)}px`,
               }
         }
-      />
+      >
+        <button
+          class={navClass}
+          type="button"
+          aria-label={t`Go back`}
+          disabled={!tabs.canGo(-1)}
+          onClick={() => tabs.go(-1)}
+          use:floating={{ tooltip: tip(t`Go back`) }}
+        >
+          {/* the arrows mirror with the page (styles.css) */}
+          <Icon name="arrow-left" size={16} />
+        </button>
+        <button
+          class={navClass}
+          type="button"
+          aria-label={t`Go forward`}
+          disabled={!tabs.canGo(1)}
+          onClick={() => tabs.go(1)}
+          use:floating={{ tooltip: tip(t`Go forward`) }}
+        >
+          <Icon name="arrow-right" size={16} />
+        </button>
+      </Nav>
       <Strip
         ref={strip}
         role="tablist"
@@ -799,6 +819,7 @@ const Nav = styled("div", {
     flexShrink: 0,
     display: "flex",
     alignItems: "center",
+    justifyContent: "center",
     gap: "2px",
     // as wide as the server rail, so the first tab starts where the
     // sidebar under it starts (owner, 2026-12-11): the rail, less the
@@ -833,6 +854,8 @@ const iconButton = {
     _hover: { background: "none", color: "var(--z-fg-secondary)" },
   },
 } as const;
+
+const navClass = css({ ...iconButton, width: "28px", height: "28px" });
 
 const Strip = styled("div", {
   base: {
