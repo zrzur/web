@@ -48755,7 +48755,7 @@ msgstr "من الخامس إلى الثامن"
 
 #: src/interface/leagues/Leagues.tsx
 msgid "A team's best {0, plural, one {# result counts} other {# results count}}, at most {1} from one server."
-msgstr "{0, plural, zero {لا تُحتسب أي نتيجة} one {تُحتسب أفضل نتيجة للفريق} two {تُحتسب أفضل نتيجتين للفريق} few {تُحتسب أفضل # نتائج للفريق} many {تُحتسب أفضل # نتيجة للفريق} other {تُحتسب أفضل # نتيجة للفريق}}، و{1} على الأكثر من خادم واحد."
+msgstr "{0, plural, zero {لا تُحتسب أي نتيجة} one {تُحتسب أفضل نتيجة للفريق} two {تُحتسب أفضل نتيجتين للفريق} few {تُحتسب أفضل # نتائج للفريق} many {تُحتسب أفضل # نتيجة للفريق} other {تُحتسب أفضل # نتيجة للفريق}}، و{1} على الأكثر من سيرفر واحد."
 
 #: src/interface/leagues/Leagues.tsx
 msgid "A tournament counts when it is public, of this game and region, and has at least {0} Zrzur teams."
@@ -48816,6 +48816,7 @@ msgid "Places 1 to 4"
 msgstr "المراكز من 1 إلى 4"
 
 #: src/interface/leagues/Leagues.tsx
+msgctxt "league table"
 msgid "Played"
 msgstr "لعب"
 

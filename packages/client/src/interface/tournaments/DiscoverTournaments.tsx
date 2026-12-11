@@ -400,7 +400,6 @@ const LeaguesLink = styled("a", {
     },
     "& > svg:last-child": {
       "--z-icon-color": "var(--z-fg-muted)",
-      _rtl: { transform: "scaleX(-1)" },
     },
   },
 });

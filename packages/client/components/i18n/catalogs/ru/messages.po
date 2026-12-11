@@ -46974,6 +46974,7 @@ msgid "Places 1 to 4"
 msgstr "Места с 1 по 4"
 
 #: src/interface/leagues/Leagues.tsx
+msgctxt "league table"
 msgid "Played"
 msgstr "Сыграно"
 

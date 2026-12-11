@@ -46974,6 +46974,7 @@ msgid "Places 1 to 4"
 msgstr "第 1 至 4 名"
 
 #: src/interface/leagues/Leagues.tsx
+msgctxt "league table"
 msgid "Played"
 msgstr "参赛"
 

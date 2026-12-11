@@ -399,7 +399,7 @@ function SeasonPage(props: { season: string }) {
                         <Trans>Points</Trans>
                       </th>
                       <th scope="col" title={t`Tournaments played this season`}>
-                        <Trans>Played</Trans>
+                        {t({ message: "Played", context: "league table" })}
                       </th>
                       <th scope="col">
                         <Trans>Titles</Trans>
@@ -591,8 +591,6 @@ const SeasonCards = styled("ul", {
         whiteSpace: "nowrap",
       },
       "& span": { fontSize: "13px", color: "var(--z-fg-secondary)" },
-      // the arrow points the way the page reads
-      "& > svg:last-child": { _rtl: { transform: "scaleX(-1)" } },
     },
   },
 });
