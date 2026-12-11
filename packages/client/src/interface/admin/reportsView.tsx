@@ -40,6 +40,9 @@ import {
 } from "./staffApi";
 import { CategoryField } from "./usersView";
 
+/** Keeps an ID (and the colon after it) in place inside Arabic text */
+const isolate = (text: string) => `\u2068${text}\u2069`;
+
 const PRIORITIES: SafetyPriority[] = ["Low", "Normal", "High", "Urgent"];
 const OPEN = "Submitted,Queued,UnderReview,MoreInfoRequired,Escalated";
 const DECIDED =
@@ -271,7 +274,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setPublicNote("");
     actions.ask({
       title: t`Change the case`,
-      summary: `${c.reference}: ${L.caseStatus(c.status)} → ${L.caseStatus(to)}`,
+      summary: `${isolate(c.reference)}: ${L.caseStatus(c.status)} → ${L.caseStatus(to)}`,
       fields: () => (
         <Show when={to === "MoreInfoRequired" || to === "NoViolation"}>
           <Field>
@@ -310,7 +313,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setDays(7);
     actions.ask({
       title: t`Take a decision`,
-      summary: t`Decide on ${c.reference}`,
+      summary: t`Decide on ${isolate(c.reference)}`,
       fields: () => (
         <>
           <Field>
@@ -392,7 +395,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setAssignee(undefined);
     actions.ask({
       title: t`Hand the case to someone`,
-      summary: t`${c.reference}: who handles it from now on`,
+      summary: t`${isolate(c.reference)}: who handles it from now on`,
       fields: () => (
         <Field as="div">
           <span>
@@ -420,7 +423,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
   function unassign(c: SafetyCase) {
     actions.ask({
       title: t`Take the case back`,
-      summary: t`${c.reference}: nobody handles it until someone takes it`,
+      summary: t`${isolate(c.reference)}: nobody handles it until someone takes it`,
       run: () => staff.editCase(c._id, { assignee_id: "", version: c.version }),
       done: refresh,
     });
@@ -430,7 +433,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setPriority(c.priority);
     actions.ask({
       title: t`Change the priority`,
-      summary: t`${c.reference}: now ${L.priority(c.priority)}`,
+      summary: t`${isolate(c.reference)}: now ${L.priority(c.priority)}`,
       fields: () => (
         <Field>
           <span>
@@ -460,7 +463,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setDuplicate(related[0]?._id ?? "");
     actions.ask({
       title: t`Mark as a duplicate`,
-      summary: t`${c.reference} repeats another case and is closed with it`,
+      summary: t`${isolate(c.reference)} repeats another case and is closed with it`,
       fields: () => (
         <Field>
           <span>
@@ -489,8 +492,8 @@ function CasePage(props: SectionProps & { caseId: string }) {
     actions.ask({
       title: c.legal_hold ? t`End the legal hold` : t`Put on legal hold`,
       summary: c.legal_hold
-        ? t`${c.reference}: its evidence may be deleted on the usual schedule again`
-        : t`${c.reference}: its evidence is kept until the hold ends`,
+        ? t`${isolate(c.reference)}: its evidence may be deleted on the usual schedule again`
+        : t`${isolate(c.reference)}: its evidence is kept until the hold ends`,
       run: () =>
         staff.editCase(c._id, {
           legal_hold: !c.legal_hold,
@@ -937,7 +940,7 @@ function Appeals(props: SectionProps) {
                     <Muted>
                       {/* isolated, so English reads right inside Arabic */}
                       <Trans>
-                        Answer: {`\u2068${appeal.decision_note}\u2069`}
+                        Answer: {isolate(appeal.decision_note ?? "")}
                       </Trans>
                     </Muted>
                   </Show>
