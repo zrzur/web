@@ -47307,3 +47307,27 @@ msgstr "最多可打开 9 个标签页"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Go forward"
 msgstr "前进"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "分屏"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "在分屏中打开"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "关闭分屏"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "交换左右"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "在分屏中显示"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "松开以在分屏中打开"

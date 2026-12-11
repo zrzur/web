@@ -11,7 +11,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - Removed: upstream hosts, donation links, Mutant Remix emoji option, upstream artwork.
 - `packages/solid-livekit-components` is kept unmodified as a copy, no longer a submodule.
 - 2026-12-10: server tags (Discord-style Server Tags, bought with Wings as perks, with badge packs) replace the team tag beside names.
-- 2026-12-11: in-app tabs in the title bar (off by default, Settings → Advanced): a tab is an address and its own history, only the front tab is drawn.
+- 2026-12-11: in-app tabs in the title bar (off by default, Settings → Advanced): a tab is an address and its own history, only the front tab is drawn. Split view shows two tabs side by side (a second, in-memory router for the side view).
 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.

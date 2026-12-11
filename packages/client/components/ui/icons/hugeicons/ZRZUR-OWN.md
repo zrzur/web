@@ -8,6 +8,8 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `feather.svg`: a quill feather with its shaft and two barbs, for Zrzur's Feathers (server boosts).
 - `keyboard.svg`: a plain keyboard (two rows of keys and a space bar, no cable), for keyboard shortcuts; Hugeicons' keyboard has a cable on top that reads as a robot's antenna at 20 px.
 - `app-window.svg`: an app window with a title bar and three dots, for the "Zrzur title bar" desktop setting; no window drawing fit it.
+- `split-view.svg`: a window split down the middle, a short line at the top of each half, for split view (two tabs side by side); drawn to match `app-window`.
+- `arrows-left-right.svg`: two arrows passing each other, left and right, for "swap sides" in split view; `arrows-down-up` turned on its side.
 - `chat-circle-dots.svg`: a speech bubble with three dots and a filled dot at the top corner (a new or unread message); Hugeicons' bubble with an eye inside read as "seen", not "unread".
 - `arrows-in.svg`: "exit full screen", four corners pointing in, drawn to match `arrows-out` (the upstream drawing was a box with an arrow inside a dashed square).
 - `trophy.svg`: a cup with two handles on a short stem and base, for tournaments and the trophies won in them.

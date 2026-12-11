@@ -47307,3 +47307,27 @@ msgstr "Можно открыть не больше 9 вкладок"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Go forward"
 msgstr "Вперёд"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "Разделённый вид"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "Открыть в разделённом виде"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "Закрыть разделённый вид"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "Поменять стороны"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "Показано в разделённом виде"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "Отпустите, чтобы открыть в разделённом виде"

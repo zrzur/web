@@ -47307,3 +47307,27 @@ msgstr "Puedes tener hasta 9 pestañas"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Go forward"
 msgstr "Adelante"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "Vista dividida"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "Abrir en vista dividida"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "Cerrar vista dividida"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "Intercambiar lados"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "Mostrado en vista dividida"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "Suelta para abrir en vista dividida"

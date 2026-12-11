@@ -213,3 +213,26 @@ export function DeviceContext(props: { children: JSX.Element }) {
 
 /** Device type and compatibility info */
 export const useDevice = () => useContext(deviceCtx);
+
+/**
+ * A part of the page laid out as on a tablet while `when` holds on a desktop
+ * (split view, in-app tabs: each view is about half the window). Side panels
+ * (members, search, pins) then lie over the conversation instead of beside
+ * it. While `when` is false nothing differs from the page around it.
+ */
+export function NarrowLayout(props: {
+  when: () => boolean;
+  children: JSX.Element;
+}) {
+  const device = useDevice();
+  const narrowed = Object.create(device) as Device;
+  Object.defineProperty(narrowed, "layout", {
+    value: (): Layout =>
+      props.when() && device.layout() === "desktop"
+        ? "tablet"
+        : device.layout(),
+  });
+  return (
+    <deviceCtx.Provider value={narrowed}>{props.children}</deviceCtx.Provider>
+  );
+}

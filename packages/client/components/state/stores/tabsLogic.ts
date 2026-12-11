@@ -3,7 +3,8 @@
  *
  * A tab is only an address and its own back/forward history. Nothing of a
  * background tab is drawn or kept alive: switching tabs navigates the one
- * router to the tab's address, so tabs cost a few hundred bytes each.
+ * router to the tab's address, so tabs cost a few hundred bytes each. In
+ * split view a second tab is drawn beside the front one, and only then.
  */
 
 /** Most tabs open at once (as Discord) */
@@ -28,8 +29,12 @@ export type Tab = {
 
 export type TabsState = {
   tabs: Tab[];
-  /** Id of the tab in front */
+  /** Id of the tab in front (the main view, the router's address) */
   active: string;
+  /** Split view: id of the tab shown beside the tab in front */
+  split?: string;
+  /** Split view: the side view has the focus (tab clicks, keys, arrows) */
+  sideFocus?: boolean;
 };
 
 let counter = 0;
@@ -48,6 +53,33 @@ export function tabPath(tab: Tab): string {
 /** The tab in front */
 export function activeTab(state: TabsState): Tab {
   return state.tabs.find((tab) => tab.id === state.active) ?? state.tabs[0];
+}
+
+/** The tab the person works in: the side one while it has the focus */
+export function focusedTab(state: TabsState): Tab {
+  if (state.split && state.sideFocus) {
+    const side = state.tabs.find((tab) => tab.id === state.split);
+    if (side) return side;
+  }
+  return activeTab(state);
+}
+
+/** The tab shown beside the tab in front, if the view is split */
+export function splitTab(state: TabsState): Tab | undefined {
+  return state.split
+    ? state.tabs.find((tab) => tab.id === state.split)
+    : undefined;
+}
+
+/** A split must name another open tab; otherwise the view is whole again */
+function settle(state: TabsState): TabsState {
+  const ok =
+    state.split !== undefined &&
+    state.split !== state.active &&
+    state.tabs.some((tab) => tab.id === state.split);
+  if (ok) return state.sideFocus ? state : { ...state, sideFocus: undefined };
+  if (state.split === undefined && !state.sideFocus) return state;
+  return { ...state, split: undefined, sideFocus: undefined };
 }
 
 /** One tab on one address */
@@ -110,7 +142,10 @@ export function openTab(
   // always at the end, so tabs stand in the order they were opened
   // (owner, 2026-12-11: a new tab first in the row felt wrong)
   const tabs = [...state.tabs, tab];
-  return { tabs, active: options.background ? state.active : id };
+  if (options.background) return { ...state, tabs };
+  // in front: in the view that has the focus
+  if (state.split && state.sideFocus) return { ...state, tabs, split: id };
+  return settle({ ...state, tabs, active: id });
 }
 
 /**
@@ -122,9 +157,16 @@ export function closeTab(state: TabsState, id: string): TabsState {
   const at = state.tabs.findIndex((tab) => tab.id === id);
   if (at < 0) return state;
   const tabs = state.tabs.filter((tab) => tab.id !== id);
+  // split view: closing one side leaves the other one whole
+  if (state.split === id) {
+    return { tabs, active: state.active };
+  }
+  if (state.split && state.active === id) {
+    return { tabs, active: state.split };
+  }
   const active =
     state.active === id ? tabs[Math.min(at, tabs.length - 1)].id : state.active;
-  return { tabs, active };
+  return settle({ ...state, tabs, active });
 }
 
 /** Close every tab but this one; pinned tabs stay */
@@ -134,7 +176,7 @@ export function closeOtherTabs(state: TabsState, id: string): TabsState {
   const active = tabs.some((tab) => tab.id === state.active)
     ? state.active
     : id;
-  return { tabs, active };
+  return settle({ ...state, tabs, active });
 }
 
 /** Close the tabs to the right of this one; pinned tabs stay */
@@ -145,14 +187,83 @@ export function closeTabsToRight(state: TabsState, id: string): TabsState {
   const active = tabs.some((tab) => tab.id === state.active)
     ? state.active
     : id;
-  return { tabs, active };
+  return settle({ ...state, tabs, active });
 }
 
-/** Bring a tab to the front */
+/**
+ * Bring a tab to the front. In split view a click on either side moves the
+ * focus there; any other tab takes the place of the side with the focus.
+ */
 export function activateTab(state: TabsState, id: string): TabsState {
-  if (state.active === id || !state.tabs.some((tab) => tab.id === id))
-    return state;
+  if (!state.tabs.some((tab) => tab.id === id)) return state;
+  if (state.split) {
+    if (id === state.active) return settle({ ...state, sideFocus: undefined });
+    if (id === state.split) return { ...state, sideFocus: true };
+    return state.sideFocus ? { ...state, split: id } : { ...state, active: id };
+  }
+  if (state.active === id) return state;
   return { ...state, active: id };
+}
+
+/**
+ * Split view: show a tab beside the tab in front. Without an id: the tab
+ * after the front one (or before it), or a new Home tab if it is alone.
+ */
+export function openSplit(
+  state: TabsState,
+  id?: string,
+  newId?: string,
+): TabsState {
+  const at = state.tabs.findIndex((tab) => tab.id === state.active);
+  if (id !== undefined) {
+    if (!state.tabs.some((tab) => tab.id === id)) return state;
+    if (id !== state.active) return { ...state, split: id, sideFocus: true };
+    // the front tab goes to the side; its neighbour takes the main view
+    const main = state.tabs[at + 1] ?? state.tabs[at - 1];
+    return main ? splitPair(state, main.id, id) : state;
+  }
+  const other = state.tabs[at + 1] ?? state.tabs[at - 1];
+  if (other) return { ...state, split: other.id, sideFocus: true };
+  if (state.tabs.length >= MAX_TABS) return state;
+  const opened = openTab(state, "/app", { background: true, id: newId });
+  return {
+    ...opened,
+    split: opened.tabs[opened.tabs.length - 1].id,
+    sideFocus: true,
+  };
+}
+
+/** Split view: this tab in the main view and that one beside it */
+export function splitPair(
+  state: TabsState,
+  main: string,
+  side: string,
+): TabsState {
+  const has = (id: string) => state.tabs.some((tab) => tab.id === id);
+  if (main === side || !has(main) || !has(side)) return state;
+  return { ...state, active: main, split: side, sideFocus: true };
+}
+
+/** Split view off: the tab in front fills the window again */
+export function closeSplit(state: TabsState): TabsState {
+  return settle({ ...state, split: undefined, sideFocus: undefined });
+}
+
+/** Split view: the two sides change places */
+export function swapSplit(state: TabsState): TabsState {
+  if (!state.split) return state;
+  return {
+    ...state,
+    active: state.split,
+    split: state.active,
+    sideFocus: state.sideFocus ? undefined : true,
+  };
+}
+
+/** Split view: the focus moves to the main (false) or side (true) view */
+export function focusSide(state: TabsState, side: boolean): TabsState {
+  if (!state.split || !!state.sideFocus === side) return state;
+  return { ...state, sideFocus: side || undefined };
 }
 
 /** Bring the tab at a position (0-based) to the front */
@@ -197,12 +308,39 @@ export function navigated(
   path: string,
   newId?: string,
 ): TabsState {
-  const tab = activeTab(state);
+  return moved(state, activeTab(state), path, false, newId);
+}
+
+/** Split view: the side view moved to an address (as navigated) */
+export function navigatedSide(
+  state: TabsState,
+  path: string,
+  newId?: string,
+): TabsState {
+  const tab = splitTab(state);
+  return tab ? moved(state, tab, path, true, newId) : state;
+}
+
+function moved(
+  state: TabsState,
+  tab: Tab,
+  path: string,
+  side: boolean,
+  newId?: string,
+): TabsState {
   if (tabPath(tab) === path) return state;
 
   if (tab.pinned) {
     if (state.tabs.length < MAX_TABS) {
-      return openTab(state, path, { from: tab.id, id: newId });
+      const id = newId ?? newTabId();
+      const opened = openTab(state, path, {
+        from: tab.id,
+        id,
+        background: true,
+      });
+      return side
+        ? { ...opened, split: id }
+        : settle({ ...opened, active: id });
     }
     return replace(state, push({ ...tab, pinned: false }, path));
   }
@@ -216,17 +354,17 @@ export function navigated(
   return replace(state, push(tab, path));
 }
 
-/** Whether the tab in front can go back / forward in its own history */
+/** Whether the tab with the focus can go back / forward in its own history */
 export function canGo(state: TabsState, step: 1 | -1): boolean {
-  const tab = activeTab(state);
+  const tab = focusedTab(state);
   const to = tab.index + step;
   return to >= 0 && to < tab.history.length;
 }
 
-/** Step the tab in front back (-1) or forward (+1) in its own history */
+/** Step the tab with the focus back (-1) or forward (+1) in its history */
 export function go(state: TabsState, step: 1 | -1): TabsState {
   if (!canGo(state, step)) return state;
-  const tab = activeTab(state);
+  const tab = focusedTab(state);
   return replace(state, { ...tab, index: tab.index + step });
 }
 
@@ -277,5 +415,10 @@ export function cleanTabs(input: unknown): TabsState | undefined {
     typeof raw.active === "string" && seen.has(raw.active)
       ? raw.active
       : tabs[0].id;
-  return { tabs, active };
+  return settle({
+    tabs,
+    active,
+    split: typeof raw.split === "string" ? raw.split : undefined,
+    sideFocus: raw.sideFocus === true || undefined,
+  });
 }

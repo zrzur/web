@@ -17,7 +17,10 @@ import { styled } from "styled-system/jsx";
 import { ChannelContextMenu, ServerContextMenu } from "@revolt/app";
 import { MessageCache } from "@revolt/app/interface/channels/text/MessageCache";
 import { Titlebar } from "@revolt/app/interface/desktop/Titlebar";
-import { TabsWorker } from "@revolt/app/interface/desktop/tabs/TabsContext";
+import {
+  TabsWorker,
+  useTabs,
+} from "@revolt/app/interface/desktop/tabs/TabsContext";
 import { ChangeRequestNotice } from "@revolt/app/interface/settings/user/account/ChangeRequestNotice";
 import { NoticeCenter } from "@revolt/app/interface/support/NoticeCenter";
 import { SaveDataOffer } from "@revolt/app/interface/support/SaveDataOffer";
@@ -30,7 +33,7 @@ import {
 import { State } from "@revolt/client/Controller";
 import { NotificationsWorker } from "@revolt/client/NotificationsWorker";
 import { OverlayWorker } from "@revolt/client/OverlayWorker";
-import { useDevice } from "@revolt/common";
+import { NarrowLayout, useDevice } from "@revolt/common";
 import { notePlace } from "@revolt/keybinds/recentPlaces";
 import { useModals } from "@revolt/modal";
 import { PluginHostGate } from "@revolt/plugins/PluginHostGate";
@@ -89,6 +92,9 @@ const StreamerIndicator = lazy(
 const InstallOffer = lazy(() =>
   import("@revolt/pwa/InstallOffer").then((m) => ({ default: m.InstallOffer })),
 );
+
+// split view (in-app tabs): loaded the first time someone splits the view
+const SplitSide = lazy(() => import("./interface/SplitSide"));
 
 const Interface = (props: { children?: JSX.Element }) => {
   const state = useState();
@@ -322,9 +328,17 @@ const Interface = (props: { children?: JSX.Element }) => {
                 }
               >
                 {/* a page that could not be downloaded says so, with Try again */}
-                <PageBoundary resetKey={() => location.pathname}>
-                  {props.children}
-                </PageBoundary>
+                {/* split view: this page is half the window, laid out as on
+                    a tablet (no change at all without split view) */}
+                <NarrowLayout when={() => !!useTabs()?.tabs()?.split}>
+                  <PageBoundary resetKey={() => location.pathname}>
+                    {props.children}
+                  </PageBoundary>
+                </NarrowLayout>
+                {/* in-app tabs, split view: a second tab beside this one */}
+                <Show when={useTabs()?.tabs()?.split}>
+                  <SplitSide />
+                </Show>
                 {/* phones: a tab's own page keeps the tab bar under it */}
                 <Show when={tabPage()}>
                   <PhoneTabs page />

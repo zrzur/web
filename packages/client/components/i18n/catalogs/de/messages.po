@@ -48988,3 +48988,27 @@ msgstr "Du kannst bis zu 9 Tabs öffnen"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Go forward"
 msgstr "Vorwärts"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "Geteilte Ansicht"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "In geteilter Ansicht öffnen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "Geteilte Ansicht schließen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "Seiten tauschen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "In geteilter Ansicht"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "Loslassen, um in geteilter Ansicht zu öffnen"
