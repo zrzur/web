@@ -16,9 +16,10 @@ import { IconButton, MessageBox } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
 /**
- * The line above the message box when this channel has scheduled messages:
- * the shape of the too-long bar, in the quiet colours. "View" opens the list
- * (edit, send now, cancel).
+ * A small pill above the message box when this channel has scheduled
+ * messages, at the start of the line (owner, 2026-12-11: the full-width bar
+ * was too big for something always there). "View" opens the list (edit,
+ * send now, cancel).
  */
 export function ScheduledBar(props: { channel: Channel }) {
   const client = useClient();
@@ -34,7 +35,7 @@ export function ScheduledBar(props: { channel: Channel }) {
   return (
     <Show when={mine().length}>
       <Bar data-composer-scheduled data-failed={failed() ? "" : undefined}>
-        <Symbol size={18}>schedule</Symbol>
+        <Symbol size={14}>schedule</Symbol>
         <BarText>
           <Show
             when={failed()}
@@ -99,13 +100,18 @@ export function SilentMark(props: { channel: Channel }) {
 
 const Bar = styled("div", {
   base: {
-    display: "flex",
+    display: "inline-flex",
     alignItems: "center",
-    gap: "8px",
+    alignSelf: "flex-start",
+    width: "fit-content",
+    maxWidth: "calc(100% - 32px)",
+    gap: "6px",
     marginInline: "16px",
-    marginBottom: "8px",
-    padding: "6px 12px",
-    borderRadius: "var(--z-radius, 10px)",
+    marginBottom: "4px",
+    paddingBlock: "2px",
+    paddingInlineStart: "10px",
+    paddingInlineEnd: "2px",
+    borderRadius: "999px",
     background: "var(--z-bg-input)",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-fg-muted)",
@@ -118,30 +124,31 @@ const Bar = styled("div", {
 
 const BarText = styled("span", {
   base: {
-    flex: 1,
     minWidth: 0,
-    fontSize: "14px",
-    lineHeight: "20px",
-    overflowWrap: "anywhere",
+    fontSize: "12px",
+    lineHeight: "18px",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
   },
 });
 
 const BarAction = styled("button", {
   base: {
     flexShrink: 0,
-    padding: "4px 10px",
-    borderRadius: "var(--z-radius, 8px)",
-    border: "1px solid currentColor",
+    padding: "2px 8px",
+    borderRadius: "999px",
+    border: "none",
     background: "transparent",
-    color: "var(--z-fg-primary)",
-    fontSize: "13px",
+    color: "var(--z-accent)",
+    fontSize: "12px",
     fontWeight: 600,
     lineHeight: "18px",
     cursor: "pointer",
     _hover: { background: "var(--z-bg-raised)" },
     _focusVisible: {
       outline: "2px solid var(--z-accent)",
-      outlineOffset: "2px",
+      outlineOffset: "1px",
     },
   },
 });
