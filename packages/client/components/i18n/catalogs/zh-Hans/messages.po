@@ -48922,3 +48922,51 @@ msgstr "{0} 个月"
 #: components/modal/modals/GiftLink.tsx
 msgid "{length} months"
 msgstr "{length} 个月"
+
+#: src/interface/admin/billingView.tsx
+msgid "{0} goes back to tier {1}."
+msgstr "{0} 回到第 {1} 档。"
+
+#: src/interface/admin/billingView.tsx
+msgid "Back to the built-in tier"
+msgstr "恢复为内置档位"
+
+#: src/interface/admin/billingView.tsx
+msgid "built-in: tier {0}"
+msgstr "内置：第 {0} 档"
+
+#: src/interface/admin/billingView.tsx
+msgid "Countries not listed pay the base price (tier 1). The country is the billing address of the buyer's last payment, else where the request comes from."
+msgstr "未列出的国家/地区支付基础价格（第 1 档）。国家/地区取自买家最近一次付款的账单地址，否则取请求的来源地。"
+
+#: src/interface/admin/billingView.tsx
+msgid "Country code (two letters)"
+msgstr "国家/地区代码（两个字母）"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country"
+msgstr "调整国家/地区"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country to another tier"
+msgstr "将国家/地区调到其他档位"
+
+#: src/interface/admin/billingView.tsx
+msgid "Orders made from now on pay the new tier's share. Orders already made keep their price."
+msgstr "从现在起创建的订单按新档位的比例付费。已创建的订单保持原价。"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Price for {0}"
+msgstr "{0} 的价格"
+
+#: src/interface/admin/billingView.tsx
+msgid "Prices by country"
+msgstr "按国家/地区定价"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier (1 to 5)"
+msgstr "档位（1 到 5）"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier {0}"
+msgstr "第 {0} 档"

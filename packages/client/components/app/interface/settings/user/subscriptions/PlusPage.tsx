@@ -37,6 +37,20 @@ export function PlusPage() {
   const locale = () => i18n().locale;
   const price = () =>
     formatPrice(plans().plus_price, plans().currency, locale());
+  // prices by country (P7-06): the server gives this buyer's prices; say
+  // which country they are for when they are not the base prices
+  const regionName = () => {
+    const { country, price_percent } = plans();
+    if (!country || (price_percent ?? 100) >= 100) return undefined;
+    try {
+      return (
+        new Intl.DisplayNames([locale()], { type: "region" }).of(country) ??
+        country
+      );
+    } catch {
+      return country;
+    }
+  };
   // the Plus badge feathers by how long someone has had Plus
   const tenure = () => [
     { months: 0, art: "plus", label: () => t`First month` },
@@ -213,6 +227,11 @@ export function PlusPage() {
                 <PriceNote>
                   <Trans>Cancel any time</Trans>
                 </PriceNote>
+                <Show when={regionName()}>
+                  <PriceNote data-testid="plus-regional-price">
+                    {t`Price for ${regionName()}`}
+                  </PriceNote>
+                </Show>
                 <Show when={plusYear()}>
                   <YearLine>
                     {t`or ${yearPrice()} a year`}

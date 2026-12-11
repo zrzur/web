@@ -1226,6 +1226,25 @@ export type AdminOrder = {
   fulfilment_error?: string;
   dispute_status?: string;
 };
+/** Prices by country (P7-06): one country's purchasing-power tier */
+export type PriceRegionView = {
+  country: string;
+  tier: number;
+  /** Share of the base price, in percent (100 while prices by country are off) */
+  percent: number;
+  built_in_tier: number;
+  /** Staff moved it away from the built-in tier */
+  changed: boolean;
+};
+
+/** `GET /staff/billing/prices` */
+export type PriceRegions = {
+  enabled: boolean;
+  /** Share of the base price per tier, tier 1 first */
+  tiers: number[];
+  countries: PriceRegionView[];
+};
+
 /** `GET /staff/billing/audit`: one step of the billing record */
 export type BillingAuditEntry = {
   _id: string;
@@ -2132,6 +2151,13 @@ export function staffApi(api: AdminApi) {
         count: grant.count,
         days: grant.days,
         reason: grant.reason,
+      }),
+    priceRegions: () => call<PriceRegions>("get", "/staff/billing/prices"),
+    /** `tier` left out: back to the tier that comes with the code */
+    setPriceRegion: (country: string, tier: number | null, reason: string) =>
+      call<PriceRegionView>("put", `/staff/billing/prices/${id(country)}`, {
+        tier,
+        reason,
       }),
     /** `grant` left out: the given Plus ends */
     endGrant: (user: string, reason: string, grant?: string) =>
