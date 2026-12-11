@@ -47591,3 +47591,27 @@ msgstr "Показывается перед тегом. Все значки бе
 msgid "{0} badges to choose from, all free."
 msgstr "{0} значков на выбор, все бесплатно."
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Motion"
+msgstr "Движение"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Animations are off now, so nothing moves."
+msgstr "Анимации сейчас выключены, поэтому ничего не движется."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "All animation settings"
+msgstr "Все настройки анимации"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Under Appearance: when animations play and how each part of the app moves."
+msgstr "В разделе «Внешний вид»: когда играют анимации и как движется каждая часть приложения."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Contrast"
+msgstr "Контраст"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "Чтение"
+

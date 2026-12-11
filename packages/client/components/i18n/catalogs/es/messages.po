@@ -47591,3 +47591,27 @@ msgstr "Se muestra antes de la etiqueta. Todas las insignias son gratis."
 msgid "{0} badges to choose from, all free."
 msgstr "{0} insignias para elegir, todas gratis."
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Motion"
+msgstr "Movimiento"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Animations are off now, so nothing moves."
+msgstr "Las animaciones están desactivadas, así que nada se mueve."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "All animation settings"
+msgstr "Todos los ajustes de animación"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Under Appearance: when animations play and how each part of the app moves."
+msgstr "En Apariencia: cuándo se reproducen las animaciones y cómo se mueve cada parte de la app."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Contrast"
+msgstr "Contraste"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "Lectura"
+

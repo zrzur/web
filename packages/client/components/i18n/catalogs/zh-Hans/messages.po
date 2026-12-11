@@ -47591,3 +47591,27 @@ msgstr "显示在标签前。所有徽章都免费。"
 msgid "{0} badges to choose from, all free."
 msgstr "{0} 个徽章可选，全部免费。"
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Motion"
+msgstr "动效"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Animations are off now, so nothing moves."
+msgstr "动画现已关闭，所以不会有任何移动。"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "All animation settings"
+msgstr "全部动画设置"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Under Appearance: when animations play and how each part of the app moves."
+msgstr "在“外观”中：动画何时播放，以及应用各部分如何移动。"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Contrast"
+msgstr "对比度"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "阅读"
+
