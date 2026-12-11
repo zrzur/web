@@ -26,6 +26,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { textMatches } from "@revolt/common/lib/arabicFold";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
+import { SpamFolder } from "./SpamFolder";
 import { SidebarBase } from "./common";
 
 interface Props {
@@ -171,6 +172,11 @@ export function HomeSidebarPhone(props: Props) {
             )}
           </For>
         </div>
+        <SpamFolder>
+          {(channel) => (
+            <Entry channel={channel} active={channel.id === props.channelId} />
+          )}
+        </SpamFolder>
       </div>
     </SidebarBase>
   );

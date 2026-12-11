@@ -472,6 +472,9 @@ export function useError() {
       }
       // "Copy a server setup": the dialog words these itself; these lines
       // are for anywhere else the errors may surface
+      if ((err.type as string) === "MediaBlocked") {
+        return t`This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support.`;
+      }
       if ((err.type as string) === "ImportInvalid") {
         return t`This is not a complete server template. Copy the whole text and paste it again.`;
       }
@@ -555,6 +558,8 @@ export function useError() {
           wait_seconds?: number;
         };
         const minutes = Math.max(1, Math.ceil((wait_seconds ?? 60) / 60));
+        if (requirement === "captcha")
+          return t`You've sent a lot of requests in a short time. Wait a little, then try again.`;
         if (requirement === "email")
           return t`This server asks you to verify your email address before you talk here.`;
         if (requirement === "account_age")
@@ -577,6 +582,20 @@ export function useError() {
       }
       if ((err.type as string) === "InvitesPaused") {
         return t`This server paused new members for now. Try again later.`;
+      }
+      if ((err.type as string) === "ContactLimited") {
+        const { until } = err as unknown as { until?: number };
+        if (typeof until === "number") {
+          const date = new Date(until)
+            .toLocaleString(i18n().locale, {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })
+            // one unit: the time never breaks away from its "AM"/"ص"
+            .replace(/ /g, "\u00a0");
+          return t`You sent too many message or friend requests in a short time, so new requests are paused until ${date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing.`;
+        }
+        return t`You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work.`;
       }
       if ((err.type as string) === "DirectMessagesPaused") {
         return t`A server you share paused direct messages between members for now.`;

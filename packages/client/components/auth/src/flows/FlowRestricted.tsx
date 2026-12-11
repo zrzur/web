@@ -1,4 +1,4 @@
-import { Show } from "solid-js";
+import { Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -7,7 +7,7 @@ import { AuthButton, FlowActions, FlowTitle } from "./Flow";
 
 /** What the server says about a closed account at sign-in */
 export type AccountRestriction = {
-  kind: "Banned" | "Suspended" | "Disabled" | string;
+  kind: "Banned" | "Suspended" | "Disabled" | "DeletionScheduled" | string;
   until?: string;
   reason?: string;
   reference?: string;
@@ -37,21 +37,74 @@ const GUIDELINES = "https://zrzur.com/legal/community-guidelines";
 export function FlowRestricted(props: {
   restriction?: AccountRestriction;
   onBack: () => void;
+  /** "Keep my account", for an account its owner asked to delete */
+  onKeep?: () => Promise<unknown>;
 }) {
   const { i18n } = useLingui();
   const kind = () => props.restriction?.kind ?? "Disabled";
   const until = () => {
     const at = props.restriction?.until && new Date(props.restriction.until);
     return at && !Number.isNaN(at.getTime())
-      ? at.toLocaleString(i18n().locale, {
-          dateStyle: "full",
-          timeStyle: "short",
-        })
+      ? at
+          .toLocaleString(i18n().locale, {
+            dateStyle: "full",
+            timeStyle: "short",
+          })
+          // one unit: the time never breaks away from its "AM"/"ص"
+          .replace(/ /g, "\u00a0")
       : undefined;
   };
 
+  const [keeping, setKeeping] = createSignal(false);
+  async function keep() {
+    if (keeping() || !props.onKeep) return;
+    setKeeping(true);
+    try {
+      await props.onKeep();
+    } finally {
+      setKeeping(false);
+    }
+  }
+
   return (
-    <>
+    <Show
+      when={kind() !== "DeletionScheduled"}
+      fallback={
+        <>
+          <FlowTitle
+            subtitle={
+              <Show
+                when={until()}
+                fallback={
+                  <Trans>
+                    You asked us to delete this account. Keep it, and everything
+                    stays as it was.
+                  </Trans>
+                }
+              >
+                <Trans>
+                  This account will be deleted on {until()}. Keep it, and
+                  everything stays as it was.
+                </Trans>
+              </Show>
+            }
+          >
+            <Trans>Your account is waiting to be deleted</Trans>
+          </FlowTitle>
+          <FlowActions
+            back={props.onBack}
+            backLabel={<Trans>Back to sign in</Trans>}
+          >
+            <AuthButton
+              status={keeping() ? "submitting" : "ready"}
+              onPress={keep}
+            >
+              <Trans>Keep my account</Trans>
+            </AuthButton>
+          </FlowActions>
+        </>
+      }
+    >
       <FlowTitle
         subtitle={
           kind() === "Banned" ? (
@@ -146,7 +199,7 @@ export function FlowRestricted(props: {
           <Trans>Back to sign in</Trans>
         </AuthButton>
       </FlowActions>
-    </>
+    </Show>
   );
 }
 

@@ -43896,13 +43896,13 @@ msgstr "允许的最新账号，按天数计"
 #. placeholder {0}: graceDays()
 #. placeholder {1}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认后 {0} 天删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以写信到 {1} 来取消。请先下载一份数据副本：确认之后，你将无法再登录。"
+msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {1}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认后 {0} 天删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以登录并选择“保留我的账号”，或写信到 {1} 来取消。请先下载一份数据副本：确认之后，登录只能用来保留你的账号。"
 
 #. placeholder {0}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认并经过等待期后删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以写信到 {0} 来取消。请先下载一份数据副本：确认之后，你将无法再登录。"
+msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {0}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认并经过等待期后删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以登录并选择“保留我的账号”，或写信到 {0} 来取消。请先下载一份数据副本：确认之后，登录只能用来保留你的账号。"
 
 #: components/i18n/errors.tsx
 msgid "Your account can't create servers."
@@ -48178,4 +48178,218 @@ msgstr "你已加入。启动 {game}，再通过其好友列表加入。"
 #: src/interface/channels/text/Composition.tsx
 msgid "Invite to {0}"
 msgstr "邀请加入 {0}"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "保留我的账号"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "你的账号正在等待删除"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "此账号将于 {0} 删除。保留它，一切都会保持原样。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "你要求我们删除此账号。保留它，一切都会保持原样。"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Wasn't it you who changed your e-mail?"
+msgstr "不是你更改的电子邮件地址吗？"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address goes back on the account, every device is signed out, two-factor sign-in is turned off and we send a link to this address to choose a new password."
+msgstr "你的旧电子邮件地址会恢复到账号上，所有设备都会退出登录，两步验证会关闭，我们会向此地址发送一个设置新密码的链接。"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Only do this if you didn't change the address yourself."
+msgstr "仅当你没有自己更改地址时才这样做。"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Take my account back"
+msgstr "取回我的账号"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your account is yours again"
+msgstr "你的账号已归还给你"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address is back and every device is signed out. Check your inbox for the link to choose a new password."
+msgstr "你的旧电子邮件地址已恢复，所有设备均已退出登录。请在收件箱中查找设置新密码的链接。"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "We couldn't take your account back"
+msgstr "无法取回你的账号"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "This link is invalid, has run out or was already used. If someone else changed your e-mail address, write to <0>{SUPPORT}</0>."
+msgstr "此链接无效、已过期或已被使用。如果是别人更改了你的电子邮件地址，请写信至 <0>{SUPPORT}</0>。"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
+msgstr "现在另一个账号正在使用此电子邮件地址。请用此地址写信至 <0>{SUPPORT}</0>，我们会帮助你。"
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Blur sensitive pictures for everyone"
+msgstr "为所有人模糊敏感图片"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from friends"
+msgstr "来自好友的私信"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from others"
+msgstr "来自其他人的私信"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Members' devices check pictures and blur the ones that may be sexual, even for members who chose to see them."
+msgstr "成员的设备会检查图片，并模糊可能含有色情内容的图片，即使成员选择了显示。"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Nothing is checked on Zrzur's servers."
+msgstr "Zrzur 的服务器不会检查任何内容。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Sensitive media"
+msgstr "敏感媒体"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Sensitive picture hidden"
+msgstr "敏感图片已隐藏"
+
+#: components/i18n/errors.tsx
+msgid "This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support."
+msgstr "此文件此前因违反规则已被移除，无法再次上传。这是自动检查的结果；如果你认为有误，请联系支持团队。"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "This picture may be sensitive. Your device checked it; nothing was sent anywhere."
+msgstr "这张图片可能是敏感内容。已由你的设备检查，没有发送到任何地方。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, flagged pictures are always blurred or hidden."
+msgstr "未满 18 岁时，被标记的图片始终会被模糊或隐藏。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+msgstr "你的设备会检查图片，并遮盖可能含有色情内容的图片。不会发送到任何地方。"
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "垃圾请求"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "来自疑似群发账号的请求。它们不会通知你。接受某个请求即可将其移到你的对话中。"
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "显示垃圾请求（{0}）"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "隐藏垃圾请求"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "你在短时间内发送了大量请求。请稍等片刻再试。"
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "你在短时间内发送了过多私信请求或好友请求，因此新请求已暂停至 {date}。你的好友和对话仍可正常使用。你可以在 设置 > 举报与信誉 中申诉。"
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "你在短时间内发送了过多私信请求或好友请求，因此新请求已暂时暂停。你的好友和对话仍可正常使用。"
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "新请求已暂停"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "通行密钥"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "通行密钥"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "已添加通行密钥。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "使用设备的指纹、面容或 PIN 码代替密码登录。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "此设备已有你账号的通行密钥。"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "使用通行密钥登录"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "已收到举报"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "状态已更改"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "优先级已更改"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "已标记为重复"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "法律保全（无副本）"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "已查看证据"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "已保存证据"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "举报人补充了信息"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "决定已撤销"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "已收到申诉"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} 次"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "打开案件及其决定"
+
+#: src/interface/admin/labels.ts
+#: components/app/interface/safety/labels.tsx
+msgctxt "report status"
+msgid "Duplicate"
+msgstr "重复"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "模糊"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "待处理"
 

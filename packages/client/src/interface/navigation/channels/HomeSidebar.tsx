@@ -44,10 +44,12 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { eventsEnabled } from "../../events/EventsLink";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { isSpamFriendRequest } from "@revolt/client/spamRequests";
 import { teamOfChat } from "@revolt/client/teamTags";
 import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { ConversationSlot } from "./ConversationSlot";
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
+import { SpamFolder } from "./SpamFolder";
 import { SidebarBase } from "./common";
 
 interface Props {
@@ -110,7 +112,10 @@ const HomeSidebarWide = (props: Props) => {
 
   const pendingRequests = createMemo(() => {
     return client().users.filter(
-      (user) => user.relationship === "Incoming" && !isIgnored(user.id),
+      (user) =>
+        user.relationship === "Incoming" &&
+        !isIgnored(user.id) &&
+        !isSpamFriendRequest(user.id),
     ).length;
   });
 
@@ -374,6 +379,17 @@ const HomeSidebarWide = (props: Props) => {
               )}
             </VirtualContainer>
           </Deferred>
+          <SpamFolder>
+            {(channel) => (
+              <Entry
+                // @ts-expect-error missing type on Entry
+                role="listitem"
+                channel={channel}
+                active={channel.id === props.channelId}
+                isMobile={isMobile}
+              />
+            )}
+          </SpamFolder>
         </List>
       </div>
     </SidebarBase>

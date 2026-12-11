@@ -43896,13 +43896,13 @@ msgstr "Ancienneté minimale du compte, en jours"
 #. placeholder {0}: graceDays()
 #. placeholder {1}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés {0} jours après ta confirmation par e-mail. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant en écrivant à {1}. Télécharge d’abord une copie de tes données : après ta confirmation, tu ne pourras plus te connecter."
+msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {1}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés {0} jours après ta confirmation par e-mail. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant : connecte-toi et choisis « Garder mon compte », ou écris à {1}. Télécharge d’abord une copie de tes données : après ta confirmation, la connexion sert seulement à garder ton compte."
 
 #. placeholder {0}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés après ta confirmation par e-mail et un délai d’attente. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant en écrivant à {0}. Télécharge d’abord une copie de tes données : après ta confirmation, tu ne pourras plus te connecter."
+msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {0}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés après ta confirmation par e-mail et un délai d’attente. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant : connecte-toi et choisis « Garder mon compte », ou écris à {0}. Télécharge d’abord une copie de tes données : après ta confirmation, la connexion sert seulement à garder ton compte."
 
 #: components/i18n/errors.tsx
 msgid "Your account can't create servers."
@@ -48178,4 +48178,218 @@ msgstr "C’est bon. Lancez {game} et rejoignez via sa liste d’amis."
 #: src/interface/channels/text/Composition.tsx
 msgid "Invite to {0}"
 msgstr "Inviter à {0}"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Garder mon compte"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Votre compte est en attente de suppression"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "Ce compte sera supprimé le {0}. Garde-le, et tout restera comme avant."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "Tu nous as demandé de supprimer ce compte. Garde-le, et tout restera comme avant."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Wasn't it you who changed your e-mail?"
+msgstr "Ce n'est pas vous qui avez changé votre e-mail ?"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address goes back on the account, every device is signed out, two-factor sign-in is turned off and we send a link to this address to choose a new password."
+msgstr "Votre ancienne adresse e-mail revient sur le compte, tous les appareils sont déconnectés, la connexion à deux facteurs est désactivée et nous envoyons à cette adresse un lien pour choisir un nouveau mot de passe."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Only do this if you didn't change the address yourself."
+msgstr "Ne faites cela que si vous n'avez pas changé l'adresse vous-même."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Take my account back"
+msgstr "Récupérer mon compte"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your account is yours again"
+msgstr "Votre compte vous appartient à nouveau"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address is back and every device is signed out. Check your inbox for the link to choose a new password."
+msgstr "Votre ancienne adresse e-mail est revenue et tous les appareils sont déconnectés. Consultez votre boîte de réception pour le lien permettant de choisir un nouveau mot de passe."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "We couldn't take your account back"
+msgstr "Nous n'avons pas pu récupérer votre compte"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "This link is invalid, has run out or was already used. If someone else changed your e-mail address, write to <0>{SUPPORT}</0>."
+msgstr "Ce lien n'est pas valide, a expiré ou a déjà été utilisé. Si quelqu'un d'autre a changé votre adresse e-mail, écrivez à <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
+msgstr "Un autre compte utilise désormais cette adresse e-mail. Écrivez à <0>{SUPPORT}</0> depuis cette adresse et nous vous aiderons."
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Blur sensitive pictures for everyone"
+msgstr "Flouter les images sensibles pour tout le monde"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from friends"
+msgstr "Messages privés de vos amis"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from others"
+msgstr "Messages privés d'autres personnes"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Members' devices check pictures and blur the ones that may be sexual, even for members who chose to see them."
+msgstr "Les appareils des membres vérifient les images et floutent celles qui peuvent être à caractère sexuel, même pour les membres qui ont choisi de les voir."
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Nothing is checked on Zrzur's servers."
+msgstr "Rien n'est vérifié sur les serveurs de Zrzur."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Sensitive media"
+msgstr "Contenus sensibles"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Sensitive picture hidden"
+msgstr "Image sensible masquée"
+
+#: components/i18n/errors.tsx
+msgid "This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support."
+msgstr "Ce fichier a déjà été retiré pour non-respect des règles et ne peut pas être envoyé à nouveau. La vérification est automatique ; si vous pensez qu'il s'agit d'une erreur, contactez l'assistance."
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "This picture may be sensitive. Your device checked it; nothing was sent anywhere."
+msgstr "Cette image peut être sensible. Votre appareil l'a vérifiée ; rien n'a été envoyé."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, flagged pictures are always blurred or hidden."
+msgstr "Avant 18 ans, les images signalées sont toujours floutées ou masquées."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+msgstr "Votre appareil vérifie les images et masque celles qui peuvent être à caractère sexuel. Rien n'est envoyé."
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "Demandes indésirables"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Demandes de comptes qui semblent envoyer en masse. Elles ne vous notifient pas. Acceptez-en une pour la déplacer dans vos conversations."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Afficher les demandes indésirables ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "Masquer les demandes indésirables"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "Vous avez envoyé beaucoup de demandes en peu de temps. Patientez un peu, puis réessayez."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "Vous avez envoyé trop de demandes de message ou d'ami en peu de temps : les nouvelles demandes sont donc suspendues jusqu'au {date}. Vos amis et vos conversations fonctionnent toujours. Vous pouvez faire appel dans Paramètres > Signalements et sanctions."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "Vous avez envoyé trop de demandes de message ou d'ami en peu de temps : les nouvelles demandes sont donc suspendues pour un moment. Vos amis et vos conversations fonctionnent toujours."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "Nouvelles demandes suspendues"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Clé d'accès"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Clés d'accès"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Clé d'accès ajoutée."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Connectez-vous avec l'empreinte digitale, le visage ou le code PIN de votre appareil au lieu de votre mot de passe."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "Cet appareil a déjà une clé d'accès pour votre compte."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Se connecter avec une clé d'accès"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "Signalement reçu"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "Statut modifié"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "Priorité modifiée"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "Marqué comme doublon"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "Conservation légale sans copie"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "Preuves consultées"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "Preuves enregistrées"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "La personne qui a signalé a ajouté des informations"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "Décision annulée"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "Recours reçu"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} fois"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "Ouvrir le dossier et sa décision"
+
+#: src/interface/admin/labels.ts
+#: components/app/interface/safety/labels.tsx
+msgctxt "report status"
+msgid "Duplicate"
+msgstr "Doublon"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Flouter"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "En attente"
 

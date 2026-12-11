@@ -38,10 +38,30 @@ export function useLabels() {
     Escalated: t`Escalated`,
     ActionTaken: t`Action taken`,
     NoViolation: t`No violation`,
-    Duplicate: t`Duplicate`,
+    // the status, not the verb ("Duplizieren" is copying a field)
+    Duplicate: t({ message: "Duplicate", context: "report status" }),
     Closed: t`Closed`,
     Appealed: t`Appealed`,
     AppealResolved: t`Appeal decided`,
+  };
+
+  // what happened on a case, as its history records it
+  const caseEvent: Record<string, string> = {
+    Created: t`Report received`,
+    Status: t`Status changed`,
+    Note: t`Note`,
+    Assign: t`Assigned`,
+    Priority: t`Priority changed`,
+    Duplicate: t`Marked as a duplicate`,
+    LegalHold: t`Legal hold`,
+    LegalHoldWithoutCopy: t`Legal hold without a copy`,
+    EvidenceViewed: t`Evidence viewed`,
+    EvidenceCaptured: t`Evidence saved`,
+    ReporterInfo: t`Reporter added information`,
+    Action: t`Decision`,
+    ActionRevoked: t`Decision reversed`,
+    Appeal: t`Appeal received`,
+    AppealDecision: t`Appeal decided`,
   };
 
   const priority: Record<string, string> = {
@@ -104,7 +124,7 @@ export function useLabels() {
   };
 
   const review: Record<string, string> = {
-    Pending: t`Waiting`,
+    Pending: t({ message: "Waiting", context: "review status" }),
     UnderReview: t`Under review`,
     Approved: t`Approved`,
     Denied: t`Refused`,
@@ -191,6 +211,7 @@ export function useLabels() {
   return {
     category: pick(category),
     caseStatus: pick(caseStatus),
+    caseEvent: pick(caseEvent),
     priority: pick(priority),
     actionKind: pick(actionKind),
     targetKind: pick(targetKind),

@@ -33,11 +33,16 @@ afterEach(() => dispose?.());
 const mount = (
   restriction?: Parameters<typeof FlowRestricted>[0]["restriction"],
   onBack = () => {},
+  onKeep?: () => Promise<unknown>,
 ) => {
   dispose = render(
     () => (
       <I18nProvider i18n={i18n}>
-        <FlowRestricted restriction={restriction} onBack={onBack} />
+        <FlowRestricted
+          restriction={restriction}
+          onBack={onBack}
+          onKeep={onKeep}
+        />
       </I18nProvider>
     ),
     document.getElementById("root")!,
@@ -81,6 +86,23 @@ describe("a closed account at sign-in, in Zrzur's own card", () => {
       .find((b) => b.textContent === "Back to sign in")!
       .click();
     expect(back).toHaveBeenCalled();
+  });
+
+  it("an account its owner asked to delete can be kept", () => {
+    const keep = vi.fn(() => Promise.resolve());
+    const text = mount(
+      { kind: "DeletionScheduled", until: "2026-12-24T10:00:00Z" },
+      () => {},
+      keep,
+    );
+    expect(text).toContain("Your account is waiting to be deleted");
+    expect(text).toContain("2026");
+    // nothing about bans or appeals
+    expect(text).not.toContain("Community Guidelines");
+    [...document.querySelectorAll("button")]
+      .find((b) => b.textContent === "Keep my account")!
+      .click();
+    expect(keep).toHaveBeenCalledOnce();
   });
 
   it("knows the refusal the sign-in step throws", () => {

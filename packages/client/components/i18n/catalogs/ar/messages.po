@@ -20951,7 +20951,7 @@ msgstr "وسائط من مواقع أخرى"
 
 #: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
 msgid "Media hidden by Zrzur Shield"
-msgstr "وسائط أخفاها درع Zrzur"
+msgstr "وسائط أخفاها درع زرزور"
 
 #: components/ui/components/features/messaging/composition/picker/CompositionMediaPicker.tsx
 #~ msgid "Media type"
@@ -23113,7 +23113,7 @@ msgstr "لم يتصل أي تطبيق بعد."
 
 #: src/interface/admin/reportsView.tsx
 msgid "No appeals here."
-msgstr "لا اعتراضات هنا."
+msgstr "لا طعون هنا."
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "No appeals waiting."
@@ -44787,7 +44787,7 @@ msgstr "{max, plural, one {يمكنك مشاركة تصميم واحد فقط. �
 #. placeholder {0}: until()
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "You can sign in again on {0}."
-msgstr "يمكنك تسجيل الدخول من جديد في {0}."
+msgstr "يمكنك تسجيل الدخول من جديد يوم {0}."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "You can still change the details below while you wait."
@@ -45571,13 +45571,13 @@ msgstr "أقل عمر مسموح للحساب بالأيام"
 #. placeholder {0}: graceDays()
 #. placeholder {1}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد مرور {0} يوماً من تأكيدك عبر البريد الإلكتروني. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بمراسلتنا على {1}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لن تستطيع تسجيل الدخول."
+msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {1}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد مرور {0} يوماً من تأكيدك عبر البريد الإلكتروني. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بتسجيل الدخول واختيار «الإبقاء على حسابي»، أو بمراسلتنا على {1}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لا يتيح لك تسجيل الدخول إلا الإبقاء على حسابك."
 
 #. placeholder {0}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد تأكيدك عبر البريد الإلكتروني وانتهاء مهلة الانتظار. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بمراسلتنا على {0}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لن تستطيع تسجيل الدخول."
+msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {0}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد تأكيدك عبر البريد الإلكتروني وانتهاء مهلة الانتظار. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بتسجيل الدخول واختيار «الإبقاء على حسابي»، أو بمراسلتنا على {0}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لا يتيح لك تسجيل الدخول إلا الإبقاء على حسابك."
 
 #: components/i18n/errors.tsx
 msgid "Your account can't create servers."
@@ -46707,19 +46707,19 @@ msgstr "حجب درع زرزور هذا الرابط: إنه معروف بالا
 
 #: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
 msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
-msgstr "موّه درع Zrzur هذا المحتوى لأنه من شخص ليس من أصدقائك."
+msgstr "موّه درع زرزور هذا المحتوى لأنه من شخص ليس من أصدقائك."
 
 #: src/interface/navigation/channels/MessageRequests.tsx
 msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
-msgstr "يُبقي درع Zrzur الرسائل الأولى من غير أصدقائك هنا حتى تقبلها."
+msgstr "يُبقي درع زرزور الرسائل الأولى من غير أصدقائك هنا حتى تقبلها."
 
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
 msgid "Zrzur Shield: message request"
-msgstr "درع Zrzur: طلب مراسلة"
+msgstr "درع زرزور: طلب مراسلة"
 
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
 msgid "Zrzur Shield: you haven't talked with this person before"
-msgstr "درع Zrzur: لم تتحدث مع هذا الشخص من قبل"
+msgstr "درع زرزور: لم تتحدث مع هذا الشخص من قبل"
 
 #. placeholder {0}: since()
 #: components/ui/components/features/profiles/ProfileJoined.tsx
@@ -50020,4 +50020,218 @@ msgstr "تم قبولك. شغّل {game} وانضم من قائمة الأصدق
 #: src/interface/channels/text/Composition.tsx
 msgid "Invite to {0}"
 msgstr "دعوة إلى {0}"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "الإبقاء على حسابي"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "حسابك بانتظار الحذف"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "سيُحذف هذا الحساب يوم {0}. أبقِ عليه، ويبقى كل شيء كما كان."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "طلبت منا حذف هذا الحساب. أبقِ عليه، ويبقى كل شيء كما كان."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Wasn't it you who changed your e-mail?"
+msgstr "ألم تكن أنت من غيّر بريدك الإلكتروني؟"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address goes back on the account, every device is signed out, two-factor sign-in is turned off and we send a link to this address to choose a new password."
+msgstr "يعود عنوان بريدك القديم إلى الحساب، ويُسجَّل الخروج من كل الأجهزة، ويُوقَف التحقق بخطوتين، ونرسل إلى هذا العنوان رابطًا لاختيار كلمة مرور جديدة."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Only do this if you didn't change the address yourself."
+msgstr "افعل هذا فقط إن لم تغيّر العنوان بنفسك."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Take my account back"
+msgstr "استعادة حسابي"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your account is yours again"
+msgstr "عاد حسابك إليك"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address is back and every device is signed out. Check your inbox for the link to choose a new password."
+msgstr "عاد عنوان بريدك القديم، وسُجّل الخروج من كل الأجهزة. تفقّد بريدك الوارد لتجد رابط اختيار كلمة مرور جديدة."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "We couldn't take your account back"
+msgstr "تعذّرت استعادة حسابك"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "This link is invalid, has run out or was already used. If someone else changed your e-mail address, write to <0>{SUPPORT}</0>."
+msgstr "هذا الرابط غير صالح أو انتهت مدته أو سبق استخدامه. إن غيّر شخص آخر عنوان بريدك، فراسل <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
+msgstr "يستخدم حساب آخر هذا العنوان الآن. راسل <0>{SUPPORT}</0> من هذا العنوان وسنساعدك."
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Blur sensitive pictures for everyone"
+msgstr "تمويه الصور الحساسة للجميع"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from friends"
+msgstr "الرسائل المباشرة من الأصدقاء"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from others"
+msgstr "الرسائل المباشرة من الآخرين"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Members' devices check pictures and blur the ones that may be sexual, even for members who chose to see them."
+msgstr "تفحص أجهزة الأعضاء الصور وتموّه ما قد يكون جنسيًا منها، حتى للأعضاء الذين اختاروا رؤيتها."
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Nothing is checked on Zrzur's servers."
+msgstr "لا يُفحص أي شيء على سيرفرات Zrzur."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Sensitive media"
+msgstr "الوسائط الحساسة"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Sensitive picture hidden"
+msgstr "صورة حساسة مخفية"
+
+#: components/i18n/errors.tsx
+msgid "This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support."
+msgstr "أُزيل هذا الملف سابقًا لمخالفته القواعد ولا يمكن رفعه مرة أخرى. جرى التحقق تلقائيًا؛ إن كنت ترى أن هذا خطأ فتواصل مع الدعم."
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "This picture may be sensitive. Your device checked it; nothing was sent anywhere."
+msgstr "قد تكون هذه الصورة حساسة. فحصها جهازك، ولم يُرسَل أي شيء إلى أي مكان."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, flagged pictures are always blurred or hidden."
+msgstr "لمن هم دون 18 عامًا، تُموَّه الصور المُعلَّمة أو تُخفى دائمًا."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+msgstr "يفحص جهازك الصور ويغطي ما قد يكون جنسيًا منها. لا يُرسَل أي شيء إلى أي مكان."
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "طلبات مزعجة"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "طلبات من حسابات تبدو كأنها ترسل بالجملة. لا تصلك منها إشعارات. اقبل أحدها لنقله إلى محادثاتك."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "إظهار الطلبات المزعجة ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "إخفاء الطلبات المزعجة"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "أرسلت عددًا كبيرًا من الطلبات في وقت قصير. انتظر قليلًا ثم حاول مجددًا."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "أرسلت عددًا كبيرًا جدًا من طلبات الرسائل أو الصداقة في وقت قصير، لذلك أُوقفت الطلبات الجديدة مؤقتًا حتى {date}. يعمل أصدقاؤك ومحادثاتك كالمعتاد. يمكنك الطعن من الإعدادات ← البلاغات ووضع الحساب."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "أرسلت عددًا كبيرًا جدًا من طلبات الرسائل أو الصداقة في وقت قصير، لذلك أُوقفت الطلبات الجديدة مؤقتًا. يعمل أصدقاؤك ومحادثاتك كالمعتاد."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "إيقاف الطلبات الجديدة مؤقتًا"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "مفتاح مرور"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "مفاتيح المرور"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "أُضيف مفتاح المرور."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "سجّل الدخول ببصمة جهازك أو وجهك أو رمزه بدلاً من كلمة المرور."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "لهذا الجهاز مفتاح مرور لحسابك بالفعل."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "تسجيل الدخول بمفتاح مرور"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "وصل البلاغ"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "تغيّرت الحالة"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "تغيّرت الأولوية"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "عُلّم كمكرّر"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "حفظ قانوني بلا نسخة"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "عُرضت الأدلة"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "حُفظت الأدلة"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "أضاف المُبلِّغ معلومات"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "أُلغي القرار"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "وصل الاعتراض"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} مرات"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "افتح الحالة وقرارها"
+
+#: src/interface/admin/labels.ts
+#: components/app/interface/safety/labels.tsx
+msgctxt "report status"
+msgid "Duplicate"
+msgstr "مكرّر"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "تمويه"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "قيد الانتظار"
 
