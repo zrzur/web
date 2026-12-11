@@ -112,10 +112,12 @@ export function GameInviteCard(props: { message: Message }) {
                 <Trans>You invited people to play</Trans>
               </Show>
             </Caption>
-            <Title>
-              {/* a Latin name in an Arabic sentence keeps its own direction
-                  without leaving the line's start */}
-              <bdi>{invite().game.name}</bdi>
+            {/* a long name is cut to one line: the whole of it on hover */}
+            {/* the name takes its own direction, so a long Latin name in
+                Arabic is cut at its end, not its start; it still sits at the
+                line's start (see Title) */}
+            <Title title={invite().game.name} dir="auto">
+              {invite().game.name}
             </Title>
             <Show when={invite().party}>
               {(party) => (
@@ -238,6 +240,10 @@ const Title = styled("strong", {
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
+    // dir="auto" sets the name's own direction; the line's start follows
+    // the page's
+    textAlign: "left",
+    "[dir=rtl] &": { textAlign: "right" },
   },
 });
 
