@@ -7612,8 +7612,8 @@
     },
     {
       "path": "packages/client/components/state/stores/Tabs.ts",
-      "sha256": "2981e33655dbb9a92e7051030bd5f241de8a80e4280ddbf97c56df2c78d5ac28",
-      "bytes": 1243,
+      "sha256": "cb630012e46affc8ffa3cc1e0850cb6bebbc9099782aef2c55052d786896d294",
+      "bytes": 1388,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7696,8 +7696,8 @@
     },
     {
       "path": "packages/client/components/state/stores/tabsLogic.test.ts",
-      "sha256": "d25dd5f05e9ab7cb846323fe145c0b7a2c010e2dcc46b35f616a3282b5525ed1",
-      "bytes": 13483,
+      "sha256": "8728ac9aac34c0d0ac8dc9817840b15e547ad955846731bc83f72f486515aef6",
+      "bytes": 14668,
       "category": "synthetic-test-source-or-fixture"
     },
     {
