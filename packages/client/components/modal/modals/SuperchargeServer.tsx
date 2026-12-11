@@ -363,10 +363,6 @@ export function SuperchargeServerModal(
               <HeroName>
                 <bdi>{props.server.name}</bdi>
               </HeroName>
-              <Eyebrow>
-                <FeatherIcon size={14} tone="plain" />
-                <Trans>Zrzur Wings</Trans>
-              </Eyebrow>
               <h1 class={headline}>
                 <Trans>Give this server Wings, unlock perks for everyone</Trans>
               </h1>
@@ -479,21 +475,6 @@ export function SuperchargeServerModal(
                   </span>
                 </Show>
               </Tally>
-              <Show when={mineHere().length}>
-                <Mine>
-                  <DrawnFeather tone="gold" size={20} />
-                  <span>
-                    <Trans>You gave this server ×{mineHere().length}</Trans>
-                  </span>
-                  <TextButton
-                    type="button"
-                    disabled={pending()}
-                    onClick={() => void takeBack()}
-                  >
-                    <Trans>Take one back</Trans>
-                  </TextButton>
-                </Mine>
-              </Show>
             </Hero>
 
             <Content ref={(element: HTMLDivElement) => reveal(element)}>
@@ -599,15 +580,15 @@ export function SuperchargeServerModal(
                           <LevelHead>
                             {/* the level's line, as on the page's track: the
                             feather sits on it, gold as far as it is reached */}
-                            <CardLine
+                            {/* one feather for level 1, two for 2, three for 3 */}
+                            <LevelFeathers
                               aria-hidden="true"
-                              style={{
-                                "--fill": `${unlocked() ? 100 : Math.min(100, (levelCount() / entry.supercharges) * 100)}%`,
-                              }}
+                              data-count={entry.level}
                             >
-                              <i />
-                              <DrawnFeather tone="gold" size={30} />
-                            </CardLine>
+                              <For each={Array.from({ length: entry.level })}>
+                                {() => <DrawnFeather tone="gold" size={34} />}
+                              </For>
+                            </LevelFeathers>
                             <LevelName>
                               <strong>
                                 <Trans>Level {entry.level}</Trans>
@@ -865,31 +846,42 @@ export function SuperchargeServerModal(
               </Section>
 
               <Show when={data()?.superchargers.length}>
-                <People>
-                  <PeopleTitle>
-                    <Trans>Gave Wings</Trans>
-                  </PeopleTitle>
+                <Section>
+                  <SectionHead>
+                    <h2>
+                      <Trans>Gave Wings</Trans>
+                    </h2>
+                  </SectionHead>
                   <PeopleList>
                     <For each={data()!.superchargers}>
                       {(entry) => {
                         const user = () => client().users.get(entry.user_id);
                         return (
-                          <Person>
+                          <Person
+                            type="button"
+                            disabled={!user()}
+                            onClick={() => {
+                              const who = user();
+                              if (who)
+                                openModal({ type: "user_profile", user: who });
+                            }}
+                          >
                             <Avatar
                               src={user()?.animatedAvatarURL}
                               fallback={user()?.displayName ?? "…"}
-                              size={24}
+                              size={40}
                             />
-                            <span>{user()?.displayName ?? "…"}</span>
-                            <Show when={entry.count > 1}>
-                              <small>×{entry.count}</small>
-                            </Show>
+                            <bdi>{user()?.displayName ?? "…"}</bdi>
+                            <small>
+                              <FeatherIcon size={12} tone="plain" />
+                              {entry.count}
+                            </small>
                           </Person>
                         );
                       }}
                     </For>
                   </PeopleList>
-                </People>
+                </Section>
               </Show>
 
               <Section data-testid="server-wings-faq">
@@ -974,30 +966,6 @@ export function SuperchargeServerModal(
                   </details>
                 </Faq>
               </Section>
-
-              <Finale>
-                <FeatherField tone="gold" drift />
-                <h2>
-                  <Trans>Lift this server higher</Trans>
-                </h2>
-                <p>
-                  <Trans>Every Wing counts, and everyone here feels it.</Trans>
-                </p>
-                <GiveButton
-                  type="button"
-                  disabled={
-                    pending() || (!unplaced().length && !billingAvailable())
-                  }
-                  onClick={() =>
-                    unplaced().length ? void give() : toCheckout()
-                  }
-                >
-                  <FeatherIcon size={18} tone="plain" />
-                  <span>
-                    <Trans>Give a Wing</Trans>
-                  </span>
-                </GiveButton>
-              </Finale>
             </Content>
 
             <Sticky>
@@ -1397,9 +1365,9 @@ const layer = css({
   top: "calc(var(--z-titlebar-height, 32px) + var(--z-safe-top))",
   height: "calc(100dvh - var(--z-titlebar-height, 32px) - var(--z-safe-top))",
   // Zrzur's own colours (they follow the theme); gold is only the accent
-  "--wp-ink": "var(--z-bg-floating)",
-  "--wp-surface": "var(--z-bg-raised)",
-  "--wp-surface-hi": "var(--z-bg-input)",
+  "--wp-ink": "var(--z-bg-frame)",
+  "--wp-surface": "var(--z-box-bg, var(--z-bg-floating))",
+  "--wp-surface-hi": "var(--z-bg-raised)",
   "--wp-line": "var(--z-border-soft)",
   "--wp-line-strong": "color-mix(in srgb, var(--z-wings) 55%, transparent)",
   "--wp-text": "var(--z-fg-primary)",
@@ -1777,7 +1745,7 @@ const Reasons = styled("ul", {
   base: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-    gap: "14px",
+    gap: "16px",
     margin: 0,
     padding: 0,
     listStyle: "none",
@@ -1785,27 +1753,18 @@ const Reasons = styled("ul", {
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      gap: "12px",
-      padding: "24px 18px",
+      justifyContent: "center",
+      gap: "14px",
+      minHeight: "150px",
+      padding: "26px 22px",
       textAlign: "center",
-      borderRadius: "18px",
-      border: "1px solid var(--z-border-soft)",
+      borderRadius: "12px",
+      border: "1px solid var(--wp-line)",
+      background: "var(--wp-surface)",
       fontSize: "14px",
       lineHeight: "20px",
-      color: "var(--z-fg-secondary)",
-      "--z-icon-color": "var(--z-wings)",
-      background: "var(--wp-surface)",
-      transition:
-        "transform .25s ease, box-shadow .25s ease, border-color .25s",
-      "&:hover": {
-        transform: "translateY(-4px)",
-        boxShadow:
-          "0 18px 40px rgb(0 0 0 / 32%), 0 0 0 1px color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
-      },
-      "@media (prefers-reduced-motion: reduce)": {
-        transition: "none",
-        "&:hover": { transform: "none" },
-      },
+      color: "var(--wp-text-2)",
+      textWrap: "balance",
     },
   },
 });
@@ -1994,30 +1953,6 @@ const Note = styled("p", {
   },
 });
 
-const Mine = styled("div", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "10px",
-    marginTop: "18px",
-    padding: "6px 6px 6px 14px",
-    borderRadius: "999px",
-    fontSize: "13px",
-    color: "var(--wp-text)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-    border:
-      "1px solid color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
-    "--z-premium": "var(--z-wings)",
-    "--z-premium-light": "var(--z-wings-light)",
-    "--z-premium-deep": "var(--z-wings-deep)",
-    "& > button": {
-      padding: "6px 12px",
-      borderRadius: "999px",
-      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
-    },
-  },
-});
-
 const TextButton = styled("button", {
   base: {
     border: "none",
@@ -2062,14 +1997,9 @@ const LevelCard = styled("div", {
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
-    borderRadius: "22px",
+    borderRadius: "16px",
     border: "1px solid var(--wp-line)",
     background: "var(--wp-surface)",
-    transition: "transform .25s ease, box-shadow .25s ease",
-    "&:hover": {
-      transform: "translateY(-4px)",
-      boxShadow: "0 22px 50px rgb(0 0 0 / 45%)",
-    },
     "& ul": {
       margin: 0,
       padding: "6px 20px 22px",
@@ -2105,14 +2035,9 @@ const LevelCard = styled("div", {
     "&[data-unlocked=true]": {
       border: "1px solid transparent",
       background:
-        "linear-gradient(var(--wp-surface), var(--wp-surface)) padding-box, linear-gradient(170deg, var(--z-wings), rgb(255 214 107 / 35%) 30%, rgb(255 214 107 / 12%)) border-box",
-      boxShadow: "0 16px 44px rgb(0 0 0 / 35%)",
+        "linear-gradient(var(--wp-surface), var(--wp-surface)) padding-box, linear-gradient(180deg, color-mix(in srgb, var(--z-wings) 55%, transparent), color-mix(in srgb, var(--z-wings) 10%, transparent) 60%) border-box",
       "& li bdi": { color: "var(--wp-text)" },
       "& li .z-icon": { "--z-icon-color": "var(--z-wings)" },
-    },
-    "@media (prefers-reduced-motion: reduce)": {
-      transition: "none",
-      "&:hover": { transform: "none" },
     },
   },
 });
@@ -2126,7 +2051,7 @@ const LevelHead = styled("div", {
     flexDirection: "column",
     alignItems: "flex-start",
     gap: "4px",
-    padding: "16px 20px 18px",
+    padding: "20px 20px 18px",
     marginBottom: "14px",
     borderBottom: "1px solid var(--wp-line)",
     "& strong": {
@@ -2138,6 +2063,30 @@ const LevelHead = styled("div", {
       fontSize: "13px",
       lineHeight: "16px",
       color: "var(--wp-text-3)",
+    },
+  },
+});
+
+/** the level's feathers, side by side and fanned a little */
+const LevelFeathers = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    height: "40px",
+    marginBottom: "12px",
+    direction: "ltr",
+    "& > svg": {
+      marginInline: "-3px",
+      filter: "drop-shadow(0 3px 6px rgb(0 0 0 / 50%))",
+    },
+    // a light fan: outer feathers lean out, the middle one stands up
+    "&[data-count='2'] > svg:first-child": { rotate: "-10deg" },
+    "&[data-count='2'] > svg:last-child": { rotate: "8deg" },
+    "&[data-count='3'] > svg:first-child": { rotate: "-16deg" },
+    "&[data-count='3'] > svg:last-child": { rotate: "14deg" },
+    "&[data-count='3'] > svg:nth-child(2)": { translate: "0 -4px" },
+    "[data-unlocked=false] &": {
+      "& > svg": { filter: "grayscale(1) brightness(.7)", opacity: 0.55 },
     },
   },
 });
@@ -2171,83 +2120,60 @@ const LevelNeed = styled("span", {
   },
 });
 
-/** a level card's line: gold as far as it is reached, the feather on it */
-const CardLine = styled("div", {
-  base: {
-    position: "relative",
-    alignSelf: "stretch",
-    height: "34px",
-    marginInline: "-20px",
-    marginBottom: "14px",
-    // the whole line, faint
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      insetInline: 0,
-      top: "50%",
-      height: "3px",
-      translate: "0 -50%",
-      background: "var(--wp-surface-hi)",
-    },
-    // the reached part, gold
-    "& > i": {
-      position: "absolute",
-      insetInlineStart: 0,
-      top: "50%",
-      height: "3px",
-      translate: "0 -50%",
-      width: "var(--fill)",
-      background: "var(--z-wings-gradient)",
-      boxShadow: "0 0 10px color-mix(in srgb, var(--z-wings) 45%, transparent)",
-    },
-    // the feather, centred on the line
-    "& > svg": {
-      position: "absolute",
-      insetInlineStart: "20px",
-      top: "50%",
-      translate: "0 -50%",
-      filter: "drop-shadow(0 2px 4px rgb(0 0 0 / 45%))",
-    },
-    "[data-unlocked=false] &": {
-      "& > svg": { filter: "grayscale(1) brightness(.8)", opacity: 0.6 },
-    },
-  },
-});
-
-const People = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "12px",
-  },
-});
-
-const PeopleTitle = styled("div", {
-  base: { fontSize: "13px", fontWeight: 800, color: WINGS },
-});
-
 const PeopleList = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
     justifyContent: "center",
-    gap: "8px",
+    gap: "10px",
   },
 });
 
-const Person = styled("div", {
+/** someone who gave: opens their profile */
+const Person = styled("button", {
   base: {
-    display: "inline-flex",
+    display: "flex",
     alignItems: "center",
-    gap: "6px",
-    padding: "4px 12px 4px 4px",
-    borderRadius: "999px",
-    background: "var(--wp-surface)",
+    gap: "12px",
+    width: "min(260px, 100%)",
+    padding: "10px 14px 10px 10px",
+    borderRadius: "12px",
     border: "1px solid var(--wp-line)",
-    fontSize: "13px",
-    color: "var(--z-fg-primary)",
-    "& small": { color: WINGS, fontWeight: 700 },
+    background: "var(--wp-surface)",
+    color: "var(--wp-text)",
+    font: "inherit",
+    textAlign: "start",
+    cursor: "pointer",
+    transition: "background .15s ease, border-color .15s ease",
+    "&:hover:not(:disabled)": {
+      background: "var(--wp-surface-hi)",
+      borderColor: "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
+    },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    "&:disabled": { cursor: "default" },
+    "& bdi": {
+      flex: 1,
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "14px",
+      fontWeight: 700,
+    },
+    "& small": {
+      flexShrink: 0,
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "4px",
+      fontSize: "13px",
+      fontWeight: 800,
+      color: "var(--wp-gold-text)",
+      fontVariantNumeric: "tabular-nums",
+      "--z-feather-cut": "rgb(0 0 0 / 30%)",
+    },
   },
 });
 
@@ -2327,66 +2253,11 @@ const Flight = styled("div", {
   },
 });
 
-const Eyebrow = styled("div", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-    marginTop: "12px",
-    padding: "5px 12px 5px 10px",
-    borderRadius: "999px",
-    fontSize: "12px",
-    fontWeight: 800,
-    color: "var(--wp-gold-text)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-    border:
-      "1px solid color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
-    "--z-feather-cut": "rgb(0 0 0 / 30%)",
-  },
-});
-
 const ReasonIcon = styled("span", {
   base: {
     display: "flex",
     // the icon alone, in gold, a little larger: no ring or tile around it
     "--z-icon-color": "var(--z-wings)",
     "& .z-icon": { width: "32px !important", height: "32px !important" },
-  },
-});
-
-/** the last call: a gold band with the button */
-const Finale = styled("div", {
-  base: {
-    position: "relative",
-    isolation: "isolate",
-    overflow: "hidden",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "10px",
-    padding: "52px 24px",
-    textAlign: "center",
-    borderRadius: "28px",
-    color: "var(--z-fg-primary)",
-    background:
-      "radial-gradient(40% 70% at 50% 0%, rgb(255 214 107 / 10%), transparent 70%), var(--wp-surface)",
-    boxShadow: "0 0 0 1px var(--wp-line-strong), 0 24px 60px rgb(0 0 0 / 40%)",
-    "& h2": {
-      margin: 0,
-      fontSize: "clamp(24px, 3.6vw, 38px)",
-      fontWeight: 900,
-      textWrap: "balance",
-      background:
-        "linear-gradient(180deg, var(--z-fg-primary) 40%, var(--wp-gold-text) 100%)",
-      backgroundClip: "text",
-      color: "transparent",
-    },
-    "& p": {
-      margin: "0 0 10px",
-      maxWidth: "44ch",
-      fontSize: "15px",
-      color: "color-mix(in srgb, var(--z-fg-primary) 85%, transparent)",
-    },
-    "& > button": { paddingInline: "28px" },
   },
 });
