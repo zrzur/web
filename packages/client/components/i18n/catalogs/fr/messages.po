@@ -47300,24 +47300,8 @@ msgid "Questions about Wings"
 msgstr "Questions sur les Plumes"
 
 #: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks"
-msgstr "Avantages du serveur"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
-msgstr "Les avantages du serveur, comme le tag et ses packs de badges, sont activés un par un par le propriétaire. Chacun utilise ses propres Plumes ; le niveau compte celles qu'ils n'utilisent pas."
-
-#: components/modal/modals/SuperchargeServer.tsx
 msgid "Take a Wing back and give it elsewhere any time."
 msgstr "Reprenez une Plume et offrez-la ailleurs à tout moment."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
-msgstr "Activés un par un dans les paramètres du serveur, sous Plumes. Chacun utilise ses propres Plumes ; aucun niveau requis."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "What are server perks, and how are they different from levels?"
-msgstr "Que sont les avantages du serveur, et en quoi diffèrent-ils des niveaux ?"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "What happens when I cancel?"
@@ -47570,3 +47554,17 @@ msgstr "Affiché avant le tag. Tous les badges sont gratuits."
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} badges to choose from, all free."
 msgstr "{0} badges au choix, tous gratuits."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/i18n/errors.tsx
+msgid "This needs 1 Wing. The server has {0} free."
+msgstr "Il faut 1 plume. Le serveur en a {0} de libre(s)."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is the server tag, and how is it different from levels?"
+msgstr "Qu'est-ce que le tag du serveur, et en quoi diffère-t-il des niveaux ?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "Le propriétaire du serveur active le tag dans les paramètres du serveur. Il utilise une plume à lui seul et tous les badges sont inclus, gratuitement ; le niveau compte les autres plumes."

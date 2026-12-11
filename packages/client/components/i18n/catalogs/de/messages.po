@@ -48981,24 +48981,8 @@ msgid "Questions about Wings"
 msgstr "Fragen zu Federn"
 
 #: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks"
-msgstr "Server-Vorteile"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
-msgstr "Server-Vorteile wie das Kürzel und seine Abzeichen-Pakete schaltet der Eigentümer einzeln ein. Jeder nutzt eigene Federn; die Stufe zählt die Federn, die die Vorteile nicht nutzen."
-
-#: components/modal/modals/SuperchargeServer.tsx
 msgid "Take a Wing back and give it elsewhere any time."
 msgstr "Nimm eine Feder jederzeit zurück und gib sie woanders hin."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
-msgstr "Einzeln in den Server-Einstellungen unter Federn eingeschaltet. Jeder nutzt eigene Federn; keine Stufe nötig."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "What are server perks, and how are they different from levels?"
-msgstr "Was sind Server-Vorteile, und wie unterscheiden sie sich von Stufen?"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "What happens when I cancel?"
@@ -49251,3 +49235,17 @@ msgstr "Steht vor dem Kürzel. Jedes Abzeichen ist kostenlos."
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} badges to choose from, all free."
 msgstr "{0} Abzeichen zur Auswahl, alle kostenlos."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/i18n/errors.tsx
+msgid "This needs 1 Wing. The server has {0} free."
+msgstr "Dafür braucht es 1 Feder. Der Server hat {0} frei."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is the server tag, and how is it different from levels?"
+msgstr "Was ist das Server-Kürzel, und wie unterscheidet es sich von den Stufen?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "Der Besitzer des Servers schaltet das Kürzel in den Servereinstellungen ein. Es braucht eine eigene Feder, und jedes Abzeichen ist kostenlos dabei; die Stufe zählt die übrigen Federn."

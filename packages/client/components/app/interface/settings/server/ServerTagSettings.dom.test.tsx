@@ -117,7 +117,7 @@ const perksAnswer = (
   limits: {},
   chosen,
   active,
-  catalog: [{ id: "server_tag", wings: 2, badges: [] }],
+  catalog: [{ id: "server_tag", wings: 1, badges: [] }],
   wings,
 });
 
@@ -171,7 +171,7 @@ describe("server settings: Server tag", () => {
       return {};
     };
     await show();
-    expect(byTest("server-tag-off")!.textContent).toContain("Costs 2 Wings");
+    expect(byTest("server-tag-off")!.textContent).toContain("Costs 1 Wing");
     expect(byTest("server-tag-off")!.textContent).toContain(
       "The server has 3 Wings free.",
     );
@@ -189,7 +189,7 @@ describe("server settings: Server tag", () => {
 
   it("offers Give Wings when the free Wings can't pay", async () => {
     routes["get /servers/S1/perks"] = () =>
-      perksAnswer([], [], { count: 1, used: 0, free: 1 });
+      perksAnswer([], [], { count: 0, used: 0, free: 0 });
     await show();
     expect(byTest("server-tag-turn-on")).toBeNull();
     byTest("server-tag-give")!.click();
@@ -262,8 +262,8 @@ describe("server settings: Server tag", () => {
   it("offers every badge, in groups, with nothing to unlock", async () => {
     routes["get /servers/S1/perks"] = () =>
       perksAnswer(["server_tag"], ["server_tag"], {
-        count: 2,
-        used: 2,
+        count: 1,
+        used: 1,
         free: 0,
       });
     await show();

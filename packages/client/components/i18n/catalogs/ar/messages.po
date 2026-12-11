@@ -49142,24 +49142,8 @@ msgid "Questions about Wings"
 msgstr "أسئلة عن الريش"
 
 #: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks"
-msgstr "ميزات السيرفر"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
-msgstr "ميزات السيرفر، مثل وسم السيرفر وحزم شاراته، يفعّلها مالك السيرفر واحدة تلو الأخرى. لكل ميزة ريشها الخاص، والمستوى يحسب الريش الذي لا تستخدمه الميزات."
-
-#: components/modal/modals/SuperchargeServer.tsx
 msgid "Take a Wing back and give it elsewhere any time."
 msgstr "استرجع الريشة وأهدها لمكان آخر متى شئت."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
-msgstr "تُفعَّل واحدة تلو الأخرى من إعدادات السيرفر، ضمن الريش. لكل ميزة ريشها الخاص، ولا تحتاج إلى مستوى."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "What are server perks, and how are they different from levels?"
-msgstr "ما ميزات السيرفر، وكيف تختلف عن المستويات؟"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "What happens when I cancel?"
@@ -49412,3 +49396,17 @@ msgstr "تظهر قبل الوسم. كل الشارات مجانية."
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} badges to choose from, all free."
 msgstr "{0} شارة للاختيار، كلها مجانية."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/i18n/errors.tsx
+msgid "This needs 1 Wing. The server has {0} free."
+msgstr "يحتاج هذا إلى ريشة واحدة، ولدى السيرفر {0} متاحة."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is the server tag, and how is it different from levels?"
+msgstr "ما هو وسم السيرفر، وبماذا يختلف عن المستويات؟"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "يفعّل مالك السيرفر الوسم من إعدادات السيرفر. يستخدم ريشة واحدة خاصة به، وتأتي معه كل الشارات مجانًا؛ ويُحسب المستوى من باقي الريش."

@@ -86,13 +86,13 @@ describe("perks (GET /servers/:id/perks)", () => {
       level: 1,
       chosen: ["server_tag"],
       active: ["server_tag"],
-      catalog: [{ id: "server_tag", wings: 2, badges: TEAM_BADGES }],
-      wings: { count: 4, used: 2, free: 2 },
+      catalog: [{ id: "server_tag", wings: 1, badges: TEAM_BADGES }],
+      wings: { count: 4, used: 1, free: 3 },
     });
     expect(state.chosen).toEqual(["server_tag"]);
     expect(state.active).toEqual(["server_tag"]);
-    expect(state.wings).toEqual({ count: 4, used: 2, free: 2 });
-    expect(perkWings(state, "server_tag")).toBe(2);
+    expect(state.wings).toEqual({ count: 4, used: 1, free: 3 });
+    expect(perkWings(state, "server_tag")).toBe(1);
   });
 
   it("leaves out the old badge packs an older server still sends", () => {
@@ -100,7 +100,7 @@ describe("perks (GET /servers/:id/perks)", () => {
       chosen: ["server_tag", "badges_pets"],
       active: ["server_tag", "badges_pets"],
       catalog: [
-        { id: "server_tag", wings: 2 },
+        { id: "server_tag", wings: 1 },
         { id: "badges_pets", wings: 3, badges: ["cat"] },
       ],
     });
@@ -113,8 +113,8 @@ describe("perks (GET /servers/:id/perks)", () => {
     const state = readPerkState({ level: 0 });
     expect(state.chosen).toEqual([]);
     expect(state.catalog).toEqual(DEFAULT_PERKS);
-    expect(DEFAULT_PERKS).toEqual([{ id: "server_tag", wings: 2 }]);
-    expect(perkWings(state, "server_tag")).toBe(2);
+    expect(DEFAULT_PERKS).toEqual([{ id: "server_tag", wings: 1 }]);
+    expect(perkWings(state, "server_tag")).toBe(1);
   });
 
   it("moves a perk one place up or down", () => {

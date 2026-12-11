@@ -244,7 +244,9 @@ function PerksSection(props: { server: Server; storeClosed: boolean }) {
   const problemText = () => {
     const wings = notEnoughWings(error());
     if (wings)
-      return t`This needs ${wings.needed} Wings. The server has ${wings.free} free.`;
+      return wings.needed === 1
+        ? t`This needs 1 Wing. The server has ${wings.free} free.`
+        : t`This needs ${wings.needed} Wings. The server has ${wings.free} free.`;
     const perk = perkRequired(error());
     if (perk) return t`Turn on ${labels.perk(perk)} first.`;
     return undefined;

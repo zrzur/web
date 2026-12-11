@@ -47300,24 +47300,8 @@ msgid "Questions about Wings"
 msgstr "Preguntas sobre las Plumas"
 
 #: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks"
-msgstr "Ventajas del servidor"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
-msgstr "Las ventajas del servidor, como la etiqueta y sus paquetes de insignias, las activa el propietario una a una. Cada una usa sus propias Plumas; el nivel cuenta las que no usan."
-
-#: components/modal/modals/SuperchargeServer.tsx
 msgid "Take a Wing back and give it elsewhere any time."
 msgstr "Recupera una Pluma y regálala a otro sitio cuando quieras."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
-msgstr "Se activan una a una en los ajustes del servidor, en Plumas. Cada una usa sus propias Plumas; no hace falta nivel."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "What are server perks, and how are they different from levels?"
-msgstr "¿Qué son las ventajas del servidor y en qué se diferencian de los niveles?"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "What happens when I cancel?"
@@ -47570,3 +47554,17 @@ msgstr "Se muestra antes de la etiqueta. Todas las insignias son gratis."
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} badges to choose from, all free."
 msgstr "{0} insignias para elegir, todas gratis."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/i18n/errors.tsx
+msgid "This needs 1 Wing. The server has {0} free."
+msgstr "Se necesita 1 pluma. El servidor tiene {0} libre(s)."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is the server tag, and how is it different from levels?"
+msgstr "¿Qué es la etiqueta del servidor y en qué se diferencia de los niveles?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "El propietario del servidor activa la etiqueta en los ajustes del servidor. Usa una pluma propia y todas las insignias vienen incluidas, gratis; el nivel cuenta las demás plumas."

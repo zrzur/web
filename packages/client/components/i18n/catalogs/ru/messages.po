@@ -47300,24 +47300,8 @@ msgid "Questions about Wings"
 msgstr "Вопросы о Перьях"
 
 #: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks"
-msgstr "Преимущества сервера"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
-msgstr "Преимущества сервера, например тег и наборы значков, владелец включает по одному. Каждое использует свои Перья; уровень считает Перья, которые они не используют."
-
-#: components/modal/modals/SuperchargeServer.tsx
 msgid "Take a Wing back and give it elsewhere any time."
 msgstr "Заберите Перо и подарите его в другое место в любой момент."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
-msgstr "Включаются по одному в настройках сервера, в разделе Перья. Каждое использует свои Перья; уровень не нужен."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "What are server perks, and how are they different from levels?"
-msgstr "Что такое преимущества сервера и чем они отличаются от уровней?"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "What happens when I cancel?"
@@ -47570,3 +47554,17 @@ msgstr "Показывается перед тегом. Все значки бе
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} badges to choose from, all free."
 msgstr "{0} значков на выбор, все бесплатно."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/i18n/errors.tsx
+msgid "This needs 1 Wing. The server has {0} free."
+msgstr "Нужно 1 перо. У сервера свободно: {0}."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is the server tag, and how is it different from levels?"
+msgstr "Что такое тег сервера и чем он отличается от уровней?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "Владелец сервера включает тег в настройках сервера. Он занимает одно своё перо, и все значки идут с ним бесплатно; уровень считается по остальным перьям."

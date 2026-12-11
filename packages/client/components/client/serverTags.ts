@@ -184,7 +184,7 @@ export function serverTagBadges(_active?: readonly string[]): string[] {
 export type PerkPrice = { id: string; wings: number; badges?: string[] };
 
 /** The prices when the server sends none (the code default, proposal 0025) */
-export const DEFAULT_PERKS: PerkPrice[] = [{ id: "server_tag", wings: 2 }];
+export const DEFAULT_PERKS: PerkPrice[] = [{ id: "server_tag", wings: 1 }];
 
 /** The perks this app knows; the old badge packs are left out */
 const KNOWN_PERKS: readonly string[] = ["server_tag"];

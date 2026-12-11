@@ -47300,24 +47300,8 @@ msgid "Questions about Wings"
 msgstr "关于羽毛的问题"
 
 #: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks"
-msgstr "服务器福利"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
-msgstr "服务器福利（如服务器标签及其徽章包）由服务器所有者逐个开启。每项福利使用自己的羽毛；等级只计算未被福利占用的羽毛。"
-
-#: components/modal/modals/SuperchargeServer.tsx
 msgid "Take a Wing back and give it elsewhere any time."
 msgstr "随时收回羽毛，赠送给别处。"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
-msgstr "在服务器设置的“羽毛”中逐个开启。每项使用自己的羽毛，无需等级。"
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "What are server perks, and how are they different from levels?"
-msgstr "什么是服务器福利？它和等级有何不同？"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "What happens when I cancel?"
@@ -47570,3 +47554,17 @@ msgstr "显示在标签前。所有徽章都免费。"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} badges to choose from, all free."
 msgstr "{0} 个徽章可选，全部免费。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/i18n/errors.tsx
+msgid "This needs 1 Wing. The server has {0} free."
+msgstr "需要 1 根羽毛。服务器有 {0} 根空闲。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is the server tag, and how is it different from levels?"
+msgstr "什么是服务器标签？它和等级有什么不同？"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "服务器所有者在服务器设置中开启标签。它占用一根自己的羽毛，所有徽章随附免费；等级按其余羽毛计算。"

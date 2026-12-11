@@ -267,7 +267,10 @@ export function SuperchargeServerModal(
   );
   const perkCatalog = (): PerkPrice[] =>
     perkInfo()?.catalog.length ? perkInfo()!.catalog : DEFAULT_PERKS;
-  const perkActive = () => perkInfo()?.active ?? [];
+  // the server tag, the one perk: its price and whether it is on
+  const tagWings = () =>
+    perkCatalog().find((perk) => perk.id === "server_tag")?.wings ?? 1;
+  const tagOn = () => !!perkInfo()?.active.includes("server_tag");
   // the server's own tag when it has one, else a sample
   const tagPreview = () =>
     serverTagOfServer(props.server) ?? {
@@ -642,67 +645,56 @@ export function SuperchargeServerModal(
 
               <Section data-testid="server-wings-perks">
                 <SectionHead>
-                  <h2>
-                    <Trans>Server perks</Trans>
-                  </h2>
+                  <h2>{tagLabels.perk("server_tag")}</h2>
                   <p>
                     <Trans>
-                      Turned on one by one in the server's settings, under
-                      Wings. Each uses Wings of its own; no level needed.
+                      Members wear the server's tag after their name, everywhere
+                      on Zrzur.
                     </Trans>
                   </p>
                 </SectionHead>
-                <PerkGrid>
-                  <For each={perkCatalog()}>
-                    {(perk) => (
-                      <PerkCard data-on={perkActive().includes(perk.id)}>
-                        <PerkArt aria-hidden="true">
-                          <ServerTag
-                            look={{
-                              tag: tagPreview().tag,
-                              badge: tagPreview().badge,
-                              colour: tagPreview().colour,
-                            }}
-                            inert
-                          />
-                        </PerkArt>
-                        <strong>{tagLabels.perk(perk.id)}</strong>
-                        <p>
-                          <Trans>
-                            Members wear the server's tag after their name,
-                            everywhere on Zrzur.
-                          </Trans>{" "}
-                          <Trans>
-                            {SERVER_TAG_BADGES.length} badges to choose from,
-                            all free.
-                          </Trans>
-                        </p>
-                        <PerkBadges aria-hidden="true">
-                          <For each={PERK_SAMPLE_BADGES}>
-                            {(badge) => (
-                              <ServerTagBadge name={badge} size={32} />
-                            )}
-                          </For>
-                        </PerkBadges>
-                        <WingsChip>
-                          <FeatherIcon size={14} tone="plain" />
-                          <Show
-                            when={perkActive().includes(perk.id)}
-                            fallback={
-                              <Plural
-                                value={perk.wings}
-                                one="# Wing"
-                                other="# Wings"
-                              />
-                            }
-                          >
-                            <Trans>On</Trans>
-                          </Show>
-                        </WingsChip>
-                      </PerkCard>
-                    )}
-                  </For>
-                </PerkGrid>
+                <TagFeature data-on={tagOn()}>
+                  <TagLook aria-hidden="true">
+                    <ServerTag
+                      look={{
+                        tag: tagPreview().tag,
+                        badge: tagPreview().badge,
+                        colour: tagPreview().colour,
+                      }}
+                      inert
+                    />
+                  </TagLook>
+                  <TagSide>
+                    <TagBadges aria-hidden="true">
+                      <For each={TAG_SAMPLE_BADGES}>
+                        {(badge) => <ServerTagBadge name={badge} size={32} />}
+                      </For>
+                    </TagBadges>
+                    <TagFoot>
+                      <span>
+                        <Trans>
+                          {SERVER_TAG_BADGES.length} badges to choose from, all
+                          free.
+                        </Trans>
+                      </span>
+                      <WingsChip>
+                        <FeatherIcon size={14} tone="plain" />
+                        <Show
+                          when={tagOn()}
+                          fallback={
+                            <Plural
+                              value={tagWings()}
+                              one="# Wing"
+                              other="# Wings"
+                            />
+                          }
+                        >
+                          <Trans>On</Trans>
+                        </Show>
+                      </WingsChip>
+                    </TagFoot>
+                  </TagSide>
+                </TagFeature>
               </Section>
 
               <Section data-testid="server-wings-compare">
@@ -913,16 +905,15 @@ export function SuperchargeServerModal(
                   <details>
                     <summary>
                       <Trans>
-                        What are server perks, and how are they different from
+                        What is the server tag, and how is it different from
                         levels?
                       </Trans>
                     </summary>
                     <p>
                       <Trans>
-                        Server perks, like the server tag and its badge packs,
-                        are turned on one by one by the server's owner. Each
-                        uses Wings of its own; the level counts the Wings the
-                        perks do not use.
+                        The server's owner turns the tag on in the server's
+                        settings. It uses one Wing of its own and every badge
+                        comes with it, free; the level counts the other Wings.
                       </Trans>
                     </p>
                   </details>
@@ -1556,80 +1547,100 @@ const SectionHead = styled("header", {
   },
 });
 
-const PerkGrid = styled("div", {
+/**
+ * The server tag: its look large on one side, the free badges and the
+ * price on the other; one row on wide screens, stacked on narrow ones
+ */
+const TagFeature = styled("article", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-    gap: "14px",
+    gridTemplateColumns: "minmax(200px, 2fr) 3fr",
+    alignItems: "stretch",
+    width: "100%",
+    borderRadius: "18px",
+    border: "var(--wp-box-border)",
+    background: "var(--wp-box-bg)",
+    boxShadow: "var(--wp-box-shadow)",
+    overflow: "hidden",
+    "@media (max-width: 640px)": { gridTemplateColumns: "1fr" },
   },
 });
 
-const PerkCard = styled("article", {
+/** The tag, large, on a slightly deeper ground */
+const TagLook = styled("div", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    minHeight: "150px",
+    padding: "24px",
+    background: "color-mix(in srgb, var(--z-bg-frame) 55%, transparent)",
+    borderInlineEnd: "1px solid var(--z-border-soft)",
+    "--team-tag-space": "0px",
+    "& > span, & > button": { transform: "scale(2)" },
+    "@media (max-width: 640px)": {
+      borderInlineEnd: "none",
+      borderBottom: "1px solid var(--z-border-soft)",
+      minHeight: "120px",
+    },
+  },
+});
+
+const TagSide = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
-    gap: "8px",
-    padding: "22px 18px 18px",
-    textAlign: "center",
-    borderRadius: "18px",
-    border: "1px solid var(--z-border-soft)",
-    background: "var(--wp-box-bg)",
-    boxShadow: "var(--wp-box-shadow)",
-    "& strong": { fontSize: "16px", fontWeight: 750 },
-    transition: "transform .25s ease, box-shadow .25s ease, border-color .25s",
-    "&:hover": {
-      transform: "translateY(-4px)",
-      boxShadow:
-        "0 18px 40px rgb(0 0 0 / 32%), 0 0 0 1px color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
-    },
-    "@media (prefers-reduced-motion: reduce)": {
-      transition: "none",
-      "&:hover": { transform: "none" },
-    },
-    "& p": {
-      margin: 0,
-      flex: 1,
-      fontSize: "13px",
-      lineHeight: "19px",
-      color: "var(--z-fg-secondary)",
-    },
-    "&[data-on=true]": {
-      borderColor: "var(--wp-line-strong)",
-    },
-  },
-});
-
-const PerkArt = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
     justifyContent: "center",
-    gap: "6px",
-    height: "64px",
-    "--team-tag-space": "0px",
-    "& > span, & > button": { transform: "scale(1.5)" },
+    gap: "16px",
+    padding: "22px 24px",
+    minWidth: 0,
   },
 });
 
-/** A row of badges that come free with the tag */
-const PerkBadges = styled("div", {
+/** A sample of the badges: two rows of eight (four of four on phones) */
+const TagBadges = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(8, 32px)",
+    justifyContent: "space-between",
+    rowGap: "12px",
+    columnGap: "8px",
+    "@media (max-width: 640px)": {
+      gridTemplateColumns: "repeat(4, 32px)",
+      justifyContent: "space-around",
+    },
+  },
+});
+
+const TagFoot = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
-    justifyContent: "center",
-    gap: "6px",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "10px",
+    fontSize: "13px",
+    color: "var(--wp-text-2)",
   },
 });
 
 /** The badges shown on the tag card: a few of each kind */
-const PERK_SAMPLE_BADGES = [
+const TAG_SAMPLE_BADGES = [
   "crown",
+  "flame",
+  "bolt",
+  "dragon",
+  "cat",
   "fox",
   "panda",
+  "owl",
   "pizza",
+  "donut",
+  "coffee",
   "guitar",
+  "headphones",
   "planet",
+  "rainbow",
+  "sun",
 ] as const;
 
 const WingsChip = styled("span", {
@@ -1637,7 +1648,6 @@ const WingsChip = styled("span", {
     display: "inline-flex",
     alignItems: "center",
     gap: "5px",
-    marginBlockStart: "6px",
     padding: "4px 10px",
     borderRadius: "999px",
     fontSize: "12px",
