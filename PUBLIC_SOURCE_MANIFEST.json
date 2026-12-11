@@ -38422,8 +38422,8 @@
     },
     {
       "path": "packages/client/src/interface/Friends.tsx",
-      "sha256": "8b79fd4f4e228491144865faf66dd6743642a0fc37ea4a3082d5430278311ef1",
-      "bytes": 27866,
+      "sha256": "755535357dd0a7fda45f00acaf43d76994ce816125a9625ac1199da1a4ea8738",
+      "bytes": 27958,
       "category": "product-source-or-build-manifest"
     },
     {
