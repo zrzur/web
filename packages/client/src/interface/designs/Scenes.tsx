@@ -423,7 +423,13 @@ const Lines = styled("div", {
     flexDirection: "column",
     justifyContent: "space-evenly",
     gap: "16px",
-    padding: "16px",
+    // the message's avatar starts where the member list's does, 16 px in
+    // (the message keeps 14 px of its own), and the box is only as tall as
+    // the message (owner, 2026-12-11)
+    paddingBlock: "12px",
+    paddingInline: "2px",
+    // no gap over the first message, as a message group has in a channel
+    "& > * > *": { marginTop: 0 },
   },
 });
 

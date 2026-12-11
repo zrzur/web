@@ -536,21 +536,6 @@ export function TabStrip() {
         >
           <Icon name={forwardIcon()} size={16} />
         </button>
-        <button
-          class={navClass}
-          type="button"
-          aria-label={t`Go to a channel, conversation or server`}
-          onClick={() => tabs.search()}
-          use:floating={{
-            tooltip: tip(
-              t`Go to a channel, conversation or server`,
-              keysFor("open_quick_switcher"),
-              false,
-            ),
-          }}
-        >
-          <Icon name="magnifying-glass" size={16} />
-        </button>
       </Nav>
       <Strip
         ref={strip}
@@ -769,6 +754,10 @@ const Nav = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "2px",
+    // back and forward fill the server rail's width, so the first tab
+    // starts where the sidebar under it starts (owner, 2026-12-11): the
+    // rail, less the bar's 4 px edge and the 6 px gap to the tabs
+    width: "calc(var(--z-rail-width, 72px) - 10px)",
   },
 });
 
