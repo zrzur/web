@@ -48666,3 +48666,15 @@ msgstr "Vous pouvez ouvrir jusqu’à 9 onglets"
 msgid "Go forward"
 msgstr "Avancer"
 
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "Vous avez déjà {0} notes sur des personnes. Supprimez-en une d'abord."
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "Ce jeu ne figure pas dans la liste des jeux."
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "La liste des jeux n'est pas disponible pour le moment. Réessayez plus tard."
+

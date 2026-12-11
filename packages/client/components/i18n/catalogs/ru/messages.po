@@ -48666,3 +48666,15 @@ msgstr "Можно открыть не больше 9 вкладок"
 msgid "Go forward"
 msgstr "Вперёд"
 
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "У вас уже {0} заметок о людях. Сначала удалите одну."
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "Этой игры нет в списке игр."
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "Список игр сейчас недоступен. Попробуйте позже."
+

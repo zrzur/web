@@ -50347,3 +50347,15 @@ msgstr "Du kannst bis zu 9 Tabs öffnen"
 msgid "Go forward"
 msgstr "Vorwärts"
 
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "Du hast schon {0} Notizen zu Personen. Lösche zuerst eine."
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "Dieses Spiel ist nicht in der Spieleliste."
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "Die Spieleliste ist gerade nicht verfügbar. Versuch es später noch einmal."
+

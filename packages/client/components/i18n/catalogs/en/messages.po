@@ -50345,3 +50345,15 @@ msgstr "You can have up to 9 tabs"
 msgid "Go forward"
 msgstr "Go forward"
 
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "You keep {0} notes about people already. Remove one first."
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "This game isn't in the game list."
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "The game list isn't available right now. Try again later."
+

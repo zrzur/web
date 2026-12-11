@@ -50508,3 +50508,15 @@ msgstr "يمكنك فتح 9 علامات تبويب كحدٍّ أقصى"
 msgid "Go forward"
 msgstr "تقدّم"
 
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "لديك {0} ملاحظة عن أشخاص بالفعل. احذف واحدة أولًا."
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "هذه اللعبة ليست في قائمة الألعاب."
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "قائمة الألعاب غير متاحة الآن. حاول لاحقًا."
+

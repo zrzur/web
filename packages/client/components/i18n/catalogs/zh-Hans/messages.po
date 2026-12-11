@@ -48666,3 +48666,15 @@ msgstr "最多可打开 9 个标签页"
 msgid "Go forward"
 msgstr "前进"
 
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "你已有 {0} 条关于他人的备注。请先删除一条。"
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "这款游戏不在游戏列表中。"
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "游戏列表暂时不可用。请稍后再试。"
+

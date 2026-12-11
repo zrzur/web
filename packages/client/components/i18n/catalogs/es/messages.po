@@ -48666,3 +48666,15 @@ msgstr "Puedes tener hasta 9 pestañas"
 msgid "Go forward"
 msgstr "Adelante"
 
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "Ya tienes {0} notas sobre personas. Elimina una primero."
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "Este juego no está en la lista de juegos."
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "La lista de juegos no está disponible ahora. Inténtalo más tarde."
+

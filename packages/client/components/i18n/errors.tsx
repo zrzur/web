@@ -1103,6 +1103,12 @@ export function useError() {
           return t`The soundboard has ${err.max} sounds already. Remove one first.`;
         case "SoundAlreadyAdded":
           return t`This sound is on the soundboard already.`;
+        case "TooManyUserNotes":
+          return t`You keep ${err.max} notes about people already. Remove one first.`;
+        case "GameNotFound":
+          return t`This game isn't in the game list.`;
+        case "GameCatalogueUnavailable":
+          return t`The game list isn't available right now. Try again later.`;
         case "SoundLibraryUnavailable":
           return t`The sound library isn't ready yet. Try again in a minute.`;
         case "TooManySpeakers":
