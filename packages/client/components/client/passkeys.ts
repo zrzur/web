@@ -30,8 +30,20 @@ export function passkeysSupported(): boolean {
     typeof window !== "undefined" &&
     typeof window.PublicKeyCredential !== "undefined" &&
     typeof navigator !== "undefined" &&
-    !!navigator.credentials
+    !!navigator.credentials &&
+    hostTakesPasskeys(window.location.hostname)
   );
+}
+
+/**
+ * Whether a passkey can be made for this address: browsers refuse an IP
+ * address ("This is an invalid domain", owner 2026-12-11, the app opened
+ * on 127.0.0.1); a name such as localhost or zrzur.com works
+ */
+export function hostTakesPasskeys(hostname: string): boolean {
+  if (!hostname) return false;
+  if (hostname.startsWith("[") || hostname.includes(":")) return false;
+  return !/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname);
 }
 
 /** Base64url without padding */

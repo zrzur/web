@@ -6,6 +6,7 @@
  * key) at each unlock and is handed straight to the encryption Worker; the
  * browser profile never stores it. Nothing here signs anyone in.
  */
+import { hostTakesPasskeys } from "../passkeys";
 
 /** The fixed PRF input: every Zrzur passkey gives one secret for it */
 async function prfSalt(): Promise<Uint8Array<ArrayBuffer>> {
@@ -22,7 +23,9 @@ export function passkeysAvailable(): boolean {
   return (
     typeof window !== "undefined" &&
     "PublicKeyCredential" in window &&
-    !!navigator.credentials
+    !!navigator.credentials &&
+    // never on an IP address: the browser refuses it as a passkey's domain
+    hostTakesPasskeys(location.hostname)
   );
 }
 
