@@ -48,7 +48,7 @@ export function useTeamLabels() {
   const problem = (value: TeamDraftProblem) =>
     ({
       name_length: t`A team name has 2 to 32 characters.`,
-      tag_format: t`A tag has 2 to 4 letters (A–Z or Arabic) or digits.`,
+      tag_format: t`A short name has 2 to 4 letters (A–Z or Arabic) or digits.`,
       description_length: t`The description is too long.`,
       games_count: t`A team lists at most 5 games.`,
       question_length: t`A question has at most 100 characters.`,

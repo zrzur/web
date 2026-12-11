@@ -47146,3 +47146,103 @@ msgstr "Вы недавно меняли тег. Изменить его сно�
 msgctxt "server-card-action"
 msgid "Open"
 msgstr "Открыть"
+
+#: components/i18n/errors.tsx
+msgid "Turn this on in the server's Wings settings first."
+msgstr "Сначала включите это в настройках Перьев сервера."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Give your server a tag"
+msgstr "Дайте серверу тег"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Up to 4 characters with a badge and a colour. Members can wear it beside their names."
+msgstr "До 4 символов со значком и цветом. Участники могут носить его рядом с именем."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Up to 4 letters, digits or signs. Members wear it beside their names."
+msgstr "До 4 букв, цифр или знаков. Участники носят его рядом с именем."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Shown before the tag. Badge packs add more."
+msgstr "Показывается перед тегом. Наборы значков добавляют новые."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "The badge takes this colour. The first is its own."
+msgstr "Значок принимает этот цвет. Первый — его собственный."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Manage the tag"
+msgstr "Управление тегом"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Takes the tag off everyone. The perk stays on."
+msgstr "Снимает тег со всех. Привилегия остаётся включённой."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Frees its Wings for other perks."
+msgstr "Освобождает его Перья для других привилегий."
+
+#: components/app/interface/settings/server/ServerTagPreview.tsx
+msgid "In chat"
+msgstr "В чате"
+
+#: components/app/interface/settings/server/ServerTagPreview.tsx
+msgid "Hello everyone!"
+msgstr "Всем привет!"
+
+#: src/interface/You.tsx
+msgid "Your teams, invites and applications"
+msgstr "Ваши команды, приглашения и заявки"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Crest and name"
+msgstr "Герб и название"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Short name"
+msgstr "Короткое название"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Shown in tournament brackets. Not the server tag."
+msgstr "Показывается в турнирной сетке. Это не тег сервера."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {A banner comes with # Wing on the team, or a home server with Wings. Without one, Discover draws one from the team colour.} other {A banner comes with # Wings on the team, or a home server with Wings. Without one, Discover draws one from the team colour.}}"
+msgstr "{0, plural, one {Баннер открывается с # Пером на команде или домашним сервером с Перьями. Без него «Обзор» рисует баннер цветом команды.} few {Баннер открывается с # Перьями на команде или домашним сервером с Перьями. Без него «Обзор» рисует баннер цветом команды.} many {Баннер открывается с # Перьями на команде или домашним сервером с Перьями. Без него «Обзор» рисует баннер цветом команды.} other {Баннер открывается с # Перьями на команде или домашним сервером с Перьями. Без него «Обзор» рисует баннер цветом команды.}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Wings.} other {Up to # questions with Wings.}}"
+msgstr "{0, plural, one {До # вопроса с Перьями.} few {До # вопросов с Перьями.} many {До # вопросов с Перьями.} other {До # вопроса с Перьями.}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing turns on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.} other {Members give the team Wings. # Wings turn on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.}}"
+msgstr "{0, plural, one {Участники дарят команде Перья. # Перо включает все функции команды сразу: баннер, анимированный логотип, больше участников и вице-капитанов, вопросы для заявок и место в «Набирают сейчас». Домашний сервер с Перьями делает то же самое.} few {Участники дарят команде Перья. # Пера включают все функции команды сразу: баннер, анимированный логотип, больше участников и вице-капитанов, вопросы для заявок и место в «Набирают сейчас». Домашний сервер с Перьями делает то же самое.} many {Участники дарят команде Перья. # Перьев включают все функции команды сразу: баннер, анимированный логотип, больше участников и вице-капитанов, вопросы для заявок и место в «Набирают сейчас». Домашний сервер с Перьями делает то же самое.} other {Участники дарят команде Перья. # Пера включают все функции команды сразу: баннер, анимированный логотип, больше участников и вице-капитанов, вопросы для заявок и место в «Набирают сейчас». Домашний сервер с Перьями делает то же самое.}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features off"
+msgstr "Функции команды выключены"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features on"
+msgstr "Функции команды включены"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features"
+msgstr "Функции команды"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "everything is on"
+msgstr "всё включено"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {# more turns them on} other {# more turn them on}}"
+msgstr "{0, plural, one {ещё # — и они включатся} few {ещё # — и они включатся} many {ещё # — и они включатся} other {ещё # — и они включатся}}"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Own a server? Make a team for it and recruit players here."
+msgstr "Владеете сервером? Создайте для него команду и набирайте игроков здесь."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "Короткое название — от 2 до 4 букв (A–Z или арабских) или цифр."

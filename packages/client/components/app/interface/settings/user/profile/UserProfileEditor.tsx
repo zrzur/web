@@ -1088,8 +1088,9 @@ const SaveText = styled("div", {
 
 const PreviewColumn = styled("aside", {
   base: {
-    // the card you edit comes first (Discord's profile editor)
-    order: -1,
+    // the fields come first on the reading side and the card stands at
+    // the far side: on the left in Arabic, on the right in English (owner,
+    // 2026-12-11)
     flex: "0 1 340px",
     minWidth: "260px",
     position: "sticky",

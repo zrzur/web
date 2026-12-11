@@ -400,8 +400,7 @@ function EmptyResults(props: {
               <strong>{words()}</strong>
               <span>
                 <Trans>
-                  Start your own team: it is free, and you can recruit players
-                  here.
+                  Own a server? Make a team for it and recruit players here.
                 </Trans>
               </span>
               <Button size="sm" variant="tonal" onPress={props.onCreate}>

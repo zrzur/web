@@ -314,7 +314,12 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                         <Show when={level()}>
                           <Chip data-tone="wings" data-testid="team-level-chip">
                             <Icon name="feather" size={14} />
-                            <Trans>Level {level()}</Trans>
+                            <Show
+                              when={(level() ?? 0) > 1}
+                              fallback={<Trans>Team features on</Trans>}
+                            >
+                              <Trans>Level {level()}</Trans>
+                            </Show>
                           </Chip>
                         </Show>
                       </MetaLead>

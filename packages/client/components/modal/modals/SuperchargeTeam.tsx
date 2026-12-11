@@ -136,6 +136,8 @@ export function SuperchargeTeamModal(
     );
 
   const limits = () => teamLimits({ ...props.team, level: level() });
+  // one step (the default: 2 Wings for everything): on or off, no numbers
+  const single = () => levels().length < 2;
 
   return (
     <Dialog
@@ -198,8 +200,20 @@ export function SuperchargeTeamModal(
           />
           <div>
             <strong data-testid="team-wings-level">
-              <Show when={level()} fallback={<Trans>No level yet</Trans>}>
-                <Trans>Team level {level()}</Trans>
+              <Show
+                when={single()}
+                fallback={
+                  <Show when={level()} fallback={<Trans>No level yet</Trans>}>
+                    <Trans>Team level {level()}</Trans>
+                  </Show>
+                }
+              >
+                <Show
+                  when={level()}
+                  fallback={<Trans>Team features off</Trans>}
+                >
+                  <Trans>Team features on</Trans>
+                </Show>
               </Show>
               <Show when={home()}>
                 {" · "}
@@ -215,15 +229,31 @@ export function SuperchargeTeamModal(
                 fallback={
                   <>
                     {" · "}
-                    <Trans>highest level reached</Trans>
+                    <Show
+                      when={single()}
+                      fallback={<Trans>highest level reached</Trans>}
+                    >
+                      <Trans>everything is on</Trans>
+                    </Show>
                   </>
                 }
               >
                 {" · "}
-                <Trans>
-                  {Math.max(0, next()!.wings - count())} more to level{" "}
-                  {next()!.level}
-                </Trans>
+                <Show
+                  when={single()}
+                  fallback={
+                    <Trans>
+                      {Math.max(0, next()!.wings - count())} more to level{" "}
+                      {next()!.level}
+                    </Trans>
+                  }
+                >
+                  <Plural
+                    value={Math.max(0, next()!.wings - count())}
+                    one="# more turns them on"
+                    other="# more turn them on"
+                  />
+                </Show>
               </Show>
             </span>
           </div>
@@ -276,7 +306,12 @@ export function SuperchargeTeamModal(
               <li data-unlocked={level() >= entry.level}>
                 <div>
                   <strong>
-                    <Trans>Level {entry.level}</Trans>
+                    <Show
+                      when={single()}
+                      fallback={<Trans>Level {entry.level}</Trans>}
+                    >
+                      <Trans>Team features</Trans>
+                    </Show>
                   </strong>
                   <small>
                     <Show

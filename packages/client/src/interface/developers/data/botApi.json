@@ -504,7 +504,11 @@
   "ForwardMatureContent": 403,
   "PollEnded": 409,
   "OperationFailed": 500,
-  "IncorrectData": 400
+  "IncorrectData": 400,
+  "NotEnoughWings": 403,
+  "PerkRequired": 403,
+  "ServerTagCooldown": 409,
+  "ServerTagInvalid": 400
  },
  "gateway": {
   "events": [
@@ -9293,6 +9297,38 @@
    "fields": [
     "retry_after"
    ]
+  },
+  {
+   "type": "NotEnoughWings",
+   "status": 403,
+   "audience": "accounts",
+   "cause": "The server has too few free Wings for this perk: `needed` and `free` say how many.",
+   "fix": "Give the server more Wings, or turn another perk off.",
+   "fields": []
+  },
+  {
+   "type": "PerkRequired",
+   "status": 403,
+   "audience": "accounts",
+   "cause": "The change needs a server perk that is not on (`perk`), such as `server_tag` or a badge pack.",
+   "fix": "Turn the perk on in the server's Wings settings first.",
+   "fields": []
+  },
+  {
+   "type": "ServerTagCooldown",
+   "status": 409,
+   "audience": "accounts",
+   "cause": "The server's tag changed a short while ago; it can change again after `retry_after_secs` seconds.",
+   "fix": "Wait, then try again.",
+   "fields": []
+  },
+  {
+   "type": "ServerTagInvalid",
+   "status": 400,
+   "audience": "accounts",
+   "cause": "The server tag is not valid: `field` is `tag`, `badge` or `colour`, `reason` says why.",
+   "fix": "Use 1 to 4 letters, digits or allowed signs, an unlocked badge and a `#rrggbb` colour.",
+   "fields": []
   }
  ],
  "rateLimitHeaders": {

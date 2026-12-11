@@ -2,6 +2,11 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { API } from "@zrzur/sdk/solid";
 import { createMemo, Match, Show, Switch } from "solid-js";
+import {
+  cooldownMinutes,
+  notEnoughWings,
+  tagCooldown,
+} from "../client/serverTags";
 import { sizeText, teamLevelWings } from "../client/teams";
 
 const RE_BREAK = /\s*\n\s*/g;
@@ -474,6 +479,21 @@ export function useError() {
       }
       if ((err.type as string) === "ImportTargetNotEmpty") {
         return t`This server already has channels or roles. Copy the setup into a new server.`;
+      }
+      // server tags (proposal 0025); the settings page says more
+      if ((err.type as string) === "ServerTagInvalid") {
+        return t`This tag can't be used. Try other characters.`;
+      }
+      if ((err.type as string) === "ServerTagCooldown") {
+        const wait = tagCooldown(err) ?? 0;
+        return t`You changed the tag recently. You can change it again in ${cooldownMinutes(wait)} min.`;
+      }
+      if ((err.type as string) === "NotEnoughWings") {
+        const wings = notEnoughWings(err) ?? { needed: 0, free: 0 };
+        return t`This needs ${wings.needed} Wings. The server has ${wings.free} free.`;
+      }
+      if ((err.type as string) === "PerkRequired") {
+        return t`Turn this on in the server's Wings settings first.`;
       }
       if ((err.type as string) === "VanityUnavailable") {
         return t`This server needs a higher Wings level for a custom link.`;

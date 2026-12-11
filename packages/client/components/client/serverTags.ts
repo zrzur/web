@@ -233,18 +233,24 @@ export function serverTagProblem(
 export const isTagColour = (value?: string | null): value is string =>
   !!value && /^#[0-9a-f]{6}$/i.test(value);
 
-/** The colours offered first (the app's tones); any `#rrggbb` works */
+/**
+ * The colours offered after the badge's own one (soft tones that keep the
+ * pixel badges readable, as on Discord); any `#rrggbb` works
+ */
 export const SERVER_TAG_COLOURS = [
-  "#e0195f",
-  "#c2185b",
-  "#6d4fd8",
-  "#1f6fd1",
-  "#0f8a7e",
-  "#2f7d3d",
-  "#c25a12",
-  "#d4a017",
-  "#a23aa8",
-  "#b4342d",
+  "#ff6fae",
+  "#ff9a3c",
+  "#ffc531",
+  "#57c28b",
+  "#6aa7c4",
+  "#8a6cff",
+  "#b07cff",
+  "#d68fc9",
+  "#ef7a6e",
+  "#c49a6c",
+  "#a8ad7e",
+  "#b89aa8",
+  "#a9a9b3",
 ];
 
 // ----------------------------------------------------------------- errors

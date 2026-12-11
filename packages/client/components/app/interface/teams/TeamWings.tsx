@@ -36,6 +36,9 @@ export function TeamWings(props: {
   const level = () => props.perks?.level ?? props.team.level ?? 0;
   const wings = () => props.perks?.wings ?? props.team.wings ?? 0;
   const next = () => (props.perks ? nextTeamLevel(props.perks) : undefined);
+  // one step (the default: 2 Wings for everything): features on or off,
+  // no level numbers
+  const single = () => (props.perks?.levels.length ?? 1) < 2;
   const give = () =>
     openModal({
       type: "supercharge_team",
@@ -58,16 +61,28 @@ export function TeamWings(props: {
         <Note>
           <Plural
             value={props.perks?.levels[0]?.wings ?? teamLevelWings(1)}
-            one="Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now."
-            other="Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now."
+            one="Members give the team Wings. # Wing turns on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same."
+            other="Members give the team Wings. # Wings turn on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same."
           />
         </Note>
         <Progress>
           <Icon name="feather" size={20} />
           <div>
             <strong data-testid="team-level">
-              <Show when={level()} fallback={<Trans>No level yet</Trans>}>
-                <Trans>Level {level()}</Trans>
+              <Show
+                when={single()}
+                fallback={
+                  <Show when={level()} fallback={<Trans>No level yet</Trans>}>
+                    <Trans>Level {level()}</Trans>
+                  </Show>
+                }
+              >
+                <Show
+                  when={level()}
+                  fallback={<Trans>Team features off</Trans>}
+                >
+                  <Trans>Team features on</Trans>
+                </Show>
               </Show>
             </strong>
             <Show when={home()}>
@@ -83,15 +98,31 @@ export function TeamWings(props: {
                 fallback={
                   <>
                     {" · "}
-                    <Trans>highest level reached</Trans>
+                    <Show
+                      when={single()}
+                      fallback={<Trans>highest level reached</Trans>}
+                    >
+                      <Trans>everything is on</Trans>
+                    </Show>
                   </>
                 }
               >
                 {" · "}
-                <Trans>
-                  {Math.max(0, next()!.wings - wings())} more to level{" "}
-                  {next()!.level}
-                </Trans>
+                <Show
+                  when={single()}
+                  fallback={
+                    <Trans>
+                      {Math.max(0, next()!.wings - wings())} more to level{" "}
+                      {next()!.level}
+                    </Trans>
+                  }
+                >
+                  <Plural
+                    value={Math.max(0, next()!.wings - wings())}
+                    one="# more turns them on"
+                    other="# more turn them on"
+                  />
+                </Show>
               </Show>
             </span>
           </div>
@@ -117,7 +148,12 @@ export function TeamWings(props: {
               >
                 <BoxHead>
                   <h3>
-                    <Trans>Level {entry.level}</Trans>
+                    <Show
+                      when={single()}
+                      fallback={<Trans>Level {entry.level}</Trans>}
+                    >
+                      <Trans>Team features</Trans>
+                    </Show>
                   </h3>
                   <small>
                     <Show

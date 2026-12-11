@@ -13,6 +13,7 @@ import { ChannelContextMenu, UserContextMenu } from "@revolt/app";
 import { adminEntryShown } from "@revolt/app/interface/settings/user/adminEntry";
 import { useCreatorAccess } from "@revolt/app/interface/settings/user/profile/creatorAccess";
 import { useClient } from "@revolt/client";
+import { teamsAvailable } from "@revolt/client/teams";
 import { useDevice } from "@revolt/common";
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import Instance from "@revolt/instance/Instance";
@@ -181,6 +182,28 @@ const HomeSidebarWide = (props: Props) => {
             >
               <ButtonTitle>
                 <Trans>My events</Trans>
+              </ButtonTitle>
+            </MenuButton>
+
+            <div style={{ height: "5px" }} />
+          </Show>
+
+          {/* your teams, invites and applications, one tap away */}
+          <Show when={teamsAvailable(client())}>
+            <MenuButton
+              class={touchHitArea}
+              href="/teams"
+              size="normal"
+              icon={<Symbol>groups</Symbol>}
+              attention={
+                Instance.relPath(location.pathname).startsWith("/team")
+                  ? "selected"
+                  : "normal"
+              }
+              data-testid="home-my-teams"
+            >
+              <ButtonTitle>
+                <Trans>Teams</Trans>
               </ButtonTitle>
             </MenuButton>
 
