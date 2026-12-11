@@ -2266,8 +2266,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/stickers/StickerList.tsx",
-      "sha256": "7db52f0ebaec7ee9aba7e0751d551396ffce9bece75913b5b23d31e6e6ad3342",
-      "bytes": 15200,
+      "sha256": "7dd44629465b3067d0216e693f1615b8f28e697259f283ee9b6511946e4f97a0",
+      "bytes": 14633,
       "category": "product-source-or-build-manifest"
     },
     {
