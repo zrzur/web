@@ -604,7 +604,12 @@ export function TabStrip() {
                     onPointerDown(event, tab())
                   }
                   onClick={() => {
-                    if (!dragging()) tabs.activate(id);
+                    if (dragging()) return;
+                    tabs.activate(id);
+                    // split view: the view picked takes the keyboard, so
+                    // what is typed goes into its message box, not the tab
+                    // button (owner, 2026-12-11)
+                    if (tabs.tabs()?.split) focusComposer();
                   }}
                   onKeyDown={(event: KeyboardEvent) =>
                     onKeyDown(event, index())
@@ -747,6 +752,23 @@ const barClass = css({
   userSelect: "none",
   _phone: { display: "none" },
 });
+
+/**
+ * Split view: the message box of the view with the focus, once the views
+ * have changed (the side view or the main page beside it)
+ */
+function focusComposer() {
+  requestAnimationFrame(() => {
+    const side = document.querySelector("[data-split-side]");
+    const inSide = side?.getAttribute("data-focused") === "true";
+    const boxes = [
+      ...document.querySelectorAll<HTMLElement>(
+        "[contenteditable='true'][role='textbox'], textarea",
+      ),
+    ].filter((box) => !!side?.contains(box) === inSide);
+    boxes.at(-1)?.focus();
+  });
+}
 
 const Nav = styled("div", {
   base: {
