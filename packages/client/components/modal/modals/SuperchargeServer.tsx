@@ -425,8 +425,10 @@ export function SuperchargeServerModal(
                         "inset-inline-start": `${(entry.supercharges / top()) * 100}%`,
                       }}
                     >
-                      <i>
-                        <DrawnFeather tone="gold" size={30} />
+                      <i data-count={entry.level}>
+                        <For each={Array.from({ length: entry.level })}>
+                          {() => <DrawnFeather tone="gold" size={36} />}
+                        </For>
                       </i>
                       <span>
                         <Trans>Level {entry.level}</Trans>
@@ -1275,8 +1277,19 @@ const Marker = styled("div", {
       position: "absolute",
       left: 0,
       top: 0,
-      translate: "-50% -50%",
+      // standing on the line at the level's point, so the gold feathers
+      // show against the dark and not over the gold line
+      translate: "-50% calc(-100% + 6px)",
       display: "flex",
+      alignItems: "flex-end",
+      direction: "ltr",
+      // fanned a little, centred together on the level's point
+      "& > svg + svg": { marginInlineStart: "-6px" },
+      "&[data-count='2'] > svg:first-child": { rotate: "-12deg" },
+      "&[data-count='2'] > svg:last-child": { rotate: "10deg" },
+      "&[data-count='3'] > svg:first-child": { rotate: "-18deg" },
+      "&[data-count='3'] > svg:nth-child(2)": { translate: "0 -4px" },
+      "&[data-count='3'] > svg:last-child": { rotate: "16deg" },
       filter:
         "grayscale(1) brightness(.8) drop-shadow(0 2px 4px rgb(0 0 0 / 45%))",
       opacity: 0.6,
@@ -1353,6 +1366,14 @@ const layer = css({
   "--wp-surface": "var(--z-box-bg, var(--z-bg-floating))",
   "--wp-surface-hi": "var(--z-bg-raised)",
   "--wp-line": "var(--z-border-soft)",
+  // boxes on this page use the app's menu surface: a soft fill with a
+  // light top edge, a fine border and a deep, soft shadow
+  "--wp-box-bg":
+    "var(--z-float-sheen, none), var(--z-popover-bg, var(--z-bg-raised))",
+  "--wp-box-border":
+    "1px solid var(--z-popover-border, color-mix(in srgb, var(--z-fg-primary) 11%, transparent))",
+  "--wp-box-shadow":
+    "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25)",
   "--wp-line-strong": "color-mix(in srgb, var(--z-wings) 55%, transparent)",
   "--wp-text": "var(--z-fg-primary)",
   "--wp-text-2": "var(--z-fg-secondary)",
@@ -1421,10 +1442,10 @@ const PlusButton = styled("button", {
     gap: "8px",
     height: "50px",
     paddingInline: "20px",
-    border:
-      "1px solid color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
+    border: "var(--wp-box-border)",
     borderRadius: "14px",
-    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    background: "var(--wp-box-bg)",
+    boxShadow: "var(--wp-box-shadow)",
     color: "var(--z-fg-primary)",
     fontSize: "15px",
     fontWeight: 700,
@@ -1432,8 +1453,7 @@ const PlusButton = styled("button", {
     transition: "background .2s, border-color .2s",
     "--z-icon-color": "#ffd66b",
     "&:hover": {
-      background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
-      borderColor: "color-mix(in srgb, var(--z-fg-primary) 26%, transparent)",
+      filter: "brightness(1.12)",
     },
     _focusVisible: {
       outline: "2px solid var(--z-wings)",
@@ -1517,7 +1537,7 @@ const SheetClose = styled("button", {
     height: "34px",
     display: "grid",
     placeItems: "center",
-    border: "1px solid var(--wp-line)",
+    border: "var(--wp-box-border)",
     borderRadius: "10px",
     background: "transparent",
     color: "var(--wp-text-2)",
@@ -1580,7 +1600,8 @@ const PerkCard = styled("article", {
     textAlign: "center",
     borderRadius: "18px",
     border: "1px solid var(--z-border-soft)",
-    background: "var(--wp-surface)",
+    background: "var(--wp-box-bg)",
+    boxShadow: "var(--wp-box-shadow)",
     "& strong": { fontSize: "16px", fontWeight: 750 },
     transition: "transform .25s ease, box-shadow .25s ease, border-color .25s",
     "&:hover": {
@@ -1645,7 +1666,8 @@ const TableWrap = styled("div", {
     overflowX: "auto",
     borderRadius: "18px",
     border: "1px solid var(--z-border-soft)",
-    background: "var(--wp-surface)",
+    background: "var(--wp-box-bg)",
+    boxShadow: "var(--wp-box-shadow)",
   },
 });
 
@@ -1734,8 +1756,9 @@ const Reasons = styled("ul", {
       padding: "26px 22px",
       textAlign: "center",
       borderRadius: "12px",
-      border: "1px solid var(--wp-line)",
-      background: "var(--wp-surface)",
+      border: "var(--wp-box-border)",
+      background: "var(--wp-box-bg)",
+      boxShadow: "var(--wp-box-shadow)",
       fontSize: "14px",
       lineHeight: "20px",
       color: "var(--wp-text-2)",
@@ -1754,7 +1777,8 @@ const Faq = styled("div", {
     marginInline: "auto",
     "& details": {
       borderRadius: "14px",
-      background: "var(--wp-surface)",
+      background: "var(--wp-box-bg)",
+      boxShadow: "var(--wp-box-shadow)",
       border: "1px solid var(--z-border-soft)",
     },
     "& summary": {
@@ -1785,7 +1809,8 @@ const Faq = styled("div", {
     },
     "& details[open]": {
       borderColor: "var(--wp-line-strong)",
-      background: "var(--wp-surface)",
+      background: "var(--wp-box-bg)",
+      boxShadow: "var(--wp-box-shadow)",
     },
     "& details[open] summary::after": { transform: "rotate(-135deg)" },
     "& p": {
@@ -1823,11 +1848,9 @@ const StickyInner = styled("div", {
     maxWidth: "100%",
     padding: "8px 8px 8px 12px",
     borderRadius: "16px",
-    background: "color-mix(in srgb, var(--z-bg-frame, #111) 82%, transparent)",
-    border: "1px solid var(--z-border-soft)",
-    backdropFilter: "blur(14px)",
-    boxShadow:
-      "0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    background: "var(--wp-box-bg)",
+    border: "var(--wp-box-border)",
+    boxShadow: "var(--wp-box-shadow)",
     "& > bdi": {
       fontWeight: 700,
       fontSize: "14px",
@@ -1973,8 +1996,9 @@ const LevelCard = styled("div", {
     flexDirection: "column",
     overflow: "hidden",
     borderRadius: "16px",
-    border: "1px solid var(--wp-line)",
-    background: "var(--wp-surface)",
+    border: "var(--wp-box-border)",
+    background: "var(--wp-box-bg)",
+    boxShadow: "var(--wp-box-shadow)",
     "& ul": {
       margin: 0,
       padding: "4px 20px 22px",
@@ -2094,8 +2118,9 @@ const Person = styled("button", {
     width: "min(260px, 100%)",
     padding: "10px 14px 10px 10px",
     borderRadius: "12px",
-    border: "1px solid var(--wp-line)",
-    background: "var(--wp-surface)",
+    border: "var(--wp-box-border)",
+    background: "var(--wp-box-bg)",
+    boxShadow: "var(--wp-box-shadow)",
     color: "var(--wp-text)",
     font: "inherit",
     textAlign: "start",
