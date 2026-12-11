@@ -9,6 +9,7 @@ import { Route } from "@solidjs/router";
 import { MountContext, loginRoutes, renderRoutes } from "./mount";
 import {
   BotRedirect,
+  GiftRedirect,
   InviteRedirect,
   PWARedirect,
   SettingsRedirect,
@@ -164,6 +165,7 @@ const appRoutes = () => (
       <Route path="/settings/:page" component={SettingsRedirect} />
       <Route path="/invite-dialog/:code" component={InviteRedirect} />
       <Route path="/bot/:code" component={BotRedirect} />
+      <Route path="/gift/:code" component={GiftRedirect} />
       {/* the short form, for a server whose short-link origin is the app itself */}
       <Route path="/b/:code" component={BotRedirect} />
       <Route path="/friends" component={Friends} />

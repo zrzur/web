@@ -305,6 +305,16 @@ export type Modals =
       checkout?: OrderCheckout;
     }
   | {
+      /** buy a gift link (P7-14) */
+      type: "gift_link";
+      kind?: "Plus" | "Wings";
+    }
+  | {
+      /** a gift link opened by its address */
+      type: "gift_redeem";
+      code: string;
+    }
+  | {
       type: "gift_plus";
       /** preselected friend */
       user?: User;

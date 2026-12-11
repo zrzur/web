@@ -48790,3 +48790,135 @@ msgstr "Dupliquer l’onglet"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Reopen closed tab"
 msgstr "Rouvrir l’onglet fermé"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "{0} Wings, {length}"
+msgstr "{0} ailes, {length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "1 Wing, {length}"
+msgstr "1 aile, {length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Zrzur Feather, {length}"
+msgstr "Zrzur Feather, {length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "A gift from {0}"
+msgstr "Un cadeau de {0}"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Anyone with this link can redeem it once. Send it to the person it is for."
+msgstr "Toute personne qui a ce lien peut l'utiliser une fois. Envoie-le à la personne à qui il est destiné."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Buy a gift link"
+msgstr "Acheter un lien cadeau"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Buy for {0}"
+msgstr "Acheter pour {0}"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Feather or Wings, paid once, given by a link. Whoever opens it first redeems it."
+msgstr "Feather ou des ailes, payés une fois, offerts par un lien. La première personne qui l'ouvre l'utilise."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Fewer"
+msgstr "Moins"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "For a server or a team"
+msgstr "Pour un serveur ou une équipe"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "For one person"
+msgstr "Pour une personne"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "From a gift. Ends on {0}, nothing renews."
+msgstr "Offert. Se termine le {0}, rien ne se renouvelle."
+
+#: components/modal/modals/GiftRedeem.tsx
+msgid "Gift"
+msgstr "Cadeau"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Gift link"
+msgstr "Lien cadeau"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Gift links"
+msgstr "Liens cadeaux"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "How many Wings?"
+msgstr "Combien d'ailes ?"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "No friends to show. Copy the link and share it yourself."
+msgstr "Aucun ami à afficher. Copie le lien et partage-le toi-même."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Paid once. You get a link to send; whoever opens it first gets the gift."
+msgstr "Payé une fois. Tu reçois un lien à envoyer ; la première personne qui l'ouvre reçoit le cadeau."
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Redeem"
+msgstr "Utiliser"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Redeemed by {0} on {1}"
+msgstr "Utilisé par {0} le {1}"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Send it to a friend"
+msgstr "L'envoyer à un ami"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Someone redeemed this gift already."
+msgstr "Quelqu'un a déjà utilisé ce cadeau."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "The gift was paid. Its link is under Subscriptions."
+msgstr "Le cadeau est payé. Son lien est dans Abonnements."
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "This gift link doesn't exist."
+msgstr "Ce lien cadeau n'existe pas."
+
+#: components/i18n/errors.tsx
+msgid "This gift link was redeemed already, or refunded."
+msgstr "Ce lien cadeau a déjà été utilisé ou remboursé."
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "This gift was refunded."
+msgstr "Ce cadeau a été remboursé."
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Waiting to be redeemed"
+msgstr "En attente d'utilisation"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "What is it?"
+msgstr "Qu'est-ce que c'est ?"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "You redeemed this gift."
+msgstr "Tu as utilisé ce cadeau."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Your gift link"
+msgstr "Ton lien cadeau"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Your gift, waiting to be redeemed"
+msgstr "Ton cadeau, en attente d'utilisation"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "{0} months"
+msgstr "{0} mois"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "{length} months"
+msgstr "{length} mois"

@@ -65,6 +65,7 @@
   "FriendRequestsRestricted",
   "GameCatalogueUnavailable",
   "GameNotFound",
+  "GiftCodeUsed",
   "GroupInvitesRestricted",
   "GroupTooLarge",
   "HeaderTooLarge",

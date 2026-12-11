@@ -5,6 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import {
+  type GiftCode,
   Supercharge,
   billingApi,
   billingAvailable,
@@ -26,6 +27,7 @@ import {
   SettingsSection,
   Toggle,
 } from "@revolt/ui";
+import { useGiftName } from "@revolt/ui/components/features/messaging/elements/GiftLink";
 import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -102,6 +104,16 @@ export function Subscriptions() {
     run(async () =>
       storeOverview(await billingApi.editSupercharge(client(), item._id, body)),
     );
+
+  // gift links you bought (P7-14)
+  const giftName = useGiftName();
+  const [giftLinks, setGiftLinks] = createSignal<GiftCode[]>([]);
+  onMount(() => {
+    billingApi
+      .gifts(client())
+      .then(setGiftLinks)
+      .catch(() => setGiftLinks([]));
+  });
 
   const serverOf = (item: Supercharge) =>
     item.server_id ? client().servers.get(item.server_id) : undefined;
@@ -313,6 +325,66 @@ export function Subscriptions() {
         </SettingsSection>
       </Show>
 
+      <Show when={store() || giftLinks().length}>
+        <SettingsSection
+          title={<Trans>Gift links</Trans>}
+          description={
+            <Trans>
+              Feather or Wings, paid once, given by a link. Whoever opens it
+              first redeems it.
+            </Trans>
+          }
+        >
+          <Show when={store()}>
+            <SettingsRow
+              icon={<Icon name="link" size={20} />}
+              title={<Trans>Buy a gift link</Trans>}
+              navigational
+              onClick={() => openModal({ type: "gift_link" })}
+            />
+          </Show>
+          <For each={giftLinks()}>
+            {(gift) => (
+              <SettingsRow
+                icon={<Icon name="gift" size={20} />}
+                title={giftName(gift.item)}
+                description={
+                  <Switch>
+                    <Match when={gift.state === "Open"}>
+                      <Trans>Waiting to be redeemed</Trans>
+                    </Match>
+                    <Match when={gift.state === "Revoked"}>
+                      <Trans>Refunded</Trans>
+                    </Match>
+                    <Match when={gift.state === "Redeemed"}>
+                      <Trans>
+                        Redeemed by{" "}
+                        {client().users.get(gift.redeemed_by ?? "")
+                          ?.displayName ?? "…"}{" "}
+                        on {date(gift.redeemed_at)}
+                      </Trans>
+                    </Match>
+                  </Switch>
+                }
+                control={() => (
+                  <Show when={gift.state === "Open"}>
+                    <Button
+                      size="sm"
+                      variant="tonal"
+                      onPress={() =>
+                        void navigator.clipboard?.writeText(gift.url)
+                      }
+                    >
+                      <Trans>Copy link</Trans>
+                    </Button>
+                  </Show>
+                )}
+              />
+            )}
+          </For>
+        </SettingsSection>
+      </Show>
+
       <Show when={plans()?.portal_available}>
         <SettingsSection title={<Trans>Payment</Trans>}>
           <SettingsRow
@@ -396,6 +468,12 @@ export function Subscriptions() {
                     <Switch>
                       <Match when={item.source === "Plus"}>
                         <Trans>Included with Feather</Trans>
+                      </Match>
+                      <Match when={(item.source as string) === "Gift"}>
+                        <Trans>
+                          From a gift. Ends on {date(item.current_period_end)},
+                          nothing renews.
+                        </Trans>
                       </Match>
                       <Match when={given(item)}>
                         <Trans>

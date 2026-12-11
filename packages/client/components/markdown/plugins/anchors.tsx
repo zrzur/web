@@ -16,6 +16,7 @@ import { paramsFromPathname } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Avatar, iconSize } from "@revolt/ui";
 import { BotInvite } from "@revolt/ui/components/features/messaging/elements/BotInvite";
+import { GiftLink } from "@revolt/ui/components/features/messaging/elements/GiftLink";
 import { Invite } from "@revolt/ui/components/features/messaging/elements/Invite";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
@@ -82,7 +83,7 @@ function inAppScope(link: URL, root: string): boolean {
       "https://zrzur.cc",
       "https://app.zrzur.com",
     ].includes(link.origin) &&
-    /\/(i|app|home|pwa|dev|invite|bot|friends|server|channel)\/?/.test(
+    /\/(i|app|home|pwa|dev|invite|bot|friends|server|channel|gift)\/?/.test(
       link.pathname,
     )
   );
@@ -136,6 +137,7 @@ export function RenderAnchor(
         remoteProps.children[0] === localProps.href &&
         !localProps.disabled;
       if (plain && own.kind === "invite") return <Invite code={own.code} />;
+      if (plain && own.kind === "gift") return <GiftLink code={own.code} />;
       if (plain && own.kind === "bot") {
         return <BotInvite id={own.id} permissions={own.permissions} />;
       }

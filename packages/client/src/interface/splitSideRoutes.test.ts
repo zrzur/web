@@ -28,6 +28,7 @@ const NOT_IN_SIDE = new Set([
   "/",
   // one-off flows, redirects and dialogs
   "/e/join/:code",
+  "/gift/:code",
   "/pwa",
   "/dev",
   "/developers/*",

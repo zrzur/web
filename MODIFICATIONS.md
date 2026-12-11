@@ -24,6 +24,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - 2026-12-11: end-to-end encrypted calls in encrypted chats (proposal 0029), only where the server switches them on: the call key comes from the chat's MLS group (exporter, derived on each device, never sent; `e2ee-core` `refresh` renews it when a call starts), frames are encrypted with LiveKit's frame encryption, the key changes when the chat's members change during a call, a join this browser cannot encrypt is refused instead of becoming a plain call, and the call shows a lock or a warning.
 - 2026-12-11: in-app tabs in the title bar (off by default, Settings → Advanced): a tab is an address and its own history, only the front tab is drawn.
 - 2026-12-11: in-app tabs in the title bar (off by default, Settings → Advanced): a tab is an address and its own history, only the front tab is drawn. Split view shows two tabs side by side (a second, in-memory router for the side view).
+- 2026-12-11: gift links (P7-14): buy Feather or Wings as a gift link in Settings → Subscriptions, send it to a friend in a DM, a gift card in chat with Redeem, and `/gift/<code>`.
 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.

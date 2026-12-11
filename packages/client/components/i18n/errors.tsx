@@ -660,6 +660,8 @@ export function useError() {
         TooManyFollowups: () => t`This action has too many replies.`,
         TooManySupercharges: () =>
           t`You've used all your Wings. You can give up to ${max}.`,
+        GiftCodeUsed: () =>
+          t`This gift link was redeemed already, or refunded.`,
         PromotionSlotsFull: () =>
           t`Every place is taken and the line is too long right now. Nothing was charged. Try again later.`,
         NotOnDiscover: () => t`This server has to be on Discover first.`,

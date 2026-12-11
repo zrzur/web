@@ -337,3 +337,24 @@ describe("parseOwnLink: event links", () => {
     expect(parse(href)).toBeNull();
   });
 });
+
+describe("parseOwnLink: gift links (P7-14)", () => {
+  const code = "Ab3dEfGh2jKmNpQr";
+  it("reads /gift/{code} on the app as a gift", () => {
+    expect(parse(`https://app.zrzur.com/gift/${code}`)).toEqual({
+      kind: "gift",
+      code,
+      path: `/gift/${code}`,
+    });
+  });
+
+  it("refuses codes of the wrong shape and other hosts", () => {
+    expect(parse("https://app.zrzur.com/gift/short")).toBeNull();
+    // 0, O, 1, I and l are never in a code
+    expect(parse("https://app.zrzur.com/gift/O0Il1abcdefghjkm")).toBeNull();
+    expect(parse(`https://app.zrzur.com/gift/${code}/`)).toBeNull();
+    expect(parse(`https://evil.example/gift/${code}`)).toBeNull();
+    // the short invite domain has no gifts: a gift code there is no invite
+    expect(parse(`https://zrzur.cc/gift/${code}`)).toBeNull();
+  });
+});
