@@ -9256,8 +9256,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/serverTagPixels.ts",
-      "sha256": "aa9113d8de764357c5dc0f6c86c2402c1b3579ef3e84c106fcd6e3685f7c5993",
-      "bytes": 41169,
+      "sha256": "f7b9c0d41ce1399a10dd91f05cfaf99c6cf6733a15ffbb9892673f77623c7c50",
+      "bytes": 41041,
       "category": "product-source-or-build-manifest"
     },
     {
