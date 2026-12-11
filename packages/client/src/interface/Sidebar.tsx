@@ -28,10 +28,18 @@ import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 
+import {
+  setSideListSlot,
+  sideHasFocus,
+  useTabs,
+} from "@revolt/app/interface/desktop/tabs/TabsContext";
 import { isIgnored } from "@revolt/client/ignored";
 import { isSpamFriendRequest } from "@revolt/client/spamRequests";
 import { teamsAvailable } from "@revolt/client/teams";
+import { tabPlace } from "@revolt/state/stores/tabPlace";
+import { splitTab, tabPath } from "@revolt/state/stores/tabsLogic";
 import { pendingUpdate } from "../serviceWorkerInterface";
+
 import { HomeSidebar, ServerList, ServerSidebar } from "./navigation";
 import { MentionsHost } from "./navigation/MentionsPanel";
 import { PhoneTabs, PhoneUpdateRow } from "./navigation/PhoneTabs";
@@ -106,6 +114,16 @@ export const Sidebar = (props: {
   const voice = useVoice();
   const params = useParams<{ server: string }>();
   const location = useLocation();
+  const tabs = useTabs();
+
+  // split view: the server of the side view, while it has the focus
+  const sideServer = () => {
+    const value = tabs?.tabs();
+    const side = value && sideHasFocus() ? splitTab(value) : undefined;
+    if (!side) return undefined;
+    const place = tabPlace(tabPath(side));
+    return "serverId" in place ? place.serverId : undefined;
+  };
 
   // full pages (Discover, Designs, Developer Portal) bring their own
   // section sidebar
@@ -201,7 +219,7 @@ export const Sidebar = (props: {
         setServerOrder={state.ordering.setServerOrder}
         unreadConversations={unreadConversations()}
         user={user()!}
-        selectedServer={() => params.server}
+        selectedServer={() => sideServer() ?? params.server}
         onCreateOrJoinServer={() =>
           openModal({
             type: "create_or_join_server",
@@ -210,17 +228,23 @@ export const Sidebar = (props: {
         }
         menuGenerator={props.menuGenerator}
       />
+      {/* split view, the side view has the focus: its own channel list
+          goes here instead (SplitSide.tsx) */}
+      <Show when={sideHasFocus()}>
+        <div
+          ref={setSideListSlot}
+          data-split-side-list
+          style={{ display: "contents" }}
+        />
+      </Show>
       <Show
         when={
+          !sideHasFocus() &&
           state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true) &&
           !fullPage()
         }
       >
-        <Switch fallback={<Home />}>
-          <Match when={params.server}>
-            <Server />
-          </Match>
-        </Switch>
+        <ChannelList server={params.server} />
       </Show>
       {/* floats across the rail and the channel list (see AccountBar) */}
       <AccountBar compact={compact()} overPage={fullPage() && !narrow()} />
@@ -239,6 +263,20 @@ export const Sidebar = (props: {
     </MainBar>
   );
 };
+
+/**
+ * The channel list beside the server list: a server's channels, or Home's
+ * conversations. Split view draws one for its side view as well.
+ */
+export function ChannelList(props: { server?: string }) {
+  return (
+    <Switch fallback={<Home />}>
+      <Match when={props.server}>
+        <Server />
+      </Match>
+    </Switch>
+  );
+}
 
 /**
  * Render sidebar for home

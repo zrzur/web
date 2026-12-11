@@ -279,7 +279,7 @@ const Interface = (props: { children?: JSX.Element }) => {
     <MessageCache client={client()}>
       <AppRoot ref={rootRef} class="app_root">
         {/* in-app tabs: nothing runs unless the user turned them on */}
-        <TabsWorker />
+        <TabsWorker ready={() => lifecycle.loadedOnce() && settled()} />
         <Titlebar />
         <ConfirmEmailStrip />
         <Switch fallback={<FirstScreen />}>
@@ -434,6 +434,21 @@ const Content = styled("div", {
     // a thread or a room's chat beside its channel: two rounded cards, no
     // line running over them
     "&:has([data-split-beside])": { borderTopWidth: 0 },
+    // split view: a soft accent frame over the view the person works in
+    // (here the main one; SplitSide draws the side one's)
+    "&:has(> [data-split-side])": { position: "relative" },
+    "&:has(> [data-split-side][data-focused='false'])::after": {
+      content: '""',
+      position: "absolute",
+      top: 0,
+      bottom: 0,
+      insetInlineStart: 0,
+      insetInlineEnd: "var(--z-split-side, 50%)",
+      border: "2px solid color-mix(in srgb, var(--z-accent) 50%, transparent)",
+      borderRadius: "2px",
+      pointerEvents: "none",
+      zIndex: 20,
+    },
     display: "flex",
     width: "100%",
     minWidth: 0,

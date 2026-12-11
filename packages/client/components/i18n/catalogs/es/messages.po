@@ -48702,3 +48702,18 @@ msgstr "Mostrado en vista dividida"
 msgid "Drop to open in split view"
 msgstr "Suelta para abrir en vista dividida"
 
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Choose"
+msgstr "Elegir"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Open"
+msgstr "Abrir"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Close"
+msgstr "Cerrar"
+

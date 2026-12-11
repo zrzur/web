@@ -92,6 +92,29 @@ export type TabsController = {
 const [current, setCurrent] = createSignal<TabsController>();
 
 /**
+ * Split view: the place in the sidebar where the side view puts its own
+ * channel list while it has the focus (Sidebar.tsx sets it)
+ */
+export const [sideListSlot, setSideListSlot] = createSignal<HTMLElement>();
+
+/** Two views fit side by side (as SplitSide's own rule) */
+const wideQuery =
+  typeof window !== "undefined"
+    ? window.matchMedia("(min-width: 1000px)")
+    : undefined;
+const [wide, setWide] = createSignal(wideQuery?.matches ?? true);
+wideQuery?.addEventListener("change", () => setWide(wideQuery.matches));
+
+/**
+ * Split view is on screen and the side view has the focus: the sidebar
+ * (servers, channels) belongs to it
+ */
+export function sideHasFocus(): boolean {
+  const value = current()?.tabs();
+  return !!value?.split && !!value.sideFocus && wide();
+}
+
+/**
  * The tabs, while the app's frame is drawn (TabsWorker runs there); the
  * sign-in pages and the docs have none
  */
@@ -102,7 +125,10 @@ export function useTabs(): TabsController | undefined {
 const isNative = typeof window !== "undefined" && !!window.native;
 
 /** The tabs of this page: run once, by the app's frame */
-export function TabsWorker() {
+export function TabsWorker(props: {
+  /** The app has loaded: the bar shows with it, never over the loading screen */
+  ready: () => boolean;
+}) {
   const state = useState();
   const location = useLocation();
   const navigate = useNavigate();
@@ -246,7 +272,7 @@ export function TabsWorker() {
     const current = tabs();
     if (!current?.split) return;
     const target = event.target as Element | null;
-    if (target?.closest?.("[data-split-side]"))
+    if (target?.closest?.("[data-split-side], [data-split-side-list]"))
       update((s) => focusSide(s, true));
     // the main view: the page beside it (the side view lies in the same box)
     else if (target?.closest?.(".app_body")) update((s) => focusSide(s, false));
@@ -266,7 +292,7 @@ export function TabsWorker() {
 
   const full = createMemo(() => (tabs()?.tabs.length ?? 0) >= MAX_TABS);
   // on: the bar shows, as Discord's, with one tab too (arrows, search, +)
-  const barVisible = createMemo(() => !!tabs());
+  const barVisible = createMemo(() => !!tabs() && props.ready());
 
   const controller: TabsController = {
     enabled,
