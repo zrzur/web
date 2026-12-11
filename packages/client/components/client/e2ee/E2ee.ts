@@ -30,6 +30,13 @@ import { fromBase64, fromBase64Url, toBase64, toBase64Url } from "./base64";
 import { KeyWorker } from "./keyWorker";
 import { createPasskey, passkeySecret } from "./passkey";
 import { encryptedChats, markEncryptedChat } from "./registry";
+import {
+  RESUME_ID,
+  clearResume,
+  hasResume,
+  loadResume,
+  saveResume,
+} from "./resume";
 
 /** Where encryption stands on this device */
 export type E2eeStatus =
@@ -92,6 +99,8 @@ export class E2ee implements MessageCodec {
   #stateVersion = 0;
   #saveTimer: ReturnType<typeof setTimeout> | undefined;
   #idleTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Unlocking from this tab's local wrap (no new wrap is made then) */
+  #resumed = false;
   #releaseLock: (() => void) | undefined;
   #lastSync = new Map<string, number>();
   /** Chats checked while locked: whether everyone in them can encrypt */
@@ -155,6 +164,8 @@ export class E2ee implements MessageCodec {
       // even locked, the codec stays: it keeps this device from sending
       // readable text into a chat that is (or can be) encrypted
       this.#client.messageCodec = this;
+      // a reload of a tab that was unlocked opens again by itself
+      if (hasResume(this.#session)) await this.#resume();
     } catch (error) {
       this.#setStatus(
         error instanceof ApiError && error.status === 404 ? "off" : "locked",
@@ -372,6 +383,55 @@ export class E2ee implements MessageCodec {
     });
   }
 
+  /** Unlock again after a reload of this tab, from its local wrap */
+  async #resume(): Promise<boolean> {
+    const session = this.#session;
+    try {
+      const kept = await loadResume(session);
+      if (!kept) return false;
+      this.#resumed = true;
+      const ok = await this.#unlock(async (worker) => {
+        try {
+          await worker.call("unlockPasskey", {
+            credentialId: RESUME_ID,
+            prf: kept.secret,
+            wrap: kept.wrap,
+          });
+        } finally {
+          kept.secret.fill(0);
+        }
+        return true;
+      });
+      if (!ok) clearResume(session);
+      return ok;
+    } catch {
+      // the wrap no longer opens (new keys, cleared storage): ask as usual
+      clearResume(session);
+      if (this.status() === "unlocking") this.#setStatus("locked");
+      return false;
+    } finally {
+      this.#resumed = false;
+    }
+  }
+
+  /** After an unlock: a local wrap, so a reload of this tab stays unlocked */
+  async #keepForReload() {
+    const worker = this.#worker;
+    if (!worker || this.#resumed) return;
+    const secret = crypto.getRandomValues(new Uint8Array(32));
+    try {
+      const wrap = await worker.call("wrapPasskey", {
+        credentialId: RESUME_ID,
+        prf: secret,
+      });
+      await saveResume(this.#session, wrap, secret);
+    } catch {
+      // nothing kept: the next reload asks again
+    } finally {
+      secret.fill(0);
+    }
+  }
+
   /** Whether words are 12 valid recovery words (typo check), before unlocking */
   async wordsValid(words: string): Promise<boolean> {
     const worker = this.#worker ?? (await this.#startWorker());
@@ -447,6 +507,7 @@ export class E2ee implements MessageCodec {
 
   async #afterUnlock() {
     this.#setStatus("unlocked");
+    void this.#keepForReload();
     this.#client.messageCodec = this;
     this.#listen();
     this.#touch();
@@ -465,6 +526,8 @@ export class E2ee implements MessageCodec {
    * page; it comes back after the next unlock.
    */
   lock() {
+    // a lock (by hand, idle or sign-out) also ends staying unlocked on reload
+    clearResume(this.#client.sessionId);
     if (this.status() !== "unlocked" && !this.#worker) return;
     clearTimeout(this.#saveTimer);
     void this.#flushArchive();
