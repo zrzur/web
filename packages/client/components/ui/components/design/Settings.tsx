@@ -15,6 +15,10 @@ export function SettingsSection(props: {
    * Optional element at the end of the title line (e.g. a status or link)
    */
   aside?: JSX.Element;
+  /**
+   * Without the panel: for an empty state, which stands on the page itself
+   */
+  bare?: boolean;
   children: JSX.Element;
 }) {
   const titleId = createUniqueId();
@@ -30,7 +34,9 @@ export function SettingsSection(props: {
       <Show when={props.description}>
         <SectionDescription>{props.description}</SectionDescription>
       </Show>
-      <Panel data-settings-card>{props.children}</Panel>
+      <Show when={!props.bare} fallback={props.children}>
+        <Panel data-settings-card>{props.children}</Panel>
+      </Show>
     </Section>
   );
 }

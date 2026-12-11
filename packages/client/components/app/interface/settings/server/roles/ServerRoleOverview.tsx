@@ -147,6 +147,9 @@ export function ServerRoleOverview(props: { context: Server }) {
     <Column gap="xl">
       <SettingsSection
         title={<Trans>Order</Trans>}
+        // no roles: the picture stands on the page, not in a box, and the
+        // one "Create role" is the button above (owner, 2026-12-11)
+        bare={!props.context.orderedRoles.length}
         description={
           <Show
             when={change.isPending}
@@ -179,10 +182,6 @@ export function ServerRoleOverview(props: { context: Server }) {
                   Roles group members and give them permissions and a colour.
                 </Trans>
               </p>
-              <Button size="md" onPress={createRole}>
-                <Icon name="plus" size={16} />
-                <Trans>Create role</Trans>
-              </Button>
             </NoRoles>
           }
         >
