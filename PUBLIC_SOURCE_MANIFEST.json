@@ -4174,8 +4174,8 @@
     },
     {
       "path": "packages/client/components/client/serverTags.ts",
-      "sha256": "e554d4187a6e9130b62547532201c4059d264b41220a18bbcaa37d8048dd1d29",
-      "bytes": 16560,
+      "sha256": "8b9b0a80cb3257d2ba3a5213bc0208c9b9ff359f0f0f39dc8d1596562382284e",
+      "bytes": 16789,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4570,8 +4570,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "7ac8f64c0501ff7f83f87ce4ac6b53d26fcfe3305e57e31ffafba0ea2de8a8da",
-      "bytes": 2007258,
+      "sha256": "94b5ba6aabed2e078a6a7d6650e189277704974addc898e985f5b8b8642c5ab8",
+      "bytes": 2007629,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4714,8 +4714,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "bd4d6dd45dfa21e3ae648fd0eaa800afbe9716fc20e639a4e6f01e49d0f496f3",
-      "bytes": 1839720,
+      "sha256": "db96452857995d594bd741676896fbeef189c39feb91c17834e9ea6020e8a763",
+      "bytes": 1839993,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4750,8 +4750,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "e4c0b3364b162ce3aa01d00c7372a4efa43517f492414b2e86cca361e444f326",
-      "bytes": 1771270,
+      "sha256": "97b0a94952330932c0abd6db8780cbc627fd93af2635997ad83b528b04a9903b",
+      "bytes": 1771544,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4774,8 +4774,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/es/messages.po",
-      "sha256": "daa784a491841e6a24d07b2f45d1d207a55ed37228b4af07d27c2534914ddb06",
-      "bytes": 1733312,
+      "sha256": "0077eb469cc45bcd645464f2967e5f319e57565fd9d7ef632c67010548250bc9",
+      "bytes": 1733592,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4834,8 +4834,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/fr/messages.po",
-      "sha256": "dc53b7800fd40d101d29ae60ce288ca2d60fad718171889807a0053237e9ada2",
-      "bytes": 1760692,
+      "sha256": "84974380c6f4888f7169ccec1674da0c34808f582197bd6ef1acde3f750b62d3",
+      "bytes": 1760971,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5098,8 +5098,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ru/messages.po",
-      "sha256": "7bd328c3e80537226a7aaeb94a7e58b0265c329c71d9d36afc7803bf55600063",
-      "bytes": 2006632,
+      "sha256": "d3d0f26e98a5b145f41719b1a96b81d884321217d4d525c05988f5a2dff18d57",
+      "bytes": 2006954,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5266,8 +5266,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/zh-Hans/messages.po",
-      "sha256": "704c38683a5aaaada16468faa70280f3ee098c91487a4aab85004245c2422133",
-      "bytes": 1679519,
+      "sha256": "54392675b3b2ad9629508354922a5842c81cc3a2920e5741e0436de19becea81",
+      "bytes": 1679785,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8770,8 +8770,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileIdentity.tsx",
-      "sha256": "f753c20bb659a114aeec18b8269fb5ae0b3949bc2455962f88aa8d1d0a524730",
-      "bytes": 6907,
+      "sha256": "9ade61e4ac5334e8ad39d7be9d6bce0359aa5b1df6875e5cb389e7006a7c698a",
+      "bytes": 6965,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8872,14 +8872,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ServerTagCard.dom.test.tsx",
-      "sha256": "52318c382d19a24add86a4e06ccb07e8cd5465e8d900e930666a8e3d2406fa6a",
-      "bytes": 5423,
+      "sha256": "f29d78d22f77c1638b393e00a08b4b09800be00f563d84b02e8d5485cbaa5a0e",
+      "bytes": 6134,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ServerTagCard.tsx",
-      "sha256": "202c958208b44459b6f29c2bfcf92aaec27bcd8c3fc7c2fe48c5c916e7414ca6",
-      "bytes": 9626,
+      "sha256": "29edf651dc3a58d8a67154fb874790d798d142ea133f23c6fbac866e69aace2f",
+      "bytes": 12828,
       "category": "product-source-or-build-manifest"
     },
     {
