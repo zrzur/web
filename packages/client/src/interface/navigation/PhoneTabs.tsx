@@ -4,7 +4,10 @@ import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient, useUser } from "@revolt/client";
-import { isSpamConversation } from "@revolt/client/spamRequests";
+import {
+  isSpamConversation,
+  isSpamFriendRequest,
+} from "@revolt/client/spamRequests";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@solidjs/router";
 
@@ -71,7 +74,10 @@ export function PhoneTabs(props: { page?: boolean }) {
   // that this button opens lists them)
   const friendRequests = () =>
     client().users.filter(
-      (person) => person.relationship === "Incoming" && !isIgnored(person.id),
+      (person) =>
+        person.relationship === "Incoming" &&
+        !isIgnored(person.id) &&
+        !isSpamFriendRequest(person.id),
     ).length;
   const waiting = () => unreadMentions() + friendRequests();
 

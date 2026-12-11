@@ -40534,14 +40534,14 @@
     },
     {
       "path": "packages/client/src/interface/navigation/NotificationsPhone.tsx",
-      "sha256": "c3a4251e28b5e5a362d5618ef600445d6cef8adfed46c217173d956bbcb0532c",
-      "bytes": 18537,
+      "sha256": "6a6a29c73f676e4a49c5e5e32f5d690abf7ce23d5cc41ed46ce362365524c997",
+      "bytes": 18723,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/navigation/PhoneTabs.tsx",
-      "sha256": "aefa9199d21346d70ace6ab53c578b14865c05290350317f2d1e1cc44777dc4e",
-      "bytes": 13161,
+      "sha256": "d8c874292e1fc897a85e9f30d02f3b9df8d6de6e9ef4011c6fec03b0ff1c780c",
+      "bytes": 13246,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40708,8 +40708,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/servers/ServerList.tsx",
-      "sha256": "5d3afc98c2ba5e4e2f68c5ac58ed1b4e289c06d68e10422031f4326fd26e4756",
-      "bytes": 38819,
+      "sha256": "9eb11205ec5037081ac2760d8bb204597eee9cfe2761229786c79ff972330a82",
+      "bytes": 39012,
       "category": "product-source-or-build-manifest"
     },
     {
