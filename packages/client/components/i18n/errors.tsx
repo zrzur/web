@@ -565,7 +565,7 @@ export function useError() {
               timeStyle: "short",
             })
             // one unit: the time never breaks away from its "AM"/"ص"
-            .replace(/ /g, " ");
+            .replace(/ /g, "\u00a0");
           return t`You sent too many message or friend requests in a short time, so new requests are paused until ${date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing.`;
         }
         return t`You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work.`;
