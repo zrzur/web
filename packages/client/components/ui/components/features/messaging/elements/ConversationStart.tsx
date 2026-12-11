@@ -67,9 +67,8 @@ export function ConversationStart(props: Props) {
 
 /**
  * An end-to-end encrypted DM or group (0023) says so once, where it
- * begins, not on a bar above the message box: a quiet card in the app's
- * own look, a short title with the lock and the sentence under it (owner,
- * 2026-12-11: the green box did not fit)
+ * begins, not on a bar above the message box: only the lock and
+ * "End-to-end encrypted", one colour, no box (owner, 2026-12-11)
  */
 function E2eeStart(props: Props) {
   const { t } = useLingui();
@@ -90,12 +89,10 @@ function E2eeStart(props: Props) {
         encryptedChats.has(props.channel.id)
       }
     >
-      <E2eeNote data-e2ee-start>
-        <E2eeLock>
-          <Icon name="lock-simple" size={16} />
-        </E2eeLock>
-        <strong>{t`End-to-end encrypted`}</strong>
-        <span>{text()}</span>
+      {/* the full sentence on hover and for screen readers */}
+      <E2eeNote data-e2ee-start title={text()} aria-label={text()}>
+        <Icon name="lock-simple" size={16} />
+        <span aria-hidden="true">{t`End-to-end encrypted`}</span>
       </E2eeNote>
     </Show>
   );
@@ -227,40 +224,16 @@ const Description = styled("p", {
 
 const E2eeNote = styled("p", {
   base: {
-    display: "grid",
-    gridTemplateColumns: "auto minmax(0, 1fr)",
-    alignItems: "center",
-    columnGap: "8px",
-    rowGap: "2px",
-    alignSelf: "flex-start",
-    maxWidth: "560px",
-    margin: "12px 0 0",
-    padding: "10px 14px",
-    borderRadius: "8px",
-    border: "1px solid var(--z-border-subtle)",
-    "& > strong": {
-      fontSize: "14px",
-      lineHeight: "20px",
-      fontWeight: 600,
-      color: "var(--z-fg-primary)",
-    },
-    // the sentence sits under the title, lined up with it
-    "& > span:last-child": {
-      gridColumn: "2",
-      fontSize: "13px",
-      lineHeight: "18px",
-      color: "var(--z-fg-muted)",
-    },
-  },
-});
-
-/** The lock beside the title, in the app's accent */
-const E2eeLock = styled("span", {
-  base: {
     display: "inline-flex",
     alignItems: "center",
-    flexShrink: 0,
-    "--z-icon-color": "var(--z-accent-text, var(--z-accent))",
+    gap: "6px",
+    alignSelf: "flex-start",
+    margin: "12px 0 0",
+    fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "currentColor",
   },
 });
 
