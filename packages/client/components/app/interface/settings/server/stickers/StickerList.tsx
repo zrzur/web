@@ -343,7 +343,7 @@ export function StickerList(props: { server: Server }) {
 }
 
 /**
- * [tile] [Name ..............] [Emoji]
+ * [tile] [Name ..............] [Emoji]   (tile: Name top to Description bottom)
  * [tile] [Description ...............]
  * [hint ...................] [Add sticker]
  * The tile is the picker. Phones: one column.
@@ -351,12 +351,13 @@ export function StickerList(props: { server: Server }) {
 const Upload = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "96px minmax(0, 1fr) 160px",
+    gridTemplateColumns: "128px minmax(0, 1fr) 160px",
     gridTemplateAreas: '"tile name emoji" "tile desc desc" "hint hint add"',
     alignItems: "end",
     columnGap: "16px",
     rowGap: "12px",
-    padding: "16px 20px",
+    // the same 20 px of air on every side of the card
+    padding: "20px",
     "& > button[type=submit]": { gridArea: "add", alignSelf: "center" },
     _phone: {
       gridTemplateColumns: "minmax(0, 1fr)",
@@ -372,15 +373,15 @@ const PickedTile = styled("button", {
     all: "unset",
     boxSizing: "border-box",
     gridArea: "tile",
-    alignSelf: "start",
-    // its top on the Name field's top, under the field's label line
-    // (owner, 2026-12-11: line up with the boxes beside it)
-    marginTop: "29px",
-    _phone: { marginTop: 0 },
+    // from the Name field's top (under its label line) down to the
+    // Description field's bottom (owner, 2026-12-11: line up with the boxes
+    // beside it), a square in its 128 px column
+    alignSelf: "stretch",
+    marginTop: "28px",
+    _phone: { marginTop: 0, width: "96px", height: "96px" },
     display: "grid",
     placeItems: "center",
-    width: "96px",
-    height: "96px",
+    width: "100%",
     borderRadius: "12px",
     background: "var(--z-bg-raised)",
     color: "var(--z-fg-muted)",
