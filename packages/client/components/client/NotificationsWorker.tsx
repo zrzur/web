@@ -26,6 +26,7 @@ import { pageFocused } from "./pageFocus";
 import {
   browserHost,
   closeNotificationsFor,
+  notificationPicture,
   showPageNotification,
 } from "./pageNotification";
 import { isPendingRequest } from "./shield";
@@ -126,7 +127,7 @@ export function NotificationsWorker() {
     )?.previewUrl;
 
     // Find body/icon
-    let body, icon;
+    let body: string | undefined, icon: string | undefined;
     if (message.e2ee) {
       // end-to-end encrypted (0023): the decrypted text never goes to the
       // system's notifications, which keep their own history
@@ -256,32 +257,36 @@ export function NotificationsWorker() {
 
     // phones refuse a notification built in the page and get it through
     // the service worker instead (pageNotification.ts)
-    void showPageNotification(browserHost(), {
-      title: title!,
-      // image and renotify are not in every TypeScript DOM library: the
-      // object says what it is instead of hiding errors per field
-      options: {
-        icon,
-        image: hidePreview ? undefined : image,
-        body: hidePreview ? t`New message` : body,
-        timestamp: message.createdAt,
-        tag: message.channelId,
-        // a second message in the same conversation shows again (with the
-        // same tag it only replaced the first one, without a word)
-        renotify: true,
-        // the app may live under a path (BASE_PATH), not only at "/"
-        badge: `${(import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/")}assets/web/zrzur-pwa-512.png`,
-        silent: true,
-      } as NotificationOptions,
-      path: message.path,
-      onClick: () => {
-        // the desktop app's window may be hidden in the tray or minimised:
-        // the page alone could not bring it back
-        window.native?.focusWindow?.();
-        window.focus();
-        navigate(message.path);
-      },
-    });
+    // our picture for someone with none of their own, as a PNG
+    const picture = notificationPicture(icon);
+    void picture.then((icon) =>
+      showPageNotification(browserHost(), {
+        title: title!,
+        // image and renotify are not in every TypeScript DOM library: the
+        // object says what it is instead of hiding errors per field
+        options: {
+          icon,
+          image: hidePreview ? undefined : image,
+          body: hidePreview ? t`New message` : body,
+          timestamp: message.createdAt,
+          tag: message.channelId,
+          // a second message in the same conversation shows again (with the
+          // same tag it only replaced the first one, without a word)
+          renotify: true,
+          // the app may live under a path (BASE_PATH), not only at "/"
+          badge: `${(import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/")}assets/web/zrzur-pwa-512.png`,
+          silent: true,
+        } as NotificationOptions,
+        path: message.path,
+        onClick: () => {
+          // the desktop app's window may be hidden in the tray or minimised:
+          // the page alone could not bring it back
+          window.native?.focusWindow?.();
+          window.focus();
+          navigate(message.path);
+        },
+      }),
+    );
   }
 
   // a tap on a notification the service worker showed, while this page is
