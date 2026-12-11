@@ -43,6 +43,9 @@ import { CategoryField } from "./usersView";
 /** Keeps an ID (and the colon after it) in place inside Arabic text */
 const isolate = (text: string) => `\u2068${text}\u2069`;
 
+/** "From → to" pointing the way the text reads (left in Arabic) */
+const arrow = () => (document.documentElement.dir === "rtl" ? "←" : "→");
+
 const PRIORITIES: SafetyPriority[] = ["Low", "Normal", "High", "Urgent"];
 const OPEN = "Submitted,Queued,UnderReview,MoreInfoRequired,Escalated";
 const DECIDED =
@@ -243,9 +246,9 @@ function CasePage(props: SectionProps & { caseId: string }) {
         // a new case has no status before it
         return L.caseStatus(entry.to);
       case "Status":
-        return `${L.caseStatus(entry.from)} → ${L.caseStatus(entry.to)}`;
+        return `${L.caseStatus(entry.from)} ${arrow()} ${L.caseStatus(entry.to)}`;
       case "Priority":
-        return `${L.priority(entry.from)} → ${L.priority(entry.to)}`;
+        return `${L.priority(entry.from)} ${arrow()} ${L.priority(entry.to)}`;
       case "LegalHold":
         return entry.to === "true" ? t`On` : t`Off`;
       default:
@@ -274,7 +277,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setPublicNote("");
     actions.ask({
       title: t`Change the case`,
-      summary: `${isolate(c.reference)}: ${L.caseStatus(c.status)} → ${L.caseStatus(to)}`,
+      summary: `${isolate(c.reference)}: ${L.caseStatus(c.status)} ${arrow()} ${L.caseStatus(to)}`,
       fields: () => (
         <Show when={to === "MoreInfoRequired" || to === "NoViolation"}>
           <Field>
