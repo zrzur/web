@@ -25,6 +25,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { liftScope } from "@revolt/ui/components/utils/touchLift";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { isSpamFriendRequest } from "@revolt/client/spamRequests";
 import { serverForumsUnread } from "../../channels/forum/unread";
 import { keepEntries } from "./keepEntries";
 import { RailEntry, createRailDrag } from "./railDrag";
@@ -121,7 +122,11 @@ export const ServerList = (props: Props) => {
 
   const homeNotifications = createMemo(() => {
     return client().users.filter(
-      (user) => user.relationship === "Incoming" && !isIgnored(user.id),
+      (user) =>
+        user.relationship === "Incoming" &&
+        !isIgnored(user.id) &&
+        // requests in the Spam folder notify nobody (proposal 0026)
+        !isSpamFriendRequest(user.id),
     ).length;
   });
 
