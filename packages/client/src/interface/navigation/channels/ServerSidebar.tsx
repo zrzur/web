@@ -921,11 +921,14 @@ function Category(
           </Show>
         </SectionHeader>
       </Show>
+      {/* the rows keep the section's 2 px apart: a hover under the
+          selected room never touches it (owner, 2026-12-11) */}
       <div
         {...{
           [DRAG_ATTRS.list]: props.category.id,
           [DRAG_ATTRS.accepts]: "any",
         }}
+        style={{ display: "flex", "flex-direction": "column", gap: "2px" }}
       >
         <For each={channels()}>
           {(channel) => (
