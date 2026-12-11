@@ -46922,3 +46922,7 @@ msgstr "Recours reçu"
 #: src/interface/admin/reportsView.tsx
 msgid "{count} times"
 msgstr "{count} fois"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "Ouvrir le dossier et sa décision"

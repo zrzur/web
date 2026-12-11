@@ -46922,3 +46922,7 @@ msgstr "Apelación recibida"
 #: src/interface/admin/reportsView.tsx
 msgid "{count} times"
 msgstr "{count} veces"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "Abrir el caso y su decisión"

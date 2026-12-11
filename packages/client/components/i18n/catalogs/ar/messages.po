@@ -48764,3 +48764,7 @@ msgstr "وصل الاعتراض"
 #: src/interface/admin/reportsView.tsx
 msgid "{count} times"
 msgstr "{count} مرات"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "افتح الحالة وقرارها"

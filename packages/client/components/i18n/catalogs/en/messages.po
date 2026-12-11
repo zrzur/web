@@ -48601,3 +48601,7 @@ msgstr "Appeal received"
 #: src/interface/admin/reportsView.tsx
 msgid "{count} times"
 msgstr "{count} times"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "Open the case and its decision"
