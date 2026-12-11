@@ -46930,3 +46930,27 @@ msgstr "此链接无效、已过期或已被使用。如果是别人更改了你
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "现在另一个账号正在使用此电子邮件地址。请用此地址写信至 <0>{SUPPORT}</0>，我们会帮助你。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "通行密钥"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "通行密钥"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "已添加通行密钥。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "使用设备的指纹、面容或 PIN 码代替密码登录。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "此设备已有你账号的通行密钥。"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "使用通行密钥登录"

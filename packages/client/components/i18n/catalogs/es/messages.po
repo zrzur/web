@@ -46930,3 +46930,27 @@ msgstr "Este enlace no es válido, ha caducado o ya se usó. Si otra persona cam
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "Otra cuenta usa ahora esta dirección de correo. Escribe a <0>{SUPPORT}</0> desde esta dirección y te ayudaremos."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Llave de acceso"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Llaves de acceso"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Llave de acceso añadida."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Inicia sesión con la huella, la cara o el PIN de tu dispositivo en lugar de tu contraseña."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "Este dispositivo ya tiene una llave de acceso para tu cuenta."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Iniciar sesión con una llave de acceso"

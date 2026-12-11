@@ -48772,3 +48772,27 @@ msgstr "هذا الرابط غير صالح أو انتهت مدته أو سبق
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "يستخدم حساب آخر هذا العنوان الآن. راسل <0>{SUPPORT}</0> من هذا العنوان وسنساعدك."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "مفتاح مرور"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "مفاتيح المرور"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "أُضيف مفتاح المرور."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "سجّل الدخول ببصمة جهازك أو وجهك أو رمزه بدلاً من كلمة المرور."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "لهذا الجهاز مفتاح مرور لحسابك بالفعل."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "تسجيل الدخول بمفتاح مرور"

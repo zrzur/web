@@ -48611,3 +48611,27 @@ msgstr "Dieser Link ist ungültig, abgelaufen oder wurde schon benutzt. Hat jema
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "Ein anderes Konto nutzt diese E-Mail-Adresse jetzt. Schreib von dieser Adresse an <0>{SUPPORT}</0>, und wir helfen dir."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Passkey"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Passkeys"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Passkey hinzugefügt."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Melde dich mit dem Fingerabdruck, dem Gesicht oder der PIN deines Geräts statt mit deinem Passwort an."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "Dieses Gerät hat schon einen Passkey für dein Konto."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Mit einem Passkey anmelden"

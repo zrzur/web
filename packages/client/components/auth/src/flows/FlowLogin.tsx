@@ -2,7 +2,7 @@ import { For, Match, Show, Switch, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
-import { useClientLifecycle } from "@revolt/client";
+import { useApi, useClientLifecycle } from "@revolt/client";
 import {
   isAgeRefusal,
   isUnderMinimumAge,
@@ -13,6 +13,11 @@ import {
   UnderMinimumConfirmText,
 } from "@revolt/client/ageTexts";
 import { State, TransitionType } from "@revolt/client/Controller";
+import {
+  getPasskeyAssertion,
+  passkeysSupported,
+} from "@revolt/client/passkeys";
+import { TranslatedError } from "@revolt/i18n/errors";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { A, Navigate } from "@revolt/routing";
@@ -57,8 +62,15 @@ export default function FlowLogin() {
   const [restricted, setRestricted] = createSignal<
     { restriction?: AccountRestriction } | undefined
   >();
-  // what was typed, for "Keep my account" (kept only in this card)
-  let lastSignIn: { email: string; password: string } | undefined;
+  // what was typed, for "Keep my account" (kept only in this card); a
+  // passkey is asked again
+  let lastSignIn:
+    | { email: string; password: string }
+    | { passkey: true }
+    | undefined;
+  const api = useApi();
+  // why the last passkey sign-in did not work
+  const [passkeyError, setPasskeyError] = createSignal<unknown>();
   const askCode = (
     methods: MfaAsk["methods"],
     submit: MfaAsk["submit"],
@@ -120,12 +132,43 @@ export default function FlowLogin() {
   }
 
   /**
+   * Sign in with a passkey: the browser asks the person to pick one and
+   * unlock it. A passkey is both steps, so no code follows.
+   */
+  async function passkeySignIn(keep = false) {
+    void import("../../../../src/Interface");
+    setPasskeyError(undefined);
+    lastSignIn = { passkey: true };
+    try {
+      const passkey = await getPasskeyAssertion(api as never);
+      await login(
+        { passkey, ...(keep ? { keep_account: true } : {}) } as never,
+        modals,
+        askCode,
+      );
+      lastSignIn = undefined;
+    } catch (error) {
+      if (error === "PasskeyCancelled" || error === "Cancelled") return;
+      if (isRestrictedSignIn(error)) {
+        setRestricted({ restriction: error.restriction });
+        return;
+      }
+      setPasskeyError(error);
+    }
+  }
+
+  /**
    * "Keep my account": the same sign-in again, now cancelling the deletion
    * the person asked for (the code is asked again if the account has one)
    */
   async function keepAccount() {
     const again = lastSignIn;
     if (!again) return;
+    if ("passkey" in again) {
+      setRestricted(undefined);
+      await passkeySignIn(true);
+      return;
+    }
     try {
       setRestricted(undefined);
       await login(
@@ -258,8 +301,26 @@ export default function FlowLogin() {
                 <A href="/login/resend">
                   <Trans>Resend verification</Trans>
                 </A>
+                <Show when={passkeysSupported()}>
+                  <a
+                    href="#"
+                    role="button"
+                    data-testid="passkey-sign-in"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      void passkeySignIn();
+                    }}
+                  >
+                    <Trans>Sign in with a passkey</Trans>
+                  </a>
+                </Show>
               </FlowHelpRow>
             </Form>
+            <Show when={passkeyError()}>
+              <FlowText role="alert">
+                <TranslatedError error={passkeyError()} />
+              </FlowText>
+            </Show>
             {/* adding an account: the ones already signed in here stay a
                 tap away */}
             <Show when={state.auth.getAccounts().length}>

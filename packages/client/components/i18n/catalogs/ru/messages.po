@@ -46930,3 +46930,27 @@ msgstr "Эта ссылка недействительна, устарела и�
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "Этот адрес почты теперь использует другой аккаунт. Напишите на <0>{SUPPORT}</0> с этого адреса, и мы поможем."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Ключ доступа"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Ключи доступа"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Ключ доступа добавлен."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Входите с помощью отпечатка пальца, лица или PIN-кода устройства вместо пароля."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "На этом устройстве уже есть ключ доступа для вашего аккаунта."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Войти с ключом доступа"
