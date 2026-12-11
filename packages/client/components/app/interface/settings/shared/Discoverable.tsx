@@ -34,7 +34,7 @@ import { billingAvailable } from "@revolt/client/billing";
 import { useError } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
-import { CircularProgress, FloatingSelect, MenuItem } from "@revolt/ui";
+import { CircularProgress, FloatingSelect, MenuItem, Toggle } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { usePageSaveRegistration } from "../server/pageSave";
 
@@ -83,6 +83,8 @@ export function Discoverable(props: {
   const [category, setCategory] = createSignal<string>();
   const [language, setLanguage] = createSignal<string>();
   const [tags, setTags] = createSignal<string[]>([]);
+  // servers only: whether search engines may index the public page (P7-17)
+  const [publicPage, setPublicPage] = createSignal(false);
   const [tagInput, setTagInput] = createSignal("");
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<string>();
@@ -95,6 +97,7 @@ export function Discoverable(props: {
       setCategory(value?.category);
       setLanguage(value?.language);
       setTags(value?.tags ?? []);
+      setPublicPage(!!value?.public_page);
       setConfirmRemove(false);
     }),
   );
@@ -109,7 +112,8 @@ export function Discoverable(props: {
     return (
       (value?.category ?? undefined) !== category() ||
       (value?.language ?? undefined) !== language() ||
-      (value?.tags ?? []).join() !== tags().join()
+      (value?.tags ?? []).join() !== tags().join() ||
+      (!isBot() && !!value?.public_page !== publicPage())
     );
   };
 
@@ -129,6 +133,7 @@ export function Discoverable(props: {
     tags: tags(),
     category: category() ?? "",
     language: language() ?? "",
+    ...(isBot() ? {} : { public_page: publicPage() }),
   });
 
   async function run(action: () => Promise<DiscoverRequest | void>) {
@@ -160,6 +165,7 @@ export function Discoverable(props: {
       setCategory(value?.category);
       setLanguage(value?.language);
       setTags(value?.tags ?? []);
+      setPublicPage(!!value?.public_page);
       setError(undefined);
     },
     save: () => save(),
@@ -377,17 +383,45 @@ export function Discoverable(props: {
                   </TagBox>
                 </Field>
 
-                <Note>
-                  <Icon name="info" size={16} />
-                  <span>
-                    <Trans>
-                      Every listing gets its own public page on
-                      discover.zrzur.com. Anyone can open it without an account
-                      and search engines index it, with a preview image and the
-                      approximate member and online counts.
-                    </Trans>
-                  </span>
-                </Note>
+                <Show
+                  when={!isBot()}
+                  fallback={
+                    <Note>
+                      <Icon name="info" size={16} />
+                      <span>
+                        <Trans>
+                          Every listing gets its own public page on
+                          discover.zrzur.com. Anyone can open it without an
+                          account and search engines index it, with a preview
+                          image and the approximate member and online counts.
+                        </Trans>
+                      </span>
+                    </Note>
+                  }
+                >
+                  <SearchRow data-discover-public-page>
+                    <div>
+                      <span id="discover-public-page-label">
+                        <Trans>Show the server's page in search engines</Trans>
+                      </span>
+                      <Hint id="discover-public-page-hint">
+                        <Trans>
+                          The page on discover.zrzur.com shows only the name,
+                          icon, description, tags, language and the approximate
+                          member count, with a Join button. Never messages or
+                          members. Off, search engines are asked not to list it.
+                        </Trans>
+                      </Hint>
+                    </div>
+                    <Toggle
+                      checked={publicPage()}
+                      disabled={busy()}
+                      onChange={() => setPublicPage(!publicPage())}
+                      aria-labelledby="discover-public-page-label"
+                      aria-describedby="discover-public-page-hint"
+                    />
+                  </SearchRow>
+                </Show>
 
                 <Note>
                   <Icon name="info" size={16} />
@@ -989,5 +1023,22 @@ const PreviewColumn = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "6px",
+  },
+});
+
+/** The search-engine switch: its words, then the switch at the end */
+const SearchRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "16px",
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "4px",
+      minWidth: 0,
+    },
+    "& > div > span": { fontWeight: 600 },
   },
 });

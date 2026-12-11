@@ -83,6 +83,16 @@ export function ServerPage(props: {
     },
   );
 
+  // The site's server sent this page as plain HTML for search engines,
+  // lying over the app while it loads: gone once the page (or its failure)
+  // is on screen, or when the visitor moves on
+  const dropPlainPage = () =>
+    document.getElementById("server-static")?.remove();
+  createEffect(() => {
+    if (server.state === "ready" || server.state === "errored") dropPlainPage();
+  });
+  onCleanup(dropPlainPage);
+
   const [similar] = createResource(
     () => (server()?.category ? server()! : undefined),
     async (current: Listing) =>

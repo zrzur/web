@@ -46878,3 +46878,11 @@ msgstr "队伍始终留在其服务器。"
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "只有服务器所有者才能担任队长。"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "Show the server's page in search engines"
+msgstr "在搜索引擎中显示服务器页面"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "discover.zrzur.com 上的页面只显示名称、图标、简介、标签、语言和大致成员数，并附有加入按钮。绝不显示消息或成员。关闭时，会要求搜索引擎不要收录该页面。"

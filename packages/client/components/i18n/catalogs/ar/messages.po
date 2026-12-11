@@ -48720,3 +48720,11 @@ msgstr "يبقى الفريق مع سيرفره."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "Show the server's page in search engines"
+msgstr "إظهار صفحة السيرفر في محركات البحث"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "الصفحة على discover.zrzur.com تعرض فقط الاسم والأيقونة والوصف والوسوم واللغة والعدد التقريبي للأعضاء، مع زر انضمام. لا رسائل ولا أعضاء أبدًا. عند الإيقاف نطلب من محركات البحث ألّا تُدرجها."

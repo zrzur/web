@@ -470,6 +470,7 @@ export function pageMeta({ site, origin, path, lang, route, data }) {
   let status = 200;
   let type = "website";
   let jsonLd;
+  let noindex = false;
 
   if (route.kind === "topic") {
     const topic = TOPICS[route.id][language];
@@ -485,13 +486,26 @@ export function pageMeta({ site, origin, path, lang, route, data }) {
     const about = plainDescription(data.description);
     description = clip(about || text.serverAbout(data.name, members));
     image = `${origin}/og/server/${encodeURIComponent(data.link ?? data._id)}.png`;
+    // the owner's switch (P7-17): without it, the page is not for search engines
+    noindex = data.public_page !== true;
     jsonLd = {
       "@context": "https://schema.org",
       "@type": "Organization",
       name: data.name,
       description: about || undefined,
       url: base,
+      image,
       ...(data.language ? { knowsLanguage: data.language } : {}),
+      ...(data.tags?.length ? { keywords: data.tags.join(", ") } : {}),
+      ...(data.member_count
+        ? {
+            interactionStatistic: {
+              "@type": "InteractionCounter",
+              interactionType: "https://schema.org/JoinAction",
+              userInteractionCount: Number(roughCount(data.member_count)),
+            },
+          }
+        : {}),
     };
   } else if (route.kind === "design" && data) {
     const kind = DESIGN_KINDS[data.kind]?.[language] ?? data.kind;
@@ -519,6 +533,7 @@ export function pageMeta({ site, origin, path, lang, route, data }) {
     type,
     status,
     jsonLd,
+    noindex,
   };
 }
 
