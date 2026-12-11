@@ -579,6 +579,5 @@ const PinMark = styled("span", {
     verticalAlign: "middle",
     marginInlineStart: "4px",
     color: "var(--z-fg-muted)",
-    transform: "rotate(45deg)",
   },
 });

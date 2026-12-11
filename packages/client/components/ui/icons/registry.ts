@@ -126,6 +126,7 @@ export const symbolNames: Record<string, IconName> = {
   visibility_off: "eye-slash",
   timer: "timer",
   schedule: "clock",
+  schedule_send: "clock",
   hourglass_empty: "hourglass",
   badge: "identification-badge",
   assignment_ind: "shield-check",

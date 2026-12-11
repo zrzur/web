@@ -159,7 +159,9 @@ export function ScheduleMessageModal(
         error() ? <TranslatedError error={error()} /> : (problem() ?? undefined)
       }
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        // grey like every Cancel, also while it is the only button (the
+        // times above are the actions until "Pick a time" adds Schedule)
+        { text: <Trans>Cancel</Trans>, variant: "secondary" as const },
         ...(custom()
           ? [
               {

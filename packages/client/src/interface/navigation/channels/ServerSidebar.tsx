@@ -1019,6 +1019,16 @@ const CategorySection = styled("div", {
     // category (owner, 2026-12-07: a hole between Tournaments and the rules);
     // every titled category keeps its 16 px of air
     "&[data-headless]": { paddingTop: "2px" },
+
+    // pinned channels end with a hairline, so rooms without a heading
+    // below them do not read as pinned too
+    "&[data-pinned-channels]::after": {
+      content: '""',
+      height: "1px",
+      marginTop: "8px",
+      marginInline: "16px 8px",
+      background: "var(--z-border-subtle)",
+    },
   },
 });
 

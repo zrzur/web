@@ -621,8 +621,6 @@ const PinMark = styled("span", {
     verticalAlign: "middle",
     marginInlineStart: "4px",
     color: "var(--z-fg-muted)",
-    // the pin leans the same way in both directions of writing
-    transform: "rotate(45deg)",
   },
 });
 
