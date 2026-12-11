@@ -899,8 +899,10 @@ const itemClass = css({
     background: "var(--z-nav-hover)",
     color: "var(--z-fg-primary)",
   },
+  // the front tab in the sidebar's own colour, not a lighter tile
+  // (owner, 2026-12-11: too light beside the rest)
   "&[data-front='true']": {
-    background: "var(--z-bg-raised, var(--z-nav-selected))",
+    background: "var(--z-bg-sidebar, var(--z-bg-raised))",
     color: "var(--z-fg-primary)",
     boxShadow:
       "inset 0 0 0 1px var(--z-border-subtle, rgb(255 255 255 / 0.06))",
