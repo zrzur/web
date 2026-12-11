@@ -670,8 +670,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/EncryptedPlaceholder.tsx",
-      "sha256": "66c802ea351c77de52474501ced58bfaf11c1504e4bffc3d855bfb743232e75a",
-      "bytes": 1384,
+      "sha256": "30cc6bd368af831f1b112ef76add729ba029a6459dcd140edd04ba266c8c4357",
+      "bytes": 1699,
       "category": "product-source-or-build-manifest"
     },
     {
