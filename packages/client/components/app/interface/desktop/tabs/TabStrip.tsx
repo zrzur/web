@@ -798,7 +798,8 @@ const Strip = styled("div", {
     flex: 1,
     display: "flex",
     alignItems: "center",
-    gap: "0",
+    // room between the tabs (owner, 2026-12-11: they touched)
+    gap: "6px",
     height: "100%",
     minWidth: 0,
     overflow: "hidden",
@@ -819,19 +820,6 @@ const itemClass = css({
   transition: "background-color 0.12s ease, color 0.12s ease",
   animation: "zTabIn 0.16s ease-out",
   "@media (prefers-reduced-motion: reduce)": { animation: "none" },
-
-  // a hairline between two tabs in the background (none next to the front)
-  "&:not(:first-child)::before": {
-    content: '""',
-    position: "absolute",
-    insetInlineStart: 0,
-    top: "8px",
-    bottom: "8px",
-    width: "1px",
-    background: "var(--z-border-subtle, rgb(255 255 255 / 0.08))",
-  },
-  "&[data-front='true']::before, &[data-front='true'] + &::before, &:hover::before, &:hover + &::before":
-    { display: "none" },
 
   _hover: {
     background: "var(--z-nav-hover)",
