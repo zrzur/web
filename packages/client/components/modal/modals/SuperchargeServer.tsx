@@ -342,7 +342,6 @@ export function SuperchargeServerModal(
           </Close>
           <div class={scroller} ref={scrollerRef}>
             <Hero data-level={level()}>
-              <Glow aria-hidden="true" />
               <FeatherField tone="gold" drift />
 
               <IconFrame data-level={level()}>
@@ -624,11 +623,10 @@ export function SuperchargeServerModal(
                             <For each={perks()}>
                               {(perk) => (
                                 <li data-off={!!perk.off}>
-                                  <Icon name={perk.icon} size={18} />
-                                  <div>
-                                    <bdi>{perk.value}</bdi>
-                                    <small>{perk.label}</small>
-                                  </div>
+                                  <Icon name={perk.icon} size={20} />
+                                  <span>
+                                    <bdi>{perk.value}</bdi> {perk.label}
+                                  </span>
                                 </li>
                               )}
                             </For>
@@ -826,7 +824,7 @@ export function SuperchargeServerModal(
                   </li>
                   <li>
                     <ReasonIcon>
-                      <Icon name="arrow-counter-clockwise" size={26} />
+                      <Icon name="arrows-clockwise" size={26} />
                     </ReasonIcon>
                     <span>
                       <Trans>
@@ -1143,20 +1141,6 @@ const Hero = styled("div", {
         "linear-gradient(90deg, transparent, color-mix(in srgb, var(--z-fg-primary) 10%, transparent) 25%, color-mix(in srgb, var(--z-fg-primary) 16%, transparent) 50%, color-mix(in srgb, var(--z-fg-primary) 10%, transparent) 75%, transparent)",
       boxShadow: "none",
     },
-  },
-});
-
-const Glow = styled("div", {
-  base: {
-    position: "absolute",
-    inset: 0,
-    zIndex: -1,
-    // fine gold dust, very faint
-    backgroundImage:
-      "radial-gradient(color-mix(in srgb, var(--z-fg-primary) 9%, transparent) 1px, transparent 1.4px)",
-    backgroundSize: "26px 26px",
-    maskImage: "radial-gradient(60% 70% at 50% 20%, #000, transparent 75%)",
-    opacity: 0.6,
   },
 });
 
@@ -1562,15 +1546,6 @@ const SectionHead = styled("header", {
     alignItems: "center",
     gap: "6px",
     textAlign: "center",
-    // a gold mark above every heading: line, bead, line
-    "&::before": {
-      content: '""',
-      width: "140px",
-      height: "10px",
-      marginBottom: "6px",
-      background:
-        "radial-gradient(circle, var(--z-wings) 0 3px, color-mix(in srgb, var(--z-wings) 35%, transparent) 4px, transparent 6px) center / 10px 10px no-repeat, linear-gradient(90deg, transparent, var(--z-wings) 44%, transparent 44% 56%, var(--z-wings) 56%, transparent) center / 100% 1px no-repeat",
-    },
     "& h2": {
       margin: 0,
       fontSize: "clamp(22px, 3vw, 30px)",
@@ -2002,43 +1977,24 @@ const LevelCard = styled("div", {
     background: "var(--wp-surface)",
     "& ul": {
       margin: 0,
-      padding: "6px 20px 22px",
+      padding: "4px 20px 22px",
       listStyle: "none",
       display: "flex",
       flexDirection: "column",
-      gap: "14px",
+      gap: "12px",
     },
     "& li": {
       display: "flex",
       alignItems: "center",
       gap: "12px",
+      fontSize: "14px",
+      lineHeight: "20px",
+      color: "var(--wp-text-2)",
       fontVariantNumeric: "tabular-nums",
     },
-    "& li > div": { display: "flex", flexDirection: "column", minWidth: 0 },
-    "& li bdi": {
-      fontSize: "15px",
-      fontWeight: 700,
-      lineHeight: "19px",
-      color: "var(--wp-text-2)",
-      whiteSpace: "nowrap",
-    },
-    "& li small": {
-      fontSize: "12px",
-      lineHeight: "15px",
-      color: "var(--wp-text-3)",
-      hyphens: "auto",
-      overflowWrap: "anywhere",
-    },
-    "& li .z-icon": { flexShrink: 0, "--z-icon-color": "var(--wp-text-3)" },
+    "& li bdi": { fontWeight: 700, color: "var(--wp-text)" },
+    "& li .z-icon": { flexShrink: 0, "--z-icon-color": "var(--wp-text-2)" },
     "& li[data-off=true]": { opacity: 0.4 },
-    // unlocked: a gold edge, brightest at the top, and a warm glow
-    "&[data-unlocked=true]": {
-      border: "1px solid transparent",
-      background:
-        "linear-gradient(var(--wp-surface), var(--wp-surface)) padding-box, linear-gradient(180deg, color-mix(in srgb, var(--z-wings) 55%, transparent), color-mix(in srgb, var(--z-wings) 10%, transparent) 60%) border-box",
-      "& li bdi": { color: "var(--wp-text)" },
-      "& li .z-icon": { "--z-icon-color": "var(--z-wings)" },
-    },
   },
 });
 
@@ -2116,7 +2072,7 @@ const LevelNeed = styled("span", {
     color: "var(--wp-text-2)",
     background: "var(--wp-surface-hi)",
     "--z-feather-cut": "rgb(0 0 0 / 30%)",
-    "& svg": { color: "var(--z-wings)" },
+    "& svg": { color: "var(--wp-text-3)" },
   },
 });
 
@@ -2258,6 +2214,9 @@ const ReasonIcon = styled("span", {
     display: "flex",
     // the icon alone, in gold, a little larger: no ring or tile around it
     "--z-icon-color": "var(--z-wings)",
+    color: "var(--z-wings)",
+    "--z-feather-cut": "rgb(0 0 0 / 30%)",
     "& .z-icon": { width: "32px !important", height: "32px !important" },
+    "& > svg": { width: "32px", height: "32px" },
   },
 });
