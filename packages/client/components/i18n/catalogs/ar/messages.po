@@ -50609,3 +50609,7 @@ msgstr "تطبيق سطح المكتب: علامة التبويب التالية
 msgid "Desktop app: a tab by its place"
 msgstr "تطبيق سطح المكتب: علامة تبويب حسب مكانها"
 
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "إظهار قائمة القنوات أو إخفاؤها"
+

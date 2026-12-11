@@ -70,6 +70,10 @@ function Keys(props: { label: string; keys: string[] }) {
 }
 
 const isNative = typeof window !== "undefined" && !!window.native;
+/** The person asked for less motion */
+const reducedMotion = () =>
+  typeof matchMedia !== "undefined" &&
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMac =
   typeof navigator !== "undefined" && navigator.platform.startsWith("Mac");
 /** A key's name as printed on this system's keyboard */
@@ -159,18 +163,73 @@ export function TabStrip() {
   const [dropArea, setDropArea] = createSignal<DOMRect>();
   let strip!: HTMLDivElement;
   let start:
-    | { id: string; x: number; y: number; pointer: number; front?: string }
+    | {
+        id: string;
+        x: number;
+        y: number;
+        pointer: number;
+        front?: string;
+        /** Where on the tab it was picked up (px from its left edge) */
+        grab: number;
+      }
     | undefined;
+
+  /** The tab element of a tab id */
+  const itemOf = (id: string) =>
+    strip.querySelector<HTMLElement>(`[data-tab-id="${id}"]`);
+
+  /**
+   * The dragged tab sits under the pointer, inside the bar. Its place in
+   * the row is measured without the shift, then shifted to the pointer.
+   */
+  const follow = (clientX: number) => {
+    const item = start && itemOf(start.id);
+    if (!item) return;
+    item.style.transform = "";
+    const r = item.getBoundingClientRect();
+    const bar = strip.getBoundingClientRect();
+    const left = Math.max(
+      bar.left,
+      Math.min(bar.right - r.width, clientX - start!.grab),
+    );
+    item.style.transform = `translateX(${left - r.left}px)`;
+  };
+
+  /**
+   * Moves a tab in the row, the others sliding to their new places (the
+   * way channels move in the channel list)
+   */
+  const moveSmoothly = (id: string, to: number) => {
+    const items = [...strip.querySelectorAll<HTMLElement>("[data-tab-id]")];
+    const before = new Map(
+      items.map((el) => [el, el.getBoundingClientRect().left]),
+    );
+    tabs.move(id, to);
+    for (const el of items) {
+      if (el.dataset.tabId === id) continue;
+      const delta = before.get(el)! - el.getBoundingClientRect().left;
+      if (!delta) continue;
+      el.animate(
+        [{ transform: `translateX(${delta}px)` }, { transform: "none" }],
+        {
+          duration: reducedMotion() ? 0 : 160,
+          easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        },
+      );
+    }
+  };
 
   const onPointerDown = (event: PointerEvent, tab: Tab) => {
     if (event.button !== 0) return;
     const front = tabs.tabs()?.active;
+    const item = itemOf(tab.id);
     start = {
       id: tab.id,
       x: event.clientX,
       y: event.clientY,
       pointer: event.pointerId,
       front,
+      grab: item ? event.clientX - item.getBoundingClientRect().left : 0,
     };
     // a tab switches on press, as in a browser: no wait for the release
     tabs.activate(tab.id);
@@ -208,23 +267,28 @@ export function TabStrip() {
       (tabs.tabs()?.tabs.length ?? 0) > 1
     ) {
       if (!dropArea()) setDropArea(splitArea());
+      follow(event.clientX);
       return;
     }
     if (dropArea()) setDropArea(undefined);
+    follow(event.clientX);
     const items = [...strip.querySelectorAll<HTMLElement>("[data-tab-id]")];
     const from = items.findIndex((el) => el.dataset.tabId === start!.id);
-    const over = items.findIndex((el) => {
+    // the tab under the pointer, not counting the dragged one (it sits
+    // under the pointer itself)
+    const over = items.findIndex((el, index) => {
+      if (index === from) return false;
       const r = el.getBoundingClientRect();
       return event.clientX >= r.left && event.clientX <= r.right;
     });
     if (over < 0 || over === from) return;
     // past the middle of the tab it is over, in the direction it travels
-    // (read from the screen, so right-to-left needs nothing of its own)
     const r = items[over].getBoundingClientRect();
     const middle = r.left + r.width / 2;
-    const toRight = r.left > items[from].getBoundingClientRect().left;
+    // (the dragged tab is shifted on screen: its order says where it was)
+    const toRight = dir() === "rtl" ? over < from : over > from;
     if (toRight ? event.clientX > middle : event.clientX < middle)
-      tabs.move(start.id, over);
+      moveSmoothly(start.id, over);
   };
   const endDrag = (event: PointerEvent) => {
     if (dragging() && strip.hasPointerCapture(event.pointerId))
@@ -236,6 +300,16 @@ export function TabStrip() {
       else tabs.split(id);
     }
     setDropArea(undefined);
+    // the dragged tab glides into its place in the row
+    const item = start && dragging() ? itemOf(start.id) : undefined;
+    if (item?.style.transform) {
+      const shift = item.style.transform;
+      item.style.transform = "";
+      item.animate([{ transform: shift }, { transform: "none" }], {
+        duration: reducedMotion() ? 0 : 160,
+        easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      });
+    }
     // the click that ends a drag does not switch tabs
     if (dragging()) setTimeout(() => setDragging(undefined));
     start = undefined;
@@ -270,6 +344,23 @@ export function TabStrip() {
           <Trans>Unpin tab</Trans>
         </Show>
       </ContextMenuButton>
+      {/* the only tab: split view opens with Home beside it */}
+      <Show when={(tabs.tabs()?.tabs.length ?? 0) === 1}>
+        <ContextMenuButton
+          icon={<Icon name="split-view" size={18} />}
+          onClick={() => tabs.split()}
+          actionIcon={<MenuKeys keys={keysFor("tab_split")} />}
+        >
+          <Trans>Open in split view</Trans>
+        </ContextMenuButton>
+        <ContextMenuButton
+          icon={<Icon name="plus" size={18} />}
+          onClick={() => tabs.openHome()}
+          actionIcon={<MenuKeys keys={keysFor("tab_new")} />}
+        >
+          <Trans>New tab</Trans>
+        </ContextMenuButton>
+      </Show>
       <Show when={(tabs.tabs()?.tabs.length ?? 0) > 1}>
         <Show
           when={
@@ -717,10 +808,13 @@ const itemClass = css({
     color: "var(--z-status-success)",
     "--z-icon-color": "var(--z-status-success)",
   },
+  // picked up: lifted over the others, under the pointer
   "&[data-dragged='true']": {
-    opacity: 0.7,
-    boxShadow: "0 4px 14px rgb(0 0 0 / 0.35)",
-    zIndex: 1,
+    zIndex: 2,
+    cursor: "grabbing",
+    background: "var(--z-bg-raised)",
+    boxShadow:
+      "0 6px 18px rgb(0 0 0 / 0.4), 0 0 0 1px color-mix(in srgb, var(--z-accent) 45%, transparent)",
   },
   // the close button only on the front tab and under the pointer
   "&:not([data-front='true']):not(:hover):not(:focus-within) button:not([role=tab])":

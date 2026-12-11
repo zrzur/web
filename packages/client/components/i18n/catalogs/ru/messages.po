@@ -48767,3 +48767,7 @@ msgstr "Приложение для компьютера: следующая и 
 msgid "Desktop app: a tab by its place"
 msgstr "Приложение для компьютера: вкладка по её месту"
 
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "Показать или скрыть список каналов"
+
