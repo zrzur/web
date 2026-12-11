@@ -2296,8 +2296,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/shared/Discoverable.tsx",
-      "sha256": "c0bc4312ef1ed5a959b523c38863c5d4ebab1723f37755e1169fbd89f7e28ff4",
-      "bytes": 31137,
+      "sha256": "b98b93ab770a52d436eb0544e231bb225787a0ef9124c6d8012156fd709524b0",
+      "bytes": 31226,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41680,8 +41680,8 @@
     },
     {
       "path": "packages/public-pages/src/serverPage.mjs",
-      "sha256": "442e6b126de97b566b858ae6a3bf975b763c6b6b027338d3b8a6eaba8bac987d",
-      "bytes": 6311,
+      "sha256": "6ff918bc899da598a084bfcf88fef5f8c053aaceed3d12f81cf2e40e85bf2d4f",
+      "bytes": 8144,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41734,8 +41734,8 @@
     },
     {
       "path": "packages/public-pages/test/serverPage.test.mjs",
-      "sha256": "4837f342086dfa3c0cae9056296366ef33269358859209a62753a62a771ed2b6",
-      "bytes": 7658,
+      "sha256": "974d9070c3be13e7c973dc6f198dc4093314422c7f3de4f21813747c74ccf98f",
+      "bytes": 9228,
       "category": "synthetic-test-source-or-fixture"
     },
     {
