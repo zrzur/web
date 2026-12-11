@@ -39700,8 +39700,8 @@
     },
     {
       "path": "packages/client/src/interface/designs/Mirror.tsx",
-      "sha256": "3c3e1ec04376da74c634b005930519e0acbe9c9259dacd190b6c97d56a58eb6c",
-      "bytes": 6181,
+      "sha256": "0f2347ab4c43a9c8cadeac9c3d881b48194ee63d26ac17ebf1b904fdbae12890",
+      "bytes": 4257,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39712,8 +39712,8 @@
     },
     {
       "path": "packages/client/src/interface/designs/Scenes.tsx",
-      "sha256": "36d3376a440e357bdf08b77a79c9b7338c5500df1bc37ac708e1258ca97b85e8",
-      "bytes": 13617,
+      "sha256": "ed98715604eec9617ea3d051c08f22cf1b10e9a2f007bb0653b6ff413fc43543",
+      "bytes": 13670,
       "category": "product-source-or-build-manifest"
     },
     {
