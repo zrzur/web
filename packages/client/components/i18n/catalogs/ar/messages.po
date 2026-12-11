@@ -49173,3 +49173,18 @@ msgstr "معروض في العرض المقسوم"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Drop to open in split view"
 msgstr "أفلته هنا ليُفتح في العرض المقسوم"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Choose"
+msgstr "اختر"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Open"
+msgstr "افتح"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Close"
+msgstr "أغلق"

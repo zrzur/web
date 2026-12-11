@@ -209,26 +209,29 @@ export function QuickSwitcherModal(
       }
     >
       <Fields data-testid="quick-switcher">
-        <TextField
-          type="search"
-          variant="filled"
-          autoFocus
-          value={query()}
-          label={t`Search`}
-          placeholder={t`Channels, conversations, servers and friends`}
-          role="combobox"
-          aria-expanded="true"
-          aria-autocomplete="list"
-          aria-controls="switch-results"
-          aria-activedescendant={
-            selected() ? `switch-${selected()!.id}` : undefined
-          }
-          onInput={(event) => {
-            setQuery(event.currentTarget.value);
-            setChosen(undefined);
-          }}
-          onKeyDown={onKey}
-        />
+        <SearchBox>
+          <Icon name="magnifying-glass" size={18} />
+          <TextField
+            type="search"
+            variant="filled"
+            autoFocus
+            value={query()}
+            aria-label={t`Search`}
+            placeholder={t`Channels, conversations, servers and friends`}
+            role="combobox"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            aria-controls="switch-results"
+            aria-activedescendant={
+              selected() ? `switch-${selected()!.id}` : undefined
+            }
+            onInput={(event) => {
+              setQuery(event.currentTarget.value);
+              setChosen(undefined);
+            }}
+            onKeyDown={onKey}
+          />
+        </SearchBox>
         <span aria-live="polite" style={VISUALLY_HIDDEN}>
           {results().length >= RESULT_LIMIT
             ? t`${RESULT_LIMIT}+ results`
@@ -238,6 +241,9 @@ export function QuickSwitcherModal(
               })}`}
         </span>
 
+        <Heading aria-hidden="true">
+          {query().trim() ? t`Results` : t`Recent and unread places`}
+        </Heading>
         <Results
           id="switch-results"
           role="listbox"
@@ -268,6 +274,10 @@ export function QuickSwitcherModal(
                       size={32}
                       src={entry.avatar}
                       fallback={entry.name}
+                      // a server keeps the rail's rounded square
+                      shape={
+                        entry.kind === "server" ? "rounded-square" : "circle"
+                      }
                     />
                   }
                 >
@@ -306,10 +316,27 @@ export function QuickSwitcherModal(
                     <Dot role="img" aria-label={t`Unread`} />
                   </Match>
                 </Switch>
+                {/* the row Enter opens */}
+                <Enter aria-hidden="true">↵</Enter>
               </Option>
             )}
           </For>
         </Results>
+        <Footer aria-hidden="true">
+          <span>
+            <kbd>↑</kbd>
+            <kbd>↓</kbd>
+            {t({ message: "Choose", context: "quick switcher" })}
+          </span>
+          <span>
+            <kbd>↵</kbd>
+            {t({ message: "Open", context: "quick switcher" })}
+          </span>
+          <span>
+            <kbd>Esc</kbd>
+            {t({ message: "Close", context: "quick switcher" })}
+          </span>
+        </Footer>
       </Fields>
     </Dialog>
   );
@@ -327,6 +354,23 @@ const VISUALLY_HIDDEN = {
   "white-space": "nowrap",
 } as const;
 
+/** The search field, with its magnifier inside at the start */
+const SearchBox = styled("div", {
+  base: {
+    position: "relative",
+    "& > .z-icon": {
+      position: "absolute",
+      insetInlineStart: "14px",
+      top: "50%",
+      transform: "translateY(-50%)",
+      zIndex: 1,
+      pointerEvents: "none",
+      color: "var(--z-fg-muted)",
+    },
+    "& input": { paddingInlineStart: "42px !important" },
+  },
+});
+
 const Fields = styled("div", {
   base: {
     display: "flex",
@@ -342,14 +386,77 @@ const Results = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
-    maxHeight: "360px",
+    gap: "2px",
+    height: "348px",
     overflowY: "auto",
     minWidth: 0,
-    padding: "12px",
-    borderRadius: "var(--z-radius-md)",
-    border: "1px solid var(--z-border-subtle)",
-    _phone: { maxHeight: "55vh" },
+    marginInline: "-8px",
+    paddingInline: "8px",
+    scrollPaddingBlock: "8px",
+    _phone: { height: "auto", maxHeight: "55vh" },
+  },
+});
+
+/** "Recent and unread places" / "Results" over the list */
+const Heading = styled("div", {
+  base: {
+    marginTop: "4px",
+    marginBottom: "-6px",
+    paddingInline: "4px",
+    fontSize: "11px",
+    fontWeight: 700,
+    letterSpacing: "0.04em",
+    textTransform: "uppercase",
+    color: "var(--z-fg-muted)",
+  },
+});
+
+/** The keys of this window, under the list */
+const Footer = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "16px",
+    paddingTop: "12px",
+    marginTop: "-4px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    fontSize: "12px",
+    color: "var(--z-fg-muted)",
+    "& > span": { display: "inline-flex", alignItems: "center", gap: "4px" },
+    "& kbd": {
+      fontFamily: "inherit",
+      fontSize: "11px",
+      fontWeight: 600,
+      minWidth: "20px",
+      height: "20px",
+      paddingInline: "5px",
+      display: "inline-grid",
+      placeItems: "center",
+      borderRadius: "5px",
+      color: "var(--z-fg-secondary)",
+      background: "var(--z-bg-raised)",
+      boxShadow: "inset 0 -1px 0 rgb(0 0 0 / 0.35)",
+      direction: "ltr",
+    },
+    _phone: { display: "none" },
+  },
+});
+
+/** ↵ at the end of the row Enter opens */
+const Enter = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "none",
+    placeItems: "center",
+    width: "22px",
+    height: "22px",
+    borderRadius: "5px",
+    fontSize: "12px",
+    color: "var(--z-fg-secondary)",
+    background: "var(--z-bg-raised)",
+    "[aria-selected='true'] > &": { display: "grid" },
+    _phone: { display: "none !important" },
   },
 });
 
@@ -359,7 +466,8 @@ const Option = styled("button", {
     alignItems: "center",
     gap: "12px",
     minHeight: "48px",
-    paddingBlock: "8px",
+    flexShrink: 0,
+    paddingBlock: "6px",
     paddingInline: "12px",
     border: "none",
     borderRadius: "var(--z-radius-sm)",
@@ -375,10 +483,22 @@ const Option = styled("button", {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "-2px",
     },
+    // the row Enter opens: a soft fill and a short accent bar at its start
+    position: "relative",
     "&[aria-selected='true']": {
       background: "var(--z-nav-selected)",
-      boxShadow: "inset 0 0 0 2px var(--z-accent)",
       "--z-icon-color": "var(--z-accent)",
+    },
+    "&[aria-selected='true']::before": {
+      content: '""',
+      position: "absolute",
+      insetInlineStart: 0,
+      top: "10px",
+      bottom: "10px",
+      width: "3px",
+      borderStartEndRadius: "3px",
+      borderEndEndRadius: "3px",
+      background: "var(--z-accent)",
     },
   },
 });

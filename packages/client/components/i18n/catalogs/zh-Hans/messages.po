@@ -47331,3 +47331,18 @@ msgstr "在分屏中显示"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Drop to open in split view"
 msgstr "松开以在分屏中打开"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Choose"
+msgstr "选择"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Open"
+msgstr "打开"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Close"
+msgstr "关闭"

@@ -47331,3 +47331,18 @@ msgstr "Affiché en vue partagée"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Drop to open in split view"
 msgstr "Déposer pour ouvrir en vue partagée"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Choose"
+msgstr "Choisir"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Open"
+msgstr "Ouvrir"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Close"
+msgstr "Fermer"

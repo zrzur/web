@@ -17,6 +17,7 @@ import {
   onMount,
   untrack,
 } from "solid-js";
+import { Portal } from "solid-js/web";
 
 import { useLingui } from "@lingui/solid/macro";
 import {
@@ -29,15 +30,19 @@ import {
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
-import { usePlaceLabel } from "@revolt/app/interface/desktop/placeLabel";
-import { useTabs } from "@revolt/app/interface/desktop/tabs/TabsContext";
+import {
+  sideHasFocus,
+  sideListSlot,
+  useTabs,
+} from "@revolt/app/interface/desktop/tabs/TabsContext";
 import { NarrowLayout } from "@revolt/common";
 import { lazy } from "@revolt/common/lib/lazyPart";
+import { useSmartParams } from "@revolt/routing";
 import { tabbablePath } from "@revolt/state/stores/tabPlace";
 import { splitTab, tabPath } from "@revolt/state/stores/tabsLogic";
-import { Avatar } from "@revolt/ui";
 import { PageBoundary } from "@revolt/ui/components/utils/PageBoundary";
-import { Icon } from "@revolt/ui/icons/Icon";
+
+import { ChannelList } from "./Sidebar";
 
 // the same pages as the main view (app.tsx), loaded the same way
 const HomePage = lazy(() =>
@@ -142,6 +147,12 @@ function Side(props: { id: string }) {
   history.set({ value: untrack(path), replace: true, scroll: false });
 
   let box!: HTMLDivElement;
+  // the main view's frame ends where this view starts (Interface.tsx)
+  createEffect(() => {
+    const page = box.parentElement;
+    page?.style.setProperty("--z-split-side", `${share() * 100}%`);
+    onCleanup(() => page?.style.removeProperty("--z-split-side"));
+  });
   const focused = () => !!tabs.tabs()?.sideFocus;
 
   // dragging the line between the two views
@@ -212,9 +223,6 @@ function Shell(props: {
   const tabs = useTabs()!;
   const location = useLocation();
   const navigate = useNavigate();
-  const placeLabel = usePlaceLabel();
-  const { t } = useLingui();
-  const label = createMemo(() => placeLabel(location.pathname, true));
 
   // the tab moved (back, forward, a place picked in the sidebar): follow it
   createEffect(
@@ -261,42 +269,24 @@ function Shell(props: {
     onCleanup(() => box.removeEventListener("click", onClick, true));
   });
 
+  // while this view has the focus, the sidebar shows its channel list
+  const listSlot = () => (sideHasFocus() ? sideListSlot() : undefined);
+  const fullPage = () =>
+    /^\/(discover|designs|developers|admin)(\/|$)/.test(location.pathname);
+  const params = useSmartParams();
+  const server = () => params().serverId;
+
   return (
     <>
-      <Head>
-        <span class={pictureClass}>
-          <Show
-            when={label().image !== undefined || !label().icon}
-            fallback={<Icon name={label().icon!} size={16} />}
-          >
-            <Avatar
-              size={18}
-              src={label().image}
-              fallback={label().name}
-              shape={label().serverName ? "rounded-square" : "circle"}
-            />
-          </Show>
-        </span>
-        <span class={nameClass}>{label().name}</span>
-        <button
-          class={headButton}
-          type="button"
-          aria-label={t`Swap sides`}
-          title={t`Swap sides`}
-          onClick={() => tabs.swap()}
-        >
-          <Icon name="arrows-left-right" size={16} />
-        </button>
-        <button
-          class={headButton}
-          type="button"
-          aria-label={t`Close split view`}
-          title={t`Close split view`}
-          onClick={() => tabs.closeSplit()}
-        >
-          <Icon name="x" size={16} />
-        </button>
-      </Head>
+      <Show when={listSlot()}>
+        {(slot) => (
+          <Portal mount={slot()} ref={(el) => (el.style.display = "contents")}>
+            <Show when={!fullPage()}>
+              <ChannelList server={server()} />
+            </Show>
+          </Portal>
+        )}
+      </Show>
       <Page>
         <PageBoundary resetKey={() => location.pathname}>
           {props.children}
@@ -318,8 +308,18 @@ const SideBox = styled("div", {
     minHeight: 0,
     borderInlineStart: "1px solid var(--z-border-subtle)",
     background: "var(--z-bg-shell, var(--z-bg-chat))",
-    animation: "zTabIn 0.16s ease-out",
-    transformOrigin: "right",
+    // the view opens out of the page's edge
+    animation: "zSplitIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)",
+    // the view the person works in: a soft accent frame over it
+    "&[data-focused='true']::after": {
+      content: '""',
+      position: "absolute",
+      inset: 0,
+      border: "2px solid color-mix(in srgb, var(--z-accent) 50%, transparent)",
+      borderRadius: "2px",
+      pointerEvents: "none",
+      zIndex: 20,
+    },
     "@media (prefers-reduced-motion: reduce)": { animation: "none" },
     overflow: "hidden",
     // too narrow for two views: the main one fills the page until the
@@ -344,26 +344,6 @@ const handleClass = css({
   },
 });
 
-const Head = styled("div", {
-  base: {
-    flexShrink: 0,
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    height: "32px",
-    paddingInline: "12px 6px",
-    borderBottom: "1px solid var(--z-border-subtle)",
-    fontSize: "13px",
-    fontWeight: 600,
-    color: "var(--z-fg-secondary)",
-    // the view the person works in: its name in full colour, an accent line
-    "[data-focused='true'] > &": {
-      color: "var(--z-fg-primary)",
-      boxShadow: "inset 0 -2px 0 var(--z-accent)",
-    },
-  },
-});
-
 const Page = styled("div", {
   base: {
     flex: 1,
@@ -371,38 +351,4 @@ const Page = styled("div", {
     display: "flex",
     "& > *": { flex: 1, minWidth: 0 },
   },
-});
-
-const pictureClass = css({
-  flexShrink: 0,
-  display: "grid",
-  placeItems: "center",
-  width: "18px",
-  height: "18px",
-  "--z-icon-color": "currentColor",
-});
-
-const nameClass = css({
-  flex: 1,
-  minWidth: 0,
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-});
-
-const headButton = css({
-  all: "unset",
-  position: "relative",
-  boxSizing: "border-box",
-  flexShrink: 0,
-  display: "grid",
-  placeItems: "center",
-  width: "24px",
-  height: "24px",
-  borderRadius: "6px",
-  color: "var(--z-fg-secondary)",
-  "--z-icon-color": "currentColor",
-  cursor: "pointer",
-  _hover: { background: "var(--z-nav-hover)", color: "var(--z-fg-primary)" },
-  "&:focus-visible": { outline: "2px solid var(--z-accent)" },
 });

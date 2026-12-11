@@ -49010,3 +49010,18 @@ msgstr "Shown in split view"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Drop to open in split view"
 msgstr "Drop to open in split view"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Choose"
+msgstr "Choose"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Open"
+msgstr "Open"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Close"
+msgstr "Close"
