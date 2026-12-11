@@ -82,6 +82,7 @@
   "IsElevated",
   "IsNotBot",
   "LabelMe",
+  "LeaguesDisabled",
   "LinkedAccountTaken",
   "LinkedRefreshTooSoon",
   "LinkedServiceFailed",

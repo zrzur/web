@@ -48720,3 +48720,158 @@ msgstr "يبقى الفريق مع سيرفره."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, zero {لا نقاط} one {نقطة واحدة} two {نقطتان} few {# نقاط} many {# نقطة} other {# نقطة}}"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# team} other {# teams}}"
+msgstr "{0, plural, zero {لا فرق} one {فريق واحد} two {فريقان} few {# فرق} many {# فريقًا} other {# فريق}}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} · {1} league"
+msgstr "#{0} · دوري {1}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} in {1}"
+msgstr "#{0} في {1}"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "1st place"
+msgstr "المركز الأول"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "2nd place"
+msgstr "المركز الثاني"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "3rd and 4th"
+msgstr "الثالث والرابع"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "5th to 8th"
+msgstr "من الخامس إلى الثامن"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A team's best {0, plural, one {# result counts} other {# results count}}, at most {1} from one server."
+msgstr "{0, plural, zero {لا تُحتسب أي نتيجة} one {تُحتسب أفضل نتيجة للفريق} two {تُحتسب أفضل نتيجتين للفريق} few {تُحتسب أفضل # نتائج للفريق} many {تُحتسب أفضل # نتيجة للفريق} other {تُحتسب أفضل # نتيجة للفريق}}، و{1} على الأكثر من خادم واحد."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A tournament counts when it is public, of this game and region, and has at least {0} Zrzur teams."
+msgstr "تُحتسب البطولة إذا كانت عامة، من هذه اللعبة والمنطقة، وفيها {0} فرق زرزور على الأقل."
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Active"
+msgstr "جارٍ"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Back to leagues"
+msgstr "العودة إلى الدوريات"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Finished"
+msgstr "انتهى"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "How points work"
+msgstr "كيف تُحسب النقاط"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues"
+msgstr "الدوريات"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues aren't available here."
+msgstr "الدوريات غير متاحة هنا."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Leagues: team rankings by game and season"
+msgstr "الدوريات: ترتيب الفرق حسب اللعبة والموسم"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Level teams are ordered by titles, then by top-4 places."
+msgstr "الفرق المتساوية بالنقاط تُرتَّب حسب الألقاب، ثم حسب المراكز الأربعة الأولى."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season has finished yet."
+msgstr "لم ينتهِ أي موسم بعد."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is planned yet."
+msgstr "لا موسم مخطط له بعد."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is running right now."
+msgstr "لا يجري أي موسم الآن."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No team has points yet. Points come when a public tournament of this game ends."
+msgstr "لا نقاط لأي فريق بعد. تأتي النقاط عند انتهاء بطولة عامة لهذه اللعبة."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Places 1 to 4"
+msgstr "المراكز من 1 إلى 4"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Played"
+msgstr "لعب"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Points"
+msgstr "النقاط"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes"
+msgstr "الجوائز"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes are not decided yet. Nothing is paid out for now."
+msgstr "لم تُحدَّد الجوائز بعد. لا يُصرف شيء حاليًا."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Seasons"
+msgstr "المواسم"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Teams earn ranking points from their places in public tournaments. Each season is one game in one region."
+msgstr "تكسب الفرق نقاط الترتيب من مراكزها في البطولات العامة. كل موسم للعبة واحدة في منطقة واحدة."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "This season has no prizes."
+msgstr "لا جوائز لهذا الموسم."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Titles"
+msgstr "الألقاب"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "To be announced"
+msgstr "يُعلَن لاحقًا"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Took part"
+msgstr "المشاركة"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Top 4"
+msgstr "أفضل 4"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Tournaments played this season"
+msgstr "البطولات التي لُعبت هذا الموسم"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Upcoming"
+msgstr "قادم"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "With fewer than {LEAGUE_FULL_POINTS_ENTRIES} teams, a tournament gives half points."
+msgstr "إذا كان في البطولة أقل من {LEAGUE_FULL_POINTS_ENTRIES} فرق، تمنح نصف النقاط."
+
+#: components/i18n/errors.tsx
+msgid "Leagues are off at the moment."
+msgstr "الدوريات متوقفة حاليًا."

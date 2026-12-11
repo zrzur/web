@@ -46878,3 +46878,158 @@ msgstr "Un equipo se queda con su servidor."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Solo el propietario del servidor puede ser el capitán del equipo."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# punto} other {# puntos}}"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# team} other {# teams}}"
+msgstr "{0, plural, one {# equipo} other {# equipos}}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} · {1} league"
+msgstr "#{0} · liga de {1}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} in {1}"
+msgstr "#{0} en {1}"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "1st place"
+msgstr "1.er puesto"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "2nd place"
+msgstr "2.º puesto"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "3rd and 4th"
+msgstr "3.º y 4.º"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "5th to 8th"
+msgstr "5.º a 8.º"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A team's best {0, plural, one {# result counts} other {# results count}}, at most {1} from one server."
+msgstr "{0, plural, one {Cuenta el mejor resultado de un equipo} other {Cuentan los # mejores resultados de un equipo}}, como máximo {1} de un mismo servidor."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A tournament counts when it is public, of this game and region, and has at least {0} Zrzur teams."
+msgstr "Un torneo cuenta si es público, de este juego y esta región, y tiene al menos {0} equipos de Zrzur."
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Active"
+msgstr "En curso"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Back to leagues"
+msgstr "Volver a las ligas"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Finished"
+msgstr "Terminada"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "How points work"
+msgstr "Cómo funcionan los puntos"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues"
+msgstr "Ligas"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues aren't available here."
+msgstr "Las ligas no están disponibles aquí."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Leagues: team rankings by game and season"
+msgstr "Ligas: clasificaciones de equipos por juego y temporada"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Level teams are ordered by titles, then by top-4 places."
+msgstr "A igualdad de puntos, se ordenan por títulos y luego por puestos entre los cuatro primeros."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season has finished yet."
+msgstr "Todavía no ha terminado ninguna temporada."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is planned yet."
+msgstr "Todavía no hay ninguna temporada prevista."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is running right now."
+msgstr "Ahora mismo no hay ninguna temporada en curso."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No team has points yet. Points come when a public tournament of this game ends."
+msgstr "Ningún equipo tiene puntos aún. Llegan cuando termina un torneo público de este juego."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Places 1 to 4"
+msgstr "Puestos 1 a 4"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Played"
+msgstr "Jugados"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Points"
+msgstr "Puntos"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes"
+msgstr "Premios"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes are not decided yet. Nothing is paid out for now."
+msgstr "Los premios aún no están decididos. Por ahora no se paga nada."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Seasons"
+msgstr "Temporadas"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Teams earn ranking points from their places in public tournaments. Each season is one game in one region."
+msgstr "Los equipos ganan puntos de clasificación según sus puestos en torneos públicos. Cada temporada es de un juego en una región."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "This season has no prizes."
+msgstr "Esta temporada no tiene premios."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Titles"
+msgstr "Títulos"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "To be announced"
+msgstr "Por anunciar"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Took part"
+msgstr "Participación"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Top 4"
+msgstr "Top 4"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Tournaments played this season"
+msgstr "Torneos jugados esta temporada"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Upcoming"
+msgstr "Próxima"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "With fewer than {LEAGUE_FULL_POINTS_ENTRIES} teams, a tournament gives half points."
+msgstr "Con menos de {LEAGUE_FULL_POINTS_ENTRIES} equipos, un torneo da la mitad de los puntos."
+
+#: components/i18n/errors.tsx
+msgid "Leagues are off at the moment."
+msgstr "Las ligas están desactivadas por ahora."

@@ -62,6 +62,12 @@ const ApplicationsPage = lazy(() =>
     default: m.ApplicationsPage,
   })),
 );
+// leagues (proposal 0030): seasons and team rankings, their own chunk
+const LeaguesRoute = lazy(() =>
+  import("./interface/leagues/Leagues").then((m) => ({
+    default: m.LeaguesRoute,
+  })),
+);
 const TournamentsPage = lazy(() =>
   import("./interface/tournaments/TournamentsPage").then((m) => ({
     default: m.TournamentsPage,
@@ -164,6 +170,7 @@ const appRoutes = () => (
       <Route path="/events" component={MyEventsPage} />
       <Route path="/teams/:page?" component={TeamsHome} />
       <Route path="/team/:team/:tab?" component={TeamRoute} />
+      <Route path="/leagues/:season?" component={LeaguesRoute} />
       <Route path="/you" component={You} />
       <Route path="/server/:server/*">
         <Route path="/channel/:channel/*" component={ChannelPage} />
