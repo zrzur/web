@@ -8,8 +8,6 @@ import { styled } from "styled-system/jsx";
 import { Hero } from "@revolt/app/interface/discover/Hero";
 import { WordMenu, Words } from "@revolt/app/interface/discover/Words";
 import { useClient } from "@revolt/client";
-import { leaguesAvailable } from "@revolt/client/leagues";
-import { useNavigate } from "@revolt/routing";
 import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -71,7 +69,6 @@ export function DiscoverTournaments(
 ) {
   const { t } = useLingui();
   const client = useClient();
-  const navigate = useNavigate();
   const labels = useTournamentLabels();
   const api = () => tournamentApi(client());
 
@@ -185,23 +182,6 @@ export function DiscoverTournaments(
               </span>
             </Summary>
           )}
-        </Show>
-        {/* leagues (proposal 0030): the rankings these tournaments feed */}
-        <Show when={leaguesAvailable(client())}>
-          <LeaguesLink
-            href="/leagues"
-            data-testid="discover-leagues"
-            onClick={(event) => {
-              event.preventDefault();
-              navigate("/leagues");
-            }}
-          >
-            <Icon name="medal" size={16} />
-            <span>
-              <Trans>Leagues: team rankings by game and season</Trans>
-            </span>
-            <Icon name="caret-right" size={16} />
-          </LeaguesLink>
         </Show>
       </header>
 
@@ -374,32 +354,6 @@ const Wrap = styled("section", {
       display: "flex",
       flexDirection: "column",
       gap: "8px",
-    },
-  },
-});
-
-const LeaguesLink = styled("a", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    alignSelf: "flex-start",
-    gap: "6px",
-    minHeight: "32px",
-    paddingInline: "10px",
-    borderRadius: "999px",
-    border: "1px solid var(--z-border-strong)",
-    color: "var(--z-fg-primary)",
-    fontSize: "13px",
-    fontWeight: 600,
-    textDecoration: "none",
-    "--z-icon-color": "var(--z-accent)",
-    _hover: { background: "var(--z-nav-hover)" },
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      outlineOffset: "2px",
-    },
-    "& > svg:last-child": {
-      "--z-icon-color": "var(--z-fg-muted)",
     },
   },
 });
