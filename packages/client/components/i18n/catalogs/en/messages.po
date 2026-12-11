@@ -48760,3 +48760,9 @@ msgstr "Open the case and its decision"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "Duplicate"
+
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Blur"

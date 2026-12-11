@@ -47081,3 +47081,9 @@ msgstr "Ouvrir le dossier et sa décision"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "Doublon"
+
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Flouter"

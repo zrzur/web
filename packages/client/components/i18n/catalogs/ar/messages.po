@@ -20951,7 +20951,7 @@ msgstr "وسائط من مواقع أخرى"
 
 #: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
 msgid "Media hidden by Zrzur Shield"
-msgstr "وسائط أخفاها درع Zrzur"
+msgstr "وسائط أخفاها درع زرزور"
 
 #: components/ui/components/features/messaging/composition/picker/CompositionMediaPicker.tsx
 #~ msgid "Media type"
@@ -46707,19 +46707,19 @@ msgstr "حجب درع زرزور هذا الرابط: إنه معروف بالا
 
 #: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
 msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
-msgstr "موّه درع Zrzur هذا المحتوى لأنه من شخص ليس من أصدقائك."
+msgstr "موّه درع زرزور هذا المحتوى لأنه من شخص ليس من أصدقائك."
 
 #: src/interface/navigation/channels/MessageRequests.tsx
 msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
-msgstr "يُبقي درع Zrzur الرسائل الأولى من غير أصدقائك هنا حتى تقبلها."
+msgstr "يُبقي درع زرزور الرسائل الأولى من غير أصدقائك هنا حتى تقبلها."
 
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
 msgid "Zrzur Shield: message request"
-msgstr "درع Zrzur: طلب مراسلة"
+msgstr "درع زرزور: طلب مراسلة"
 
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
 msgid "Zrzur Shield: you haven't talked with this person before"
-msgstr "درع Zrzur: لم تتحدث مع هذا الشخص من قبل"
+msgstr "درع زرزور: لم تتحدث مع هذا الشخص من قبل"
 
 #. placeholder {0}: since()
 #: components/ui/components/features/profiles/ProfileJoined.tsx
@@ -48923,3 +48923,9 @@ msgstr "افتح الحالة وقرارها"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "مكرّر"
+
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "تمويه"

@@ -47081,3 +47081,9 @@ msgstr "Abrir el caso y su decisión"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "Duplicado"
+
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Difuminar"
