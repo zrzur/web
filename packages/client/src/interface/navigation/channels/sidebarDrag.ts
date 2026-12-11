@@ -257,8 +257,17 @@ export function createSidebarDrag(options: {
 
   /** A link or picture in a row must not start the browser's own drag */
   function onDragStart(e: DragEvent) {
-    if (!press && !drag && !fingerGrip) return;
     const el = e.target as Element | null;
+    if (!press && !drag && !fingerGrip) {
+      // no right to move channels: a row is not dragged out as a link
+      // either (the browser's ghost with the address, owner 2026-12-11)
+      if (
+        el?.closest?.(`[${DRAG_ATTRS.channel}], [${DRAG_ATTRS.section}]`) &&
+        !el.closest("[draggable='true']:not(a, img)")
+      )
+        e.preventDefault();
+      return;
+    }
     if (el?.closest?.("[draggable='true']") && !el.closest("a, img")) return;
     e.preventDefault();
   }
