@@ -413,8 +413,13 @@ const List = styled("ul", {
     margin: 0,
     padding: "4px",
     listStyle: "none",
-    maxHeight: "min(320px, 60vh)",
+    // tall enough for all the filters; on a short window it still scrolls,
+    // but without a scrollbar (owner, 2026-12-09)
+    maxHeight: "70vh",
     overflowY: "auto",
+    // the app's global thin scrollbar would win otherwise
+    scrollbarWidth: "none !important",
+    "&::-webkit-scrollbar": { display: "none" },
     borderRadius: "var(--z-radius-md)",
     border: "1px solid var(--z-popover-border)",
     background: "var(--z-popover-bg)",

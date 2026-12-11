@@ -111,6 +111,11 @@ export type FullProfile = UserProfile & {
   connections?: ProfileConnection[];
   /** The person keeps their profile from you (a private account) */
   private?: boolean;
+  /**
+   * The server shows this profile only to people who share a server or a
+   * chat with them, and you share neither (403)
+   */
+  closed?: boolean;
 };
 
 /** The profile with its linked games, in one request */
@@ -118,13 +123,24 @@ export async function fetchFullProfile(
   client: Client,
   user: User,
 ): Promise<FullProfile> {
-  const data = await client.api.raw<
-    ConstructorParameters<typeof UserProfile>[1] & {
-      games?: ProfileGames;
-      connections?: ProfileConnection[];
-      private?: boolean;
+  let data;
+  try {
+    data = await client.api.raw<
+      ConstructorParameters<typeof UserProfile>[1] & {
+        games?: ProfileGames;
+        connections?: ProfileConnection[];
+        private?: boolean;
+      }
+    >("get", `/users/${user.id}/profile`);
+  } catch (error) {
+    // not a failure: the profile is not open to you. Said once, at once,
+    // instead of three retries of grey loading bars (owner, 2026-12-09:
+    // a team member's profile "loads nothing")
+    if ((error as { status?: number }).status === 403) {
+      return Object.assign(new UserProfile(client, {}), { closed: true });
     }
-  >("get", `/users/${user.id}/profile`);
+    throw error;
+  }
   return Object.assign(new UserProfile(client, data), {
     games: data.games,
     connections: data.connections,

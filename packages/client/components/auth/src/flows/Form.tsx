@@ -17,6 +17,8 @@ import { BirthMonthField, Checkbox, TextField } from "@revolt/ui";
 import { styled } from "styled-system/jsx";
 import { visuallyHidden } from "styled-system/patterns";
 
+import { USERNAME_PATTERN, usernameProblem } from "@revolt/common/usernameRule";
+
 import { TranslatedError } from "@revolt/i18n/errors";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -117,6 +119,9 @@ const useFieldConfiguration = () => {
     },
     username: {
       minLength: 2,
+      maxLength: 32,
+      // Latin letters, digits, _ and . (the server's rule)
+      pattern: USERNAME_PATTERN,
       type: "text" as const,
       autocomplete: "off",
       autocapitalize: "none" as const,
@@ -538,6 +543,12 @@ export function Form(props: Props) {
         : t`Please fill in this field.`;
     if (validity.typeMismatch && field.type === "email")
       return t`Enter a valid email address.`;
+    if (field.name === "username" && field.value) {
+      const problem = usernameProblem(field.value.trim());
+      if (problem === "characters")
+        return t`Use Latin letters (a-z), numbers, underscores (_) or dots (.).`;
+      if (problem === "dots") return t`No two dots in a row.`;
+    }
     if (validity.patternMismatch && field.name === "birth-year")
       return t`Enter the year with 4 digits, for example 1994.`;
     if (validity.tooShort || tooShort(field)) {

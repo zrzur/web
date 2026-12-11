@@ -842,9 +842,9 @@ export function MessageComposition(props: Props) {
                 {/* phones: the plus opens a sheet of things to add; wider
                     screens upload a file with one click, and a right-click
                     offers a file or a poll where polls can be posted. In a
-                    narrow box (MessageBox COMPOSER_COMPACT_WIDTH) the poll,
-                    GIF and voice buttons are hidden and the plus opens a
-                    menu with them on a click */}
+                    narrow box (MessageBox COMPOSER_COMPACT_WIDTH) the poll
+                    and GIF buttons are hidden and the plus opens a menu with
+                    them on a click; voice stays beside the emoji */}
                 <div
                   ref={addButton}
                   // a box of its own (not display: contents): the "+" menu and
@@ -859,7 +859,7 @@ export function MessageComposition(props: Props) {
                             return (
                               <ContextMenu>
                                 {/* one order with the phone sheet: files, GIF,
-                                    voice, poll */}
+                                    poll (voice stays in the row) */}
                                 <Show when={canUploadFiles()}>
                                   <ContextMenuButton
                                     icon={<Icon name="file" size={20} />}
@@ -890,21 +890,6 @@ export function MessageComposition(props: Props) {
                                     }}
                                   >
                                     {t`GIF picker`}
-                                  </ContextMenuButton>
-                                </Show>
-                                <Show
-                                  when={
-                                    compact() &&
-                                    draftEmpty() &&
-                                    canUploadFiles() &&
-                                    !recording()
-                                  }
-                                >
-                                  <ContextMenuButton
-                                    icon={<Icon name="microphone" size={20} />}
-                                    onClick={() => setRecording(true)}
-                                  >
-                                    {t`Voice message`}
                                   </ContextMenuButton>
                                 </Show>
                                 <Show when={canPoll()}>
@@ -1099,7 +1084,9 @@ export function MessageComposition(props: Props) {
                     draftEmpty() && canUploadFiles() && !recording() && !phone
                   }
                 >
-                  <MessageBox.InlineIcon data-composer-extra>
+                  {/* always beside the emoji, also in a narrow box (owner,
+                      2026-12-09): not moved into the "+" menu */}
+                  <MessageBox.InlineIcon>
                     <IconButton
                       aria-label={t`Record a voice message`}
                       onPress={() => setRecording(true)}

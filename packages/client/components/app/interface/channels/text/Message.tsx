@@ -551,15 +551,23 @@ export function Message(props: Props) {
               replies: [{ id: props.message.id, mention: true }],
             })
           }
-          onTextReplacement={(emoji) =>
-            react(
-              emoji.startsWith(":")
-                ? emoji.slice(1, emoji.length - 1)
-                : startsWithPackPUA(emoji)
-                  ? emoji.slice(1)
-                  : emoji,
-            )
-          }
+          onTextReplacement={(emoji) => {
+            const id = emoji.startsWith(":")
+              ? emoji.slice(1, emoji.length - 1)
+              : startsWithPackPUA(emoji)
+                ? emoji.slice(1)
+                : emoji;
+            // picking one you already reacted with takes it back, as a
+            // click on its chip does (it used to send a second add)
+            if (props.message.reactions.get(id)?.has(client().user!.id)) {
+              void unreact(id);
+            } else {
+              void react(id);
+            }
+          }}
+          // the picker closes after a pick: left open, it looked as if the
+          // pick had done nothing
+          closeOnPick
         >
           {(trigProps) => {
             trigProps.ref(msgRef);

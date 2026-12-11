@@ -504,3 +504,16 @@ input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
+/* Text people wrote (dir="auto") reads in its own direction but lines up
+   with the page: an English bio in the Arabic app sits on the right like
+   the Arabic around it, an Arabic one in the English app on the left
+   (owner, 2026-12-09: "once Arabic, once English, not matching").
+   :where keeps this at no specificity, so a component that centres its
+   text still does. Code keeps its own alignment. */
+:where(:root[dir="rtl"] [dir="auto"]:not(pre, code, pre *)) {
+  text-align: right;
+}
+:where(:root[dir="ltr"] [dir="auto"]:not(pre, code, pre *)) {
+  text-align: left;
+}
