@@ -784,8 +784,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/gameInvite/GameInviteCard.tsx",
-      "sha256": "5a5ba1b29fe7a96244c71de353570a2159b2be81795bc301c9ae5169785a2561",
-      "bytes": 8097,
+      "sha256": "ac9dc5455ab8b3d9c8535a663efcbbf95f93f3752e86c772b1e0a56b4558a5ac",
+      "bytes": 8424,
       "category": "product-source-or-build-manifest"
     },
     {
