@@ -1,0 +1,681 @@
+import { For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+
+import { plural } from "@lingui/core/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
+import { createDateNow } from "@solid-primitives/date";
+import { css } from "styled-system/css";
+import { styled } from "styled-system/jsx";
+
+import {
+  ContextMenu,
+  ContextMenuButton,
+  ContextMenuDivider,
+} from "@revolt/app/menus/ContextMenu";
+import { useClient } from "@revolt/client";
+import { useVoice } from "@revolt/rtc";
+import { useState } from "@revolt/state";
+import { tabPlace } from "@revolt/state/stores/tabPlace";
+import { Tab, tabPath } from "@revolt/state/stores/tabsLogic";
+import { Avatar } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { usePlaceLabel } from "../placeLabel";
+import { useTabs } from "./TabsContext";
+
+/** "12:05" or "1:02:03" */
+export function callTime(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
+}
+
+/** The page's writing direction, kept up to date when the language changes */
+function useDirection() {
+  const root = document.documentElement;
+  const [dir, setDir] = createSignal<"rtl" | "ltr">(
+    root.dir === "rtl" ? "rtl" : "ltr",
+  );
+  const watch = new MutationObserver(() =>
+    setDir(root.dir === "rtl" ? "rtl" : "ltr"),
+  );
+  watch.observe(root, { attributes: true, attributeFilter: ["dir"] });
+  onCleanup(() => watch.disconnect());
+  return dir;
+}
+
+/** The running time of the call, ticking only while it is shown */
+function CallTimer(props: { since: number }) {
+  const [now] = createDateNow(1000);
+  return <>{callTime(now().getTime() - props.since)}</>;
+}
+
+/** Key caps for a tooltip: "Ctrl" "T", or "⌘" "T" on a Mac */
+function Keys(props: { label: string; keys: string[] }) {
+  return (
+    <TipBody>
+      <span>{props.label}</span>
+      <Show when={props.keys.length}>
+        <TipKeys>
+          <For each={props.keys}>{(key) => <kbd>{key}</kbd>}</For>
+        </TipKeys>
+      </Show>
+    </TipBody>
+  );
+}
+
+const isNative = typeof window !== "undefined" && !!window.native;
+const isMac =
+  typeof navigator !== "undefined" && navigator.platform.startsWith("Mac");
+/** The main key, as printed on the keyboard */
+const MOD = isMac ? "⌘" : "Ctrl";
+
+/**
+ * The tab bar in the title bar (in-app tabs, P7-19), drawn while tabs are on:
+ * back and forward in the tab's own history, search (the quick switcher),
+ * the tabs, and + for a new one. Discord's layout, in Zrzur's colours.
+ */
+export function TabStrip() {
+  const tabs = useTabs()!;
+  const state = useState();
+  const client = useClient();
+  const voice = useVoice();
+  const placeLabel = usePlaceLabel();
+  const dir = useDirection();
+  const { t } = useLingui();
+
+  /** A tooltip with its keys (desktop keys only in the desktop app) */
+  const tip = (label: string, keys: string[] = [], desktopKeys = true) => ({
+    placement: "bottom" as const,
+    content: () => (
+      <Keys label={label} keys={desktopKeys && !isNative ? [] : keys} />
+    ),
+    aria: label,
+  });
+
+  /** What a background tab's place has going on */
+  const activity = (tab: Tab) => {
+    const place = tabPlace(tabPath(tab));
+    const c = client();
+    if (place.kind === "channel") {
+      const channel = c?.channels.get(place.channelId);
+      const inCall =
+        voice.state() === "CONNECTED" &&
+        voice.channel()?.id === place.channelId;
+      const since = inCall ? voice.connection()?.since : undefined;
+      if (!channel) return { since };
+      const muted = state.notifications.isMuted(channel);
+      return {
+        since,
+        mentions: channel.mentions?.size ?? 0,
+        unread: !muted && !!channel.unread,
+      };
+    }
+    if (place.kind === "server") {
+      const server = c?.servers.get(place.serverId);
+      if (!server) return {};
+      const muted = state.notifications.isMuted(server);
+      return {
+        mentions: server.mentions?.length ?? 0,
+        unread: !muted && !!server.unread,
+      };
+    }
+    return {};
+  };
+
+  // dragging: the tab moves as the pointer passes the middle of another
+  const [dragging, setDragging] = createSignal<string>();
+  let strip!: HTMLDivElement;
+  let start: { id: string; x: number; pointer: number } | undefined;
+
+  const onPointerDown = (event: PointerEvent, tab: Tab) => {
+    if (event.button !== 0) return;
+    start = { id: tab.id, x: event.clientX, pointer: event.pointerId };
+  };
+  const onPointerMove = (event: PointerEvent) => {
+    if (!start || event.pointerId !== start.pointer) return;
+    if (!dragging()) {
+      if (Math.abs(event.clientX - start.x) < 5) return;
+      setDragging(start.id);
+      strip.setPointerCapture(event.pointerId);
+    }
+    const items = [...strip.querySelectorAll<HTMLElement>("[data-tab-id]")];
+    const from = items.findIndex((el) => el.dataset.tabId === start!.id);
+    const over = items.findIndex((el) => {
+      const r = el.getBoundingClientRect();
+      return event.clientX >= r.left && event.clientX <= r.right;
+    });
+    if (over < 0 || over === from) return;
+    // past the middle of the tab it is over, in the direction it travels
+    // (read from the screen, so right-to-left needs nothing of its own)
+    const r = items[over].getBoundingClientRect();
+    const middle = r.left + r.width / 2;
+    const toRight = r.left > items[from].getBoundingClientRect().left;
+    if (toRight ? event.clientX > middle : event.clientX < middle)
+      tabs.move(start.id, over);
+  };
+  const endDrag = (event: PointerEvent) => {
+    if (dragging() && strip.hasPointerCapture(event.pointerId))
+      strip.releasePointerCapture(event.pointerId);
+    // the click that ends a drag does not switch tabs
+    if (dragging()) setTimeout(() => setDragging(undefined));
+    start = undefined;
+  };
+
+  /** Arrows move along the tabs, mirrored in right-to-left languages */
+  const onKeyDown = (event: KeyboardEvent, index: number) => {
+    const list = tabs.tabs()?.tabs ?? [];
+    let step = 0;
+    if (event.key === "ArrowRight") step = dir() === "rtl" ? -1 : 1;
+    if (event.key === "ArrowLeft") step = dir() === "rtl" ? 1 : -1;
+    if (!step) return;
+    event.preventDefault();
+    const next = list[(index + step + list.length) % list.length];
+    if (!next) return;
+    tabs.activate(next.id);
+    queueMicrotask(() =>
+      strip
+        .querySelector<HTMLElement>(`[data-tab-id="${next.id}"] [role=tab]`)
+        ?.focus(),
+    );
+  };
+
+  const menu = (tab: Tab) => (
+    <ContextMenu>
+      <ContextMenuButton
+        icon={<Icon name="push-pin" size={18} />}
+        onClick={() => tabs.pin(tab.id)}
+      >
+        <Show when={tab.pinned} fallback={<Trans>Pin tab</Trans>}>
+          <Trans>Unpin tab</Trans>
+        </Show>
+      </ContextMenuButton>
+      <Show when={(tabs.tabs()?.tabs.length ?? 0) > 1}>
+        <ContextMenuDivider />
+        <ContextMenuButton
+          icon={<Icon name="x" size={18} />}
+          onClick={() => tabs.close(tab.id)}
+        >
+          <Trans>Close tab</Trans>
+        </ContextMenuButton>
+        <ContextMenuButton onClick={() => tabs.closeOthers(tab.id)}>
+          <Trans>Close other tabs</Trans>
+        </ContextMenuButton>
+        <ContextMenuButton onClick={() => tabs.closeRight(tab.id)}>
+          <Show
+            when={dir() === "rtl"}
+            fallback={<Trans>Close tabs to the right</Trans>}
+          >
+            <Trans>Close tabs to the left</Trans>
+          </Show>
+        </ContextMenuButton>
+      </Show>
+    </ContextMenu>
+  );
+
+  // back and forward point the way the page reads
+  const backIcon = () => (dir() === "rtl" ? "arrow-right" : "arrow-left");
+  const forwardIcon = () => (dir() === "rtl" ? "arrow-left" : "arrow-right");
+
+  return (
+    <Bar dir={dir()} style={{ "-webkit-app-region": "no-drag" }}>
+      <Nav>
+        <button
+          class={navClass}
+          type="button"
+          aria-label={t`Go back`}
+          disabled={!tabs.canGo(-1)}
+          onClick={() => tabs.go(-1)}
+          use:floating={{ tooltip: tip(t`Go back`) }}
+        >
+          <Icon name={backIcon()} size={16} />
+        </button>
+        <button
+          class={navClass}
+          type="button"
+          aria-label={t`Go forward`}
+          disabled={!tabs.canGo(1)}
+          onClick={() => tabs.go(1)}
+          use:floating={{ tooltip: tip(t`Go forward`) }}
+        >
+          <Icon name={forwardIcon()} size={16} />
+        </button>
+        <button
+          class={navClass}
+          type="button"
+          aria-label={t`Go to a channel, conversation or server`}
+          onClick={() => tabs.search()}
+          use:floating={{
+            tooltip: tip(
+              t`Go to a channel, conversation or server`,
+              [MOD, "K"],
+              false,
+            ),
+          }}
+        >
+          <Icon name="magnifying-glass" size={16} />
+        </button>
+      </Nav>
+      <Strip
+        ref={strip}
+        role="tablist"
+        aria-label={t`Tabs`}
+        data-dragging={!!dragging()}
+        data-single={(tabs.tabs()?.tabs.length ?? 0) < 2}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+      >
+        <For each={tabs.tabs()?.tabs}>
+          {(tab, index) => {
+            const front = () => tabs.tabs()?.active === tab.id;
+            const label = createMemo(() => placeLabel(tabPath(tab), true));
+            const news = createMemo(() => (front() ? {} : activity(tab)));
+            const inCall = () => news().since !== undefined;
+            const kind = () => tabPlace(tabPath(tab)).kind;
+            const title = () =>
+              label().serverName
+                ? `${label().name} · ${label().serverName}`
+                : label().name;
+            return (
+              <div
+                class={itemClass}
+                data-tab-id={tab.id}
+                data-front={front()}
+                data-pinned={tab.pinned}
+                data-call={inCall()}
+                data-dragged={dragging() === tab.id}
+                use:floating={{ contextMenu: () => menu(tab) }}
+                onAuxClick={(event: MouseEvent) => {
+                  // middle click closes
+                  if (event.button === 1) {
+                    event.preventDefault();
+                    tabs.close(tab.id);
+                  }
+                }}
+                onMouseDown={(event: MouseEvent) => {
+                  // no auto-scroll circle on middle click
+                  if (event.button === 1) event.preventDefault();
+                }}
+              >
+                <TabButton
+                  role="tab"
+                  aria-selected={front()}
+                  tabIndex={front() ? 0 : -1}
+                  title={title()}
+                  onPointerDown={(event: PointerEvent) =>
+                    onPointerDown(event, tab)
+                  }
+                  onClick={() => {
+                    if (!dragging()) tabs.activate(tab.id);
+                  }}
+                  onKeyDown={(event: KeyboardEvent) =>
+                    onKeyDown(event, index())
+                  }
+                >
+                  <Show when={tab.pinned}>
+                    <Mark data-pin role="img" aria-label={t`Pinned tab`}>
+                      <Icon name="push-pin" size={13} />
+                    </Mark>
+                  </Show>
+                  <Picture>
+                    <Show
+                      when={label().image !== undefined || !label().icon}
+                      fallback={<Icon name={label().icon!} size={16} />}
+                    >
+                      <Avatar
+                        size={18}
+                        src={label().image}
+                        fallback={label().name}
+                        shape={
+                          label().serverName || kind() === "server"
+                            ? "rounded-square"
+                            : "circle"
+                        }
+                      />
+                    </Show>
+                  </Picture>
+                  {/* a server's channel: # before its name, a speaker in a call */}
+                  <Show when={label().serverName}>
+                    <Mark data-kind>
+                      <Icon
+                        name={inCall() ? "speaker-high" : "hash"}
+                        size={14}
+                      />
+                    </Mark>
+                  </Show>
+                  <Name>{label().name}</Name>
+                  <Show when={inCall()}>
+                    <Call>
+                      <CallTimer since={news().since!} />
+                    </Call>
+                  </Show>
+                  <Show when={!inCall() && news().mentions}>
+                    <Count
+                      aria-label={t`${plural(news().mentions ?? 0, {
+                        one: "# mention",
+                        other: "# mentions",
+                      })}`}
+                    >
+                      {news().mentions! > 99 ? "99+" : news().mentions}
+                    </Count>
+                  </Show>
+                  <Show when={!inCall() && !news().mentions && news().unread}>
+                    <Dot aria-label={t`Unread messages`} />
+                  </Show>
+                </TabButton>
+                <Show
+                  when={tab.pinned}
+                  fallback={
+                    <Show when={(tabs.tabs()?.tabs.length ?? 0) > 1}>
+                      <button
+                        class={closeClass}
+                        type="button"
+                        aria-label={t`Close tab`}
+                        onClick={() => tabs.close(tab.id)}
+                        use:floating={{
+                          tooltip: tip(t`Close tab`, [MOD, "W"]),
+                        }}
+                      >
+                        <Icon name="x" size={13} />
+                      </button>
+                    </Show>
+                  }
+                >
+                  <button
+                    class={closeClass}
+                    data-more
+                    type="button"
+                    aria-label={t`Tab options`}
+                    use:floating={{
+                      contextMenu: () => menu(tab),
+                      contextMenuHandler: "click",
+                      contextMenuPlacement: "bottom-end",
+                    }}
+                  >
+                    <Icon name="dots-three" size={14} />
+                  </button>
+                </Show>
+              </div>
+            );
+          }}
+        </For>
+        <button
+          class={addClass}
+          type="button"
+          disabled={tabs.full()}
+          aria-label={t`New tab`}
+          onClick={() => tabs.openHome()}
+          use:floating={{
+            tooltip: tabs.full()
+              ? tip(t`You can have up to 9 tabs`)
+              : tip(t`New tab`, [MOD, "T"]),
+          }}
+        >
+          <Icon name="plus" size={16} />
+        </button>
+      </Strip>
+    </Bar>
+  );
+}
+
+const Bar = styled("div", {
+  base: {
+    flex: 1,
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    height: "100%",
+    minWidth: 0,
+    paddingInline: "4px",
+    _phone: { display: "none" },
+  },
+});
+
+const Nav = styled("div", {
+  base: {
+    flexShrink: 0,
+    display: "flex",
+    alignItems: "center",
+    gap: "2px",
+  },
+});
+
+const iconButton = {
+  all: "unset",
+  position: "relative",
+  boxSizing: "border-box",
+  flexShrink: 0,
+  display: "grid",
+  placeItems: "center",
+  borderRadius: "6px",
+  color: "var(--z-fg-secondary)",
+  "--z-icon-color": "currentColor",
+  cursor: "pointer",
+  transition: "background-color 0.12s ease, color 0.12s ease",
+  _hover: {
+    background: "var(--z-nav-hover)",
+    color: "var(--z-fg-primary)",
+  },
+  "&:focus-visible": {
+    outline: "2px solid var(--z-accent)",
+    outlineOffset: "-2px",
+  },
+  "&:disabled": {
+    cursor: "default",
+    opacity: 0.35,
+    _hover: { background: "none", color: "var(--z-fg-secondary)" },
+  },
+} as const;
+
+const navClass = css({ ...iconButton, width: "26px", height: "26px" });
+
+const Strip = styled("div", {
+  base: {
+    flex: 1,
+    display: "flex",
+    alignItems: "center",
+    gap: "0",
+    height: "100%",
+    minWidth: 0,
+    overflow: "hidden",
+    "&[data-dragging='true']": { cursor: "grabbing" },
+  },
+});
+
+/** Tabs share the width (as Discord's), each at most 240 px */
+const itemClass = css({
+  position: "relative",
+  display: "flex",
+  alignItems: "center",
+  flex: "0 1 240px",
+  minWidth: "64px",
+  height: "26px",
+  borderRadius: "8px",
+  color: "var(--z-fg-muted)",
+  transition: "background-color 0.12s ease, color 0.12s ease",
+  animation: "zTabIn 0.16s ease-out",
+  "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+
+  // a hairline between two tabs in the background (none next to the front)
+  "&:not(:first-child)::before": {
+    content: '""',
+    position: "absolute",
+    insetInlineStart: 0,
+    top: "6px",
+    bottom: "6px",
+    width: "1px",
+    background: "var(--z-border-subtle, rgb(255 255 255 / 0.08))",
+  },
+  "&[data-front='true']::before, &[data-front='true'] + &::before, &:hover::before, &:hover + &::before":
+    { display: "none" },
+
+  _hover: {
+    background: "var(--z-nav-hover)",
+    color: "var(--z-fg-primary)",
+  },
+  "&[data-front='true']": {
+    background: "var(--z-bg-raised, var(--z-nav-selected))",
+    color: "var(--z-fg-primary)",
+    boxShadow:
+      "inset 0 0 0 1px var(--z-border-subtle, rgb(255 255 255 / 0.06))",
+  },
+  // in a call in this tab: green, with the call's time
+  "&[data-call='true']": {
+    color: "var(--z-status-success)",
+    "--z-icon-color": "var(--z-status-success)",
+  },
+  "&[data-dragged='true']": {
+    opacity: 0.7,
+    boxShadow: "0 4px 14px rgb(0 0 0 / 0.35)",
+    zIndex: 1,
+  },
+  // a pinned tab: its "…" only under the pointer
+  "& [data-more]": { visibility: "hidden" },
+  "&:hover [data-more], &:focus-within [data-more]": { visibility: "visible" },
+  // the close button only on the front tab and under the pointer
+  "&:not([data-front='true']):not(:hover):not(:focus-within) button:not([role=tab])":
+    { visibility: "hidden" },
+});
+
+const TabButton = styled("button", {
+  base: {
+    all: "unset",
+    position: "relative",
+    boxSizing: "border-box",
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    flex: 1,
+    minWidth: 0,
+    height: "100%",
+    paddingInlineStart: "10px",
+    paddingInlineEnd: "4px",
+    cursor: "default",
+    fontSize: "13px",
+    fontWeight: 500,
+    "&:focus-visible": {
+      outline: "2px solid var(--z-accent)",
+      outlineOffset: "-2px",
+      borderRadius: "8px",
+    },
+  },
+});
+
+const Picture = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    width: "18px",
+    height: "18px",
+    "--z-icon-color": "currentColor",
+  },
+});
+
+const Mark = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    color: "var(--z-fg-muted)",
+    "--z-icon-color": "currentColor",
+    marginInlineEnd: "-2px",
+    "&[data-pin]": { color: "var(--z-fg-secondary)" },
+  },
+});
+
+const Name = styled("span", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+});
+
+const Call = styled("span", {
+  base: {
+    flexShrink: 0,
+    fontFamily: "var(--z-font-mono, ui-monospace, monospace)",
+    fontSize: "12px",
+    fontWeight: 500,
+    fontVariantNumeric: "tabular-nums",
+    color: "var(--z-status-success)",
+    direction: "ltr",
+    paddingInlineEnd: "4px",
+  },
+});
+
+const Count = styled("span", {
+  base: {
+    flexShrink: 0,
+    minWidth: "16px",
+    height: "16px",
+    paddingInline: "4px",
+    borderRadius: "8px",
+    display: "grid",
+    placeItems: "center",
+    fontSize: "11px",
+    fontWeight: 700,
+    color: "#fff",
+    background: "var(--z-mention-badge, var(--z-status-error))",
+  },
+});
+
+const Dot = styled("span", {
+  base: {
+    flexShrink: 0,
+    width: "8px",
+    height: "8px",
+    borderRadius: "50%",
+    background: "var(--z-fg-primary)",
+    marginInline: "4px",
+  },
+});
+
+const closeClass = css({
+  ...iconButton,
+  width: "20px",
+  height: "20px",
+  marginInlineEnd: "3px",
+  color: "var(--z-fg-muted)",
+});
+
+const addClass = css({
+  ...iconButton,
+  width: "26px",
+  height: "26px",
+  marginInlineStart: "4px",
+});
+
+const TipBody = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "10px",
+  },
+});
+
+const TipKeys = styled("span", {
+  base: {
+    display: "inline-flex",
+    gap: "4px",
+    direction: "ltr",
+    "& kbd": {
+      fontFamily: "inherit",
+      fontSize: "11px",
+      fontWeight: 600,
+      minWidth: "20px",
+      height: "20px",
+      paddingInline: "5px",
+      display: "inline-grid",
+      placeItems: "center",
+      borderRadius: "5px",
+      background: "var(--z-bg-input, rgb(255 255 255 / 0.08))",
+      boxShadow: "inset 0 -1px 0 rgb(0 0 0 / 0.35)",
+    },
+  },
+});

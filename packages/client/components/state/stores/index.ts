@@ -22,6 +22,7 @@ import { TypeServerFolders } from "./ServerFolders";
 import { TypeSettings } from "./Settings";
 import { TypeSounds } from "./Sounds";
 import { TypeSynchronisation } from "./Sync";
+import { TypeTabs } from "./Tabs";
 import { TypeTheme } from "./Theme";
 import { TypeVoice } from "./Voice";
 
@@ -38,6 +39,7 @@ export type UnsyncedStore = {
   settings: TypeSettings;
   sounds: TypeSounds;
   sync: TypeSynchronisation;
+  tabs: TypeTabs;
   theme: TypeTheme;
   voice: TypeVoice;
 };

@@ -17,6 +17,7 @@ import { styled } from "styled-system/jsx";
 import { ChannelContextMenu, ServerContextMenu } from "@revolt/app";
 import { MessageCache } from "@revolt/app/interface/channels/text/MessageCache";
 import { Titlebar } from "@revolt/app/interface/desktop/Titlebar";
+import { TabsWorker } from "@revolt/app/interface/desktop/tabs/TabsContext";
 import { ChangeRequestNotice } from "@revolt/app/interface/settings/user/account/ChangeRequestNotice";
 import { NoticeCenter } from "@revolt/app/interface/support/NoticeCenter";
 import { SaveDataOffer } from "@revolt/app/interface/support/SaveDataOffer";
@@ -271,6 +272,8 @@ const Interface = (props: { children?: JSX.Element }) => {
   return (
     <MessageCache client={client()}>
       <AppRoot ref={rootRef} class="app_root">
+        {/* in-app tabs: nothing runs unless the user turned them on */}
+        <TabsWorker />
         <Titlebar />
         <ConfirmEmailStrip />
         <Switch fallback={<FirstScreen />}>

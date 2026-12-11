@@ -1,0 +1,239 @@
+import {
+  Accessor,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+  untrack,
+} from "solid-js";
+
+import { devicePlatform, shortcutFor } from "@revolt/keybinds/active";
+import { useModals } from "@revolt/modal";
+import { useLocation, useNavigate } from "@revolt/routing";
+import { useState } from "@revolt/state";
+import { tabbablePath } from "@revolt/state/stores/tabPlace";
+import { tabKeyFor } from "@revolt/state/stores/tabsKeys";
+import {
+  MAX_TABS,
+  TabsState,
+  activateTab,
+  activateTabAt,
+  activeTab,
+  canGo,
+  closeOtherTabs,
+  closeTab,
+  closeTabsToRight,
+  createTabs,
+  cycleTab,
+  go,
+  moveTab,
+  navigated,
+  openTab,
+  tabPath,
+  togglePin,
+} from "@revolt/state/stores/tabsLogic";
+
+/**
+ * In-app tabs (P7-19). Off unless the user turns them on (Settings →
+ * Advanced); then nothing here listens, draws or stores anything.
+ *
+ * A tab is an address and its history. Only the tab in front is drawn: the
+ * one router shows its address. Switching tabs is a navigation, so a
+ * background tab costs a few hundred bytes, never a drawn page or a WebView.
+ */
+export type TabsController = {
+  /** The user turned tabs on */
+  enabled: Accessor<boolean>;
+  /** The tabs (null while off) */
+  tabs: Accessor<TabsState | null>;
+  /** The bar shows (whenever tabs are on) */
+  barVisible: Accessor<boolean>;
+  /** All nine tabs are open */
+  full: Accessor<boolean>;
+  activate(id: string): void;
+  close(id: string): void;
+  closeOthers(id: string): void;
+  closeRight(id: string): void;
+  pin(id: string): void;
+  move(id: string, to: number): void;
+  /** A new tab on Home (the + button) */
+  openHome(): void;
+  /** The tab in front can go back (-1) / forward (+1) in its own history */
+  canGo(step: 1 | -1): boolean;
+  /** Back (-1) or forward (+1) in the history of the tab in front */
+  go(step: 1 | -1): void;
+  /** The quick switcher (search) */
+  search(): void;
+};
+
+const [current, setCurrent] = createSignal<TabsController>();
+
+/**
+ * The tabs, while the app's frame is drawn (TabsWorker runs there); the
+ * sign-in pages and the docs have none
+ */
+export function useTabs(): TabsController | undefined {
+  return current();
+}
+
+const isNative = typeof window !== "undefined" && !!window.native;
+
+/** The tabs of this page: run once, by the app's frame */
+export function TabsWorker() {
+  const state = useState();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const modals = useModals();
+
+  const enabled = () => state.settings.getValue("advanced:tabs") === true;
+  const [tabs, setTabs] = createSignal<TabsState | null>(null);
+  let restored = false;
+
+  /** Show the tab in front: the router goes to its address */
+  function show(next: TabsState) {
+    setTabs(next);
+    const path = tabPath(activeTab(next));
+    if (path !== location.pathname) navigate(path);
+  }
+
+  // turned on: the saved tabs come back once per page (or one tab on the
+  // current place); turned off: the tabs and their copy on disk go
+  createEffect(
+    on(enabled, (on) => {
+      if (!on) {
+        setTabs(null);
+        if (untrack(() => state.tabs.saved)) state.tabs.save(null);
+        return;
+      }
+      const here = untrack(() => location.pathname);
+      const saved = restored ? null : untrack(() => state.tabs.saved);
+      restored = true;
+      if (!saved) return setTabs(createTabs(here));
+
+      // the app opened on its start page: back to the tab in front. Opened
+      // on a place (a link): that tab, or the place in the tab in front
+      const same = saved.tabs.find((tab) => tabPath(tab) === here);
+      if (same) setTabs(activateTab(saved, same.id));
+      else if (here === "/" || here === "/app") show(saved);
+      else setTabs(navigated(saved, here));
+    }),
+  );
+
+  // every move of the router lands in the tab in front (a pinned tab opens
+  // a new one instead)
+  createEffect(
+    on(
+      () => location.pathname,
+      (path) => {
+        const current = untrack(tabs);
+        if (current) setTabs(navigated(current, path));
+      },
+      { defer: true },
+    ),
+  );
+
+  // saved on this device as they change (the store writes after a pause)
+  createEffect(
+    on(
+      tabs,
+      (value) => {
+        if (value) state.tabs.save(value);
+      },
+      { defer: true },
+    ),
+  );
+
+  const update = (change: (current: TabsState) => TabsState) => {
+    const current = tabs();
+    if (current) show(change(current));
+  };
+
+  // Ctrl+click (Command+click) on a place opens it in a background tab.
+  // Heard first (capture), so neither the router nor the link's own click
+  // handler acts on it.
+  const onClick = (event: MouseEvent) => {
+    const current = tabs();
+    if (!current || event.button !== 0 || event.altKey || event.shiftKey)
+      return;
+    const mod = devicePlatform() === "mac" ? event.metaKey : event.ctrlKey;
+    if (!mod) return;
+    const link = (event.target as Element | null)?.closest?.("a[href]");
+    const path =
+      link && tabbablePath(link.getAttribute("href")!, window.location.origin);
+    if (!path) return;
+    event.preventDefault();
+    event.stopPropagation();
+    // all nine open: nothing opens (the + button says so)
+    setTabs(openTab(current, path, { background: true }));
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const current = tabs();
+    if (!current || event.repeat) return;
+    const key = tabKeyFor(event, devicePlatform(), isNative);
+    if (!key) return;
+    // the person's own shortcut on these keys wins
+    if (shortcutFor(event)) return;
+    if (modals.isOpen()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    switch (key.type) {
+      case "new": {
+        // a copy of this tab, with the quick switcher to pick the place
+        if (current.tabs.length >= MAX_TABS) return;
+        show(openTab(current, location.pathname));
+        modals.openModal({ type: "quick_switcher" });
+        return;
+      }
+      case "close":
+        return update((s) => closeTab(s, s.active));
+      case "pin":
+        return update((s) => togglePin(s, s.active));
+      case "cycle":
+        return update((s) => cycleTab(s, key.step));
+      case "position":
+        return update((s) => activateTabAt(s, key.index));
+    }
+  };
+
+  createEffect(() => {
+    if (!tabs()) return;
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("keydown", onKeyDown, true);
+    onCleanup(() => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("keydown", onKeyDown, true);
+    });
+  });
+
+  const full = createMemo(() => (tabs()?.tabs.length ?? 0) >= MAX_TABS);
+  // on: the bar shows, as Discord's, with one tab too (arrows, search, +)
+  const barVisible = createMemo(() => !!tabs());
+
+  const controller: TabsController = {
+    enabled,
+    tabs,
+    barVisible,
+    full,
+    activate: (id) => update((s) => activateTab(s, id)),
+    close: (id) => update((s) => closeTab(s, id)),
+    closeOthers: (id) => update((s) => closeOtherTabs(s, id)),
+    closeRight: (id) => update((s) => closeTabsToRight(s, id)),
+    pin: (id) => update((s) => togglePin(s, id)),
+    move: (id, to) => update((s) => moveTab(s, id, to)),
+    openHome: () => update((s) => openTab(s, "/app")),
+    canGo: (step) => {
+      const value = tabs();
+      return !!value && canGo(value, step);
+    },
+    go: (step) => update((s) => go(s, step)),
+    search: () => {
+      if (!modals.isOpen()) modals.openModal({ type: "quick_switcher" });
+    },
+  };
+
+  setCurrent(controller);
+  onCleanup(() => setCurrent(undefined));
+  return null;
+}

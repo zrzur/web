@@ -49,6 +49,11 @@ export default defineConfig({
             transform: "rotate(var(--stamp-turn)) scale(var(--stamp-size, 1))",
           },
         },
+        // in-app tabs: a new tab opens out from nothing
+        zTabIn: {
+          "0%": { opacity: 0, transform: "scaleX(0.6)" },
+          "100%": { opacity: 1, transform: "scaleX(1)" },
+        },
         zThinking: {
           "0%, 80%, 100%": { opacity: 0.3, transform: "scale(0.8)" },
           "40%": { opacity: 1, transform: "scale(1)" },

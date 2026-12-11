@@ -93,6 +93,11 @@ interface SettingsDefinition {
   "advanced:admin_panel": boolean;
 
   /**
+   * In-app tabs (off unless the user turns them on, this device only)
+   */
+  "advanced:tabs": boolean;
+
+  /**
    * Streamer mode: hide personal details on screen (this device only)
    */
   "privacy:streamer_mode": boolean;
@@ -136,6 +141,7 @@ const EXPECTED_TYPES: { [K in keyof SettingsDefinition]: ValueType<K> } = {
   "appearance:name_styles": "boolean",
   "advanced:copy_id": "boolean",
   "advanced:admin_panel": "boolean",
+  "advanced:tabs": "boolean",
   "privacy:streamer_mode": "boolean",
   "privacy:streamer_on_share": "boolean",
   "privacy:streamer_by_share": "boolean",
@@ -185,6 +191,7 @@ export class Settings extends AbstractStore<"settings", TypeSettings> {
       "appearance:name_styles": true,
       "advanced:copy_id": false,
       "advanced:admin_panel": false,
+      "advanced:tabs": false,
     };
   }
 
