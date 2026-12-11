@@ -43896,13 +43896,13 @@ msgstr "允许的最新账号，按天数计"
 #. placeholder {0}: graceDays()
 #. placeholder {1}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认后 {0} 天删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以写信到 {1} 来取消。请先下载一份数据副本：确认之后，你将无法再登录。"
+msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {1}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认后 {0} 天删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以登录并选择“保留我的账号”，或写信到 {1} 来取消。请先下载一份数据副本：确认之后，登录只能用来保留你的账号。"
 
 #. placeholder {0}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认并经过等待期后删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以写信到 {0} 来取消。请先下载一份数据副本：确认之后，你将无法再登录。"
+msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {0}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "你的账号和数据（包括消息和好友列表）将在你通过邮件确认并经过等待期后删除。法律要求我们保留的部分记录（例如付款记录）会按法律规定的期限保留。在此之前，你可以登录并选择“保留我的账号”，或写信到 {0} 来取消。请先下载一份数据副本：确认之后，登录只能用来保留你的账号。"
 
 #: components/i18n/errors.tsx
 msgid "Your account can't create servers."

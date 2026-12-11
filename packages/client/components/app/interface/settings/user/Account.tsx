@@ -504,9 +504,9 @@ function ManageAccount() {
                     friends list) will be erased after you confirm by email and
                     a waiting period. Some records we must keep by law, such as
                     payments, stay for the time the law requires. You can cancel
-                    before then by writing to {contact()}. Download a copy of
-                    your data first: after you confirm, you can no longer sign
-                    in.
+                    before then: sign in and choose Keep my account, or write to{" "}
+                    {contact()}. Download a copy of your data first: after you
+                    confirm, signing in only lets you keep your account.
                   </Trans>
                 }
               >
@@ -515,8 +515,9 @@ function ManageAccount() {
                   friends list) will be erased {graceDays()} days after you
                   confirm by email. Some records we must keep by law, such as
                   payments, stay for the time the law requires. You can cancel
-                  before then by writing to {contact()}. Download a copy of your
-                  data first: after you confirm, you can no longer sign in.
+                  before then: sign in and choose Keep my account, or write to{" "}
+                  {contact()}. Download a copy of your data first: after you
+                  confirm, signing in only lets you keep your account.
                 </Trans>
               </Show>
             }
