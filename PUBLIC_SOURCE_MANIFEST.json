@@ -40540,8 +40540,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/PhoneTabs.tsx",
-      "sha256": "296b7ed2341b75e30f45c0ff06a0822b0c3d954f5f55ca6eed16b8b32712d88d",
-      "bytes": 12979,
+      "sha256": "aefa9199d21346d70ace6ab53c578b14865c05290350317f2d1e1cc44777dc4e",
+      "bytes": 13161,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40564,8 +40564,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/AccountBar.tsx",
-      "sha256": "2643d7f248ffa97001fb614ccb5c54bf63d734bc68328bc99425a19e1ebfbb84",
-      "bytes": 38065,
+      "sha256": "9c35f2f7297a710a365b23f2ee44b7295e7c96e521e39b3d5528109dc12c955c",
+      "bytes": 38247,
       "category": "product-source-or-build-manifest"
     },
     {
