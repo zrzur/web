@@ -48837,7 +48837,7 @@ msgstr "أرسلت عددًا كبيرًا من الطلبات في وقت قص�
 
 #: components/i18n/errors.tsx
 msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
-msgstr "أرسلت عددًا كبيرًا جدًا من طلبات الرسائل أو الصداقة في وقت قصير، لذلك أُوقفت الطلبات الجديدة مؤقتًا حتى {date}. يعمل أصدقاؤك ومحادثاتك كالمعتاد. يمكنك الطعن من الإعدادات > البلاغات ووضع الحساب."
+msgstr "أرسلت عددًا كبيرًا جدًا من طلبات الرسائل أو الصداقة في وقت قصير، لذلك أُوقفت الطلبات الجديدة مؤقتًا حتى {date}. يعمل أصدقاؤك ومحادثاتك كالمعتاد. يمكنك الطعن من الإعدادات ← البلاغات ووضع الحساب."
 
 #: components/i18n/errors.tsx
 msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
