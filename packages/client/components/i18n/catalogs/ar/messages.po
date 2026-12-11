@@ -48992,3 +48992,43 @@ msgstr "فتح"
 #: components/i18n/errors.tsx
 msgid "Turn this on in the server's Wings settings first."
 msgstr "فعّل هذا أولًا من إعدادات ريش السيرفر."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Give your server a tag"
+msgstr "امنح سيرفرك وسمًا"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Up to 4 characters with a badge and a colour. Members can wear it beside their names."
+msgstr "حتى 4 أحرف مع شارة ولون. يمكن للأعضاء وضعه بجانب أسمائهم."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Up to 4 letters, digits or signs. Members wear it beside their names."
+msgstr "حتى 4 أحرف أو أرقام أو رموز. يضعه الأعضاء بجانب أسمائهم."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Shown before the tag. Badge packs add more."
+msgstr "تظهر قبل الوسم. حزم الشارات تضيف المزيد."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "The badge takes this colour. The first is its own."
+msgstr "تأخذ الشارة هذا اللون. الأول هو لونها الأصلي."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Manage the tag"
+msgstr "إدارة الوسم"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Takes the tag off everyone. The perk stays on."
+msgstr "يُزيل الوسم عن الجميع. تبقى الميزة مفعّلة."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Frees its Wings for other perks."
+msgstr "يحرّر ريشه لميزات أخرى."
+
+#: components/app/interface/settings/server/ServerTagPreview.tsx
+msgid "In chat"
+msgstr "في الدردشة"
+
+#: components/app/interface/settings/server/ServerTagPreview.tsx
+msgid "Hello everyone!"
+msgstr "مرحبًا بالجميع!"

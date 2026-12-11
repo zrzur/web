@@ -47150,3 +47150,43 @@ msgstr "打开"
 #: components/i18n/errors.tsx
 msgid "Turn this on in the server's Wings settings first."
 msgstr "请先在服务器的羽毛设置中开启此项。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Give your server a tag"
+msgstr "为你的服务器设置标签"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Up to 4 characters with a badge and a colour. Members can wear it beside their names."
+msgstr "最多 4 个字符，带徽章和颜色。成员可以把它显示在名字旁边。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Up to 4 letters, digits or signs. Members wear it beside their names."
+msgstr "最多 4 个字母、数字或符号。成员把它显示在名字旁边。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Shown before the tag. Badge packs add more."
+msgstr "显示在标签前面。徽章包可以解锁更多。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "The badge takes this colour. The first is its own."
+msgstr "徽章会使用这个颜色。第一个是它本来的颜色。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Manage the tag"
+msgstr "管理标签"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Takes the tag off everyone. The perk stays on."
+msgstr "从所有人身上移除标签。特权仍然开启。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Frees its Wings for other perks."
+msgstr "释放它的羽毛给其他特权使用。"
+
+#: components/app/interface/settings/server/ServerTagPreview.tsx
+msgid "In chat"
+msgstr "在聊天中"
+
+#: components/app/interface/settings/server/ServerTagPreview.tsx
+msgid "Hello everyone!"
+msgstr "大家好！"

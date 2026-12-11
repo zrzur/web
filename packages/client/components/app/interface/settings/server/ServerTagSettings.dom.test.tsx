@@ -41,6 +41,27 @@ vi.mock("@revolt/ui", () => ({
     </button>
   ),
   ColourWell: () => <i data-colour-well />,
+  Avatar: () => <i data-avatar />,
+  // the page's save bar: there only while something can be saved
+  SettingsSaveBar: (props: {
+    show: boolean;
+    saving?: boolean;
+    canSave?: boolean;
+    onSave?: () => void;
+  }) => (
+    <>
+      {props.show && (
+        <button
+          type="button"
+          data-testid="server-tag-save"
+          disabled={props.saving || props.canSave === false}
+          onClick={() => props.onSave?.()}
+        >
+          Save
+        </button>
+      )}
+    </>
+  ),
   SettingsSection: (props: { children: JSX.Element }) => (
     <section>{props.children}</section>
   ),
@@ -197,10 +218,8 @@ describe("server settings: Server tag", () => {
     });
     await show();
     expect((byTest("server-tag-text") as HTMLInputElement).value).toBe("ZRZ");
-    // unchanged: nothing to save
-    expect((byTest("server-tag-save") as HTMLButtonElement).disabled).toBe(
-      true,
-    );
+    // unchanged: no save bar
+    expect(byTest("server-tag-save")).toBeNull();
 
     type("f l");
     expect(

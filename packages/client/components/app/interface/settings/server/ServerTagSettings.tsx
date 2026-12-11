@@ -37,13 +37,7 @@ import {
 } from "@revolt/client/serverTags";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { useModals } from "@revolt/modal";
-import {
-  Button,
-  ColourWell,
-  SettingsRow,
-  SettingsSection,
-  TextField,
-} from "@revolt/ui";
+import { Button, ColourWell, SettingsSaveBar, TextField } from "@revolt/ui";
 import { ServerTag } from "@revolt/ui/components/features/profiles/ServerTag";
 import {
   ServerTagBadge,
@@ -55,10 +49,9 @@ import {
   loadPerks,
   serverPerks,
 } from "../../../../../src/interface/perks/serverPerks";
-import { Anchor, PageStack, missing } from "./layout";
+import { Anchor, PageWithAside, missing } from "./layout";
 import { useServerTagLabels } from "./serverTagLabels";
-
-/** The colour a new tag starts with */
+import { ServerTagPreview } from "./ServerTagPreview";
 
 /**
  * Server tag (proposal 0025, like Discord's Server Tags): turn the tag on
@@ -222,70 +215,125 @@ export function ServerTagSettings(props: { server: Server }) {
     return undefined;
   };
 
+  // what the preview shows: the draft while it is valid, else the saved
+  // tag, else an example
+  const previewLook = (): ServerTagValue => {
+    if (tagOn() && draft().tag && !problem()) return draft();
+    const now = stored();
+    if (now) return now;
+    return {
+      tag: "ZRZ",
+      badge: "shield",
+      colour: naturalBadgeColour("shield"),
+    };
+  };
+
+  const errorBox = () => (
+    <Show when={error()}>
+      <Problem role="alert" data-testid="server-tag-error">
+        <Show
+          when={problemText()}
+          fallback={<TranslatedError error={error()} />}
+        >
+          {problemText()}
+        </Show>
+      </Problem>
+    </Show>
+  );
+
   return (
-    <PageStack>
-      <Anchor id="server-tag" needs={missing(props.server, "ManageServer")}>
+    <>
+      <PageWithAside aside={<ServerTagPreview look={previewLook()} />}>
         <Switch>
           <Match when={!tagOn()}>
-            <SettingsSection>
-              <SettingsRow
-                data-testid="server-tag-off"
-                icon={<Icon name="identification-badge" size={20} />}
-                title={
-                  <Plural
-                    value={price("server_tag")}
-                    one="Costs # Wing"
-                    other="Costs # Wings"
-                  />
-                }
-                description={
-                  <Show
-                    when={isChosen("server_tag")}
-                    fallback={
+            <Anchor
+              id="server-tag"
+              needs={missing(props.server, "ManageServer")}
+            >
+              <Intro data-testid="server-tag-off">
+                <IntroBadges aria-hidden="true">
+                  <For each={INTRO_LOOKS}>
+                    {(look) => <ServerTag look={look} inert />}
+                  </For>
+                </IntroBadges>
+                <IntroText>
+                  <strong>
+                    <Trans>Give your server a tag</Trans>
+                  </strong>
+                  <span>
+                    <Trans>
+                      Up to 4 characters with a badge and a colour. Members can
+                      wear it beside their names.
+                    </Trans>
+                  </span>
+                </IntroText>
+                <IntroFoot>
+                  <IntroPrice>
+                    <Icon name="feather" size={16} />
+                    <span>
                       <Plural
-                        value={free()}
-                        one="The server has # Wing free."
-                        other="The server has # Wings free."
+                        value={price("server_tag")}
+                        one="Costs # Wing"
+                        other="Costs # Wings"
                       />
+                    </span>
+                    <small>
+                      <Show
+                        when={isChosen("server_tag")}
+                        fallback={
+                          <Plural
+                            value={free()}
+                            one="The server has # Wing free."
+                            other="The server has # Wings free."
+                          />
+                        }
+                      >
+                        <Trans>
+                          Turned on, but the server's Wings don't pay for it
+                          now. Give Wings to bring it back.
+                        </Trans>
+                      </Show>
+                    </small>
+                  </IntroPrice>
+                  <Show
+                    when={
+                      !isChosen("server_tag") && free() >= price("server_tag")
+                    }
+                    fallback={
+                      <Button data-testid="server-tag-give" onPress={give}>
+                        <Icon name="feather" size={16} />
+                        <Trans>Give Wings</Trans>
+                      </Button>
                     }
                   >
-                    <Trans>
-                      Turned on, but the server's Wings don't pay for it now.
-                      Give Wings to bring it back.
-                    </Trans>
+                    <Button
+                      isDisabled={busy()}
+                      data-testid="server-tag-turn-on"
+                      onPress={() => void turnOn("server_tag")}
+                    >
+                      <Trans>Turn on</Trans>
+                    </Button>
                   </Show>
-                }
-              />
-            </SettingsSection>
-            <Actions>
-              <Show
-                when={!isChosen("server_tag") && free() >= price("server_tag")}
-                fallback={
-                  <Button
-                    size="sm"
-                    data-testid="server-tag-give"
-                    onPress={give}
-                  >
-                    <Icon name="feather" size={16} />
-                    <Trans>Give Wings</Trans>
-                  </Button>
-                }
-              >
-                <Button
-                  size="sm"
-                  isDisabled={busy()}
-                  data-testid="server-tag-turn-on"
-                  onPress={() => void turnOn("server_tag")}
-                >
-                  <Trans>Turn on</Trans>
-                </Button>
-              </Show>
-            </Actions>
+                </IntroFoot>
+              </Intro>
+              {errorBox()}
+            </Anchor>
           </Match>
+
           <Match when={tagOn()}>
-            <Editor>
+            <Anchor
+              id="server-tag"
+              needs={missing(props.server, "ManageServer")}
+              title={<Trans>Tag</Trans>}
+              description={
+                <Trans>
+                  Up to 4 letters, digits or signs. Members wear it beside their
+                  names.
+                </Trans>
+              }
+            >
               <TextField
-                label={t`Tag`}
+                aria-label={t`Tag`}
                 value={text()}
                 maxlength={SERVER_TAG_MAX}
                 counter
@@ -304,27 +352,20 @@ export function ServerTagSettings(props: { server: Server }) {
                 }
                 data-testid="server-tag-text"
               />
-              <Preview data-testid="server-tag-live">
-                <bdi dir="auto">{client().user?.displayName}</bdi>
-                <Show when={draft().tag && !problem()}>
-                  <ServerTag
-                    look={{
-                      tag: draft().tag,
-                      badge: draft().badge,
-                      colour: draft().colour,
-                    }}
-                    inert
-                  />
-                </Show>
-              </Preview>
+            </Anchor>
 
-              <Field>
-                <span id="server-tag-badge-label">
-                  <Trans>Badge</Trans>
-                </span>
+            <Anchor
+              id="server-tag-badge"
+              needs={missing(props.server, "ManageServer")}
+              title={<Trans>Badge</Trans>}
+              description={
+                <Trans>Shown before the tag. Badge packs add more.</Trans>
+              }
+            >
+              <Panel>
                 <BadgeGrid
                   role="radiogroup"
-                  aria-labelledby="server-tag-badge-label"
+                  aria-label={t`Badge`}
                   data-testid="server-tag-badges"
                   style={{ "--team-tag": colour() }}
                 >
@@ -339,75 +380,90 @@ export function ServerTagSettings(props: { server: Server }) {
                     )}
                   </For>
                 </BadgeGrid>
-              </Field>
 
-              <For each={SERVER_TAG_PACKS}>
-                {(pack) => (
-                  <Field data-testid={`server-tag-pack-${pack.id}`}>
-                    <PackHead>
-                      <span id={`pack-${pack.id}`}>{labels.perk(pack.id)}</span>
-                      <Show when={!isActive(pack.id)}>
-                        <small data-testid="server-tag-pack-locked">
-                          <Icon name="lock-simple" size={14} />
-                          <Plural
-                            value={price(pack.id)}
-                            one="# Wing"
-                            other="# Wings"
-                          />
-                        </small>
-                        <Show
-                          when={!isChosen(pack.id) && free() >= price(pack.id)}
-                          fallback={
-                            <Button
-                              size="xs"
-                              variant="tonal"
-                              onPress={give}
-                              data-testid="server-tag-pack-give"
+                <For each={SERVER_TAG_PACKS}>
+                  {(pack) => (
+                    <Pack data-testid={`server-tag-pack-${pack.id}`}>
+                      <PackHead>
+                        <span id={`pack-${pack.id}`}>
+                          {labels.perk(pack.id)}
+                        </span>
+                        <Show when={!isActive(pack.id)}>
+                          <small data-testid="server-tag-pack-locked">
+                            <Icon name="lock-simple" size={14} />
+                            <Plural
+                              value={price(pack.id)}
+                              one="# Wing"
+                              other="# Wings"
+                            />
+                          </small>
+                          <PackAction>
+                            <Show
+                              when={
+                                !isChosen(pack.id) && free() >= price(pack.id)
+                              }
+                              fallback={
+                                <Button
+                                  size="xs"
+                                  variant="tonal"
+                                  onPress={give}
+                                  data-testid="server-tag-pack-give"
+                                >
+                                  <Trans>Give Wings</Trans>
+                                </Button>
+                              }
                             >
-                              <Trans>Give Wings</Trans>
-                            </Button>
-                          }
-                        >
-                          <Button
-                            size="xs"
-                            variant="tonal"
-                            isDisabled={busy()}
-                            data-testid="server-tag-pack-unlock"
-                            onPress={() => void turnOn(pack.id)}
-                          >
-                            <Trans>Unlock</Trans>
-                          </Button>
+                              <Button
+                                size="xs"
+                                variant="tonal"
+                                isDisabled={busy()}
+                                data-testid="server-tag-pack-unlock"
+                                onPress={() => void turnOn(pack.id)}
+                              >
+                                <Trans>Unlock</Trans>
+                              </Button>
+                            </Show>
+                          </PackAction>
                         </Show>
-                      </Show>
-                    </PackHead>
-                    <BadgeGrid
-                      role="radiogroup"
-                      aria-labelledby={`pack-${pack.id}`}
-                      data-locked={!isActive(pack.id) ? "" : undefined}
-                      style={{ "--team-tag": colour() }}
-                    >
-                      <For each={pack.badges}>
-                        {(value) => (
-                          <BadgeChoice
-                            value={value}
-                            label={labels.badge(value)}
-                            checked={badge() === value}
-                            disabled={!isActive(pack.id)}
-                            onPick={() => pickBadge(value)}
-                          />
-                        )}
-                      </For>
-                    </BadgeGrid>
-                  </Field>
-                )}
-              </For>
+                      </PackHead>
+                      <BadgeGrid
+                        role="radiogroup"
+                        aria-labelledby={`pack-${pack.id}`}
+                        data-locked={!isActive(pack.id) ? "" : undefined}
+                        style={{ "--team-tag": colour() }}
+                      >
+                        <For each={pack.badges}>
+                          {(value) => (
+                            <BadgeChoice
+                              value={value}
+                              label={labels.badge(value)}
+                              checked={badge() === value}
+                              disabled={!isActive(pack.id)}
+                              onPick={() => pickBadge(value)}
+                            />
+                          )}
+                        </For>
+                      </BadgeGrid>
+                    </Pack>
+                  )}
+                </For>
+              </Panel>
+            </Anchor>
 
-              <Field>
-                <span>
-                  <Trans>Tag colour</Trans>
-                </span>
+            <Anchor
+              id="server-tag-colour"
+              needs={missing(props.server, "ManageServer")}
+              title={<Trans>Tag colour</Trans>}
+              description={
+                <Trans>
+                  The badge takes this colour. The first is its own.
+                </Trans>
+              }
+            >
+              <Panel>
                 <BadgeGrid
                   role="radiogroup"
+                  aria-label={t`Tag colour`}
                   data-testid="server-tag-colours"
                   style={{ "--team-tag": colour() }}
                 >
@@ -443,116 +499,134 @@ export function ServerTagSettings(props: { server: Server }) {
                     onInput={setColour}
                   />
                 </BadgeGrid>
-              </Field>
-
+              </Panel>
               <Note>
-                <Trans>
-                  Every change takes the tag off everyone wearing it; they
-                  choose it again to show the new look. After a change, the tag
-                  can't be changed again for a while.
-                </Trans>
+                <Icon name="info" size={16} />
+                <span>
+                  <Trans>
+                    Every change takes the tag off everyone wearing it; they
+                    choose it again to show the new look. After a change, the
+                    tag can't be changed again for a while.
+                  </Trans>
+                </span>
               </Note>
-
-              <Show when={error()}>
-                <Problem role="alert" data-testid="server-tag-error">
-                  <Show
-                    when={problemText()}
-                    fallback={<TranslatedError error={error()} />}
-                  >
-                    {problemText()}
-                  </Show>
-                </Problem>
-              </Show>
+              {errorBox()}
               <Show when={saved()}>
                 <Saved role="status">
                   <Trans>Saved.</Trans>
                 </Saved>
               </Show>
+            </Anchor>
 
-              <Actions>
-                <Button
-                  size="sm"
-                  isDisabled={
-                    busy() ||
-                    !!problem() ||
-                    !changed() ||
-                    !badgeAllowed(badge())
-                  }
-                  data-testid="server-tag-save"
-                  onPress={() => void save()}
-                >
-                  <Trans>Save</Trans>
-                </Button>
-                <Show when={stored()}>
-                  <Button
-                    size="sm"
-                    variant="tonal"
-                    isDisabled={busy()}
-                    data-testid="server-tag-remove"
-                    onPress={() => void remove()}
-                  >
-                    <Trans>Remove tag</Trans>
-                  </Button>
-                </Show>
-                <Show when={!storeClosed()}>
-                  <Show
-                    when={confirmOff()}
-                    fallback={
+            <Show when={stored() || !storeClosed()}>
+              <Anchor
+                id="server-tag-manage"
+                needs={missing(props.server, "ManageServer")}
+                title={<Trans>Manage the tag</Trans>}
+              >
+                <Panel>
+                  <Show when={stored()}>
+                    <ManageRow>
+                      <div>
+                        <strong>
+                          <Trans>Remove tag</Trans>
+                        </strong>
+                        <span>
+                          <Trans>
+                            Takes the tag off everyone. The perk stays on.
+                          </Trans>
+                        </span>
+                      </div>
                       <Button
                         size="sm"
                         variant="tonal"
                         isDisabled={busy()}
-                        data-testid="server-tag-turn-off"
-                        onPress={() => setConfirmOff(true)}
+                        data-testid="server-tag-remove"
+                        onPress={() => void remove()}
                       >
-                        <Trans>Turn off</Trans>
+                        <Trans>Remove tag</Trans>
                       </Button>
-                    }
-                  >
-                    <Confirm role="group">
-                      <span>
-                        <Trans>
-                          Turn off the server tag? Everyone wearing it loses it,
-                          and its badge packs turn off too.
-                        </Trans>
-                      </span>
-                      <Button
-                        size="sm"
-                        variant="error"
-                        isDisabled={busy()}
-                        data-testid="server-tag-turn-off-confirm"
-                        onPress={() => void turnOff()}
-                      >
-                        <Trans>Turn off</Trans>
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="text"
-                        onPress={() => setConfirmOff(false)}
-                      >
-                        <Trans>Cancel</Trans>
-                      </Button>
-                    </Confirm>
+                    </ManageRow>
                   </Show>
-                </Show>
-              </Actions>
-            </Editor>
+                  <Show when={!storeClosed()}>
+                    <ManageRow>
+                      <div>
+                        <strong>
+                          <Trans>Turn off</Trans>
+                        </strong>
+                        <span>
+                          <Show
+                            when={confirmOff()}
+                            fallback={
+                              <Trans>Frees its Wings for other perks.</Trans>
+                            }
+                          >
+                            <Trans>
+                              Turn off the server tag? Everyone wearing it loses
+                              it, and its badge packs turn off too.
+                            </Trans>
+                          </Show>
+                        </span>
+                      </div>
+                      <Show
+                        when={confirmOff()}
+                        fallback={
+                          <Button
+                            size="sm"
+                            variant="tonal"
+                            isDisabled={busy()}
+                            data-testid="server-tag-turn-off"
+                            onPress={() => setConfirmOff(true)}
+                          >
+                            <Trans>Turn off</Trans>
+                          </Button>
+                        }
+                      >
+                        <Confirm role="group">
+                          <Button
+                            size="sm"
+                            variant="text"
+                            onPress={() => setConfirmOff(false)}
+                          >
+                            <Trans>Cancel</Trans>
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="error"
+                            isDisabled={busy()}
+                            data-testid="server-tag-turn-off-confirm"
+                            onPress={() => void turnOff()}
+                          >
+                            <Trans>Turn off</Trans>
+                          </Button>
+                        </Confirm>
+                      </Show>
+                    </ManageRow>
+                  </Show>
+                </Panel>
+              </Anchor>
+            </Show>
           </Match>
         </Switch>
-        <Show when={!tagOn() && error()}>
-          <Problem role="alert" data-testid="server-tag-error">
-            <Show
-              when={problemText()}
-              fallback={<TranslatedError error={error()} />}
-            >
-              {problemText()}
-            </Show>
-          </Problem>
-        </Show>
-      </Anchor>
-    </PageStack>
+      </PageWithAside>
+
+      <SettingsSaveBar
+        show={tagOn() && !!text() && changed()}
+        saving={busy()}
+        canSave={!problem() && badgeAllowed(badge())}
+        onReset={() => fill(stored())}
+        onSave={() => void save()}
+      />
+    </>
   );
 }
+
+/** The examples on the card before the tag is turned on */
+const INTRO_LOOKS: ServerTagValue[] = [
+  { tag: "ZRZ", badge: "shield", colour: naturalBadgeColour("shield") },
+  { tag: "GG", badge: "flame", colour: naturalBadgeColour("flame") },
+  { tag: "CAFE", badge: "heart", colour: naturalBadgeColour("heart") },
+];
 
 /** One badge to pick */
 function BadgeChoice(props: {
@@ -578,55 +652,13 @@ function BadgeChoice(props: {
   );
 }
 
-const Editor = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "16px",
-    minWidth: 0,
-    maxWidth: "560px",
-  },
-});
-
-/**
- * A row of its own, so it starts on the reading side: inline, it followed
- * the direction of the name in it and slipped to the left in Arabic
- */
-const Preview = styled("div", {
-  base: {
-    display: "flex",
-    justifyContent: "flex-start",
-    alignItems: "center",
-    gap: "6px",
-    "--team-tag-space": "0px",
-    minHeight: "40px",
-    padding: "8px 12px",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
-    fontWeight: 600,
-    color: "var(--z-fg-primary)",
-  },
-});
-
-const Field = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "6px",
-    minWidth: 0,
-    fontSize: "13px",
-    fontWeight: 600,
-    color: "var(--z-fg-secondary)",
-  },
-});
-
 const PackHead = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
     gap: "8px",
+    width: "100%",
     "& small": {
       display: "inline-flex",
       alignItems: "center",
@@ -678,15 +710,6 @@ const BadgeGrid = styled("div", {
   },
 });
 
-const Actions = styled("div", {
-  base: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: "8px",
-  },
-});
-
 const Confirm = styled("div", {
   base: {
     display: "flex",
@@ -698,19 +721,161 @@ const Confirm = styled("div", {
   },
 });
 
-const Note = styled("p", {
-  base: {
-    margin: 0,
-    fontSize: "13px",
-    lineHeight: "18px",
-    color: "var(--z-fg-muted)",
-  },
-});
-
 const Problem = styled("p", {
   base: { margin: 0, fontSize: "13px", color: "var(--z-danger)" },
 });
 
 const Saved = styled("p", {
   base: { margin: 0, fontSize: "13px", color: "var(--z-success)" },
+});
+
+/** The card before the tag is on: examples, what it is, the price */
+const Intro = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
+    padding: "20px",
+    borderRadius: "var(--z-radius-lg, 14px)",
+    border: "1px solid var(--z-border-soft)",
+    background:
+      "linear-gradient(160deg, color-mix(in srgb, var(--z-accent) 10%, var(--z-bg-card, var(--z-bg-panel))), var(--z-bg-card, var(--z-bg-panel)) 60%)",
+  },
+});
+
+const IntroBadges = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "8px",
+    "--team-tag-space": "0px",
+    "& [data-server-tag]": {
+      transform: "scale(1.15)",
+      transformOrigin: "left center",
+    },
+  },
+});
+
+const IntroText = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    "& strong": {
+      fontSize: "18px",
+      lineHeight: "24px",
+      color: "var(--z-fg-primary)",
+    },
+    "& span": {
+      fontSize: "14px",
+      lineHeight: "20px",
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+const IntroFoot = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    paddingTop: "16px",
+    borderTop: "1px solid var(--z-border-subtle)",
+  },
+});
+
+const IntroPrice = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "auto minmax(0, 1fr)",
+    columnGap: "8px",
+    alignItems: "center",
+    minWidth: 0,
+    fontSize: "14px",
+    fontWeight: 600,
+    color: "var(--z-fg-primary)",
+    "--z-icon-color": "var(--z-accent)",
+    "& small": {
+      gridColumn: "2",
+      fontSize: "13px",
+      fontWeight: 400,
+      color: "var(--z-fg-muted)",
+    },
+  },
+});
+
+/** A box around a group of choices, as the other settings pages draw it */
+const Panel = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
+    padding: "16px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    minWidth: 0,
+  },
+});
+
+/** One badge pack: its name, lock and price, then its badges */
+const Pack = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    paddingTop: "16px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+const PackAction = styled("span", {
+  base: { marginInlineStart: "auto" },
+});
+
+const ManageRow = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    "& + &": {
+      paddingTop: "16px",
+      borderTop: "1px solid var(--z-border-subtle)",
+    },
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      flex: "1 1 220px",
+      minWidth: 0,
+      fontSize: "13px",
+      color: "var(--z-fg-muted)",
+    },
+    "& strong": {
+      fontSize: "14px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+  },
+});
+
+const Note = styled("p", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "8px",
+    margin: 0,
+    fontSize: "13px",
+    lineHeight: "18px",
+    color: "var(--z-fg-muted)",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "& > i, & > svg": { flexShrink: 0, marginTop: "1px" },
+  },
 });
