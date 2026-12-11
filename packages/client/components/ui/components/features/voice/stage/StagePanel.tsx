@@ -102,9 +102,6 @@ export default function StagePanel(props: { channel: Channel }) {
   return (
     <Panel data-stage-panel aria-label={t`Stage`}>
       <Head>
-        <Mark aria-hidden="true">
-          <Icon name="waveform" size={22} />
-        </Mark>
         <Title>
           <Show
             when={editing()}
@@ -406,7 +403,9 @@ const Panel = styled("section", {
     color: "var(--z-fg-primary)",
     "--z-icon-color": "var(--z-icon-muted)",
     "& button": { gap: "6px" },
-    "& > ul, & > p": { flexBasis: "100%", margin: 0 },
+    // the buttons stay up beside the topic; the speakers, raised hands
+    // and messages go under both (owner, 2026-12-11)
+    "& > ul, & > p": { flexBasis: "100%", margin: 0, order: 1 },
   },
 });
 
@@ -419,20 +418,6 @@ const Head = styled("div", {
     flexWrap: "wrap",
     gap: "12px",
     minHeight: "40px",
-  },
-});
-
-/** The stage's mark: a quiet tile in the accent */
-const Mark = styled("span", {
-  base: {
-    flexShrink: 0,
-    display: "grid",
-    placeItems: "center",
-    width: "40px",
-    height: "40px",
-    borderRadius: "var(--z-shape-control, 10px)",
-    background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
-    "--z-icon-color": "var(--z-accent-text, var(--z-accent))",
   },
 });
 

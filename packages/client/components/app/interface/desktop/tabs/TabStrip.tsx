@@ -501,11 +501,6 @@ export function TabStrip() {
     </ContextMenu>
   );
 
-  // back and forward point the way the page reads
-  // the arrows mirror with the page (styles.css): back points right in Arabic
-  const backIcon = () => "arrow-left" as const;
-  const forwardIcon = () => "arrow-right" as const;
-
   return (
     <div
       class={barClass}
@@ -515,28 +510,10 @@ export function TabStrip() {
       // never the browser's
       use:floating={{ contextMenu: barMenu }}
     >
-      <Nav>
-        <button
-          class={navClass}
-          type="button"
-          aria-label={t`Go back`}
-          disabled={!tabs.canGo(-1)}
-          onClick={() => tabs.go(-1)}
-          use:floating={{ tooltip: tip(t`Go back`) }}
-        >
-          <Icon name={backIcon()} size={16} />
-        </button>
-        <button
-          class={navClass}
-          type="button"
-          aria-label={t`Go forward`}
-          disabled={!tabs.canGo(1)}
-          onClick={() => tabs.go(1)}
-          use:floating={{ tooltip: tip(t`Go forward`) }}
-        >
-          <Icon name={forwardIcon()} size={16} />
-        </button>
-      </Nav>
+      {/* no back or forward buttons (owner, 2026-12-11: nobody uses
+          them; the keys still work): the first tab stays where it was,
+          over the sidebar's edge */}
+      <Nav aria-hidden="true" />
       <Strip
         ref={strip}
         role="tablist"
@@ -776,9 +753,9 @@ const Nav = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "2px",
-    // back and forward fill the server rail's width, so the first tab
-    // starts where the sidebar under it starts (owner, 2026-12-11): the
-    // rail, less the bar's 4 px edge and the 6 px gap to the tabs
+    // as wide as the server rail, so the first tab starts where the
+    // sidebar under it starts (owner, 2026-12-11): the rail, less the
+    // bar's 4 px edge and the 6 px gap to the tabs
     width: "calc(var(--z-rail-width, 72px) - 10px)",
   },
 });
@@ -809,8 +786,6 @@ const iconButton = {
     _hover: { background: "none", color: "var(--z-fg-secondary)" },
   },
 } as const;
-
-const navClass = css({ ...iconButton, width: "30px", height: "30px" });
 
 const Strip = styled("div", {
   base: {
