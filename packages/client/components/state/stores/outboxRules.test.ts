@@ -31,6 +31,11 @@ describe("a message that could not be sent", () => {
       kind: "failed",
       error: "PayloadTooLarge",
     });
+    // an upload the media server refused (a file removed earlier)
+    expect(outcomeOfError({ type: "MediaBlocked" })).toEqual({
+      kind: "failed",
+      error: "MediaBlocked",
+    });
   });
 });
 
