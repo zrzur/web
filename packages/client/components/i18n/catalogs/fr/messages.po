@@ -47246,3 +47246,64 @@ msgstr "Tu possèdes un serveur ? Crée une équipe pour lui et recrute des joue
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "Un nom court a 2 à 4 lettres (A–Z ou arabes) ou chiffres."
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Tabs"
+msgstr "Onglets"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab, {mod}+T a new tab, Ctrl+Tab the next one and {mod}+1 to 9 a tab by its position. Saved on this device only."
+msgstr "Gardez plusieurs salons, conversations et serveurs ouverts dans des onglets en haut. {mod}+clic ouvre un lieu dans un nouvel onglet, {mod}+T un nouvel onglet, Ctrl+Tab le suivant et {mod}+1 à 9 un onglet selon sa position. Enregistré sur cet appareil uniquement."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab; right-click a tab for more. Saved on this device only."
+msgstr "Gardez plusieurs salons, conversations et serveurs ouverts dans des onglets en haut. {mod}+clic ouvre un lieu dans un nouvel onglet ; clic droit sur un onglet pour plus d’options. Enregistré sur cet appareil uniquement."
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pin tab"
+msgstr "Épingler l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unpin tab"
+msgstr "Désépingler l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pinned tab"
+msgstr "Onglet épinglé"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tab"
+msgstr "Fermer l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close other tabs"
+msgstr "Fermer les autres onglets"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the right"
+msgstr "Fermer les onglets à droite"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the left"
+msgstr "Fermer les onglets à gauche"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "New tab"
+msgstr "Nouvel onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Tab options"
+msgstr "Options de l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unread messages"
+msgstr "Messages non lus"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "You can have up to 9 tabs"
+msgstr "Vous pouvez ouvrir jusqu’à 9 onglets"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Go forward"
+msgstr "Avancer"

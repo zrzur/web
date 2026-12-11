@@ -47246,3 +47246,64 @@ msgstr "拥有服务器？为它创建战队，并在这里招募玩家。"
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "简称为 2 到 4 个字母（A–Z 或阿拉伯字母）或数字。"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Tabs"
+msgstr "标签页"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab, {mod}+T a new tab, Ctrl+Tab the next one and {mod}+1 to 9 a tab by its position. Saved on this device only."
+msgstr "在顶部用标签页同时打开多个频道、对话和服务器。{mod}+点击在新标签页中打开某个位置，{mod}+T 新建标签页，Ctrl+Tab 切换到下一个，{mod}+1 至 9 按位置切换标签页。仅保存在此设备上。"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab; right-click a tab for more. Saved on this device only."
+msgstr "在顶部用标签页同时打开多个频道、对话和服务器。{mod}+点击在新标签页中打开某个位置；右键点击标签页查看更多选项。仅保存在此设备上。"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pin tab"
+msgstr "固定标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unpin tab"
+msgstr "取消固定标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pinned tab"
+msgstr "已固定的标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tab"
+msgstr "关闭标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close other tabs"
+msgstr "关闭其他标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the right"
+msgstr "关闭右侧标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the left"
+msgstr "关闭左侧标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "New tab"
+msgstr "新建标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Tab options"
+msgstr "标签页选项"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unread messages"
+msgstr "未读消息"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "You can have up to 9 tabs"
+msgstr "最多可打开 9 个标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Go forward"
+msgstr "前进"

@@ -48927,3 +48927,64 @@ msgstr "Du besitzt einen Server? Gründe ein Team dafür und suche hier Spieler.
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "Ein Kurzname hat 2 bis 4 Buchstaben (A–Z oder arabisch) oder Ziffern."
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Tabs"
+msgstr "Tabs"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab, {mod}+T a new tab, Ctrl+Tab the next one and {mod}+1 to 9 a tab by its position. Saved on this device only."
+msgstr "Mehrere Kanäle, Unterhaltungen und Server oben in Tabs offen halten. {mod}+Klick öffnet einen Ort in einem neuen Tab, {mod}+T einen neuen Tab, Strg+Tab den nächsten und {mod}+1 bis 9 einen Tab nach seiner Position. Nur auf diesem Gerät gespeichert."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab; right-click a tab for more. Saved on this device only."
+msgstr "Mehrere Kanäle, Unterhaltungen und Server oben in Tabs offen halten. {mod}+Klick öffnet einen Ort in einem neuen Tab; Rechtsklick auf einen Tab zeigt mehr. Nur auf diesem Gerät gespeichert."
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pin tab"
+msgstr "Tab anheften"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unpin tab"
+msgstr "Tab lösen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pinned tab"
+msgstr "Angehefteter Tab"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tab"
+msgstr "Tab schließen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close other tabs"
+msgstr "Andere Tabs schließen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the right"
+msgstr "Tabs rechts schließen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the left"
+msgstr "Tabs links schließen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "New tab"
+msgstr "Neuer Tab"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Tab options"
+msgstr "Tab-Optionen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unread messages"
+msgstr "Ungelesene Nachrichten"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "You can have up to 9 tabs"
+msgstr "Du kannst bis zu 9 Tabs öffnen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Go forward"
+msgstr "Vorwärts"

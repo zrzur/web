@@ -11,15 +11,16 @@ import {
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { conversationName } from "@revolt/app/interface/channels/conversationName";
-import { useClient, useClientLifecycle } from "@revolt/client";
+import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
 import { lazy } from "@revolt/common/lib/lazyPart";
-import { useLocation, useSmartParams } from "@revolt/routing";
+import { useLocation } from "@revolt/routing";
 import { Avatar, Button } from "@revolt/ui";
-import { Icon, IconName } from "@revolt/ui/icons/Icon";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { pendingUpdate } from "../../../../src/serviceWorkerInterface";
+import { usePlaceLabel } from "./placeLabel";
+import { useTabs } from "./tabs/TabsContext";
 import titlebarMark from "./titlebar-mark.png?url";
 
 const isMacOS = navigator.platform.startsWith("Mac");
@@ -59,13 +60,16 @@ const GroupPicture = lazy(() =>
   ),
 );
 
+// in-app tabs: only for people who turned them on, so not in the first download
+const TabStrip = lazy(() =>
+  import("./tabs/TabStrip").then((module) => ({ default: module.TabStrip })),
+);
+
 export function Titlebar(props: { bare?: boolean }) {
   const [isMaximised, setIsMaximised] = createSignal(
     isNative ? window.desktopConfig.get().windowState.isMaximised : false,
   );
   const { lifecycle } = useClientLifecycle();
-  const client = useClient();
-  const params = useSmartParams();
   const location = useLocation();
   const { t } = useLingui();
 
@@ -115,57 +119,18 @@ export function Titlebar(props: { bare?: boolean }) {
   }
 
   /** What the centre of the bar shows for the current route */
-  const context = createMemo(
-    (): {
-      name: string;
-      image?: string;
-      icon?: IconName;
-      group?: { id: string; type: string; name?: string; iconURL?: string };
-    } => {
-      const c = client();
-      const { serverId, channelId } = params();
-      const server = serverId ? c?.servers.get(serverId) : undefined;
-      if (server) return { name: server.name, image: server.animatedIconURL };
-
-      const channel = channelId ? c?.channels.get(channelId) : undefined;
-      if (channel) {
-        return channel.type === "SavedMessages"
-          ? { name: t`Saved notes`, icon: "notebook" }
-          : {
-              // a direct message goes by the person's name, as in the sidebar
-              name: conversationName(channel) ?? "",
-              image: channel.animatedIconURL,
-              // a group (a team chat too) is drawn as in the sidebar
-              group: channel.type === "Group" ? channel : undefined,
-            };
-      }
-
-      if (location.pathname.startsWith("/friends"))
-        return { name: t`Friends`, icon: "users" };
-      if (location.pathname.startsWith("/discover"))
-        return { name: t`Discover`, icon: "compass" };
-      if (location.pathname.startsWith("/events"))
-        return { name: t`My events`, icon: "calendar" };
-      if (location.pathname.startsWith("/admin"))
-        return { name: t`Admin panel`, icon: "shield-check" };
-      if (location.pathname.startsWith("/designs/studio"))
-        return { name: t`Creator Studio`, icon: "upload-simple" };
-      if (location.pathname.startsWith("/designs"))
-        return { name: t`Designs`, icon: "palette" };
-      // the Teams pages said "Home" (owner test, 2026-12-08)
-      if (/^\/teams?(\/|$)/.test(location.pathname))
-        return { name: t`Teams`, icon: "users-three" };
-      if (location.pathname.startsWith("/you"))
-        return { name: t`You`, icon: "user-circle" };
-      return { name: t`Home`, icon: "house" };
-    },
-  );
+  const placeLabel = usePlaceLabel();
+  // in-app tabs (off unless turned on): the bar takes the centre's place
+  const tabs = useTabs();
+  const showTabs = () => !props.bare && !!tabs?.barVisible();
+  const context = createMemo(() => placeLabel(location.pathname));
 
   return (
     <Base
       data-desktop-titlebar
       data-disconnected={isDisconnected()}
       data-native={isNative}
+      data-tabs={showTabs()}
       // phones show a waiting update on top of the tab bar (PhoneUpdateRow)
       data-phone-show={phoneShow()}
       style={{ "-webkit-user-select": "none", "-webkit-app-region": "drag" }}
@@ -230,6 +195,9 @@ export function Titlebar(props: { bare?: boolean }) {
                 <Turning aria-hidden="true" />
                 {t`Zrzur is reconnecting…`}
               </Status>
+            </Match>
+            <Match when={showTabs()}>
+              <TabStrip />
             </Match>
           </Switch>
         </Show>
@@ -298,6 +266,12 @@ const Base = styled("div", {
     background: "var(--z-bg-frame)",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-icon-muted)",
+
+    // tabs: the bar starts at the logo and fills the width
+    "&[data-tabs='true']": {
+      gridTemplateColumns: "auto minmax(0, 1fr) auto",
+      "& > :nth-child(2)": { maxWidth: "none", justifyContent: "flex-start" },
+    },
 
     "&[data-disconnected='true']": {
       background:

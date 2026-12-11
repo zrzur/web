@@ -37,6 +37,7 @@ import { ServerFolders } from "./stores/ServerFolders";
 import { Settings } from "./stores/Settings";
 import { Sounds } from "./stores/Sounds";
 import { Sync } from "./stores/Sync";
+import { Tabs } from "./stores/Tabs";
 import { Theme } from "./stores/Theme";
 import { Voice } from "./stores/Voice";
 
@@ -100,6 +101,7 @@ export class State {
   "release-notes" = new ReleaseNotes(this);
   settings = new Settings(this);
   sync = new Sync(this);
+  tabs = new Tabs(this);
   theme = new Theme(this);
   voice = new Voice(this);
   sounds = new Sounds(this);
