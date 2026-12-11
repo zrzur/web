@@ -18,6 +18,9 @@ import {
   billingAvailable,
   billingOverview,
   billingPlans,
+  checkoutAvailable,
+  formatPrice,
+  newOrderKey,
   plusActive,
   refreshBilling,
   storeOverview,
@@ -39,19 +42,25 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { useModals } from "..";
 import { Modals } from "../types";
 
+import { PaymentMethodPicker, usePaymentMethod } from "./PaymentMethodPicker";
+import { VatNote } from "./VatNote";
+import { useStartPurchase } from "./billingCheckout";
 import { useBillingError } from "./billingErrors";
+import { giveBlocked } from "./wingsGive";
 
 /**
  * Wings for a team (proposal 0008): the app's own window with one gold
- * accent (the progress). Wings are not bought for a team: a free one is
- * placed, or one of yours moves here from a server or another team
- * (POST /billing/supercharges). Then what each level brings.
+ * accent (the progress). A free one is placed, or one of yours moves here
+ * from a server or another team (POST /billing/supercharges); with none to
+ * give, one is bought for the team right here. Then what it unlocks.
  */
 export function SuperchargeTeamModal(
   props: DialogProps & Modals & { type: "supercharge_team" },
 ) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const client = useClient();
+  const startPurchase = useStartPurchase();
+  const pay = usePaymentMethod();
   const { openModal } = useModals();
   const describe = useBillingError();
   const perkLines = useTeamPerkLines();
@@ -126,6 +135,30 @@ export function SuperchargeTeamModal(
       );
     });
 
+  // none of yours to give: buy one, and it goes to this team
+  const price = () =>
+    formatPrice(
+      billingPlans()?.supercharge_price ?? 0,
+      billingPlans()?.currency ?? "",
+      i18n().locale,
+    );
+  const buy = () =>
+    run(() =>
+      startPurchase(
+        client(),
+        {
+          type: "Supercharge",
+          server: "",
+          team: props.team._id,
+        } as unknown as Parameters<typeof startPurchase>[1],
+        newOrderKey(),
+        pay.method(),
+        pay.consent(),
+      ).then((result) => {
+        if (result === "checkout") props.onClose();
+      }),
+    );
+
   const takeBack = () =>
     run(async () =>
       storeOverview(
@@ -152,17 +185,12 @@ export function SuperchargeTeamModal(
         // a Feather to give: the main action, at full accent; without Plus
         // the way to one while the store is open (the Plus page is empty
         // while it is closed); else only the note
-        ...(pick()
+        // a free Wing: the main action; one of yours on a server or another
+        // team: moving it is the quiet choice beside buying a new one
+        ...(unplaced().length
           ? [
               {
-                text: (
-                  <Show
-                    when={unplaced().length}
-                    fallback={<Trans>Move wing</Trans>}
-                  >
-                    <Trans>Give your free Wing</Trans>
-                  </Show>
-                ),
+                text: <Trans>Give your free Wing</Trans>,
                 isLoading: pending(),
                 onClick: () => {
                   void give();
@@ -170,16 +198,15 @@ export function SuperchargeTeamModal(
                 },
               },
             ]
-          : !plusActive() && billingAvailable()
+          : elsewhere().length
             ? [
                 {
-                  text: <Trans>Get Plus</Trans>,
+                  text: <Trans>Move wing</Trans>,
+                  variant: "secondary" as const,
+                  isLoading: pending(),
                   onClick: () => {
-                    openModal({
-                      type: "settings",
-                      config: "user",
-                      context: { page: "plus" },
-                    });
+                    void give();
+                    return false;
                   },
                 },
               ]
@@ -262,24 +289,70 @@ export function SuperchargeTeamModal(
           <i style={{ width: `${progress()}%` }} />
         </Bar>
 
-        <Show when={!pick()}>
-          <Hint data-testid="team-wings-how">
-            <Switch
-              fallback={
-                <Trans>
-                  Give the free Wing that comes with Plus, or move one of yours
-                  here.
-                </Trans>
-              }
-            >
-              <Match when={plusActive()}>
-                <Trans>All your Feathers are on this team already.</Trans>
-              </Match>
-              <Match when={!billingAvailable()}>
+        <Show when={!unplaced().length}>
+          <Switch
+            fallback={
+              <Hint data-testid="team-wings-how">
                 <Trans>Feathers come with Zrzur Plus, which opens soon.</Trans>
-              </Match>
-            </Switch>
-          </Hint>
+              </Hint>
+            }
+          >
+            <Match when={billingAvailable()}>
+              <Buy data-testid="team-wings-buy">
+                <Show when={checkoutAvailable()}>
+                  <PaymentMethodPicker choice={pay} disabled={pending()} />
+                </Show>
+                <Button
+                  variant="filled"
+                  data-testid="team-wings-buy-button"
+                  isDisabled={giveBlocked({
+                    pending: pending(),
+                    unplaced: 0,
+                    checkoutOpen: checkoutAvailable(),
+                    consent: pay.consent(),
+                    plansLoaded: !!billingPlans(),
+                  })}
+                  onPress={() => void buy()}
+                >
+                  <Icon name="feather" size={16} />
+                  <Trans>Buy a Wing for this team</Trans>
+                  <Show when={billingPlans()}>
+                    <small>{t`${price()}/month`}</small>
+                  </Show>
+                </Button>
+                <Show when={billingPlans() && !checkoutAvailable()}>
+                  <Hint>{t`Purchases aren't open yet.`}</Hint>
+                </Show>
+                <Show when={billingPlans()}>
+                  <Hint>
+                    <Trans>
+                      {price()} a month, renews automatically until you cancel.
+                      Cancel any time in Settings, Subscriptions.
+                    </Trans>
+                    <VatNote />
+                  </Hint>
+                </Show>
+                <Show when={!plusActive()}>
+                  <Hint>
+                    <Trans>Zrzur Plus comes with a free Wing.</Trans>{" "}
+                    <PlusLink
+                      type="button"
+                      data-testid="team-wings-plus"
+                      onClick={() =>
+                        openModal({
+                          type: "settings",
+                          config: "user",
+                          context: { page: "plus" },
+                        })
+                      }
+                    >
+                      <Trans>Get Plus</Trans>
+                    </PlusLink>
+                  </Hint>
+                </Show>
+              </Buy>
+            </Match>
+          </Switch>
         </Show>
 
         <Show when={mineHere().length}>
@@ -385,6 +458,33 @@ const Hint = styled("p", {
     fontSize: "13px",
     lineHeight: "20px",
     color: "var(--z-fg-secondary)",
+  },
+});
+
+/** Buying a Wing for the team: how to pay, the button, the terms */
+const Buy = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    padding: "14px",
+    borderRadius: "var(--z-radius, 10px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
+    "& > button": { justifyContent: "center" },
+    "& > button small": { opacity: 0.85, fontWeight: 500 },
+  },
+});
+
+const PlusLink = styled("button", {
+  base: {
+    padding: 0,
+    border: "none",
+    background: "none",
+    font: "inherit",
+    fontWeight: 600,
+    color: "var(--z-accent-ink, var(--z-accent))",
+    cursor: "pointer",
+    _hover: { textDecoration: "underline" },
   },
 });
 

@@ -62,10 +62,6 @@ export function ProfileIdentity(props: {
           >
             {name()}
           </Name>
-          {/* the server tag they wear, after the name */}
-          <Show when={!props.locked}>
-            <ServerTag userId={props.user.id} />
-          </Show>
           <Show when={props.user.official}>
             <span
               class={mark()}
@@ -112,6 +108,11 @@ export function ProfileIdentity(props: {
         <Show when={pronouns()}>
           <Dot aria-hidden="true">•</Dot>
           <Pronouns dir="auto">{pronouns()}</Pronouns>
+        </Show>
+        {/* the server tag they wear, on the username's line as Discord
+            shows it */}
+        <Show when={!props.locked}>
+          <ServerTag userId={props.user.id} />
         </Show>
       </Meta>
     </Identity>
@@ -188,8 +189,9 @@ const Name = styled("h2", {
 const Meta = styled("div", {
   base: {
     display: "flex",
+    flexWrap: "wrap",
     alignItems: "center",
-    gap: "4px",
+    gap: "4px 6px",
     minWidth: 0,
     fontSize: "13px",
     lineHeight: "20px",

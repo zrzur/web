@@ -20,8 +20,8 @@ import {
   type ServerTag as ServerTagValue,
   SERVER_TAG_BASE_BADGES,
   SERVER_TAG_COLOURS,
+  SERVER_TAG_GROUPS,
   SERVER_TAG_MAX,
-  SERVER_TAG_PACKS,
   cooldownMinutes,
   forgetServerTag,
   isTagColour,
@@ -56,7 +56,7 @@ import { ServerTagPreview } from "./ServerTagPreview";
 /**
  * Server tag (proposal 0025, like Discord's Server Tags): turn the tag on
  * with Wings, then choose its text (up to 4 characters), badge and colour,
- * with a live preview. Badge packs unlock more badges. Every change takes
+ * with a live preview. Every badge is free with the tag. Every change takes
  * the tag off its wearers, who choose it again to show the new look.
  */
 export function ServerTagSettings(props: { server: Server }) {
@@ -186,14 +186,6 @@ export function ServerTagSettings(props: { server: Server }) {
       fill(null);
       forgetServerTag(props.server.id);
     });
-
-  /** The badge is allowed by the perks on now */
-  const badgeAllowed = (value: string) =>
-    (SERVER_TAG_BASE_BADGES as readonly string[]).includes(value) ||
-    SERVER_TAG_PACKS.some(
-      (pack) =>
-        isActive(pack.id) && (pack.badges as readonly string[]).includes(value),
-    );
 
   /** What the server said, in words; else the app's usual error text */
   const problemText = () => {
@@ -359,7 +351,7 @@ export function ServerTagSettings(props: { server: Server }) {
               needs={missing(props.server, "ManageServer")}
               title={<Trans>Badge</Trans>}
               description={
-                <Trans>Shown before the tag. Badge packs add more.</Trans>
+                <Trans>Shown before the tag. Every badge is free.</Trans>
               }
             >
               <Panel>
@@ -381,64 +373,25 @@ export function ServerTagSettings(props: { server: Server }) {
                   </For>
                 </BadgeGrid>
 
-                <For each={SERVER_TAG_PACKS}>
-                  {(pack) => (
-                    <Pack data-testid={`server-tag-pack-${pack.id}`}>
+                <For each={SERVER_TAG_GROUPS}>
+                  {(group) => (
+                    <Pack data-testid={`server-tag-group-${group.id}`}>
                       <PackHead>
-                        <span id={`pack-${pack.id}`}>
-                          {labels.perk(pack.id)}
+                        <span id={`badge-group-${group.id}`}>
+                          {labels.group(group.id)}
                         </span>
-                        <Show when={!isActive(pack.id)}>
-                          <small data-testid="server-tag-pack-locked">
-                            <Icon name="lock-simple" size={14} />
-                            <Plural
-                              value={price(pack.id)}
-                              one="# Wing"
-                              other="# Wings"
-                            />
-                          </small>
-                          <PackAction>
-                            <Show
-                              when={
-                                !isChosen(pack.id) && free() >= price(pack.id)
-                              }
-                              fallback={
-                                <Button
-                                  size="xs"
-                                  variant="tonal"
-                                  onPress={give}
-                                  data-testid="server-tag-pack-give"
-                                >
-                                  <Trans>Give Wings</Trans>
-                                </Button>
-                              }
-                            >
-                              <Button
-                                size="xs"
-                                variant="tonal"
-                                isDisabled={busy()}
-                                data-testid="server-tag-pack-unlock"
-                                onPress={() => void turnOn(pack.id)}
-                              >
-                                <Trans>Unlock</Trans>
-                              </Button>
-                            </Show>
-                          </PackAction>
-                        </Show>
                       </PackHead>
                       <BadgeGrid
                         role="radiogroup"
-                        aria-labelledby={`pack-${pack.id}`}
-                        data-locked={!isActive(pack.id) ? "" : undefined}
+                        aria-labelledby={`badge-group-${group.id}`}
                         style={{ "--team-tag": colour() }}
                       >
-                        <For each={pack.badges}>
+                        <For each={group.badges}>
                           {(value) => (
                             <BadgeChoice
                               value={value}
                               label={labels.badge(value)}
                               checked={badge() === value}
-                              disabled={!isActive(pack.id)}
                               onPick={() => pickBadge(value)}
                             />
                           )}
@@ -613,7 +566,7 @@ export function ServerTagSettings(props: { server: Server }) {
       <SettingsSaveBar
         show={tagOn() && !!text() && changed()}
         saving={busy()}
-        canSave={!problem() && badgeAllowed(badge())}
+        canSave={!problem()}
         onReset={() => fill(stored())}
         onSave={() => void save()}
       />
@@ -820,7 +773,7 @@ const Panel = styled("div", {
   },
 });
 
-/** One badge pack: its name, lock and price, then its badges */
+/** One group of badges: its name, then its badges */
 const Pack = styled("div", {
   base: {
     display: "flex",
@@ -832,10 +785,6 @@ const Pack = styled("div", {
     fontWeight: 600,
     color: "var(--z-fg-secondary)",
   },
-});
-
-const PackAction = styled("span", {
-  base: { marginInlineStart: "auto" },
 });
 
 const ManageRow = styled("div", {

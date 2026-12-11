@@ -1,8 +1,16 @@
-import { Match, Show, Switch, createResource, createSignal } from "solid-js";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createResource,
+  createSignal,
+} from "solid-js";
 
-import { Plural, Trans } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
 import { styled } from "styled-system/jsx";
+import { decodeTime } from "ulid";
 
 import { useClient } from "@revolt/client";
 import {
@@ -35,15 +43,18 @@ export function cardAction(
 }
 
 /**
- * The card a server tag opens (proposal 0025): the server's banner, icon,
- * name, description, member count and tag, and the way in: Join, Request
- * to join, Closed, or Open when you are in it already.
+ * The card a server tag opens (proposal 0025), laid out as Discord's: the
+ * banner, a large icon over its edge, the name with its tag, who is online
+ * and how many members, since when it exists, its description, link and
+ * Discover keywords, and the way in across the card: Join, Request to
+ * join, Closed, or Open when you are in it already.
  */
 export function ServerTagCard(props: {
   serverId: string;
   onNavigate?: () => void;
 }) {
   const client = useClient();
+  const { i18n } = useLingui();
   let navigate: ((to: string) => void) | undefined;
   try {
     navigate = useNavigate();
@@ -62,6 +73,17 @@ export function ServerTagCard(props: {
   const [state, setState] = createSignal<JoinState>("idle");
   const [error, setError] = createSignal<unknown>();
   const media = () => client().configuration?.features.autumn.url;
+  // a server's id carries the time it was made
+  const since = () => {
+    try {
+      return new Intl.DateTimeFormat(i18n().locale, {
+        month: "short",
+        year: "numeric",
+      }).format(new Date(decodeTime(props.serverId)));
+    } catch {
+      return "";
+    }
+  };
 
   const open = () => {
     props.onNavigate?.();
@@ -122,7 +144,7 @@ export function ServerTagCard(props: {
             />
             <Logo>
               <Avatar
-                size={48}
+                size={72}
                 shape="rounded-square"
                 src={serverFileUrl(media(), read().icon, "icons")}
                 fallback={read().name}
@@ -135,81 +157,111 @@ export function ServerTagCard(props: {
                   {(tag) => <ServerTag look={tag()} inert />}
                 </Show>
               </Name>
-              <Show when={read().description}>
-                <Description dir="auto">{read().description}</Description>
-              </Show>
-              <Show when={read().member_count !== undefined}>
-                <Meta>
-                  <span>
-                    <Icon name="users" size={14} />
+              <Meta>
+                <Show when={read().online_count !== undefined}>
+                  <span data-testid="server-card-online">
+                    <Dot data-online />
+                    <Plural
+                      value={read().online_count!}
+                      one="# online"
+                      other="# online"
+                    />
+                  </span>
+                </Show>
+                <Show when={read().member_count !== undefined}>
+                  <span data-testid="server-card-members">
+                    <Dot />
                     <Plural
                       value={read().member_count!}
                       one="# member"
                       other="# members"
                     />
                   </span>
-                </Meta>
+                </Show>
+              </Meta>
+              <Show when={since()}>
+                <Since data-testid="server-card-since">
+                  <Trans>Since {since()}</Trans>
+                </Since>
+              </Show>
+              <Show when={read().description}>
+                <Description dir="auto">{read().description}</Description>
+              </Show>
+              <Show when={read().link || read().tags?.length}>
+                <Chips data-testid="server-card-chips">
+                  <Show when={read().link}>
+                    <span dir="ltr">
+                      <Icon name="link" size={12} />
+                      zrzur.cc/{read().link}
+                    </span>
+                  </Show>
+                  <For each={read().tags ?? []}>
+                    {(tag) => <span dir="auto">{tag}</span>}
+                  </For>
+                </Chips>
               </Show>
               <Show when={error()}>
                 <Problem role="alert">
                   <TranslatedError error={error()} />
                 </Problem>
               </Show>
-              <Switch>
-                <Match when={cardAction(read(), state()) === "open"}>
-                  <Button
-                    size="sm"
-                    variant="tonal"
-                    data-testid="server-card-open"
-                    onPress={open}
-                  >
-                    <Trans context="server-card-action">Open</Trans>
-                  </Button>
-                </Match>
-                <Match when={cardAction(read(), state()) === "closed"}>
-                  <Button
-                    size="sm"
-                    variant="tonal"
-                    isDisabled
-                    data-testid="server-card-closed"
-                  >
-                    <Icon name="lock-simple" size={14} />
-                    <Trans context="server-access">Closed</Trans>
-                  </Button>
-                </Match>
-                <Match when={cardAction(read(), state()) === "requested"}>
-                  <Button
-                    size="sm"
-                    variant="tonal"
-                    isDisabled
-                    data-testid="server-card-requested"
-                  >
-                    <Trans>Request sent</Trans>
-                  </Button>
-                </Match>
-                <Match when={cardAction(read(), state()) === "request"}>
-                  <Button
-                    size="sm"
-                    variant="filled"
-                    isDisabled={state() === "busy"}
-                    data-testid="server-card-request"
-                    onPress={() => void join()}
-                  >
-                    <Trans>Request to join</Trans>
-                  </Button>
-                </Match>
-                <Match when={cardAction(read(), state()) === "join"}>
-                  <Button
-                    size="sm"
-                    variant="filled"
-                    isDisabled={state() === "busy"}
-                    data-testid="server-card-join"
-                    onPress={() => void join()}
-                  >
-                    <Trans>Join</Trans>
-                  </Button>
-                </Match>
-              </Switch>
+              <Action>
+                <Switch>
+                  <Match when={cardAction(read(), state()) === "open"}>
+                    <Button
+                      size="md"
+                      variant="tonal"
+                      data-testid="server-card-open"
+                      onPress={open}
+                    >
+                      <Trans context="server-card-action">Open</Trans>
+                    </Button>
+                  </Match>
+                  <Match when={cardAction(read(), state()) === "closed"}>
+                    <Button
+                      size="md"
+                      variant="tonal"
+                      isDisabled
+                      data-testid="server-card-closed"
+                    >
+                      <Icon name="lock-simple" size={14} />
+                      <Trans context="server-access">Closed</Trans>
+                    </Button>
+                  </Match>
+                  <Match when={cardAction(read(), state()) === "requested"}>
+                    <Button
+                      size="md"
+                      variant="tonal"
+                      isDisabled
+                      data-testid="server-card-requested"
+                    >
+                      <Trans>Request sent</Trans>
+                    </Button>
+                  </Match>
+                  <Match when={cardAction(read(), state()) === "request"}>
+                    <Button
+                      size="md"
+                      variant="filled"
+                      isDisabled={state() === "busy"}
+                      data-testid="server-card-request"
+                      onPress={() => void join()}
+                    >
+                      <Trans>Request to join</Trans>
+                    </Button>
+                  </Match>
+                  <Match when={cardAction(read(), state()) === "join"}>
+                    <Button
+                      size="md"
+                      variant="filled"
+                      isDisabled={state() === "busy"}
+                      data-testid="server-card-join"
+                      onPress={() => void join()}
+                    >
+                      <Trans>Join</Trans>
+                    </Button>
+                  </Match>
+                </Switch>
+              </Action>
             </Body>
           </>
         )}
@@ -223,7 +275,7 @@ const Card = styled("div", {
     position: "relative",
     display: "flex",
     flexDirection: "column",
-    width: "280px",
+    width: "320px",
     maxWidth: "calc(100vw - 24px)",
     overflow: "hidden",
     color: "var(--z-fg-primary)",
@@ -248,10 +300,11 @@ const Card = styled("div", {
 const Top = styled("div", {
   base: {
     position: "relative",
-    height: "64px",
+    height: "112px",
     flexShrink: 0,
-    backgroundColor:
-      "color-mix(in srgb, var(--card-tone, var(--z-accent)) 35%, var(--z-popover-bg))",
+    // no banner: a gradient in the tag's colour, as the settings preview
+    backgroundImage:
+      "linear-gradient(135deg, color-mix(in srgb, var(--card-tone, var(--z-accent)) 55%, var(--z-popover-bg)), color-mix(in srgb, var(--card-tone, var(--z-accent)) 18%, var(--z-popover-bg)))",
     backgroundSize: "cover",
     backgroundPosition: "center",
   },
@@ -260,10 +313,10 @@ const Top = styled("div", {
 const Logo = styled("div", {
   base: {
     position: "absolute",
-    top: "36px",
-    insetInlineStart: "12px",
-    padding: "4px",
-    borderRadius: "16px",
+    top: "68px",
+    insetInlineStart: "14px",
+    padding: "5px",
+    borderRadius: "20px",
     background: "var(--z-popover-bg)",
     lineHeight: 0,
   },
@@ -274,8 +327,8 @@ const Body = styled("div", {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
-    gap: "8px",
-    padding: "32px 14px 14px",
+    gap: "6px",
+    padding: "44px 16px 16px",
   },
 });
 
@@ -287,9 +340,9 @@ const Name = styled("div", {
     "--team-tag-space": "0px",
     minWidth: 0,
     maxWidth: "100%",
-    fontSize: "16px",
+    fontSize: "18px",
     fontWeight: 700,
-    lineHeight: "22px",
+    lineHeight: "24px",
     "& bdi": {
       overflow: "hidden",
       textOverflow: "ellipsis",
@@ -304,7 +357,8 @@ const Description = styled("p", {
     fontSize: "13px",
     lineHeight: "18px",
     color: "var(--z-fg-secondary)",
-    lineClamp: 3,
+    lineClamp: 2,
+    marginBlockStart: "4px",
     overflowWrap: "anywhere",
   },
 });
@@ -313,12 +367,62 @@ const Meta = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "4px 12px",
-    fontSize: "12px",
-    fontWeight: 600,
+    gap: "4px 14px",
+    fontSize: "13px",
     color: "var(--z-fg-secondary)",
-    "--z-icon-color": "var(--z-fg-muted)",
-    "& span": { display: "inline-flex", alignItems: "center", gap: "4px" },
+    fontVariantNumeric: "tabular-nums",
+    "& span": { display: "inline-flex", alignItems: "center", gap: "6px" },
+  },
+});
+
+/** Online (green) or members (grey), as Discord marks them */
+const Dot = styled("i", {
+  base: {
+    width: "8px",
+    height: "8px",
+    borderRadius: "50%",
+    background: "var(--z-fg-muted)",
+    "&[data-online]": { background: "var(--z-status-success)" },
+  },
+});
+
+const Since = styled("span", {
+  base: { fontSize: "13px", color: "var(--z-fg-muted)" },
+});
+
+/** The link and Discover keywords, as pills */
+const Chips = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "6px",
+    marginBlockStart: "6px",
+    "& span": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "4px",
+      maxWidth: "100%",
+      padding: "3px 10px",
+      borderRadius: "999px",
+      border: "1px solid var(--z-border-soft)",
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-secondary)",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      "--z-icon-color": "var(--z-fg-muted)",
+    },
+  },
+});
+
+/** The way in, across the card */
+const Action = styled("div", {
+  base: {
+    alignSelf: "stretch",
+    marginBlockStart: "10px",
+    display: "grid",
+    "& > *": { width: "100%", justifyContent: "center" },
   },
 });
 

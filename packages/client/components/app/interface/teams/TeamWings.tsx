@@ -48,25 +48,16 @@ export function TeamWings(props: {
 
   return (
     <>
-      <Box data-testid="team-wings">
+      <Box data-testid="team-wings" data-on={level() > 0}>
         <BoxHead>
           <h2>
             <Trans>Wings</Trans>
           </h2>
-          <Button size="sm" data-testid="team-give-wings" onPress={give}>
-            <Icon name="feather" size={16} />
-            <Trans>Give Wings</Trans>
-          </Button>
         </BoxHead>
-        <Note>
-          <Plural
-            value={props.perks?.levels[0]?.wings ?? teamLevelWings(1)}
-            one="Members give the team Wings. # Wing turns on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same."
-            other="Members give the team Wings. # Wings turn on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same."
-          />
-        </Note>
-        <Progress>
-          <Icon name="feather" size={20} />
+        <Status>
+          <Seal aria-hidden="true" data-on={level() > 0}>
+            <Icon name="feather" size={22} />
+          </Seal>
           <div>
             <strong data-testid="team-level">
               <Show
@@ -85,12 +76,6 @@ export function TeamWings(props: {
                 </Show>
               </Show>
             </strong>
-            <Show when={home()}>
-              <span data-testid="team-level-home" title={t`Home server`}>
-                <Icon name="house" size={14} />
-                <bdi>{home()}</bdi>
-              </span>
-            </Show>
             <span>
               <Plural value={wings()} one="# Wing" other="# Wings" />
               <Show
@@ -125,17 +110,34 @@ export function TeamWings(props: {
                 </Show>
               </Show>
             </span>
+            <Show when={home()}>
+              <span data-testid="team-level-home" title={t`Home server`}>
+                <Icon name="house" size={14} />
+                <bdi>{home()}</bdi>
+              </span>
+            </Show>
           </div>
-        </Progress>
-        <Show when={next()}>
-          <Bar aria-hidden="true">
-            <i
-              style={{
-                width: `${Math.min(100, (wings() / next()!.wings) * 100)}%`,
-              }}
-            />
-          </Bar>
-        </Show>
+          <Button data-testid="team-give-wings" onPress={give}>
+            <Icon name="feather" size={16} />
+            <Trans>Give Wings</Trans>
+          </Button>
+        </Status>
+        <Bar aria-hidden="true">
+          <i
+            style={{
+              width: `${
+                next() ? Math.min(100, (wings() / next()!.wings) * 100) : 100
+              }%`,
+            }}
+          />
+        </Bar>
+        <Note>
+          <Plural
+            value={props.perks?.levels[0]?.wings ?? teamLevelWings(1)}
+            one="Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same."
+            other="Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same."
+          />
+        </Note>
       </Box>
 
       <Show when={props.perks}>
@@ -190,17 +192,50 @@ export function TeamWings(props: {
   );
 }
 
-const Progress = styled("div", {
+/** Where the team stands, and the button, on one line */
+const Status = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "12px",
-    "& > div": { display: "flex", flexDirection: "column", gap: "2px" },
+    gap: "14px",
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      flex: 1,
+      minWidth: 0,
+    },
     "& strong": { fontSize: "16px", fontWeight: 700 },
     "& span": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "4px",
       fontSize: "13px",
       color: "var(--z-fg-secondary)",
       fontVariantNumeric: "tabular-nums",
+    },
+    "& > button": { flexShrink: 0 },
+    _phone: {
+      flexWrap: "wrap",
+      "& > button": { flexBasis: "100%", justifyContent: "center" },
+    },
+  },
+});
+
+/** The feather in a ring: grey while off, the accent once on */
+const Seal = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: "48px",
+    height: "48px",
+    borderRadius: "50%",
+    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "&[data-on=true]": {
+      background: "color-mix(in srgb, var(--z-accent) 16%, transparent)",
+      "--z-icon-color": "var(--z-accent)",
     },
   },
 });
