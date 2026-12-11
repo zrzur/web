@@ -15,6 +15,8 @@ export type PlaceLabel = {
   group?: Channel;
   /** A tab on a server's channel: the server it is in */
   serverName?: string;
+  /** A tab on a server's channel: a voice channel (a speaker, not #) */
+  voice?: boolean;
 };
 
 /**
@@ -36,6 +38,7 @@ export function usePlaceLabel() {
         name: inServer.name ?? server.name,
         image: server.animatedIconURL,
         serverName: server.name,
+        voice: !!inServer.isVoice,
       };
     if (server) return { name: server.name, image: server.animatedIconURL };
 
