@@ -144,8 +144,10 @@ export function Titlebar(props: { bare?: boolean }) {
       // phones show a waiting update on top of the tab bar (PhoneUpdateRow)
       data-phone-show={phoneShow()}
       style={{ "-webkit-user-select": "none", "-webkit-app-region": "drag" }}
-      // the window's own buttons keep their places in every language
-      dir="ltr"
+      // Arabic mirrors the whole bar: tabs from the right, the window's
+      // buttons on the left (as Windows does for right-to-left apps). A
+      // Mac keeps its traffic lights on the left, so the bar stays as is.
+      dir={isMacOS && isNative ? "ltr" : undefined}
     >
       {/* room for the macOS traffic lights */}
       <Side data-macos={isMacOS && isNative}>
@@ -282,7 +284,8 @@ const Base = styled("div", {
     flexShrink: 0,
     position: "relative",
     zIndex: 100,
-    direction: "ltr",
+    // mirrors in Arabic (the window's buttons go left); a Mac keeps it
+    // left to right through the dir attribute
     display: "grid",
     gridTemplateColumns: "1fr auto 1fr",
     alignItems: "center",
@@ -464,7 +467,6 @@ const Status = styled("div", {
 /** "Update" in the bar; phones have their own row above the tab bar */
 const UpdateSlot = styled("div", {
   base: {
-    // the bar is always left to right; the label reads in its own direction
     direction: "inherit",
     _phone: { display: "none" },
   },

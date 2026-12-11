@@ -114,8 +114,8 @@ export function TabStrip() {
   const client = useClient();
   const voice = useVoice();
   const placeLabel = usePlaceLabel();
-  // the page's direction (where split view's side goes); the bar itself
-  // keeps its order in every language, as the window's own buttons do
+  // the page's direction: in Arabic the bar mirrors, as the server list
+  // under it does (owner, 2026-12-11), starting at the right
   const pageDir = useDirection();
   const { t } = useLingui();
 
@@ -288,7 +288,9 @@ export function TabStrip() {
     const r = items[over].getBoundingClientRect();
     const middle = r.left + r.width / 2;
     // (the dragged tab is shifted on screen: its order says where it was)
-    const toRight = over > from;
+    // the dragged tab is shifted on screen: its order says where it was
+    // (right to left in Arabic, so later tabs sit further left)
+    const toRight = pageDir() === "rtl" ? over < from : over > from;
     if (toRight ? event.clientX > middle : event.clientX < middle)
       moveSmoothly(start.id, over);
   };
@@ -321,8 +323,8 @@ export function TabStrip() {
   const onKeyDown = (event: KeyboardEvent, index: number) => {
     const list = tabs.tabs()?.tabs ?? [];
     let step = 0;
-    if (event.key === "ArrowRight") step = 1;
-    if (event.key === "ArrowLeft") step = -1;
+    if (event.key === "ArrowRight") step = pageDir() === "rtl" ? -1 : 1;
+    if (event.key === "ArrowLeft") step = pageDir() === "rtl" ? 1 : -1;
     if (!step) return;
     event.preventDefault();
     const next = list[(index + step + list.length) % list.length];
@@ -412,8 +414,13 @@ export function TabStrip() {
           <Trans>Close other tabs</Trans>
         </ContextMenuButton>
         <ContextMenuButton onClick={() => tabs.closeRight(tab.id)}>
-          {/* the bar keeps its order in every language: right is right */}
-          <Trans>Close tabs to the right</Trans>
+          {/* toward the end of the row: left in Arabic */}
+          <Show
+            when={pageDir() === "rtl"}
+            fallback={<Trans>Close tabs to the right</Trans>}
+          >
+            <Trans>Close tabs to the left</Trans>
+          </Show>
         </ContextMenuButton>
       </Show>
       <Show when={tabs.canReopen()}>
@@ -495,13 +502,14 @@ export function TabStrip() {
   );
 
   // back and forward point the way the page reads
+  // the arrows mirror with the page (styles.css): back points right in Arabic
   const backIcon = () => "arrow-left" as const;
   const forwardIcon = () => "arrow-right" as const;
 
   return (
     <div
       class={barClass}
-      dir="ltr"
+      dir={pageDir()}
       style={{ "-webkit-app-region": "no-drag" }}
       // right click on the bar itself (not on a tab): the bar's own menu,
       // never the browser's
