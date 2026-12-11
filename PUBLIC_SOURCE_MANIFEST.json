@@ -38614,8 +38614,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/reportsView.tsx",
-      "sha256": "a0dd407941009774b8551556aa1949f3a1e092f58e78964cfadade859c092b91",
-      "bytes": 36755,
+      "sha256": "0ba18f5b645666101d483b97fb8ec8a07746157ecbf21ccda804079ebae29b65",
+      "bytes": 36803,
       "category": "product-source-or-build-manifest"
     },
     {
