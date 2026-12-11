@@ -4180,8 +4180,8 @@
     },
     {
       "path": "packages/client/components/client/e2ee/E2ee.ts",
-      "sha256": "486b56e7932f785367f7eb7c0fa426f1adb969f8a1750303560e84d159a70796",
-      "bytes": 43351,
+      "sha256": "d528e9053991b46ec22f0d502474d9b4ce52e2203575ab999a31adca657ae2ed",
+      "bytes": 45249,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4230,6 +4230,12 @@
       "path": "packages/client/components/client/e2ee/registry.ts",
       "sha256": "166b9b6f53260800847cf471b079d52bac957cd6c418e24eb994806bfcdad8a2",
       "bytes": 360,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/client/e2ee/resume.ts",
+      "sha256": "4bf2968971dc582f96f3b42d7865477aa9cf090a26bd7ed6c74606ab0d7c685d",
+      "bytes": 3974,
       "category": "product-source-or-build-manifest"
     },
     {
