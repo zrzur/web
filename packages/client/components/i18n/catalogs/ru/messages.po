@@ -43137,7 +43137,7 @@ msgstr "Вы можете поделиться не более чем {max} ди
 #. placeholder {0}: until()
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "You can sign in again on {0}."
-msgstr "Вы сможете снова войти {0}."
+msgstr "Вы сможете снова войти: {0}."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "You can still change the details below while you wait."
@@ -46889,7 +46889,7 @@ msgstr "Ваш аккаунт ожидает удаления"
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
-msgstr "Этот аккаунт будет удалён {0}. Сохраните его, и всё останется как было."
+msgstr "Этот аккаунт будет удалён ({0}). Сохраните его, и всё останется как было."
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "You asked us to delete this account. Keep it, and everything stays as it was."
