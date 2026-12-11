@@ -1156,14 +1156,14 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/placeLabel.ts",
-      "sha256": "6c7ae462b26f25a4991fb0702adc555db634081131ecb71162cf017adc88bacc",
-      "bytes": 2935,
+      "sha256": "2251d5c8cfba8e885fefa1854e1d95843c2c9c52e9888ea82edd04524429af3f",
+      "bytes": 3062,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabStrip.tsx",
-      "sha256": "782904897357f85be03ae72c1c3461c6161d125833e471c083bd747129d619bd",
-      "bytes": 33328,
+      "sha256": "5f6d0b27a33f00e4d8d1dd6886323389c6e0b794cd5e6170df91bfced46d413e",
+      "bytes": 33439,
       "category": "product-source-or-build-manifest"
     },
     {
