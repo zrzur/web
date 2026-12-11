@@ -12,9 +12,11 @@ import {
   TEAM_LIMITS,
   teamApi,
   teamFileUrl,
+  teamLimits,
 } from "@revolt/client/teams";
 import { useNavigate } from "@revolt/routing";
 import { Button, Header } from "@revolt/ui";
+import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
 import { TeamShortTag } from "@revolt/ui/components/features/profiles/TeamShortTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -233,34 +235,82 @@ export function MyTeams() {
                 </Empty>
               }
             >
-              <PeopleList>
+              <TeamGrid data-testid="team-mine-list">
                 <For each={teams()}>
-                  {(entry) => (
-                    <PersonRow>
-                      <TeamLogo
-                        url={logo(entry.team)}
-                        name={entry.team.name}
-                        team={entry.team}
-                        size={40}
-                      />
-                      <div data-who>
-                        <TeamLink
-                          href={`/team/${entry.team._id}`}
-                          data-name
+                  {(entry) => {
+                    const href = `/team/${entry.team._id}`;
+                    const banner = () =>
+                      teamLimits(entry.team).banner
+                        ? teamFileUrl(
+                            client().configuration?.features.autumn.url,
+                            entry.team.banner,
+                            "banners",
+                          )
+                        : undefined;
+                    return (
+                      <li>
+                        <TeamCard
+                          href={href}
+                          data-testid="team-mine-card"
                           onClick={(event) => {
+                            if (
+                              event.button !== 0 ||
+                              event.metaKey ||
+                              event.ctrlKey ||
+                              event.shiftKey
+                            )
+                              return;
                             event.preventDefault();
-                            navigate(`/team/${entry.team._id}`);
+                            navigate(href);
                           }}
                         >
-                          <bdi>{entry.team.name}</bdi>
-                          <TeamShortTag tag={entry.team.tag} />
-                        </TeamLink>
-                        <span data-sub>{labels.role(entry.role)}</span>
-                      </div>
-                    </PersonRow>
-                  )}
+                          <CardBanner>
+                            <TeamArt team={entry.team} banner={banner()} />
+                          </CardBanner>
+                          <CardBody>
+                            <CardLogo>
+                              <TeamLogo
+                                url={logo(entry.team)}
+                                name={entry.team.name}
+                                team={entry.team}
+                                size={56}
+                              />
+                            </CardLogo>
+                            <CardText>
+                              <CardName>
+                                <bdi>{entry.team.name}</bdi>
+                                <TeamShortTag tag={entry.team.tag} />
+                              </CardName>
+                              <CardFacts>
+                                <RoleChip data-role={entry.role}>
+                                  {labels.role(entry.role)}
+                                </RoleChip>
+                                <Show when={entry.team.member_count}>
+                                  <span>
+                                    <Plural
+                                      value={entry.team.member_count!}
+                                      one="# member"
+                                      other="# members"
+                                    />
+                                  </span>
+                                </Show>
+                                <Show when={entry.team.home?.name}>
+                                  <span>
+                                    <bdi>{entry.team.home!.name}</bdi>
+                                  </span>
+                                </Show>
+                              </CardFacts>
+                            </CardText>
+                            <Chevron aria-hidden="true">
+                              <Icon name="caret-right" size={18} />
+                            </Chevron>
+                          </CardBody>
+                        </TeamCard>
+                      </li>
+                    );
+                  }}
                 </For>
-              </PeopleList>
+              </TeamGrid>
             </Show>
           </Show>
           <Show when={atLimit()}>
@@ -318,11 +368,136 @@ export function MyTeams() {
   );
 }
 
-const TeamLink = styled("a", {
+/** Your teams, as cards: two or three across, one on phones */
+const TeamGrid = styled("ul", {
   base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gap: "12px",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    _phone: { gridTemplateColumns: "1fr" },
+  },
+});
+
+/** The whole card opens the team */
+const TeamCard = styled("a", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    overflow: "hidden",
+    color: "inherit",
     textDecoration: "none",
-    borderRadius: "4px",
-    _hover: { textDecoration: "underline" },
-    _focusVisible: { outline: "2px solid var(--z-focus)" },
+    background: "var(--z-bg-raised)",
+    border: "1px solid var(--z-border-soft)",
+    borderRadius: "14px",
+    transition: "border-color .15s, transform .15s, background .15s",
+    _hover: {
+      borderColor: "var(--z-border-strong, var(--z-fg-muted))",
+      background: "var(--z-slate-1, var(--z-bg-raised))",
+      transform: "translateY(-1px)",
+    },
+    _active: { transform: "none" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+      _hover: { transform: "none" },
+    },
+  },
+});
+
+const CardBanner = styled("div", {
+  base: { position: "relative", height: "64px", overflow: "hidden" },
+});
+
+const CardBody = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "12px",
+    padding: "0 14px 14px",
+  },
+});
+
+/** The crest over the banner's edge */
+const CardLogo = styled("div", {
+  base: {
+    position: "relative",
+    zIndex: 1,
+    flexShrink: 0,
+    marginBlockStart: "-28px",
+    padding: "4px",
+    borderRadius: "18px",
+    background: "var(--z-bg-raised)",
+    lineHeight: 0,
+  },
+});
+
+const CardText = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    flex: 1,
+    minWidth: 0,
+    paddingBlockStart: "8px",
+  },
+});
+
+const CardName = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    minWidth: 0,
+    fontSize: "16px",
+    fontWeight: 700,
+    lineHeight: "22px",
+    "& bdi": {
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+  },
+});
+
+const CardFacts = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "4px 10px",
+    fontSize: "12px",
+    color: "var(--z-fg-secondary)",
+    "& > span:not(:first-child)": { whiteSpace: "nowrap" },
+  },
+});
+
+/** Your place in the team */
+const RoleChip = styled("span", {
+  base: {
+    padding: "1px 8px",
+    borderRadius: "999px",
+    fontWeight: 600,
+    background: "var(--z-slate-2, var(--z-bg-sunken))",
+    color: "var(--z-fg-secondary)",
+    "&[data-role=Captain]": {
+      background: "color-mix(in srgb, var(--z-accent) 18%, transparent)",
+      color: "var(--z-accent-ink, var(--z-accent))",
+    },
+  },
+});
+
+const Chevron = styled("span", {
+  base: {
+    alignSelf: "center",
+    flexShrink: 0,
+    marginBlockStart: "8px",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "[dir=rtl] &": { transform: "scaleX(-1)" },
   },
 });
