@@ -48715,3 +48715,55 @@ msgstr "Что такое тег сервера и чем он отличает�
 msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
 msgstr "Владелец сервера включает тег в настройках сервера. Он занимает одно своё перо, и все значки идут с ним бесплатно; уровень считается по остальным перьям."
 
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Next tab"
+msgstr "Следующая вкладка"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Previous tab"
+msgstr "Предыдущая вкладка"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Pin or unpin the tab"
+msgstr "Закрепить или открепить вкладку"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open or close split view"
+msgstr "Открыть или закрыть разделённый вид"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Move to the other side of split view"
+msgstr "Перейти на другую сторону разделённого вида"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Swap the sides of split view"
+msgstr "Поменять стороны разделённого вида местами"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "When tabs are on (Settings, Advanced)."
+msgstr "Когда вкладки включены (Настройки, Дополнительно)."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open a link in a new tab"
+msgstr "Открыть ссылку в новой вкладке"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Close a tab"
+msgstr "Закрыть вкладку"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Middle click"
+msgstr "Средний щелчок"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: new tab, close tab"
+msgstr "Приложение для компьютера: новая вкладка, закрыть вкладку"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: next and previous tab"
+msgstr "Приложение для компьютера: следующая и предыдущая вкладка"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: a tab by its place"
+msgstr "Приложение для компьютера: вкладка по её месту"
+

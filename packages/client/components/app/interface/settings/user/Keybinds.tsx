@@ -107,7 +107,16 @@ export function KeybindsSettings() {
     view_mentions: () => t`Open your mentions`,
     leave_call: () => t`Leave the call`,
     open_quick_switcher: () => t`Go to a channel, conversation or server`,
+    tab_new: () => t`New tab`,
+    tab_close: () => t`Close tab`,
+    tab_next: () => t`Next tab`,
+    tab_previous: () => t`Previous tab`,
+    tab_pin: () => t`Pin or unpin the tab`,
+    tab_split: () => t`Open or close split view`,
+    tab_split_focus: () => t`Move to the other side of split view`,
+    tab_swap: () => t`Swap the sides of split view`,
   };
+  const desktopApp = typeof window !== "undefined" && !!window.native;
 
   // desktop app: binds heard in games (set in voice settings)
   const gameKeys = !!desktopGameKeys() && voice.gameKeys;
@@ -438,6 +447,60 @@ export function KeybindsSettings() {
           title: <Trans>Search Discover</Trans>,
           keys: [["/"]],
         },
+      ],
+    },
+    {
+      title: <Trans>Tabs</Trans>,
+      rows: [
+        {
+          id: "tab_new",
+          title: <Trans>New tab</Trans>,
+          description: <Trans>When tabs are on (Settings, Advanced).</Trans>,
+        },
+        { id: "tab_close", title: <Trans>Close tab</Trans> },
+        { id: "tab_next", title: <Trans>Next tab</Trans> },
+        { id: "tab_previous", title: <Trans>Previous tab</Trans> },
+        { id: "tab_pin", title: <Trans>Pin or unpin the tab</Trans> },
+        { id: "tab_split", title: <Trans>Open or close split view</Trans> },
+        {
+          id: "tab_split_focus",
+          title: <Trans>Move to the other side of split view</Trans>,
+        },
+        {
+          id: "tab_swap",
+          title: <Trans>Swap the sides of split view</Trans>,
+        },
+        {
+          title: <Trans>Open a link in a new tab</Trans>,
+          keys: [["Mod", t`Click`]],
+        },
+        {
+          title: <Trans>Close a tab</Trans>,
+          keys: [[t`Middle click`]],
+        },
+        // the desktop app also has the browser's own tab keys
+        ...(desktopApp
+          ? [
+              {
+                title: <Trans>Desktop app: new tab, close tab</Trans>,
+                keys: [
+                  ["Mod", "T"],
+                  ["Mod", "W"],
+                ],
+              },
+              {
+                title: <Trans>Desktop app: next and previous tab</Trans>,
+                keys: [
+                  ["Ctrl", "Tab"],
+                  ["Ctrl", "Shift", "Tab"],
+                ],
+              },
+              {
+                title: <Trans>Desktop app: a tab by its place</Trans>,
+                keys: [["Mod", "1 … 9"]],
+              },
+            ]
+          : []),
       ],
     },
     {

@@ -50557,3 +50557,55 @@ msgstr "ما هو وسم السيرفر، وبماذا يختلف عن المس�
 msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
 msgstr "يفعّل مالك السيرفر الوسم من إعدادات السيرفر. يستخدم ريشة واحدة خاصة به، وتأتي معه كل الشارات مجانًا؛ ويُحسب المستوى من باقي الريش."
 
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Next tab"
+msgstr "علامة التبويب التالية"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Previous tab"
+msgstr "علامة التبويب السابقة"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Pin or unpin the tab"
+msgstr "تثبيت علامة التبويب أو إلغاء تثبيتها"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open or close split view"
+msgstr "فتح العرض المقسوم أو إغلاقه"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Move to the other side of split view"
+msgstr "الانتقال إلى الجهة الأخرى من العرض المقسوم"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Swap the sides of split view"
+msgstr "تبديل جهتي العرض المقسوم"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "When tabs are on (Settings, Advanced)."
+msgstr "عندما تكون علامات التبويب مفعّلة (الإعدادات، متقدم)."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open a link in a new tab"
+msgstr "فتح رابط في علامة تبويب جديدة"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Close a tab"
+msgstr "إغلاق علامة تبويب"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Middle click"
+msgstr "النقر بالزر الأوسط"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: new tab, close tab"
+msgstr "تطبيق سطح المكتب: علامة تبويب جديدة، إغلاق علامة التبويب"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: next and previous tab"
+msgstr "تطبيق سطح المكتب: علامة التبويب التالية والسابقة"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: a tab by its place"
+msgstr "تطبيق سطح المكتب: علامة تبويب حسب مكانها"
+

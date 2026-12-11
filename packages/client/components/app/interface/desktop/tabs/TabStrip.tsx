@@ -13,6 +13,9 @@ import {
   ContextMenuDivider,
 } from "@revolt/app/menus/ContextMenu";
 import { useClient } from "@revolt/client";
+import { activeKeymap } from "@revolt/keybinds/active";
+import type { ShortcutId } from "@revolt/keybinds/keymap";
+import { comboKeys } from "@revolt/keybinds/keymapRules";
 import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { tabPlace } from "@revolt/state/stores/tabPlace";
@@ -69,8 +72,32 @@ function Keys(props: { label: string; keys: string[] }) {
 const isNative = typeof window !== "undefined" && !!window.native;
 const isMac =
   typeof navigator !== "undefined" && navigator.platform.startsWith("Mac");
-/** The main key, as printed on the keyboard */
-const MOD = isMac ? "⌘" : "Ctrl";
+/** A key's name as printed on this system's keyboard */
+const capOf = (key: string) =>
+  isMac
+    ? ((
+        { Mod: "⌘", Ctrl: "⌃", Alt: "⌥", Shift: "⇧" } as Record<string, string>
+      )[key] ?? key)
+    : key === "Mod"
+      ? "Ctrl"
+      : key;
+
+/** The keys a shortcut has now (the person may have changed them) */
+function keysFor(id: ShortcutId): string[] {
+  const combo = activeKeymap().byId[id];
+  return combo ? comboKeys(combo).map(capOf) : [];
+}
+
+/** A shortcut's keys at the end of a menu row */
+function MenuKeys(props: { keys: string[] }) {
+  return (
+    <Show when={props.keys.length}>
+      <TipKeys data-menu-keys aria-hidden="true">
+        <For each={props.keys}>{(key) => <kbd>{key}</kbd>}</For>
+      </TipKeys>
+    </Show>
+  );
+}
 
 /**
  * The tab bar in the title bar (in-app tabs, P7-19), drawn while tabs are on:
@@ -233,10 +260,11 @@ export function TabStrip() {
   };
 
   const menu = (tab: Tab) => (
-    <ContextMenu>
+    <ContextMenu style={{ "white-space": "nowrap" }}>
       <ContextMenuButton
         icon={<Icon name="push-pin" size={18} />}
         onClick={() => tabs.pin(tab.id)}
+        actionIcon={<MenuKeys keys={keysFor("tab_pin")} />}
       >
         <Show when={tab.pinned} fallback={<Trans>Pin tab</Trans>}>
           <Trans>Unpin tab</Trans>
@@ -274,6 +302,7 @@ export function TabStrip() {
         <ContextMenuButton
           icon={<Icon name="x" size={18} />}
           onClick={() => tabs.close(tab.id)}
+          actionIcon={<MenuKeys keys={keysFor("tab_close")} />}
         >
           <Trans>Close tab</Trans>
         </ContextMenuButton>
@@ -292,12 +321,62 @@ export function TabStrip() {
     </ContextMenu>
   );
 
+  /** The bar's menu: a new tab and split view */
+  const barMenu = () => (
+    <ContextMenu style={{ "white-space": "nowrap" }}>
+      {/* all nine open: no new tab (the + button says so) */}
+      <Show when={!tabs.full()}>
+        <ContextMenuButton
+          icon={<Icon name="plus" size={18} />}
+          onClick={() => tabs.openHome()}
+          actionIcon={<MenuKeys keys={keysFor("tab_new")} />}
+        >
+          <Trans>New tab</Trans>
+        </ContextMenuButton>
+      </Show>
+      <Show
+        when={tabs.tabs()?.split}
+        fallback={
+          <ContextMenuButton
+            icon={<Icon name="split-view" size={18} />}
+            onClick={() => tabs.split()}
+            actionIcon={<MenuKeys keys={keysFor("tab_split")} />}
+          >
+            <Trans>Split view</Trans>
+          </ContextMenuButton>
+        }
+      >
+        <ContextMenuButton
+          icon={<Icon name="arrows-left-right" size={18} />}
+          onClick={() => tabs.swap()}
+          actionIcon={<MenuKeys keys={keysFor("tab_swap")} />}
+        >
+          <Trans>Swap sides</Trans>
+        </ContextMenuButton>
+        <ContextMenuButton
+          icon={<Icon name="split-view" size={18} />}
+          onClick={() => tabs.closeSplit()}
+          actionIcon={<MenuKeys keys={keysFor("tab_split")} />}
+        >
+          <Trans>Close split view</Trans>
+        </ContextMenuButton>
+      </Show>
+    </ContextMenu>
+  );
+
   // back and forward point the way the page reads
   const backIcon = () => (dir() === "rtl" ? "arrow-right" : "arrow-left");
   const forwardIcon = () => (dir() === "rtl" ? "arrow-left" : "arrow-right");
 
   return (
-    <Bar dir={dir()} style={{ "-webkit-app-region": "no-drag" }}>
+    <div
+      class={barClass}
+      dir={dir()}
+      style={{ "-webkit-app-region": "no-drag" }}
+      // right click on the bar itself (not on a tab): the bar's own menu,
+      // never the browser's
+      use:floating={{ contextMenu: barMenu }}
+    >
       <Nav>
         <button
           class={navClass}
@@ -327,7 +406,7 @@ export function TabStrip() {
           use:floating={{
             tooltip: tip(
               t`Go to a channel, conversation or server`,
-              [MOD, "K"],
+              keysFor("open_quick_switcher"),
               false,
             ),
           }}
@@ -464,36 +543,18 @@ export function TabStrip() {
                     <Dot aria-label={t`Unread messages`} />
                   </Show>
                 </TabButton>
-                <Show
-                  when={tab.pinned}
-                  fallback={
-                    <Show when={(tabs.tabs()?.tabs.length ?? 0) > 1}>
-                      <button
-                        class={closeClass}
-                        type="button"
-                        aria-label={t`Close tab`}
-                        onClick={() => tabs.close(tab.id)}
-                        use:floating={{
-                          tooltip: tip(t`Close tab`, [MOD, "W"]),
-                        }}
-                      >
-                        <Icon name="x" size={13} />
-                      </button>
-                    </Show>
-                  }
-                >
+                {/* a pinned tab has no close button: its menu (right click) has it */}
+                <Show when={!tab.pinned && (tabs.tabs()?.tabs.length ?? 0) > 1}>
                   <button
                     class={closeClass}
-                    data-more
                     type="button"
-                    aria-label={t`Tab options`}
+                    aria-label={t`Close tab`}
+                    onClick={() => tabs.close(tab.id)}
                     use:floating={{
-                      contextMenu: () => menu(tab),
-                      contextMenuHandler: "click",
-                      contextMenuPlacement: "bottom-end",
+                      tooltip: tip(t`Close tab`, keysFor("tab_close")),
                     }}
                   >
-                    <Icon name="dots-three" size={14} />
+                    <Icon name="x" size={13} />
                   </button>
                 </Show>
               </div>
@@ -509,32 +570,10 @@ export function TabStrip() {
           use:floating={{
             tooltip: tabs.full()
               ? tip(t`You can have up to 9 tabs`)
-              : tip(t`New tab`, [MOD, "T"]),
+              : tip(t`New tab`, keysFor("tab_new")),
           }}
         >
           <Icon name="plus" size={16} />
-        </button>
-        <button
-          class={`${addClass} ${splitToggleClass}`}
-          data-split-toggle
-          type="button"
-          aria-label={t`Split view`}
-          aria-pressed={!!tabs.tabs()?.split}
-          disabled={
-            !tabs.tabs()?.split &&
-            tabs.full() &&
-            (tabs.tabs()?.tabs.length ?? 0) < 2
-          }
-          onClick={() =>
-            tabs.tabs()?.split ? tabs.closeSplit() : tabs.split()
-          }
-          use:floating={{
-            tooltip: tip(
-              tabs.tabs()?.split ? t`Close split view` : t`Split view`,
-            ),
-          }}
-        >
-          <Icon name="split-view" size={16} />
         </button>
       </Strip>
       {/* a tab pulled down into the page: where it will open */}
@@ -557,21 +596,22 @@ export function TabStrip() {
           </Portal>
         )}
       </Show>
-    </Bar>
+    </div>
   );
 }
 
-const Bar = styled("div", {
-  base: {
-    flex: 1,
-    display: "flex",
-    alignItems: "center",
-    gap: "6px",
-    height: "100%",
-    minWidth: 0,
-    paddingInline: "4px",
-    _phone: { display: "none" },
-  },
+const barClass = css({
+  flex: 1,
+  display: "flex",
+  alignItems: "center",
+  gap: "6px",
+  height: "100%",
+  minWidth: 0,
+  paddingInline: "4px",
+  // tab names are not text to select (a stray drag would leave a
+  // selection that the browser's menu then offers to copy)
+  userSelect: "none",
+  _phone: { display: "none" },
 });
 
 const Nav = styled("div", {
@@ -682,9 +722,6 @@ const itemClass = css({
     boxShadow: "0 4px 14px rgb(0 0 0 / 0.35)",
     zIndex: 1,
   },
-  // a pinned tab: its "…" only under the pointer
-  "& [data-more]": { visibility: "hidden" },
-  "&:hover [data-more], &:focus-within [data-more]": { visibility: "visible" },
   // the close button only on the front tab and under the pointer
   "&:not([data-front='true']):not(:hover):not(:focus-within) button:not([role=tab])":
     { visibility: "hidden" },
@@ -795,11 +832,6 @@ const closeClass = css({
   color: "var(--z-fg-muted)",
 });
 
-/** The split view button: gone where two views do not fit (SplitSide) */
-const splitToggleClass = css({
-  "@media (max-width: 999px)": { display: "none" },
-});
-
 const addClass = css({
   ...iconButton,
   width: "26px",
@@ -820,6 +852,13 @@ const TipKeys = styled("span", {
     display: "inline-flex",
     gap: "4px",
     direction: "ltr",
+    // in a menu row: at its far end, quieter than the words
+    "&[data-menu-keys]": {
+      marginInlineStart: "auto",
+      paddingInlineStart: "20px",
+      color: "var(--z-fg-muted)",
+      "& kbd": { fontSize: "11px", minWidth: "18px", height: "18px" },
+    },
     "& kbd": {
       fontFamily: "inherit",
       fontSize: "11px",
