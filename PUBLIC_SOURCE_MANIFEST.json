@@ -1162,8 +1162,8 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabStrip.tsx",
-      "sha256": "f2c527f8c2c8af98a97426423b69341aec2d153c64f7aefe0348e942103329b3",
-      "bytes": 33482,
+      "sha256": "b55814eddcd41bbf897a464b9ef0e48903577234246165bcea583b3fdef94f86",
+      "bytes": 34331,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4078,8 +4078,8 @@
     },
     {
       "path": "packages/client/components/client/NotificationsWorker.tsx",
-      "sha256": "1142c01d5c9fc064fd4bfd60143df16bdce079a76982142b833efe1697c92560",
-      "bytes": 11540,
+      "sha256": "a42503bff47b9dce64d6b5a607042c73f1918f83e99972060b8cf2ccc39d7365",
+      "bytes": 11800,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4360,8 +4360,8 @@
     },
     {
       "path": "packages/client/components/client/pageNotification.ts",
-      "sha256": "a3c6038497c1b4d1313d7c62a8b2fef9968ea8f3ffcf857427d654e44015a949",
-      "bytes": 4850,
+      "sha256": "528e1dd2a6853c51ebf65bef25b305e6b4f6e7632ede75a1311eff356ed7711f",
+      "bytes": 6065,
       "category": "product-source-or-build-manifest"
     },
     {
