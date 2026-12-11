@@ -74,6 +74,8 @@ const GROUPS: Record<string, Action["type"][]> = {
     "EmojiDelete",
     "SoundboardSoundCreate",
     "SoundboardSoundDelete",
+    "StickerCreate",
+    "StickerDelete",
   ],
   apps: APPS_ACTIONS as Action["type"][],
 };
@@ -390,6 +392,18 @@ export function AuditLog(props: { server: Server }) {
           kind: "delete",
           icon: "music-note",
           text: t`removed the sound ${a.name}`,
+        };
+      case "StickerCreate":
+        return {
+          kind: "create",
+          icon: "image",
+          text: t`added the sticker ${a.name}`,
+        };
+      case "StickerDelete":
+        return {
+          kind: "delete",
+          icon: "image",
+          text: t`removed the sticker ${a.name}`,
         };
       case "StageEnd":
         return {

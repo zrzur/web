@@ -228,6 +228,10 @@ export default defineConfig(({ command }) => {
           __dirname,
           "../stoat.js/src/solid/voiceExtras.ts",
         ),
+        "@zrzur/sdk/solid/stickers": resolve(
+          __dirname,
+          "../stoat.js/src/solid/stickers.ts",
+        ),
         "@zrzur/sdk/solid": resolve(
           __dirname,
           "../stoat.js/src/solid/index.ts",

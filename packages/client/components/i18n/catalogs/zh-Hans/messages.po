@@ -46878,3 +46878,103 @@ msgstr "队伍始终留在其服务器。"
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "只有服务器所有者才能担任队长。"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "{0} of {1} stickers left."
+msgstr "还可添加 {0} 个贴纸（共 {1} 个）。"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "A PNG, APNG, GIF or WebP picture of up to {0} KB and {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels, then a name of at least 2 characters."
+msgstr "一张不超过 {0} KB、{STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} 像素的 PNG、APNG、GIF 或 WebP 图片，再起一个至少 2 个字符的名字。"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add a sticker"
+msgstr "添加贴纸"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Add and remove the server's stickers"
+msgstr "添加和移除服务器的贴纸"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add sticker"
+msgstr "添加贴纸"
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "added the sticker {0}"
+msgstr "添加了贴纸 {0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "All sticker slots are used. Remove a sticker, or add Wings to the server for more."
+msgstr "贴纸位置已用完。请移除一个贴纸，或为服务器赠送羽毛以获得更多位置。"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't load stickers"
+msgstr "无法加载贴纸"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage stickers"
+msgstr "管理贴纸"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "No stickers found"
+msgstr "未找到贴纸"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "No stickers yet."
+msgstr "还没有贴纸。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Open sticker picker"
+msgstr "打开贴纸选择器"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "People who manage the server can add them in its settings."
+msgstr "管理服务器的人可以在服务器设置中添加。"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pick a PNG, APNG, GIF or WebP picture."
+msgstr "请选择 PNG、APNG、GIF 或 WebP 图片。"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pictures members send on their own, larger than emoji."
+msgstr "成员单独发送的图片，比表情更大。"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Pictures members send on their own."
+msgstr "成员单独发送的图片。"
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "removed the sticker {0}"
+msgstr "移除了贴纸 {0}"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Search stickers"
+msgstr "搜索贴纸"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Sticker: {0}"
+msgstr "贴纸：{0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Stickers"
+msgstr "贴纸"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This file can't be read as a picture."
+msgstr "无法将此文件读取为图片。"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This moving picture is larger than {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels. Make it smaller first, so it keeps moving."
+msgstr "此动图大于 {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} 像素。请先缩小，这样它才能保持动画。"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This picture is too big. Stickers can be up to {0} KB."
+msgstr "这张图片太大了。贴纸最大为 {0} KB。"
+
+#: components/i18n/errors.tsx
+msgid "This server has {0} stickers already. Remove one first."
+msgstr "此服务器已有 {0} 个贴纸。请先移除一个。"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "This server has no stickers yet"
+msgstr "此服务器还没有贴纸"

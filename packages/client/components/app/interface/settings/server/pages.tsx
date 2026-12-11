@@ -49,6 +49,7 @@ import { PageSave } from "./pageSave";
 import { RoleQuestions } from "./roles/RoleQuestions";
 import { ServerRoleOverview } from "./roles/ServerRoleOverview";
 import { SoundboardList } from "./soundboard/SoundboardList";
+import { StickerList } from "./stickers/StickerList";
 import { showsVerifiedServer } from "./verifiedServer";
 import { ServerWebhooks } from "./webhooks/ServerWebhooks";
 
@@ -318,6 +319,27 @@ export function SoundboardPage(props: { server: Server }) {
     <PageStack>
       <Anchor id="soundboard" needs={missing(props.server, "ManageSoundboard")}>
         <SoundboardList server={props.server} />
+      </Anchor>
+    </PageStack>
+  );
+}
+
+/**
+ * Stickers: the server's own stickers. Manage Customisation (emoji) covers
+ * them too, so the page asks for Manage Stickers only from someone with
+ * neither.
+ */
+export function StickersPage(props: { server: Server }) {
+  return (
+    <PageStack>
+      <Anchor
+        id="stickers"
+        needs={
+          missing(props.server, "ManageCustomisation") &&
+          missing(props.server, "ManageStickers")
+        }
+      >
+        <StickerList server={props.server} />
       </Anchor>
     </PageStack>
   );

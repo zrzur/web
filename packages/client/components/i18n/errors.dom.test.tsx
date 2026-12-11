@@ -194,6 +194,16 @@ describe("stage and soundboard limits", () => {
     );
   });
 
+  it("all sticker slots used says what to do", () => {
+    const error = new ApiError(400, "PUT", "/servers/1/stickers", {
+      type: "TooManyStickers",
+      max: 5,
+    });
+    expect(translate(error)).toBe(
+      "This server has 5 stickers already. Remove one first.",
+    );
+  });
+
   it("a library sound added twice says so", () => {
     const error = new ApiError(
       409,

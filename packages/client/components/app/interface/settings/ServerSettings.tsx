@@ -43,6 +43,7 @@ import {
   RolesPage,
   SafetyPage,
   SoundboardPage,
+  StickersPage,
   TicketsPage,
   TournamentsPage,
 } from "./server/pages";
@@ -246,6 +247,8 @@ const Config: SettingsConfiguration<Server> = {
         return <EmojiPage server={server} />;
       case "soundboard":
         return <SoundboardPage server={server} />;
+      case "stickers":
+        return <StickersPage server={server} />;
       case "members":
         return <MembersPage server={server} />;
       case "roles":
@@ -405,6 +408,12 @@ const Config: SettingsConfiguration<Server> = {
               <Trans>
                 Short sounds members upload and play in voice calls.
               </Trans>,
+            ),
+            page(
+              "stickers",
+              "image",
+              <Trans>Stickers</Trans>,
+              <Trans>Pictures members send on their own.</Trans>,
             ),
           ],
         },

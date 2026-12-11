@@ -66,6 +66,7 @@ import {
 
 import { findThread } from "@revolt/client/threads";
 import { createIsTimedOut } from "@revolt/common/lib/createIsTimedOut";
+import { MessageStickerView } from "@revolt/ui/components/features/messaging/stickers/MessageStickerView";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { EditMessage } from "./EditMessage";
 import { ForwardedFrame } from "./ForwardedFrame";
@@ -74,6 +75,7 @@ import {
   MessageComponents,
   placedAttachments,
 } from "./interactions/MessageComponents";
+
 import { MessageEmbeds } from "./MessageEmbeds";
 import { isSelecting } from "./messageSelection";
 import { ThreadChip } from "./ThreadChip";
@@ -578,6 +580,9 @@ export function Message(props: Props) {
               </BreakText>
             </Match>
           </Switch>
+          <Show when={props.message.sticker}>
+            {(sticker) => <MessageStickerView sticker={sticker()} />}
+          </Show>
           <For
             each={media().attachments?.filter(
               (file) =>
