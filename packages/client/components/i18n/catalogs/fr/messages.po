@@ -46893,10 +46893,6 @@ msgstr "{0, plural, one {Le serveur a # Plume libre.} other {Le serveur a # Plum
 msgid "A short tag members can wear after their name."
 msgstr "Un tag court que les membres peuvent afficher après leur nom."
 
-#: components/app/interface/settings/server/ServerTagSettings.tsx
-msgid "A short tag of up to 4 characters, with a badge and a colour, that members can wear after their name everywhere in Zrzur."
-msgstr "Un tag court de 4 caractères au plus, avec un badge et une couleur, que les membres peuvent afficher après leur nom partout dans Zrzur."
-
 #: components/app/interface/settings/server/serverTagLabels.tsx
 msgctxt "server tag badge"
 msgid "Ant"
@@ -47145,3 +47141,8 @@ msgstr "Quand un serveur dont tu es membre active son tag, tu peux l'afficher ic
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "You changed the tag recently. You can change it again in {0} min."
 msgstr "Tu as changé le tag récemment. Tu pourras le changer à nouveau dans {0} min."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgctxt "server-card-action"
+msgid "Open"
+msgstr "Ouvrir"

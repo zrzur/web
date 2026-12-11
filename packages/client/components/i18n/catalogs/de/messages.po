@@ -48574,10 +48574,6 @@ msgstr "{0, plural, one {Der Server hat # freie Feder.} other {Der Server hat # 
 msgid "A short tag members can wear after their name."
 msgstr "Ein kurzes Tag, das Mitglieder hinter ihrem Namen tragen können."
 
-#: components/app/interface/settings/server/ServerTagSettings.tsx
-msgid "A short tag of up to 4 characters, with a badge and a colour, that members can wear after their name everywhere in Zrzur."
-msgstr "Ein kurzes Tag mit bis zu 4 Zeichen, mit Abzeichen und Farbe, das Mitglieder überall in Zrzur hinter ihrem Namen tragen können."
-
 #: components/app/interface/settings/server/serverTagLabels.tsx
 msgctxt "server tag badge"
 msgid "Ant"
@@ -48826,3 +48822,8 @@ msgstr "Wenn ein Server, in dem du bist, sein Tag einschaltet, kannst du es hier
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "You changed the tag recently. You can change it again in {0} min."
 msgstr "Du hast das Tag gerade erst geändert. In {0} Min. kannst du es wieder ändern."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgctxt "server-card-action"
+msgid "Open"
+msgstr "Öffnen"

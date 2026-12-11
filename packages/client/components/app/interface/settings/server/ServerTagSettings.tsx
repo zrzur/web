@@ -213,13 +213,6 @@ export function ServerTagSettings(props: { server: Server }) {
       <Anchor
         id="server-tag"
         needs={missing(props.server, "ManageServer")}
-        title={<Trans>Server tag</Trans>}
-        description={
-          <Trans>
-            A short tag of up to 4 characters, with a badge and a colour, that
-            members can wear after their name everywhere in Zrzur.
-          </Trans>
-        }
       >
         <Switch>
           <Match when={!tagOn()}>
