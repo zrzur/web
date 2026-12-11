@@ -6910,14 +6910,14 @@
     },
     {
       "path": "packages/client/components/rtc/cameraBackground.test.ts",
-      "sha256": "8c4ad70137d6ddf3ce72277c169cb525bd210785a72f0a755ea17f519cc4bfd0",
-      "bytes": 5711,
+      "sha256": "2738c5dfb27dc8c00bbd3d9c9b1072da22d0d7f18e8c4c201a71d413ab7aa4c6",
+      "bytes": 6695,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/rtc/cameraBackground.ts",
-      "sha256": "4cfb254315db53ffa1ad914002edc6bddb8dfdd3ed6cbf994d95bfa5644ebc71",
-      "bytes": 8715,
+      "sha256": "5017481ecbcecf4a7cb8fdbe590e63dbe5e301c7ce188137dd57bb4f5ac456e7",
+      "bytes": 8949,
       "category": "product-source-or-build-manifest"
     },
     {
