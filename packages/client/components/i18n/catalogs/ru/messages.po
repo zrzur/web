@@ -46893,10 +46893,6 @@ msgstr "{0, plural, one {У сервера # свободное Перо.} few {
 msgid "A short tag members can wear after their name."
 msgstr "Короткий тег, который участники могут носить после имени."
 
-#: components/app/interface/settings/server/ServerTagSettings.tsx
-msgid "A short tag of up to 4 characters, with a badge and a colour, that members can wear after their name everywhere in Zrzur."
-msgstr "Короткий тег до 4 символов, со значком и цветом, который участники могут носить после имени по всему Zrzur."
-
 #: components/app/interface/settings/server/serverTagLabels.tsx
 msgctxt "server tag badge"
 msgid "Ant"
@@ -47145,3 +47141,8 @@ msgstr "Когда сервер, в котором вы состоите, вкл
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "You changed the tag recently. You can change it again in {0} min."
 msgstr "Вы недавно меняли тег. Изменить его снова можно через {0} мин."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgctxt "server-card-action"
+msgid "Open"
+msgstr "Открыть"
