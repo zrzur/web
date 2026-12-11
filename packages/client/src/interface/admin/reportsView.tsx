@@ -215,6 +215,8 @@ function CasePage(props: SectionProps & { caseId: string }) {
   const change = (entry: SafetyLogEntry) => {
     switch (entry.event) {
       case "Created":
+        // a new case has no status before it
+        return L.caseStatus(entry.to);
       case "Status":
         return `${L.caseStatus(entry.from)} → ${L.caseStatus(entry.to)}`;
       case "Priority":
