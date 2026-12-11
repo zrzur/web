@@ -30,7 +30,9 @@ import {
   Show,
   Switch,
   batch,
+  createEffect,
   createSignal,
+  on,
 } from "solid-js";
 import { styled } from "styled-system/jsx";
 import { useModals } from "..";
@@ -130,6 +132,22 @@ export function createServerImport(options: {
     setFailure(kind);
     if (asksForText(kind)) setPasting(true);
   }
+
+  // a failure can land below the fold of a long step: bring it into view
+  createEffect(
+    on(
+      failure,
+      (kind) => {
+        if (!kind) return;
+        requestAnimationFrame(() =>
+          document
+            .querySelector("[data-import-failure]")
+            ?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+        );
+      },
+      { defer: true },
+    ),
+  );
 
   async function read() {
     if (busy()) return;
@@ -621,7 +639,10 @@ export function createServerImport(options: {
                           ? () => (
                               <Tags>
                                 <Show when={row.mature}>
-                                  <SettingsStatus>18+</SettingsStatus>
+                                  <SettingsStatus>
+                                    {/* "18+" keeps its order in Arabic too */}
+                                    <bdi dir="ltr">18+</bdi>
+                                  </SettingsStatus>
                                 </Show>
                                 <Show when={row.private}>
                                   <SettingsStatus>
@@ -957,40 +978,55 @@ export function createServerImport(options: {
             void addEmoji(files);
           }}
         />
-        <Tail>
-          <Fine role="status" data-import-emoji-status>
-            <Show
-              when={emoji()}
-              fallback={
-                <Trans>Only add emoji you made or have the right to use.</Trans>
-              }
+        {/* one Settings row like every other line of the flow: the status
+            as its title, the files left out under it, the button at the end */}
+        <SettingsRow
+          icon={<Icon name="smiley" size={20} />}
+          title={
+            <span role="status" data-import-emoji-status>
+              <Show
+                when={emoji()}
+                fallback={
+                  <Trans>
+                    Only add emoji you made or have the right to use.
+                  </Trans>
+                }
+              >
+                {(state) => (
+                  <Show
+                    when={state().busy}
+                    fallback={t`Emoji added: ${state().done}`}
+                  >
+                    {t`Adding emoji… ${state().done} of ${state().total}`}
+                  </Show>
+                )}
+              </Show>
+            </span>
+          }
+          description={
+            reasons().length ? (
+              <EmojiLeft>
+                <For each={reasons()}>
+                  {([why, names]) => (
+                    <span data-import-emoji-left={why}>
+                      <Bidi>{emojiLeftText(why, listed(names))}</Bidi>
+                    </span>
+                  )}
+                </For>
+              </EmojiLeft>
+            ) : undefined
+          }
+          control={() => (
+            <Button
+              variant="tonal"
+              size="md"
+              isDisabled={!!emoji()?.busy}
+              onPress={() => picker?.click()}
             >
-              {(state) => (
-                <Show
-                  when={state().busy}
-                  fallback={t`Emoji added: ${state().done}`}
-                >
-                  {t`Adding emoji… ${state().done} of ${state().total}`}
-                </Show>
-              )}
-            </Show>
-          </Fine>
-          <Button
-            variant="tonal"
-            size="md"
-            isDisabled={!!emoji()?.busy}
-            onPress={() => picker?.click()}
-          >
-            <Trans>Choose emoji files</Trans>
-          </Button>
-        </Tail>
-        <For each={reasons()}>
-          {([why, names]) => (
-            <Fine data-import-emoji-left={why}>
-              <Bidi>{emojiLeftText(why, listed(names))}</Bidi>
-            </Fine>
+              <Trans>Choose emoji files</Trans>
+            </Button>
           )}
-        </For>
+        />
       </SettingsSection>
     );
   }
@@ -1133,6 +1169,10 @@ const Tail = styled("div", {
     gap: "12px",
     "& button": { flexShrink: 0, minHeight: "44px" },
   },
+});
+/** The emoji files left out, one reason a line, under the emoji row */
+const EmojiLeft = styled("span", {
+  base: { display: "flex", flexDirection: "column", gap: "2px" },
 });
 /** The channel groups: Settings sections, 16 px apart like the steps */
 const Groups = styled("div", {
