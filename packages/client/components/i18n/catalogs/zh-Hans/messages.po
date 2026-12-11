@@ -48573,6 +48573,30 @@ msgstr "使用新密钥重新开始。之前的加密消息将无人能够读取
 msgid "Start again"
 msgstr "重新开始"
 
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted. Unlock encryption to join it."
+msgstr "此通话已端到端加密。请先解锁加密再加入。"
+
+#: components/rtc/messages.ts
+msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."
+msgstr "此浏览器无法加密通话。请使用较新版本的 Chrome、Edge、Firefox 或 Safari，或使用桌面应用。"
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment."
+msgstr "此通话已端到端加密，此设备暂时还无法加入其加密。请稍后再试。"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "End-to-end encrypted"
+msgstr "端到端加密"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Not everyone in this call is encrypted"
+msgstr "此通话中并非所有人都已加密"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Can't decrypt someone in this call. They may need to update the app."
+msgstr "无法解密此通话中的某位成员。对方可能需要更新应用。"
+
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
 msgstr "此对话中的消息已端到端加密。只有你和 {name} 能阅读。"

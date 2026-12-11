@@ -48573,6 +48573,30 @@ msgstr "Empieza de nuevo con claves nuevas. Nadie podrá volver a leer los mensa
 msgid "Start again"
 msgstr "Empezar de nuevo"
 
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted. Unlock encryption to join it."
+msgstr "Esta llamada está cifrada de extremo a extremo. Desbloquea el cifrado para unirte."
+
+#: components/rtc/messages.ts
+msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."
+msgstr "Este navegador no puede cifrar llamadas. Usa una versión reciente de Chrome, Edge, Firefox o Safari, o la aplicación de escritorio."
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment."
+msgstr "Esta llamada está cifrada de extremo a extremo y este dispositivo aún no puede unirse a su cifrado. Inténtalo de nuevo en un momento."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "End-to-end encrypted"
+msgstr "Cifrada de extremo a extremo"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Not everyone in this call is encrypted"
+msgstr "No todos en esta llamada están cifrados"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Can't decrypt someone in this call. They may need to update the app."
+msgstr "No se puede descifrar a alguien en esta llamada. Puede que tenga que actualizar la aplicación."
+
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
 msgstr "Los mensajes de esta conversación están cifrados de extremo a extremo. Solo tú y {name} pueden leerlos."

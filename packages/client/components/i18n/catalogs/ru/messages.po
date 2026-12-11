@@ -48573,6 +48573,30 @@ msgstr "Начать заново с новыми ключами. Прежние
 msgid "Start again"
 msgstr "Начать заново"
 
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted. Unlock encryption to join it."
+msgstr "Этот звонок защищён сквозным шифрованием. Разблокируйте шифрование, чтобы присоединиться."
+
+#: components/rtc/messages.ts
+msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."
+msgstr "Этот браузер не может шифровать звонки. Используйте свежую версию Chrome, Edge, Firefox или Safari либо приложение для компьютера."
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment."
+msgstr "Этот звонок защищён сквозным шифрованием, а это устройство пока не может подключиться к его шифрованию. Попробуйте ещё раз через мгновение."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "End-to-end encrypted"
+msgstr "Сквозное шифрование"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Not everyone in this call is encrypted"
+msgstr "Не все в этом звонке используют шифрование"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Can't decrypt someone in this call. They may need to update the app."
+msgstr "Не удаётся расшифровать одного из участников звонка. Возможно, ему нужно обновить приложение."
+
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
 msgstr "Сообщения в этой беседе защищены сквозным шифрованием. Прочитать их можете только вы с {name}."

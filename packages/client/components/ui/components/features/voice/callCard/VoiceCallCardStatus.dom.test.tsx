@@ -12,11 +12,13 @@ vi.mock("@revolt/ui/components/design/Button", () => ({
   ),
 }));
 vi.mock("../SignalBars", () => ({ SignalBars: () => <span /> }));
+vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <i /> }));
 
 const [state, setState] = createSignal("CONNECTED");
 const [notice, setNotice] = createSignal<string>();
 const [latched, setLatched] = createSignal(false);
 const [canRejoin, setCanRejoin] = createSignal(true);
+const [encryption, setEncryption] = createSignal("off");
 const rejoin = vi.fn();
 vi.mock("@revolt/rtc", () => ({
   useVoice: () => ({
@@ -24,6 +26,7 @@ vi.mock("@revolt/rtc", () => ({
     notice,
     pttLatched: latched,
     canRejoin,
+    callEncryption: encryption,
     error: () => undefined,
     channel: () => ({ id: "voice-1" }),
     rejoin,
@@ -41,6 +44,7 @@ beforeEach(() => {
   setNotice(undefined);
   setLatched(false);
   setCanRejoin(true);
+  setEncryption("off");
   rejoin.mockClear();
   dispose = render(
     () => (
@@ -54,6 +58,28 @@ beforeEach(() => {
 afterEach(() => dispose?.());
 
 const status = () => document.querySelector('[role="status"]')!;
+
+describe("call encryption (0029)", () => {
+  const lock = () => document.querySelector("[data-call-e2ee]");
+
+  it("shows nothing in a plain call", () => {
+    expect(lock()).toBeNull();
+  });
+
+  it('leaves "encrypted" to the connection details (as Discord does)', () => {
+    setEncryption("on");
+    expect(lock()).toBeNull();
+  });
+
+  it("warns when someone is not encrypted or cannot be decrypted", () => {
+    setEncryption("partial");
+    expect(lock()?.textContent).toBe("Not everyone in this call is encrypted");
+    setEncryption("failing");
+    expect(lock()?.textContent).toContain("Can't decrypt someone");
+    setEncryption("off");
+    expect(lock()).toBeNull();
+  });
+});
 
 describe("call status", () => {
   it("says plainly that the connection was lost while reconnecting", () => {

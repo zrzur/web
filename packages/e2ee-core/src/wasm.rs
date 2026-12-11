@@ -70,6 +70,20 @@ impl WasmDevice {
         Ok(out)
     }
 
+    /// An empty commit that renews this device's keys (a new epoch, so a new
+    /// call key). Returns [commit, GroupInfo of the new epoch or undefined];
+    /// it counts only after `confirm`
+    pub fn refresh(&mut self, group_id: &[u8]) -> Result<js_sys::Array, JsError> {
+        let change = self.0.refresh(group_id).map_err(js)?;
+        let out = js_sys::Array::new();
+        out.push(&js_sys::Uint8Array::from(&change.commit[..]));
+        match change.group_info {
+            Some(info) => out.push(&js_sys::Uint8Array::from(&info[..])),
+            None => out.push(&JsValue::UNDEFINED),
+        };
+        Ok(out)
+    }
+
     pub fn confirm(&mut self, group_id: &[u8]) -> Result<(), JsError> {
         self.0.confirm(group_id).map_err(js)
     }

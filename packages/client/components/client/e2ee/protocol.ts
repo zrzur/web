@@ -35,6 +35,16 @@ export interface WorkerOps {
     { group: string; keyPackages: Uint8Array[]; remove: string[] },
     { commit: Uint8Array; welcome?: Uint8Array; groupInfo?: Uint8Array }
   >;
+  /** An empty commit renewing this device's keys: a new epoch (a call starts) */
+  refresh: Op<
+    { group: string },
+    { commit: Uint8Array; groupInfo?: Uint8Array }
+  >;
+  /**
+   * The chat's call key at its current epoch (0029), as non-extractable HKDF
+   * key material: the bytes never leave the Worker
+   */
+  callKey: Op<{ group: string }, { key: CryptoKey; epoch: number }>;
   confirm: Op<{ group: string }, boolean>;
   discard: Op<{ group: string }, boolean>;
   forget: Op<{ group: string }, boolean>;

@@ -161,6 +161,7 @@ const id = (track: FakeTrack) => `${track.source}_${track.participant.sid}`;
 
 // the call's focus as rtc/state.tsx keeps it
 Object.assign(call, {
+  callEncryption: () => "off",
   room: () => room,
   state: () => "CONNECTED",
   vidTracks: tracks,
