@@ -4216,8 +4216,8 @@
     },
     {
       "path": "packages/client/components/client/e2ee/passkey.ts",
-      "sha256": "1b0792e460cb1dfd3e479f3c559b9aede54837058884e74b009ec8d6e4ef06ea",
-      "bytes": 3335,
+      "sha256": "74dd26cc8a82699da165bcd7266df9ab09208b272ffad22cd300b108b9ee9170",
+      "bytes": 3504,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4372,8 +4372,8 @@
     },
     {
       "path": "packages/client/components/client/passkeys.ts",
-      "sha256": "3a6bcd13c5f8e1d41479565aa9708cfd904e536a3400dd041a3538f1c30164e2",
-      "bytes": 5195,
+      "sha256": "63c34bd09b14af060aa53858cc0513ab4403e73fbe050748584b92e482697cdd",
+      "bytes": 5684,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8758,8 +8758,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/ConversationStart.tsx",
-      "sha256": "8e0350020957237384d83c856026ef5ea2693e0c6552cfd2c715109248dd307f",
-      "bytes": 9222,
+      "sha256": "50c3f9f0adc23e3f61f45d780b16ce4fb7184cc3773fb0ca20eba2da9110d3c2",
+      "bytes": 9698,
       "category": "product-source-or-build-manifest"
     },
     {
