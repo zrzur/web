@@ -920,6 +920,16 @@ function Appeals(props: SectionProps) {
                   <p dir="auto">{appeal.statement}</p>
                   <Muted>
                     <Ago ms={appeal.created_at} />
+                    <Show when={appeal.case_id}>
+                      {" · "}
+                      {/* the case shows the decision, its reason and evidence */}
+                      <EntityLink
+                        to={`reports/${appeal.case_id}`}
+                        go={props.go}
+                      >
+                        <Trans>Open the case and its decision</Trans>
+                      </EntityLink>
+                    </Show>
                   </Muted>
                   <Show when={appeal.decision_note}>
                     <Muted>

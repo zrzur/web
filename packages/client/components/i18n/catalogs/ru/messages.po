@@ -47071,3 +47071,7 @@ msgstr "Апелляция получена"
 #: src/interface/admin/reportsView.tsx
 msgid "{count} times"
 msgstr "{count} раз"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "Открыть дело и решение"

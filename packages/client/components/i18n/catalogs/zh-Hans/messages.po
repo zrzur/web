@@ -47071,3 +47071,7 @@ msgstr "已收到申诉"
 #: src/interface/admin/reportsView.tsx
 msgid "{count} times"
 msgstr "{count} 次"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "打开案件及其决定"

@@ -48752,3 +48752,7 @@ msgstr "Einspruch eingegangen"
 #: src/interface/admin/reportsView.tsx
 msgid "{count} times"
 msgstr "{count}-mal"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "Fall und Entscheidung öffnen"
