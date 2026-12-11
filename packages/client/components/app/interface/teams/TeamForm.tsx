@@ -35,6 +35,7 @@ import {
   teamDraftProblems,
   teamFileId,
   teamFileUrl,
+  teamLevelWings,
   teamLimits,
   unlockLevel,
 } from "@revolt/client/teams";
@@ -363,7 +364,7 @@ export function TeamForm(props: { teamId?: string }) {
             <Stack>
               <Box>
                 <h2>
-                  <Trans>Name and tag</Trans>
+                  <Trans>Crest and name</Trans>
                 </h2>
                 <CrestMaker data-testid="team-crest-maker">
                   <CrestStage>
@@ -630,7 +631,8 @@ export function TeamForm(props: { teamId?: string }) {
                     data-testid="team-field-name"
                   />
                   <TextField
-                    label={t`Tag`}
+                    label={t`Short name`}
+                    helper={t`Shown in tournament brackets. Not the server tag.`}
                     value={draft().tag}
                     maxlength={TEAM_LIMITS.tagMax}
                     counter
@@ -661,11 +663,11 @@ export function TeamForm(props: { teamId?: string }) {
                       <Show
                         when={original()}
                         fallback={
-                          <Trans>
-                            A banner comes with team level{" "}
-                            {unlockLevel("banner")}. Without one, Discover draws
-                            one from the team colour.
-                          </Trans>
+                          <Plural
+                            value={teamLevelWings(unlockLevel("banner"))}
+                            one="A banner comes with # Wing on the team, or a home server with Wings. Without one, Discover draws one from the team colour."
+                            other="A banner comes with # Wings on the team, or a home server with Wings. Without one, Discover draws one from the team colour."
+                          />
                         }
                       >
                         <LevelLock
@@ -937,8 +939,8 @@ export function TeamForm(props: { teamId?: string }) {
                       <Note>
                         <Plural
                           value={TOP_TEAM_LIMITS.questions}
-                          one="Up to # question from a higher level."
-                          other="Up to # questions from a higher level."
+                          one="Up to # question with Wings."
+                          other="Up to # questions with Wings."
                         />{" "}
                         <LevelLock
                           level={unlockLevel("members")}
@@ -1141,9 +1143,17 @@ const CrestChoice = styled("button", {
 
 const CrestSwatch = styled("button", {
   base: {
+    position: "relative",
+    flex: "none",
     width: "28px",
     height: "28px",
+    // round on touch screens too, where buttons grow to a finger's height:
+    // the larger tap area is drawn around it instead
+    aspectRatio: "1",
+    // beats the phone rule that gives every [role=radio] 44px
+    "&[role=radio]": { minWidth: "0 !important", minHeight: "0 !important" },
     padding: 0,
+    "&::after": { content: '""', position: "absolute", inset: "-6px" },
     borderRadius: "999px",
     border: "2px solid transparent",
     boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 18%)",

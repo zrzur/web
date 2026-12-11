@@ -47190,3 +47190,59 @@ msgstr "在聊天中"
 #: components/app/interface/settings/server/ServerTagPreview.tsx
 msgid "Hello everyone!"
 msgstr "大家好！"
+
+#: src/interface/You.tsx
+msgid "Your teams, invites and applications"
+msgstr "你的战队、邀请和申请"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Crest and name"
+msgstr "队徽和名称"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Short name"
+msgstr "简称"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Shown in tournament brackets. Not the server tag."
+msgstr "显示在赛事对阵表中。不是服务器标签。"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {A banner comes with # Wing on the team, or a home server with Wings. Without one, Discover draws one from the team colour.} other {A banner comes with # Wings on the team, or a home server with Wings. Without one, Discover draws one from the team colour.}}"
+msgstr "{0, plural, other {战队有 # 根羽毛，或主服务器有羽毛时即可使用横幅。没有横幅时，“发现”会用战队颜色绘制一个。}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Wings.} other {Up to # questions with Wings.}}"
+msgstr "{0, plural, other {有羽毛时最多 # 个问题。}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing turns on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.} other {Members give the team Wings. # Wings turn on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.}}"
+msgstr "{0, plural, other {成员可以为战队赠送羽毛。# 根羽毛一次开启所有战队功能：横幅、动态标志、更多成员和副队长、申请问题，以及“正在招募”中的位置。有羽毛的主服务器也一样。}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features off"
+msgstr "战队功能未开启"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features on"
+msgstr "战队功能已开启"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features"
+msgstr "战队功能"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "everything is on"
+msgstr "全部已开启"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {# more turns them on} other {# more turn them on}}"
+msgstr "{0, plural, other {再 # 根即可开启}}"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Own a server? Make a team for it and recruit players here."
+msgstr "拥有服务器？为它创建战队，并在这里招募玩家。"
+
+#: components/app/interface/teams/labels.tsx
+msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "简称为 2 到 4 个字母（A–Z 或阿拉伯字母）或数字。"

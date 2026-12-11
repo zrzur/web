@@ -49032,3 +49032,59 @@ msgstr "في الدردشة"
 #: components/app/interface/settings/server/ServerTagPreview.tsx
 msgid "Hello everyone!"
 msgstr "مرحبًا بالجميع!"
+
+#: src/interface/You.tsx
+msgid "Your teams, invites and applications"
+msgstr "فرقك والدعوات وطلبات الانضمام"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Crest and name"
+msgstr "الشعار والاسم"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Short name"
+msgstr "الاسم المختصر"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Shown in tournament brackets. Not the server tag."
+msgstr "يظهر في جداول البطولات. ليس وسم السيرفر."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {A banner comes with # Wing on the team, or a home server with Wings. Without one, Discover draws one from the team colour.} other {A banner comes with # Wings on the team, or a home server with Wings. Without one, Discover draws one from the team colour.}}"
+msgstr "{0, plural, zero {يأتي البانر مع ريش على الفريق، أو سيرفر أصلي فيه ريش. بدونه يرسم «اكتشف» بانرًا من لون الفريق.} one {يأتي البانر مع ريشة واحدة على الفريق، أو سيرفر أصلي فيه ريش. بدونه يرسم «اكتشف» بانرًا من لون الفريق.} two {يأتي البانر مع ريشتين على الفريق، أو سيرفر أصلي فيه ريش. بدونه يرسم «اكتشف» بانرًا من لون الفريق.} few {يأتي البانر مع # ريشات على الفريق، أو سيرفر أصلي فيه ريش. بدونه يرسم «اكتشف» بانرًا من لون الفريق.} many {يأتي البانر مع # ريشة على الفريق، أو سيرفر أصلي فيه ريش. بدونه يرسم «اكتشف» بانرًا من لون الفريق.} other {يأتي البانر مع # ريشة على الفريق، أو سيرفر أصلي فيه ريش. بدونه يرسم «اكتشف» بانرًا من لون الفريق.}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Wings.} other {Up to # questions with Wings.}}"
+msgstr "{0, plural, zero {بلا أسئلة دون ريش.} one {حتى سؤال واحد مع الريش.} two {حتى سؤالين مع الريش.} few {حتى # أسئلة مع الريش.} many {حتى # سؤالًا مع الريش.} other {حتى # سؤال مع الريش.}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing turns on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.} other {Members give the team Wings. # Wings turn on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.}}"
+msgstr "{0, plural, zero {يهدي الأعضاء الفريقَ ريشًا. يفتح الريش كل ميزات الفريق دفعة واحدة: البانر، شعار متحرك، أعضاء وقادة مساعدون أكثر، أسئلة التقديم ومكان في «تبحث عن لاعبين الآن». السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} one {يهدي الأعضاء الفريقَ ريشًا. ريشة واحدة تفتح كل ميزات الفريق دفعة واحدة: البانر، شعار متحرك، أعضاء وقادة مساعدون أكثر، أسئلة التقديم ومكان في «تبحث عن لاعبين الآن». السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} two {يهدي الأعضاء الفريقَ ريشًا. ريشتان تفتحان كل ميزات الفريق دفعة واحدة: البانر، شعار متحرك، أعضاء وقادة مساعدون أكثر، أسئلة التقديم ومكان في «تبحث عن لاعبين الآن». السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} few {يهدي الأعضاء الفريقَ ريشًا. # ريشات تفتح كل ميزات الفريق دفعة واحدة: البانر، شعار متحرك، أعضاء وقادة مساعدون أكثر، أسئلة التقديم ومكان في «تبحث عن لاعبين الآن». السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} many {يهدي الأعضاء الفريقَ ريشًا. # ريشة تفتح كل ميزات الفريق دفعة واحدة: البانر، شعار متحرك، أعضاء وقادة مساعدون أكثر، أسئلة التقديم ومكان في «تبحث عن لاعبين الآن». السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} other {يهدي الأعضاء الفريقَ ريشًا. # ريشة تفتح كل ميزات الفريق دفعة واحدة: البانر، شعار متحرك، أعضاء وقادة مساعدون أكثر، أسئلة التقديم ومكان في «تبحث عن لاعبين الآن». السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features off"
+msgstr "ميزات الفريق متوقفة"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features on"
+msgstr "ميزات الفريق مفعّلة"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features"
+msgstr "ميزات الفريق"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "everything is on"
+msgstr "كل شيء مفعّل"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {# more turns them on} other {# more turn them on}}"
+msgstr "{0, plural, zero {مفعّلة} one {ريشة أخرى تفعّلها} two {ريشتان أخريان تفعّلانها} few {# ريشات أخرى تفعّلها} many {# ريشة أخرى تفعّلها} other {# ريشة أخرى تفعّلها}}"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Own a server? Make a team for it and recruit players here."
+msgstr "تملك سيرفرًا؟ أنشئ له فريقًا وابحث عن لاعبين هنا."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "الاسم المختصر من 2 إلى 4 أحرف (لاتينية أو عربية) أو أرقام."

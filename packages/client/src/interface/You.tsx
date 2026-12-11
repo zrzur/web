@@ -9,6 +9,7 @@ import { openInbox } from "@revolt/app/interface/saved/inboxView";
 import { savedRemindersEnabled } from "@revolt/app/interface/saved/savedModel";
 import { useClient, useUser } from "@revolt/client";
 import { billingAvailable } from "@revolt/client/billing";
+import { teamsAvailable } from "@revolt/client/teams";
 import { useDevice } from "@revolt/common";
 import { presencePatch } from "@revolt/common/lib/statusWrite";
 import { useModals } from "@revolt/modal";
@@ -199,6 +200,17 @@ function Body(props: { user: User }) {
       hint: () => t`Add people and see who is online`,
       onPress: () => goTo("/friends"),
     },
+    // only when this Zrzur has teams on
+    ...(teamsAvailable(client())
+      ? [
+          {
+            icon: "users-three" as const,
+            label: () => t`Teams`,
+            hint: () => t`Your teams, invites and applications`,
+            onPress: () => goTo("/teams"),
+          },
+        ]
+      : []),
     {
       icon: "palette",
       label: () => t`Designs`,

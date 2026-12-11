@@ -48869,3 +48869,59 @@ msgstr "In chat"
 #: components/app/interface/settings/server/ServerTagPreview.tsx
 msgid "Hello everyone!"
 msgstr "Hello everyone!"
+
+#: src/interface/You.tsx
+msgid "Your teams, invites and applications"
+msgstr "Your teams, invites and applications"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Crest and name"
+msgstr "Crest and name"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Short name"
+msgstr "Short name"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Shown in tournament brackets. Not the server tag."
+msgstr "Shown in tournament brackets. Not the server tag."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {A banner comes with # Wing on the team, or a home server with Wings. Without one, Discover draws one from the team colour.} other {A banner comes with # Wings on the team, or a home server with Wings. Without one, Discover draws one from the team colour.}}"
+msgstr "{0, plural, one {A banner comes with # Wing on the team, or a home server with Wings. Without one, Discover draws one from the team colour.} other {A banner comes with # Wings on the team, or a home server with Wings. Without one, Discover draws one from the team colour.}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Wings.} other {Up to # questions with Wings.}}"
+msgstr "{0, plural, one {Up to # question with Wings.} other {Up to # questions with Wings.}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing turns on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.} other {Members give the team Wings. # Wings turn on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.}}"
+msgstr "{0, plural, one {Members give the team Wings. # Wing turns on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.} other {Members give the team Wings. # Wings turn on every team feature at once: the banner, an animated logo, more members and co-captains, application questions and a place under Recruiting now. A home server with Wings does the same.}}"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features off"
+msgstr "Team features off"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features on"
+msgstr "Team features on"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Team features"
+msgstr "Team features"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "everything is on"
+msgstr "everything is on"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {# more turns them on} other {# more turn them on}}"
+msgstr "{0, plural, one {# more turns them on} other {# more turn them on}}"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Own a server? Make a team for it and recruit players here."
+msgstr "Own a server? Make a team for it and recruit players here."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
