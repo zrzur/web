@@ -46930,3 +46930,46 @@ msgstr "Este enlace no es válido, ha caducado o ya se usó. Si otra persona cam
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "Otra cuenta usa ahora esta dirección de correo. Escribe a <0>{SUPPORT}</0> desde esta dirección y te ayudaremos."
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Blur sensitive pictures for everyone"
+msgstr "Difuminar imágenes sensibles para todos"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from friends"
+msgstr "Mensajes directos de amigos"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from others"
+msgstr "Mensajes directos de otras personas"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Members' devices check pictures and blur the ones that may be sexual, even for members who chose to see them."
+msgstr "Los dispositivos de los miembros revisan las imágenes y difuminan las que pueden ser sexuales, incluso para quienes eligieron verlas."
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Nothing is checked on Zrzur's servers."
+msgstr "No se revisa nada en los servidores de Zrzur."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Sensitive media"
+msgstr "Contenido sensible"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Sensitive picture hidden"
+msgstr "Imagen sensible oculta"
+
+#: components/i18n/errors.tsx
+msgid "This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support."
+msgstr "Este archivo se eliminó antes por incumplir las normas y no se puede volver a subir. Se comprobó automáticamente; si crees que es un error, contacta con soporte."
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "This picture may be sensitive. Your device checked it; nothing was sent anywhere."
+msgstr "Esta imagen puede ser sensible. Tu dispositivo la revisó; no se envió nada a ningún sitio."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, flagged pictures are always blurred or hidden."
+msgstr "Con menos de 18 años, las imágenes marcadas siempre se difuminan u ocultan."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+msgstr "Tu dispositivo revisa las imágenes y cubre las que pueden ser sexuales. No se envía nada a ningún sitio."

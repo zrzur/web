@@ -46930,3 +46930,46 @@ msgstr "此链接无效、已过期或已被使用。如果是别人更改了你
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "现在另一个账号正在使用此电子邮件地址。请用此地址写信至 <0>{SUPPORT}</0>，我们会帮助你。"
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Blur sensitive pictures for everyone"
+msgstr "为所有人模糊敏感图片"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from friends"
+msgstr "来自好友的私信"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from others"
+msgstr "来自其他人的私信"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Members' devices check pictures and blur the ones that may be sexual, even for members who chose to see them."
+msgstr "成员的设备会检查图片，并模糊可能含有色情内容的图片，即使成员选择了显示。"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Nothing is checked on Zrzur's servers."
+msgstr "Zrzur 的服务器不会检查任何内容。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Sensitive media"
+msgstr "敏感媒体"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Sensitive picture hidden"
+msgstr "敏感图片已隐藏"
+
+#: components/i18n/errors.tsx
+msgid "This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support."
+msgstr "此文件此前因违反规则已被移除，无法再次上传。这是自动检查的结果；如果你认为有误，请联系支持团队。"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "This picture may be sensitive. Your device checked it; nothing was sent anywhere."
+msgstr "这张图片可能是敏感内容。已由你的设备检查，没有发送到任何地方。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, flagged pictures are always blurred or hidden."
+msgstr "未满 18 岁时，被标记的图片始终会被模糊或隐藏。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+msgstr "你的设备会检查图片，并遮盖可能含有色情内容的图片。不会发送到任何地方。"

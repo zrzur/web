@@ -48772,3 +48772,46 @@ msgstr "هذا الرابط غير صالح أو انتهت مدته أو سبق
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
 msgstr "يستخدم حساب آخر هذا العنوان الآن. راسل <0>{SUPPORT}</0> من هذا العنوان وسنساعدك."
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Blur sensitive pictures for everyone"
+msgstr "تمويه الصور الحساسة للجميع"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from friends"
+msgstr "الرسائل المباشرة من الأصدقاء"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from others"
+msgstr "الرسائل المباشرة من الآخرين"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Members' devices check pictures and blur the ones that may be sexual, even for members who chose to see them."
+msgstr "تفحص أجهزة الأعضاء الصور وتموّه ما قد يكون جنسيًا منها، حتى للأعضاء الذين اختاروا رؤيتها."
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Nothing is checked on Zrzur's servers."
+msgstr "لا يُفحص أي شيء على سيرفرات Zrzur."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Sensitive media"
+msgstr "الوسائط الحساسة"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Sensitive picture hidden"
+msgstr "صورة حساسة مخفية"
+
+#: components/i18n/errors.tsx
+msgid "This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support."
+msgstr "أُزيل هذا الملف سابقًا لمخالفته القواعد ولا يمكن رفعه مرة أخرى. جرى التحقق تلقائيًا؛ إن كنت ترى أن هذا خطأ فتواصل مع الدعم."
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "This picture may be sensitive. Your device checked it; nothing was sent anywhere."
+msgstr "قد تكون هذه الصورة حساسة. فحصها جهازك، ولم يُرسَل أي شيء إلى أي مكان."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, flagged pictures are always blurred or hidden."
+msgstr "لمن هم دون 18 عامًا، تُموَّه الصور المُعلَّمة أو تُخفى دائمًا."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+msgstr "يفحص جهازك الصور ويغطي ما قد يكون جنسيًا منها. لا يُرسَل أي شيء إلى أي مكان."

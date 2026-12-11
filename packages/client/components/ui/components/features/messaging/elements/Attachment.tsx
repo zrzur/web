@@ -22,6 +22,7 @@ import { FileInfo } from "./FileInfo";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./LazyMediaPlayer";
 import { messagePictureUrl } from "./messagePictures";
+import { SensitiveMedia } from "./SensitiveMedia";
 import { TextFile } from "./TextFile";
 import { isTextAttachment } from "./textPreview";
 import { isVoiceMessageName, playableVoiceSrc } from "./voiceName";
@@ -141,47 +142,52 @@ export function Attachment(props: { file: File; message?: Message }) {
                 : undefined
             }
           >
-            <img
-              alt={props.file.filename ?? ""}
-              class={arrivingPicture}
-              // a picture the browser already has (a message that waited
-              // for its pictures, see `messagePictures.ts`, or one seen
-              // before) shows at once: waiting for its load event, then
-              // fading in, flashed the empty box with every new message
-              ref={(image) =>
-                queueMicrotask(() => {
-                  if (image.complete && image.naturalWidth > 0) {
-                    image.setAttribute("data-instant", "");
-                    image.setAttribute("data-loaded", "");
-                  }
-                })
-              }
-              // the picture fades in once it has arrived, from the grey of
-              // its place (owner, 2026-11-29); a failed one shows at once
-              onLoad={(event) =>
-                event.currentTarget.setAttribute("data-loaded", "")
-              }
-              onError={(event) =>
-                event.currentTarget.setAttribute("data-loaded", "")
-              }
-              onClick={() =>
-                openModal({
-                  type: "image_viewer",
-                  file: props.file,
-                })
-              }
-              loading="lazy"
-              src={messagePictureUrl(props.file)}
-              use:floating={{
-                contextMenu: () => (
-                  <MessageContextMenu
-                    message={props.message}
-                    reactPicker={reactPicker}
-                    file={props.file}
-                  />
-                ),
-              }}
-            />
+            <SensitiveMedia
+              url={messagePictureUrl(props.file) ?? ""}
+              message={props.message}
+            >
+              <img
+                alt={props.file.filename ?? ""}
+                class={arrivingPicture}
+                // a picture the browser already has (a message that waited
+                // for its pictures, see `messagePictures.ts`, or one seen
+                // before) shows at once: waiting for its load event, then
+                // fading in, flashed the empty box with every new message
+                ref={(image) =>
+                  queueMicrotask(() => {
+                    if (image.complete && image.naturalWidth > 0) {
+                      image.setAttribute("data-instant", "");
+                      image.setAttribute("data-loaded", "");
+                    }
+                  })
+                }
+                // the picture fades in once it has arrived, from the grey of
+                // its place (owner, 2026-11-29); a failed one shows at once
+                onLoad={(event) =>
+                  event.currentTarget.setAttribute("data-loaded", "")
+                }
+                onError={(event) =>
+                  event.currentTarget.setAttribute("data-loaded", "")
+                }
+                onClick={() =>
+                  openModal({
+                    type: "image_viewer",
+                    file: props.file,
+                  })
+                }
+                loading="lazy"
+                src={messagePictureUrl(props.file)}
+                use:floating={{
+                  contextMenu: () => (
+                    <MessageContextMenu
+                      message={props.message}
+                      reactPicker={reactPicker}
+                      file={props.file}
+                    />
+                  ),
+                }}
+              />
+            </SensitiveMedia>
           </HeldMedia>
         </SizedContent>
       </Match>
