@@ -186,17 +186,7 @@ export function StickerList(props: { server: Server }) {
               title={file() ? t`Choose another` : t`Choose a picture`}
               onClick={() => input?.click()}
             >
-              <Show
-                when={preview()}
-                fallback={
-                  <>
-                    <Icon name="upload-simple" size={24} />
-                    <span>
-                      <Trans>Choose a picture</Trans>
-                    </span>
-                  </>
-                }
-              >
+              <Show when={preview()} fallback={<Icon name="image" size={28} />}>
                 <img src={preview()} alt="" />
               </Show>
             </PickedTile>
@@ -361,7 +351,7 @@ export function StickerList(props: { server: Server }) {
 const Upload = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "136px minmax(0, 1fr) 160px",
+    gridTemplateColumns: "96px minmax(0, 1fr) 160px",
     gridTemplateAreas: '"tile name emoji" "tile desc desc" "hint hint add"',
     alignItems: "end",
     columnGap: "16px",
@@ -382,34 +372,27 @@ const PickedTile = styled("button", {
     all: "unset",
     boxSizing: "border-box",
     gridArea: "tile",
-    alignSelf: "stretch",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "8px",
-    minHeight: "120px",
-    padding: "8px",
-    borderRadius: "10px",
-    border: "1px dashed var(--z-border-strong, var(--z-border-subtle))",
+    alignSelf: "start",
+    display: "grid",
+    placeItems: "center",
+    width: "96px",
+    height: "96px",
+    borderRadius: "12px",
     background: "var(--z-bg-raised)",
     color: "var(--z-fg-muted)",
-    fontSize: "12px",
-    lineHeight: "16px",
-    fontWeight: 600,
-    textAlign: "center",
     cursor: "pointer",
     overflow: "hidden",
-    transition: "border-color 0.12s, color 0.12s",
-    _hover: { borderColor: "var(--z-accent)", color: "var(--z-fg-primary)" },
+    transition: "color 0.12s, box-shadow 0.12s",
+    _hover: {
+      color: "var(--z-fg-primary)",
+      boxShadow: "inset 0 0 0 1px var(--z-accent)",
+    },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
     },
     _disabled: { cursor: "not-allowed", opacity: 0.5 },
-    "&[data-picked='true']": { padding: 0, borderStyle: "solid" },
     "& img": { width: "100%", height: "100%", objectFit: "contain" },
-    _phone: { minHeight: "140px" },
   },
 });
 
