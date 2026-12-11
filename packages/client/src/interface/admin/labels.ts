@@ -124,7 +124,7 @@ export function useLabels() {
   };
 
   const review: Record<string, string> = {
-    Pending: t`Waiting`,
+    Pending: t({ message: "Waiting", context: "review status" }),
     UnderReview: t`Under review`,
     Approved: t`Approved`,
     Denied: t`Refused`,

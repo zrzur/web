@@ -47087,3 +47087,9 @@ msgstr "Doublon"
 msgctxt "sensitive media"
 msgid "Blur"
 msgstr "Flouter"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "En attente"

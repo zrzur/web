@@ -47087,3 +47087,9 @@ msgstr "Дубликат"
 msgctxt "sensitive media"
 msgid "Blur"
 msgstr "Размыть"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "Ожидают решения"

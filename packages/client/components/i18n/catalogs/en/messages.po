@@ -48766,3 +48766,9 @@ msgstr "Duplicate"
 msgctxt "sensitive media"
 msgid "Blur"
 msgstr "Blur"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "Waiting"
