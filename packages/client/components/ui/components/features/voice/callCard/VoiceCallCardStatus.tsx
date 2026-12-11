@@ -7,6 +7,8 @@ import { Button } from "@revolt/ui/components/design/Button";
 
 import { SignalBars } from "../SignalBars";
 
+import { CallEncryptionLock } from "./CallEncryptionLock";
+
 /**
  * @param props.noticesOnly Leave out the signal bars and "Connected": the
  *   voice card at the bottom of the channel list already shows them (desktop)
@@ -65,6 +67,7 @@ export function VoiceCallCardStatus(props: {
         <FadeOut fade={voice.state() === "CONNECTED"}>{text()}</FadeOut>
       </Show>
       <Notice role="status">{notice()}</Notice>
+      <CallEncryptionLock />
       {/* talking was turned on with the global toggle (desktop app) */}
       <Show when={voice.pttLatched()}>
         <Notice data-talk-latched>

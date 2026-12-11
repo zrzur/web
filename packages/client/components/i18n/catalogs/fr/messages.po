@@ -47062,3 +47062,27 @@ msgstr "Recommencer avec de nouvelles clés. Plus personne ne pourra lire les me
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "Recommencer"
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted. Unlock encryption to join it."
+msgstr "Cet appel est chiffré de bout en bout. Déverrouille le chiffrement pour le rejoindre."
+
+#: components/rtc/messages.ts
+msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."
+msgstr "Ce navigateur ne peut pas chiffrer les appels. Utilise un Chrome, Edge, Firefox ou Safari récent, ou l'application de bureau."
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment."
+msgstr "Cet appel est chiffré de bout en bout, et cet appareil ne peut pas encore rejoindre son chiffrement. Réessaie dans un instant."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "End-to-end encrypted"
+msgstr "Chiffré de bout en bout"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Not everyone in this call is encrypted"
+msgstr "Tout le monde dans cet appel n'est pas chiffré"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Can't decrypt someone in this call. They may need to update the app."
+msgstr "Impossible de déchiffrer quelqu'un dans cet appel. Cette personne doit peut-être mettre l'application à jour."

@@ -48743,3 +48743,27 @@ msgstr "Mit neuen Schlüsseln neu beginnen. Verschlüsselte Nachrichten von vorh
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "Neu beginnen"
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted. Unlock encryption to join it."
+msgstr "Dieser Anruf ist Ende-zu-Ende-verschlüsselt. Entsperre die Verschlüsselung, um beizutreten."
+
+#: components/rtc/messages.ts
+msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."
+msgstr "Dieser Browser kann Anrufe nicht verschlüsseln. Nutze ein aktuelles Chrome, Edge, Firefox oder Safari oder die Desktop-App."
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment."
+msgstr "Dieser Anruf ist Ende-zu-Ende-verschlüsselt, und dieses Gerät kann seiner Verschlüsselung noch nicht beitreten. Versuche es gleich noch einmal."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "End-to-end encrypted"
+msgstr "Ende-zu-Ende-verschlüsselt"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Not everyone in this call is encrypted"
+msgstr "Nicht alle in diesem Anruf sind verschlüsselt"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Can't decrypt someone in this call. They may need to update the app."
+msgstr "Jemand in diesem Anruf kann nicht entschlüsselt werden. Möglicherweise muss die App aktualisiert werden."

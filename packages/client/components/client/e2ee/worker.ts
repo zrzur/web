@@ -96,6 +96,31 @@ const ops: WorkerOps = {
     ) as [Uint8Array, Uint8Array | undefined, Uint8Array | undefined];
     return { commit, welcome, groupInfo };
   },
+  refresh({ group }) {
+    const [commit, groupInfo] = needDevice().refresh(bytes(group)) as [
+      Uint8Array,
+      Uint8Array | undefined,
+    ];
+    return { commit, groupInfo };
+  },
+  async callKey({ group }) {
+    const id = bytes(group);
+    const secret = needDevice().callKey(id);
+    try {
+      // the same import as LiveKit's createKeyMaterialFromBuffer, but not
+      // extractable: the page and LiveKit's Worker get only this handle
+      const key = await crypto.subtle.importKey(
+        "raw",
+        secret as Uint8Array<ArrayBuffer>,
+        "HKDF",
+        false,
+        ["deriveBits", "deriveKey"],
+      );
+      return { key, epoch: needDevice().epoch(id) };
+    } finally {
+      secret.fill(0);
+    }
+  },
   confirm({ group }) {
     needDevice().confirm(bytes(group));
     return true;

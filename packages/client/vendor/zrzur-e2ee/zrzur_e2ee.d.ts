@@ -38,6 +38,12 @@ export class Device {
    * The members' identities (Uint8Array each)
    */
   members(group_id: Uint8Array): Array<any>;
+  /**
+   * An empty commit that renews this device's keys (a new epoch, so a new
+   * call key). Returns [commit, GroupInfo of the new epoch or undefined];
+   * it counts only after `confirm`
+   */
+  refresh(group_id: Uint8Array): Array<any>;
   callKey(group_id: Uint8Array): Uint8Array;
   identity(): Uint8Array;
   hasGroup(group_id: Uint8Array): boolean;
@@ -109,6 +115,7 @@ export interface InitOutput {
   readonly device_members: (a: number, b: number, c: number, d: number) => void;
   readonly device_new: (a: number, b: number, c: number) => void;
   readonly device_read: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+  readonly device_refresh: (a: number, b: number, c: number, d: number) => void;
   readonly device_safetyCode: (a: number, b: number, c: number, d: number) => void;
   readonly newRecoveryWords: (a: number) => void;
   readonly recoveryWordsValid: (a: number, b: number) => number;

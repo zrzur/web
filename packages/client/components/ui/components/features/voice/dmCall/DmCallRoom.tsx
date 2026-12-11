@@ -42,6 +42,7 @@ import { useState } from "@revolt/state";
 import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { CallEncryptionLock } from "../callCard/CallEncryptionLock";
 import { FocusedParticipant, watchCallSize } from "../callCard/CallFocus";
 import { IosShareNote } from "../callCard/IosShareNote";
 import { ParticipantTile } from "../callCard/ParticipantTile";
@@ -207,6 +208,9 @@ function DesktopStage(props: { channel: Channel }) {
           style={{ height: `${height()}px` }}
         >
           <Tiles channel={props.channel} />
+          <div class="z-dmcall-lock">
+            <CallEncryptionLock />
+          </div>
           {/* mic, camera, screen share and hang up are in the voice panel
               of the sidebar: the stage keeps only what it alone does */}
           <StageCorner sharing={sharing()} fullscreen={screenFullscreen} />
@@ -267,6 +271,7 @@ function FoldedBar(props: { channel: Channel }) {
           <bdi>{conversationName(props.channel)}</bdi>
         </strong>
         <span class="z-dmcall-time">{status()}</span>
+        <CallEncryptionLock />
       </div>
       <div class="z-dmcall-bar-actions">
         <MicButton size="xs" />
@@ -392,6 +397,7 @@ function PhoneCall(props: { channel: Channel }) {
             <bdi>{conversationName(props.channel)}</bdi>
           </strong>
           <span class="z-dmcall-time">{status()}</span>
+          <CallEncryptionLock iconOnly />
         </button>
         <span
           style={{ display: "contents" }}

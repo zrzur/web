@@ -12,9 +12,9 @@ then update the hashes below (`vendor/zrzur-e2ee.test.ts` checks them).
 
 | File | What | SHA-256 |
 |---|---|---|
-| `zrzur_e2ee_bg.wasm` | the core: MLS (RFC 9420) through OpenMLS 0.9.2, the bundle key, recovery words, the history archive | `2510f59822cb4f894345ade72989741dc3891c25d57eb85af70ea47f844ae18c` |
-| `zrzur_e2ee.js` | its wasm-bindgen glue | `e9ca7e0409eae26688b4739e2a1453603acca1d14d6cb1d147d699d34ba3d5ef` |
-| `zrzur_e2ee.d.ts` | its types | `674943be468e02866c19f5743fbac763c0e99dba3bd68cb1e0bc7c4afeaeb0e9` |
+| `zrzur_e2ee_bg.wasm` | the core: MLS (RFC 9420) through OpenMLS 0.9.2, the bundle key, recovery words, the history archive | `dc922d7262e3188fb5caab46fe199bf7a17be0dde033442fbd2ecca3f0eb911e` |
+| `zrzur_e2ee.js` | its wasm-bindgen glue | `f287544f3b12d57fd6b3af957be316a16efa96cf87ec3611e591af0cf1899516` |
+| `zrzur_e2ee.d.ts` | its types | `565170e709709b1e9fa1cb7447d3e1284554bd79d42ca304362daec02f687169` |
 
 ## What is compiled in
 

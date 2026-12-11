@@ -2,7 +2,13 @@ import type { Client } from "@zrzur/sdk/solid";
 
 import { E2ee } from "./E2ee";
 
-export { type E2eeStatus, E2ee, E2eeSendError, IDLE_LOCK_MS } from "./E2ee";
+export {
+  type CallKey,
+  type E2eeStatus,
+  E2ee,
+  E2eeSendError,
+  IDLE_LOCK_MS,
+} from "./E2ee";
 export { encryptedChats } from "./registry";
 
 const attached = new WeakMap<Client, E2ee>();

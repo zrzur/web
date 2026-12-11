@@ -82,6 +82,25 @@
 }
 
 /* full screen and fold: quiet, in the corner, shown on hover or focus */
+/* the call's end-to-end encryption (0029), always in view while it is on */
+.z-dmcall-lock {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  display: flex;
+  pointer-events: none;
+}
+.z-dmcall-lock:not(:empty) {
+  padding: 4px 10px 4px 0;
+  border: 1px solid var(--z-border-subtle);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--z-bg-raised) 88%, transparent);
+}
+.z-dmcall-bar-text > [data-call-e2ee] {
+  margin-inline-start: 0;
+}
+
 .z-dmcall-corner {
   position: absolute;
   inset-block-start: 12px;

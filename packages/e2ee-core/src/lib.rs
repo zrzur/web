@@ -282,6 +282,31 @@ impl Device {
         })
     }
 
+    /// An empty commit that only renews this device's keys (an MLS
+    /// self-update): a new epoch, so a new call key. Made when a call starts,
+    /// so no call uses the key of an earlier one. Counts only after `confirm`
+    pub fn refresh(&mut self, group_id: &[u8]) -> Result<Change, E2eeError> {
+        let provider = &self.provider;
+        let signer = &self.signer;
+        let group = self.groups.get_mut(group_id).ok_or(E2eeError::NoGroup)?;
+        let bundle = group
+            .commit_builder()
+            .force_self_update(true)
+            .load_psks(provider.storage())
+            .map_err(crypto)?
+            // the GroupInfo of the new epoch goes with it, as with `change`
+            .use_ratchet_tree_extension(true)
+            .build(provider.rand(), provider.crypto(), signer, |_| true)
+            .map_err(crypto)?
+            .stage_commit(provider)
+            .map_err(crypto)?;
+        Ok(Change {
+            commit: bundle.commit().tls_serialize_detached().map_err(crypto)?,
+            welcome: None,
+            group_info: group_info_of(bundle.group_info())?,
+        })
+    }
+
     /// The server accepted the prepared commit: apply it
     pub fn confirm(&mut self, group_id: &[u8]) -> Result<(), E2eeError> {
         let provider = &self.provider;
@@ -504,6 +529,28 @@ mod tests {
         assert_eq!(b.call_key(CHAT).unwrap(), c.call_key(CHAT).unwrap());
         // a message from before c joined is not readable by c
         assert!(c.read(CHAT, &before).is_err());
+    }
+
+    #[test]
+    fn a_refresh_gives_a_new_call_key_to_everyone() {
+        let mut a = Device::new(b"a:s1").unwrap();
+        let mut b = Device::new(b"b:s1").unwrap();
+        a.create_group(CHAT).unwrap();
+        let (_, welcome) = a.add(CHAT, &[b.key_package().unwrap()]).unwrap();
+        b.join(&welcome).unwrap();
+        let old = a.call_key(CHAT).unwrap();
+        let epoch = a.epoch(CHAT).unwrap();
+
+        let change = b.refresh(CHAT).unwrap();
+        assert!(change.welcome.is_none());
+        assert!(change.group_info.is_some());
+        b.confirm(CHAT).unwrap();
+        assert_eq!(a.read(CHAT, &change.commit).unwrap(), Incoming::Changed);
+        assert_eq!(a.epoch(CHAT).unwrap(), epoch + 1);
+        assert_ne!(old, a.call_key(CHAT).unwrap());
+        assert_eq!(a.call_key(CHAT).unwrap(), b.call_key(CHAT).unwrap());
+        // the members stay the same
+        assert_eq!(a.members(CHAT).unwrap().len(), 2);
     }
 
     #[test]

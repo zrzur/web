@@ -48904,3 +48904,27 @@ msgstr "ابدأ من جديد بمفاتيح جديدة. لن يستطيع أح
 #: components/app/interface/settings/user/Encryption.tsx
 msgid "Start again"
 msgstr "ابدأ من جديد"
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted. Unlock encryption to join it."
+msgstr "هذه المكالمة مشفّرة من طرف إلى طرف. افتح قفل التشفير لتنضم إليها."
+
+#: components/rtc/messages.ts
+msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."
+msgstr "هذا المتصفح لا يستطيع تشفير المكالمات. استخدم إصدارًا حديثًا من Chrome أو Edge أو Firefox أو Safari، أو تطبيق سطح المكتب."
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment."
+msgstr "هذه المكالمة مشفّرة من طرف إلى طرف، ولا يستطيع هذا الجهاز الانضمام إلى تشفيرها بعد. حاول مجددًا بعد لحظة."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "End-to-end encrypted"
+msgstr "مشفّرة من طرف إلى طرف"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Not everyone in this call is encrypted"
+msgstr "ليس كل من في هذه المكالمة مشفّرًا"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Can't decrypt someone in this call. They may need to update the app."
+msgstr "تعذّر فك تشفير أحد المشاركين في هذه المكالمة. قد يحتاج إلى تحديث التطبيق."

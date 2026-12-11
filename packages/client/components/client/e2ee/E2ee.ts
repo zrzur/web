@@ -74,6 +74,9 @@ export class E2eeSendError extends Error {
   }
 }
 
+/** The key of an encrypted call (0029) at one epoch of the chat */
+export type CallKey = { key: CryptoKey; epoch: number };
+
 function isApiError(error: unknown, type: string) {
   return error instanceof ApiError && error.type === type;
 }
@@ -100,6 +103,11 @@ export class E2ee implements MessageCodec {
   #archiveQueue = new Map<string, string>();
   #archiveTimer: ReturnType<typeof setTimeout> | undefined;
   #unsubscribe: (() => void)[] = [];
+  /** Calls in progress (0029): the epoch whose key they use, and who to tell */
+  #callWatch = new Map<
+    string,
+    { epoch: number; listeners: Set<(key: CallKey) => void> }
+  >();
   /** Recovery words of a setup in progress, until it is finished */
   #setup:
     | { words: string; recoveryWrap: Uint8Array; passkeys: Wrap[] }
@@ -488,7 +496,11 @@ export class E2ee implements MessageCodec {
   #touch = () => {
     clearTimeout(this.#idleTimer);
     if (this.status() === "unlocked")
-      this.#idleTimer = setTimeout(() => this.lock(), IDLE_LOCK_MS);
+      this.#idleTimer = setTimeout(() => {
+        // an encrypted call is use: it needs the keys for every new epoch
+        if (this.#callWatch.size) this.#touch();
+        else this.lock();
+      }, IDLE_LOCK_MS);
   };
 
   #listen() {
@@ -506,7 +518,18 @@ export class E2ee implements MessageCodec {
         );
       }
     };
-    const onMembers = (channel: Channel) => this.#lastSync.delete(channel.id);
+    const onMembers = (channel: Channel) => {
+      this.#lastSync.delete(channel.id);
+      // in a call here: the group follows the chat now, so the call key
+      // changes with it (0029); whoever left no longer gets the new key, and
+      // whoever joined cannot read what was said before. Several people in
+      // the call may try at once: the server takes one commit, the rest catch
+      // up and find nothing left to do.
+      if (this.#callWatch.has(channel.id))
+        void this.#run(() =>
+          this.#syncMembers(channel.id, [...channel.recipientIds], true),
+        ).catch(() => undefined);
+    };
     this.#client.on("e2eeEvent", onEvent);
     this.#client.on("channelGroupJoin", onMembers);
     this.#client.on("channelGroupLeave", onMembers);
@@ -527,6 +550,9 @@ export class E2ee implements MessageCodec {
   #run<T>(step: () => Promise<T>): Promise<T> {
     const next = this.#queue.then(step, step);
     this.#queue = next.catch(() => undefined);
+    // a step may have moved a chat to a new epoch: a call in it changes key
+    if (this.#callWatch.size)
+      void this.#queue.then(() => this.#checkCallKeys());
     return next;
   }
 
@@ -1101,6 +1127,106 @@ export class E2ee implements MessageCodec {
       `/channels/${channel}/e2ee/group_info` as never,
     )) as { epoch: number };
     if (info.epoch > 0) await this.#joinFromOutside(channel);
+  }
+
+  // ------------------------------------------------------------ calls (0029)
+
+  /**
+   * The key of an encrypted call in this chat at its current epoch, as a
+   * non-extractable CryptoKey (the bytes stay in the Worker). Joins the chat's
+   * group or catches up first.
+   */
+  async callKey(channel: string): Promise<CallKey> {
+    if (this.status() !== "unlocked") throw new E2eeSendError("locked");
+    return this.#run(async () => {
+      await this.#joinIfEncrypted(channel);
+      if (!(await this.#w().call("hasGroup", { group: channel })))
+        throw new E2eeSendError("not_ready");
+      return this.#w().call("callKey", { group: channel });
+    });
+  }
+
+  /**
+   * Tell `listener` each time the chat moves to a new epoch (someone joined
+   * or left it, a device signed out, a call started): a new call key.
+   * @param epoch The epoch of the key the call has now
+   * @returns Stop watching
+   */
+  watchCallKey(
+    channel: string,
+    epoch: number,
+    listener: (key: CallKey) => void,
+  ): () => void {
+    let watch = this.#callWatch.get(channel);
+    if (!watch) {
+      watch = { epoch, listeners: new Set() };
+      this.#callWatch.set(channel, watch);
+    }
+    watch.epoch = Math.max(watch.epoch, epoch);
+    watch.listeners.add(listener);
+    return () => {
+      watch.listeners.delete(listener);
+      if (!watch.listeners.size && this.#callWatch.get(channel) === watch)
+        this.#callWatch.delete(channel);
+    };
+  }
+
+  async #checkCallKeys() {
+    const worker = this.#worker;
+    if (!worker) return;
+    for (const [channel, watch] of this.#callWatch) {
+      try {
+        if (!(await worker.call("hasGroup", { group: channel }))) continue;
+        const epoch = await worker.call("epoch", { group: channel });
+        if (epoch <= watch.epoch) continue;
+        const key = await worker.call("callKey", { group: channel });
+        if (key.epoch <= watch.epoch) continue;
+        watch.epoch = key.epoch;
+        for (const listener of watch.listeners) listener(key);
+      } catch {
+        // locked meanwhile: the call ends with the lock
+      }
+    }
+  }
+
+  /**
+   * A call starts here: renew this device's keys in the chat (an empty MLS
+   * commit), so the call uses a key no earlier call used. Everyone in the
+   * chat follows to the new epoch through the usual commit event.
+   */
+  async renewForCall(channel: string): Promise<void> {
+    if (this.status() !== "unlocked") throw new E2eeSendError("locked");
+    await this.#run(async () => {
+      const worker = this.#w();
+      for (let attempt = 0; attempt < 4; attempt++) {
+        await this.#catchUp(channel);
+        if (!(await worker.call("hasGroup", { group: channel })))
+          throw new E2eeSendError("not_ready");
+        const epoch = await worker.call("epoch", { group: channel });
+        const { commit, groupInfo } = await worker.call("refresh", {
+          group: channel,
+        });
+        try {
+          await this.#client.api.post(
+            `/channels/${channel}/e2ee/commit` as never,
+            {
+              epoch,
+              commit: toBase64(commit),
+              welcomes: [],
+              group_info: groupInfo && toBase64(groupInfo),
+            } as never,
+          );
+        } catch (error) {
+          await worker.call("discard", { group: channel });
+          if (isApiError(error, "E2eeConflict")) continue;
+          throw error;
+        }
+        await worker.call("confirm", { group: channel });
+        await this.#saveState();
+        return;
+      }
+      throw new E2eeSendError("not_ready");
+    });
   }
 
   /** Whether a chat is known here to be encrypted */
