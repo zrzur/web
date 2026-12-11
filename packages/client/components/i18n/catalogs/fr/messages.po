@@ -46878,3 +46878,43 @@ msgstr "Une équipe reste avec son serveur."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Seul le propriétaire du serveur peut être capitaine de l’équipe."
+
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "Signalement reçu"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "Statut modifié"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "Priorité modifiée"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "Marqué comme doublon"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "Conservation légale sans copie"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "Preuves consultées"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "Preuves enregistrées"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "La personne qui a signalé a ajouté des informations"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "Décision annulée"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "Recours reçu"

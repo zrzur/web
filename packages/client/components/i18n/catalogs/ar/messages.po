@@ -48720,3 +48720,43 @@ msgstr "يبقى الفريق مع سيرفره."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
+
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "وصل البلاغ"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "تغيّرت الحالة"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "تغيّرت الأولوية"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "عُلّم كمكرّر"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "حفظ قانوني بلا نسخة"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "عُرضت الأدلة"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "حُفظت الأدلة"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "أضاف المُبلِّغ معلومات"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "أُلغي القرار"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "وصل الاعتراض"
