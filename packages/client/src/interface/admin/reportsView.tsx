@@ -891,7 +891,9 @@ function Appeals(props: SectionProps) {
             setStatus(e.currentTarget.value as "Pending" | "all")
           }
         >
-          <MenuItem value="Pending">{t`Waiting`}</MenuItem>
+          <MenuItem value="Pending">
+            {t({ message: "Waiting", context: "review status" })}
+          </MenuItem>
           <MenuItem value="all">{t`All`}</MenuItem>
         </FloatingSelect>
       </Filters>

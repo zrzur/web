@@ -46932,3 +46932,9 @@ msgstr "Ouvrir le dossier et sa décision"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "Doublon"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "En attente"

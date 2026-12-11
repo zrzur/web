@@ -23113,7 +23113,7 @@ msgstr "لم يتصل أي تطبيق بعد."
 
 #: src/interface/admin/reportsView.tsx
 msgid "No appeals here."
-msgstr "لا اعتراضات هنا."
+msgstr "لا طعون هنا."
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "No appeals waiting."
@@ -48774,3 +48774,9 @@ msgstr "افتح الحالة وقرارها"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "مكرّر"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "قيد الانتظار"

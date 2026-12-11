@@ -46932,3 +46932,9 @@ msgstr "Открыть дело и решение"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "Дубликат"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "Ожидают решения"

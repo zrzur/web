@@ -46932,3 +46932,9 @@ msgstr "打开案件及其决定"
 msgctxt "report status"
 msgid "Duplicate"
 msgstr "重复"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "待处理"
