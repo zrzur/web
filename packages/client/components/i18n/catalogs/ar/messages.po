@@ -44787,7 +44787,7 @@ msgstr "{max, plural, one {يمكنك مشاركة تصميم واحد فقط. �
 #. placeholder {0}: until()
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "You can sign in again on {0}."
-msgstr "يمكنك تسجيل الدخول من جديد في {0}."
+msgstr "يمكنك تسجيل الدخول من جديد يوم {0}."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "You can still change the details below while you wait."
@@ -48731,7 +48731,7 @@ msgstr "حسابك بانتظار الحذف"
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
-msgstr "سيُحذف هذا الحساب في {0}. أبقِ عليه، ويبقى كل شيء كما كان."
+msgstr "سيُحذف هذا الحساب يوم {0}. أبقِ عليه، ويبقى كل شيء كما كان."
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "You asked us to delete this account. Keep it, and everything stays as it was."

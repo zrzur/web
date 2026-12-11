@@ -45,10 +45,13 @@ export function FlowRestricted(props: {
   const until = () => {
     const at = props.restriction?.until && new Date(props.restriction.until);
     return at && !Number.isNaN(at.getTime())
-      ? at.toLocaleString(i18n().locale, {
-          dateStyle: "full",
-          timeStyle: "short",
-        })
+      ? at
+          .toLocaleString(i18n().locale, {
+            dateStyle: "full",
+            timeStyle: "short",
+          })
+          // one unit: the time never breaks away from its "AM"/"ص"
+          .replace(/ /g, " ")
       : undefined;
   };
 

@@ -46889,11 +46889,11 @@ msgstr "Votre compte est en attente de suppression"
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
-msgstr "Ce compte sera supprimé le {0}. Gardez-le, et tout restera comme avant."
+msgstr "Ce compte sera supprimé le {0}. Garde-le, et tout restera comme avant."
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "You asked us to delete this account. Keep it, and everything stays as it was."
-msgstr "Vous nous avez demandé de supprimer ce compte. Gardez-le, et tout restera comme avant."
+msgstr "Tu nous as demandé de supprimer ce compte. Garde-le, et tout restera comme avant."
 
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Wasn't it you who changed your e-mail?"
