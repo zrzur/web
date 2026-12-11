@@ -3748,8 +3748,8 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/FlowRestricted.tsx",
-      "sha256": "44bd783c63407b0b8fb315572da28ecaf0429fe7da009f9ed759f67616608e22",
-      "bytes": 7585,
+      "sha256": "6a9945922f3b28aa4446651991ae791300fca9d3eb1f1cd7e8471ffc3d1e863d",
+      "bytes": 7589,
       "category": "product-source-or-build-manifest"
     },
     {
