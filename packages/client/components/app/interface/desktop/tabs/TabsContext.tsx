@@ -64,8 +64,6 @@ export type TabsController = {
   tabs: Accessor<TabsState | null>;
   /** The bar shows (whenever tabs are on) */
   barVisible: Accessor<boolean>;
-  /** More than one tab is open: only then the bar shows (else a + alone) */
-  many: Accessor<boolean>;
   /** All nine tabs are open */
   full: Accessor<boolean>;
   activate(id: string): void;
@@ -356,7 +354,6 @@ export function TabsWorker(props: {
     });
   });
 
-  const many = createMemo(() => (tabs()?.tabs.length ?? 0) > 1);
   const full = createMemo(() => (tabs()?.tabs.length ?? 0) >= MAX_TABS);
   // on: the bar shows, as Discord's, with one tab too (arrows, search, +)
   const barVisible = createMemo(() => !!tabs() && props.ready());
@@ -365,7 +362,6 @@ export function TabsWorker(props: {
     enabled,
     tabs,
     barVisible,
-    many,
     full,
     activate: (id) => update((s) => activateTab(s, id)),
     close: (id) => update((s) => closeTab(s, id)),
