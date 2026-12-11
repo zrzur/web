@@ -17,7 +17,6 @@ import {
   onMount,
   untrack,
 } from "solid-js";
-import { Portal } from "solid-js/web";
 
 import { useLingui } from "@lingui/solid/macro";
 import {
@@ -31,8 +30,7 @@ import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import {
-  sideHasFocus,
-  sideListSlot,
+  SideViewContext,
   useTabs,
 } from "@revolt/app/interface/desktop/tabs/TabsContext";
 import { NarrowLayout } from "@revolt/common";
@@ -116,10 +114,28 @@ const sideRoutes = () => (
   </>
 );
 
-/** Width of the side view, as a share of the page (kept while the app runs) */
-const [share, setShare] = createSignal(0.5);
-/** Narrowest either side may become (px) */
+/**
+ * Width of the side view, as a share of the page (kept while the app runs).
+ * Until it is dragged, the two pages get the same width, the side view's
+ * channel list on top of its own.
+ */
+const [dragged, setShare] = createSignal<number>();
+/** Narrowest either view's page may become (px) */
 const MIN_SIDE = 340;
+/** The side view's own channel list (px) */
+const LIST_WIDTH = 240;
+/** Whether the side view shows its channel list (kept while the app runs) */
+const [listOpen, setListOpen] = createSignal(true);
+/** Width of the area both views share (updated as the window changes) */
+const [areaWidth, setAreaWidth] = createSignal(0);
+const share = () => {
+  const own = dragged();
+  if (own !== undefined) return own;
+  const width = areaWidth();
+  if (!width) return 0.5;
+  const list = listOpen() ? LIST_WIDTH : 0;
+  return Math.min(0.7, (width + list) / (2 * width));
+};
 
 /** The side view of split view (rendered by Interface while split) */
 export default function SplitSide() {
@@ -147,6 +163,13 @@ function Side(props: { id: string }) {
   history.set({ value: untrack(path), replace: true, scroll: false });
 
   let box!: HTMLDivElement;
+  onMount(() => {
+    const page = box.parentElement;
+    if (!page) return;
+    const watch = new ResizeObserver(() => setAreaWidth(page.clientWidth));
+    watch.observe(page);
+    onCleanup(() => watch.disconnect());
+  });
   // the main view's frame ends where this view starts (Interface.tsx)
   createEffect(() => {
     const page = box.parentElement;
@@ -167,7 +190,8 @@ function Side(props: { id: string }) {
     const move = (moved: PointerEvent) => {
       const r = page.getBoundingClientRect();
       const width = rtl ? moved.clientX - r.left : r.right - moved.clientX;
-      const clamped = Math.max(MIN_SIDE, Math.min(r.width - MIN_SIDE, width));
+      const least = MIN_SIDE + (listOpen() ? LIST_WIDTH : 0);
+      const clamped = Math.max(least, Math.min(r.width - MIN_SIDE, width));
       setShare(clamped / r.width);
     };
     const stop = () => {
@@ -187,6 +211,7 @@ function Side(props: { id: string }) {
       aria-label={t`Split view`}
       data-split-side
       data-focused={focused()}
+      data-list={listOpen()}
       style={{ "flex-basis": `${share() * 100}%` }}
     >
       <div
@@ -194,21 +219,25 @@ function Side(props: { id: string }) {
         role="separator"
         aria-orientation="vertical"
         onPointerDown={startResize}
-        onDblClick={() => setShare(0.5)}
+        onDblClick={() => setShare(undefined)}
       />
-      <NarrowLayout when={() => true}>
-        <MemoryRouter
-          history={history}
-          explicitLinks
-          root={(root) => (
-            <Shell id={props.id} path={path} box={() => box}>
-              {root.children}
-            </Shell>
-          )}
-        >
-          {sideRoutes()}
-        </MemoryRouter>
-      </NarrowLayout>
+      <SideViewContext.Provider
+        value={{ listOpen, toggleList: () => setListOpen((open) => !open) }}
+      >
+        <NarrowLayout when={() => true}>
+          <MemoryRouter
+            history={history}
+            explicitLinks
+            root={(root) => (
+              <Shell id={props.id} path={path} box={() => box}>
+                {root.children}
+              </Shell>
+            )}
+          >
+            {sideRoutes()}
+          </MemoryRouter>
+        </NarrowLayout>
+      </SideViewContext.Provider>
     </SideBox>
   );
 }
@@ -269,30 +298,25 @@ function Shell(props: {
     onCleanup(() => box.removeEventListener("click", onClick, true));
   });
 
-  // while this view has the focus, the sidebar shows its channel list
-  const listSlot = () => (sideHasFocus() ? sideListSlot() : undefined);
+  // the side view's own channel list, as the main view has its own
   const fullPage = () =>
     /^\/(discover|designs|developers|admin)(\/|$)/.test(location.pathname);
   const params = useSmartParams();
   const server = () => params().serverId;
 
   return (
-    <>
-      <Show when={listSlot()}>
-        {(slot) => (
-          <Portal mount={slot()} ref={(el) => (el.style.display = "contents")}>
-            <Show when={!fullPage()}>
-              <ChannelList server={server()} />
-            </Show>
-          </Portal>
-        )}
+    <Row>
+      <Show when={listOpen() && !fullPage()}>
+        <List data-side-list>
+          <ChannelList server={server()} />
+        </List>
       </Show>
       <Page>
         <PageBoundary resetKey={() => location.pathname}>
           {props.children}
         </PageBoundary>
       </Page>
-    </>
+    </Row>
   );
 }
 
@@ -302,6 +326,7 @@ const SideBox = styled("div", {
     flexGrow: 0,
     flexShrink: 0,
     minWidth: `${MIN_SIDE}px`,
+    "&[data-list='true']": { minWidth: `${MIN_SIDE + LIST_WIDTH}px` },
     maxWidth: `calc(100% - ${MIN_SIDE}px)`,
     display: "flex",
     flexDirection: "column",
@@ -341,6 +366,31 @@ const handleClass = css({
   _hover: {
     background:
       "linear-gradient(to right, transparent 3px, var(--z-accent) 3px, var(--z-accent) 5px, transparent 5px)",
+  },
+});
+
+const Row = styled("div", {
+  base: {
+    flex: 1,
+    minHeight: 0,
+    display: "flex",
+  },
+});
+
+/** The side view's channel list: the main one's look, a little narrower */
+const List = styled("div", {
+  base: {
+    flexShrink: 0,
+    width: `${LIST_WIDTH}px`,
+    minHeight: 0,
+    display: "flex",
+    flexDirection: "column",
+    overflow: "hidden",
+    borderInlineEnd: "1px solid var(--z-border-subtle)",
+    // no account card under this list: its room at the bottom is not kept
+    "--z-voice-panel-space": "0px",
+    "--z-update-row-space": "0px",
+    "& > *": { flex: 1, minHeight: 0, width: "100% !important" },
   },
 });
 

@@ -47398,3 +47398,7 @@ msgstr "Aplicación de escritorio: pestaña siguiente y anterior"
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Desktop app: a tab by its place"
 msgstr "Aplicación de escritorio: una pestaña por su posición"
+
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "Mostrar u ocultar la lista de canales"

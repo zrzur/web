@@ -47398,3 +47398,7 @@ msgstr "桌面应用：下一个和上一个标签页"
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Desktop app: a tab by its place"
 msgstr "桌面应用：按位置切换标签页"
+
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "显示或隐藏频道列表"

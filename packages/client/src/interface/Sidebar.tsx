@@ -29,7 +29,6 @@ import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 
 import {
-  setSideListSlot,
   sideHasFocus,
   useTabs,
 } from "@revolt/app/interface/desktop/tabs/TabsContext";
@@ -224,23 +223,17 @@ export const Sidebar = (props: {
         }
         menuGenerator={props.menuGenerator}
       />
-      {/* split view, the side view has the focus: its own channel list
-          goes here instead (SplitSide.tsx) */}
-      <Show when={sideHasFocus()}>
-        <div
-          ref={setSideListSlot}
-          data-split-side-list
-          style={{ display: "contents" }}
-        />
-      </Show>
+      {/* the main view's channel list (split view: the side view has its
+          own, SplitSide.tsx) */}
       <Show
         when={
-          !sideHasFocus() &&
           state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true) &&
           !fullPage()
         }
       >
-        <ChannelList server={params.server} />
+        <div data-main-list style={{ display: "contents" }}>
+          <ChannelList server={params.server} />
+        </div>
       </Show>
       {/* floats across the rail and the channel list (see AccountBar) */}
       <AccountBar compact={compact()} overPage={fullPage() && !narrow()} />

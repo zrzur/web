@@ -5,6 +5,7 @@ import { arrow_back as MdArrowBack } from "@revolt/ui/icons/legacy";
 import { useLingui } from "@lingui/solid/macro";
 import { css } from "styled-system/css";
 
+import { useSideView } from "@revolt/app/interface/desktop/tabs/TabsContext";
 import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -25,15 +26,25 @@ export function HeaderIcon(props: {
 }) {
   const state = useState();
   const { t } = useLingui();
+  // split view's side view: its own channel list, not the app's
+  const side = useSideView();
 
   const expanded = () =>
     props.expanded ??
-    state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true);
+    (side
+      ? side.listOpen()
+      : state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true));
 
   return (
     <button
       type="button"
-      aria-label={props.onBack ? t`Back` : t`Toggle main sidebar`}
+      aria-label={
+        props.onBack
+          ? t`Back`
+          : side
+            ? t`Show or hide the channel list`
+            : t`Toggle main sidebar`
+      }
       aria-expanded={props.onBack ? undefined : expanded()}
       class={container}
       onClick={() => {
@@ -43,6 +54,10 @@ export function HeaderIcon(props: {
         }
         if (props.onToggle) {
           props.onToggle();
+          return;
+        }
+        if (side) {
+          side.toggleList();
           return;
         }
         const ad = state.appDrawer();
@@ -56,7 +71,11 @@ export function HeaderIcon(props: {
       use:floating={{
         tooltip: {
           placement: "bottom",
-          content: props.onBack ? t`Back` : t`Toggle main sidebar`,
+          content: props.onBack
+            ? t`Back`
+            : side
+              ? t`Show or hide the channel list`
+              : t`Toggle main sidebar`,
         },
       }}
     >
@@ -72,7 +91,7 @@ export function HeaderIcon(props: {
           <Icon name="caret-left" size={20} />
           {props.children}
         </Match>
-        <Match when={!props.onToggle && state.appDrawer()}>
+        <Match when={!props.onToggle && !side && state.appDrawer()}>
           <MdArrowBack />
         </Match>
         <Match when={expanded()}>

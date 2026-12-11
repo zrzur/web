@@ -1,11 +1,13 @@
 import {
   Accessor,
+  createContext,
   createEffect,
   createMemo,
   createSignal,
   on,
   onCleanup,
   untrack,
+  useContext,
 } from "solid-js";
 
 import { devicePlatform, shortcutFor } from "@revolt/keybinds/active";
@@ -95,11 +97,22 @@ const [current, setCurrent] = createSignal<TabsController>();
  * Split view: the place in the sidebar where the side view puts its own
  * channel list while it has the focus (Sidebar.tsx sets it)
  */
-export const [sideListSlot, setSideListSlot] = createSignal<HTMLElement>();
+/**
+ * Split view: what the side view keeps for itself. Inside it, the header's
+ * sidebar button shows or hides the side view's own channel list, never
+ * the app's.
+ */
+export type SideView = {
+  listOpen: () => boolean;
+  toggleList: () => void;
+};
+export const SideViewContext = createContext<SideView>();
+/** The side view's own state, inside the side view (else undefined) */
+export const useSideView = () => useContext(SideViewContext);
 
 /** Two views fit side by side (as SplitSide's own rule) */
 const wideQuery =
-  typeof window !== "undefined"
+  typeof window !== "undefined" && typeof window.matchMedia === "function"
     ? window.matchMedia("(min-width: 1000px)")
     : undefined;
 const [wide, setWide] = createSignal(wideQuery?.matches ?? true);
@@ -286,10 +299,12 @@ export function TabsWorker(props: {
     const current = tabs();
     if (!current?.split) return;
     const target = event.target as Element | null;
-    if (target?.closest?.("[data-split-side], [data-split-side-list]"))
+    if (target?.closest?.("[data-split-side]"))
       update((s) => focusSide(s, true));
     // the main view: the page beside it (the side view lies in the same box)
-    else if (target?.closest?.(".app_body")) update((s) => focusSide(s, false));
+    // the page and the main view's own channel list belong to the main view
+    else if (target?.closest?.(".app_body, [data-main-list]"))
+      update((s) => focusSide(s, false));
   };
 
   createEffect(() => {

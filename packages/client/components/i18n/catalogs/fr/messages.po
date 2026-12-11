@@ -47398,3 +47398,7 @@ msgstr "Application de bureau : onglet suivant et précédent"
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Desktop app: a tab by its place"
 msgstr "Application de bureau : un onglet par sa position"
+
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "Afficher ou masquer la liste des salons"

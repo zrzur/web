@@ -47398,3 +47398,7 @@ msgstr "Приложение для компьютера: следующая и 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Desktop app: a tab by its place"
 msgstr "Приложение для компьютера: вкладка по её месту"
+
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "Показать или скрыть список каналов"

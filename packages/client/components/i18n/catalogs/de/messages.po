@@ -49079,3 +49079,7 @@ msgstr "Desktop-App: nächster und vorheriger Tab"
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Desktop app: a tab by its place"
 msgstr "Desktop-App: ein Tab nach seiner Position"
+
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "Kanalliste ein- oder ausblenden"
