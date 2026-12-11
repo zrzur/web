@@ -27,7 +27,12 @@ import { DraftMessageContextMenu } from "../../../menus/DraftMessageContextMenu"
  * Refusals a second try can't change (the same words are refused again):
  * the text is offered to copy, edit and send again instead
  */
-const REFUSED = new Set(["BlockedLink", "AutoModBlocked"]);
+const REFUSED = new Set([
+  "BlockedLink",
+  "AutoModBlocked",
+  // a file removed earlier: the same picture is refused on every try
+  "MediaBlocked",
+]);
 
 interface Props {
   draft: UnsentMessage;
