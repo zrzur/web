@@ -9,7 +9,6 @@ import {
 } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
-import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useClientLifecycle } from "@revolt/client";
@@ -129,10 +128,9 @@ export function Titlebar(props: { bare?: boolean }) {
   const modals = useModals();
   const tabsOn = () =>
     !props.bare && !!tabs?.barVisible() && !modals?.isOpen("settings");
-  // one tab open: the place's name as without tabs, and a + to open a
-  // second (the bar only shows from two tabs on)
-  const showTabs = () => tabsOn() && !!tabs?.many();
-  const showNewTab = () => tabsOn() && !tabs?.many();
+  // tabs on: the same bar from the first tab on, its height, back/forward,
+  // search and + never come and go (owner, 2026-12-11)
+  const showTabs = () => tabsOn();
   const context = createMemo(() => placeLabel(location.pathname));
 
   return (
@@ -192,20 +190,6 @@ export function Titlebar(props: { bare?: boolean }) {
                   </Show>
                 </Show>
                 <span dir="auto">{context().name}</span>
-                <Show when={showNewTab()}>
-                  <button
-                    class={newTabClass}
-                    type="button"
-                    aria-label={t`New tab`}
-                    style={{ "-webkit-app-region": "no-drag" }}
-                    onClick={() => tabs?.openHome()}
-                    use:floating={{
-                      tooltip: { placement: "bottom", content: t`New tab` },
-                    }}
-                  >
-                    <Icon name="plus" size={15} />
-                  </button>
-                </Show>
               </Context>
             }
           >
@@ -393,29 +377,6 @@ const Context = styled("div", {
       whiteSpace: "nowrap",
     },
   },
-});
-
-/** One tab open: + beside the place's name opens a second */
-const newTabClass = css({
-  all: "unset",
-  position: "relative",
-  flexShrink: 0,
-  display: "grid",
-  placeItems: "center",
-  width: "24px",
-  height: "24px",
-  marginInlineStart: "2px",
-  borderRadius: "6px",
-  cursor: "pointer",
-  color: "var(--z-fg-muted)",
-  "--z-icon-color": "var(--z-fg-muted)",
-  transition: "background 0.12s, color 0.12s",
-  _hover: {
-    background: "var(--z-nav-hover)",
-    color: "var(--z-fg-primary)",
-    "--z-icon-color": "var(--z-fg-primary)",
-  },
-  _focusVisible: { outline: "2px solid var(--z-focus)" },
 });
 
 /** A small ring that turns while Zrzur reconnects */
