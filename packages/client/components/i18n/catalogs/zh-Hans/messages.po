@@ -47382,3 +47382,15 @@ msgstr "你的名字会出现在本页的赠送者列表中。"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0, plural, one {# on server perks} other {# on server perks}}"
 msgstr "{0, plural, other {# 根用于服务器福利}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Zrzur Wings"
+msgstr "Zrzur 羽毛"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Lift this server higher"
+msgstr "让这个服务器飞得更高"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts, and everyone here feels it."
+msgstr "每一枚羽毛都算数，这里的每个人都能感受到。"

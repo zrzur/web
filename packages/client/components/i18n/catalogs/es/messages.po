@@ -47382,3 +47382,15 @@ msgstr "Tu nombre aparece en esta página entre quienes regalaron."
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0, plural, one {# on server perks} other {# on server perks}}"
 msgstr "{0, plural, one {# en ventajas del servidor} other {# en ventajas del servidor}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Zrzur Wings"
+msgstr "Plumas de Zrzur"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Lift this server higher"
+msgstr "Haz volar más alto a este servidor"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts, and everyone here feels it."
+msgstr "Cada Pluma cuenta, y todos aquí lo notan."

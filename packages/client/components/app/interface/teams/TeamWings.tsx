@@ -205,7 +205,7 @@ const Status = styled("div", {
       flex: 1,
       minWidth: 0,
     },
-    "& strong": { fontSize: "17px", fontWeight: 700 },
+    "& strong": { fontSize: "16px", fontWeight: 700 },
     "& span": {
       display: "inline-flex",
       alignItems: "center",

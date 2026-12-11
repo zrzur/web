@@ -47382,3 +47382,15 @@ msgstr "Ваше имя появится на этой странице сред
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0, plural, one {# on server perks} other {# on server perks}}"
 msgstr "{0, plural, one {# на преимущества сервера} few {# на преимущества сервера} many {# на преимущества сервера} other {# на преимущества сервера}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Zrzur Wings"
+msgstr "Перья Zrzur"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Lift this server higher"
+msgstr "Поднимите этот сервер выше"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts, and everyone here feels it."
+msgstr "Каждое Перо на счету, и это чувствуют все."

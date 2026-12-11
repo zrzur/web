@@ -4,6 +4,7 @@ import {
   createEffect,
   createResource,
   createSignal,
+  onCleanup,
   onMount,
 } from "solid-js";
 
@@ -88,6 +89,33 @@ export function SuperchargeServerModal(
   onMount(() => {
     if (!billingPlans()) void loadPlans();
   });
+  // sections rise in as they scroll into view (not with reduced motion)
+  let revealObserver: IntersectionObserver | undefined;
+  const reveal = (root: HTMLElement) =>
+    queueMicrotask(() => {
+      if (
+        typeof IntersectionObserver === "undefined" ||
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      revealObserver?.disconnect();
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.removeAttribute("data-hidden");
+            revealObserver?.unobserve(entry.target);
+          }
+        },
+        { root: scrollerRef, rootMargin: "0px 0px -8% 0px" },
+      );
+      for (const part of root.querySelectorAll(":scope > section")) {
+        part.setAttribute("data-hidden", "true");
+        revealObserver.observe(part);
+      }
+    });
+  onCleanup(() => revealObserver?.disconnect());
+
   const loadFailed = () => !!info.error || (plansTried() && !billingPlans());
   const retry = () => {
     if (info.error) void refetch();
@@ -317,6 +345,7 @@ export function SuperchargeServerModal(
           </Close>
           <div class={scroller} ref={scrollerRef}>
             <Hero data-level={level()}>
+              <Rays aria-hidden="true" />
               <Glow aria-hidden="true" />
               <FeatherField tone="gold" drift />
 
@@ -341,6 +370,10 @@ export function SuperchargeServerModal(
               <HeroName>
                 <bdi>{props.server.name}</bdi>
               </HeroName>
+              <Eyebrow>
+                <FeatherIcon size={14} tone="plain" />
+                <Trans>Zrzur Wings</Trans>
+              </Eyebrow>
               <h1 class={headline}>
                 <Trans>Give this server Wings, unlock perks for everyone</Trans>
               </h1>
@@ -458,7 +491,7 @@ export function SuperchargeServerModal(
               <WaveEdge fill="var(--z-bg-raised)" />
             </Hero>
 
-            <Content>
+            <Content ref={(element: HTMLDivElement) => reveal(element)}>
               <Show when={error()}>
                 <ErrorLine role="alert">
                   <Icon name="warning-circle" size={16} />
@@ -883,7 +916,9 @@ export function SuperchargeServerModal(
                 </SectionHead>
                 <Reasons>
                   <li>
-                    <Icon name="users-three" size={26} />
+                    <ReasonIcon>
+                      <Icon name="users-three" size={26} />
+                    </ReasonIcon>
                     <span>
                       <Trans>
                         Everyone in the server gets the perks, not only you.
@@ -891,7 +926,9 @@ export function SuperchargeServerModal(
                     </span>
                   </li>
                   <li>
-                    <FeatherIcon size={26} tone="plain" />
+                    <ReasonIcon>
+                      <FeatherIcon size={26} tone="plain" />
+                    </ReasonIcon>
                     <span>
                       <Trans>
                         Your name shows on this page among those who gave.
@@ -899,7 +936,9 @@ export function SuperchargeServerModal(
                     </span>
                   </li>
                   <li>
-                    <Icon name="arrow-counter-clockwise" size={26} />
+                    <ReasonIcon>
+                      <Icon name="arrow-counter-clockwise" size={26} />
+                    </ReasonIcon>
                     <span>
                       <Trans>
                         Take a Wing back and give it elsewhere any time.
@@ -907,7 +946,9 @@ export function SuperchargeServerModal(
                     </span>
                   </li>
                   <li>
-                    <Icon name="sparkle" size={26} />
+                    <ReasonIcon>
+                      <Icon name="sparkle" size={26} />
+                    </ReasonIcon>
                     <span>
                       <Trans>Zrzur Plus comes with a free Wing.</Trans>
                     </span>
@@ -1025,6 +1066,30 @@ export function SuperchargeServerModal(
                   </details>
                 </Faq>
               </Section>
+
+              <Finale>
+                <FeatherField tone="gold" drift />
+                <h2>
+                  <Trans>Lift this server higher</Trans>
+                </h2>
+                <p>
+                  <Trans>Every Wing counts, and everyone here feels it.</Trans>
+                </p>
+                <GiveButton
+                  type="button"
+                  disabled={
+                    pending() || (!unplaced().length && !billingAvailable())
+                  }
+                  onClick={() =>
+                    unplaced().length ? void give() : toCheckout()
+                  }
+                >
+                  <FeatherIcon size={18} tone="plain" />
+                  <span>
+                    <Trans>Give a Wing</Trans>
+                  </span>
+                </GiveButton>
+              </Finale>
             </Content>
 
             <Sticky>
@@ -1124,6 +1189,21 @@ const IconFrame = styled("div", {
     transition: "--ring .8s ease",
     boxShadow: "0 10px 30px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 25%)",
     marginBottom: "6px",
+    // a gold glow breathing behind the icon
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      inset: "-34px",
+      zIndex: -1,
+      borderRadius: "50%",
+      background:
+        "radial-gradient(circle, color-mix(in srgb, var(--z-wings) 60%, transparent), transparent 66%)",
+      filter: "blur(6px)",
+      animation: "zHalo 4.5s ease-in-out infinite",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      "&::before": { animation: "none" },
+    },
     "&:not([data-level='0'])": {
       background:
         "conic-gradient(var(--z-wings) var(--ring, 0%), rgb(255 255 255 / 22%) 0)",
@@ -1295,8 +1375,33 @@ const layer = css({
   width: "100%",
   top: "calc(var(--z-titlebar-height, 32px) + var(--z-safe-top))",
   height: "calc(100dvh - var(--z-titlebar-height, 32px) - var(--z-safe-top))",
-  color: "var(--z-fg-primary)",
-  background: "var(--z-bg-raised)",
+  // the page's own colours, onyx and gold, whatever the app theme is:
+  // every box, line and text below takes these instead of the app's
+  "--wp-ink": "#0c0905",
+  "--wp-surface": "#16110a",
+  "--wp-surface-hi": "#211910",
+  "--wp-line": "rgb(255 214 107 / 13%)",
+  "--wp-line-strong": "rgb(255 214 107 / 36%)",
+  "--wp-text": "#fbf3e2",
+  "--wp-text-2": "#d9c8a3",
+  "--wp-text-3": "#a3906b",
+  "--z-bg-raised": "var(--wp-ink)",
+  "--z-bg-base": "var(--wp-surface)",
+  "--z-bg-frame": "var(--wp-surface)",
+  "--z-bg-input": "var(--wp-surface-hi)",
+  "--z-box-bg": "linear-gradient(180deg, #1c150c, var(--wp-surface))",
+  "--z-box-border": "1px solid var(--wp-line)",
+  "--z-border-soft": "var(--wp-line)",
+  "--z-fg-primary": "var(--wp-text)",
+  "--z-fg-secondary": "var(--wp-text-2)",
+  "--z-fg-muted": "var(--wp-text-3)",
+  "--z-status-success": "var(--z-wings-light)",
+  "--z-focus": "var(--z-wings-light)",
+  colorScheme: "dark",
+  color: "var(--wp-text)",
+  // a faint warm light rising from the bottom of the page
+  background:
+    "radial-gradient(90% 45% at 50% 105%, rgb(255 214 107 / 7%), transparent 70%), radial-gradient(60% 40% at 0% 40%, rgb(255 179 71 / 4%), transparent 70%), var(--wp-ink)",
   _phone: { top: 0, height: "100dvh" },
 });
 
@@ -1309,14 +1414,20 @@ const scroller = css({
 });
 
 const headline = css({
-  margin: "10px 0 4px",
+  margin: "6px 0 0",
+  // room for descenders under the clipped gradient
+  paddingBlock: "0.04em 0.16em",
   maxWidth: "20ch",
   fontSize: "clamp(30px, 5vw, 52px)",
   fontWeight: 900,
   lineHeight: 1.08,
   letterSpacing: "-0.02em",
   textWrap: "balance",
-  textShadow: "0 4px 24px rgb(0 0 0 / 35%)",
+  // white into pale gold, lit from above
+  background: "linear-gradient(180deg, #fff 35%, #ffe7a6 100%)",
+  backgroundClip: "text",
+  color: "transparent",
+  filter: "drop-shadow(0 4px 18px rgb(0 0 0 / 35%))",
 });
 
 const HeroName = styled("div", {
@@ -1371,14 +1482,23 @@ const Checkout = styled("div", {
     marginInline: "auto",
     padding: "18px",
     borderRadius: "18px",
-    background: "var(--z-bg-frame, var(--z-bg-base))",
-    border: "1px solid var(--z-border-soft)",
+    background:
+      "radial-gradient(100% 60% at 50% 0%, rgb(255 214 107 / 8%), transparent 70%), var(--wp-surface)",
+    border: "1px solid var(--wp-line-strong)",
+    boxShadow:
+      "0 24px 60px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 231 166 / 14%)",
     scrollMarginBlock: "120px",
   },
 });
 
 const Section = styled("section", {
-  base: { display: "flex", flexDirection: "column", gap: "20px" },
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+    transition: "opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)",
+    "&[data-hidden=true]": { opacity: 0, transform: "translateY(28px)" },
+  },
 });
 
 const SectionHead = styled("header", {
@@ -1388,6 +1508,15 @@ const SectionHead = styled("header", {
     alignItems: "center",
     gap: "6px",
     textAlign: "center",
+    // a gold mark above every heading: line, bead, line
+    "&::before": {
+      content: '""',
+      width: "140px",
+      height: "10px",
+      marginBottom: "6px",
+      background:
+        "radial-gradient(circle, var(--z-wings) 0 3px, color-mix(in srgb, var(--z-wings) 35%, transparent) 4px, transparent 6px) center / 10px 10px no-repeat, linear-gradient(90deg, transparent, var(--z-wings) 44%, transparent 44% 56%, var(--z-wings) 56%, transparent) center / 100% 1px no-repeat",
+    },
     "& h2": {
       margin: 0,
       fontSize: "clamp(22px, 3vw, 30px)",
@@ -1425,6 +1554,16 @@ const PerkCard = styled("article", {
     background:
       "radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--z-wings) 16%, transparent), transparent 70%), var(--z-bg-frame, var(--z-bg-base))",
     "& strong": { fontSize: "16px", fontWeight: 750 },
+    transition: "transform .25s ease, box-shadow .25s ease, border-color .25s",
+    "&:hover": {
+      transform: "translateY(-4px)",
+      boxShadow:
+        "0 18px 40px rgb(0 0 0 / 32%), 0 0 0 1px color-mix(in srgb, var(--z-wings) 35%, transparent)",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+      "&:hover": { transform: "none" },
+    },
     "& p": {
       margin: 0,
       flex: 1,
@@ -1433,8 +1572,7 @@ const PerkCard = styled("article", {
       color: "var(--z-fg-secondary)",
     },
     "&[data-on=true]": {
-      borderColor:
-        "color-mix(in srgb, var(--z-status-success) 50%, transparent)",
+      borderColor: "var(--wp-line-strong)",
     },
   },
 });
@@ -1463,10 +1601,13 @@ const WingsChip = styled("span", {
     fontWeight: 700,
     color: "var(--z-wings-ink, var(--z-fg-primary))",
     background: "color-mix(in srgb, var(--z-wings) 18%, transparent)",
+    border: "1px solid var(--wp-line-strong)",
     "[data-on=true] &": {
-      color: "var(--z-status-success)",
-      background:
-        "color-mix(in srgb, var(--z-status-success) 16%, transparent)",
+      color: "var(--z-wings-deep)",
+      background: "var(--z-wings-gradient)",
+      borderColor: "transparent",
+      "--z-feather-cut":
+        "color-mix(in srgb, var(--z-wings-deep) 55%, transparent)",
     },
   },
 });
@@ -1496,6 +1637,7 @@ const Compare = styled("table", {
       borderBlockEnd: "none",
     },
     "& thead th": {
+      background: "var(--wp-surface-hi)",
       position: "relative",
       verticalAlign: "bottom",
       paddingBlockStart: "26px",
@@ -1517,7 +1659,12 @@ const Compare = styled("table", {
     "& td span[aria-label]": { color: "var(--z-fg-muted)", fontWeight: 500 },
     // the next level stands out, as a column
     "& [data-next=true]": {
-      background: "color-mix(in srgb, var(--z-wings) 10%, transparent)",
+      background: "color-mix(in srgb, var(--z-wings) 10%, var(--wp-surface))",
+    },
+    "& thead [data-next=true]": {
+      background:
+        "color-mix(in srgb, var(--z-wings) 18%, var(--wp-surface-hi))",
+      boxShadow: "inset 0 2px 0 var(--z-wings)",
     },
     "& [data-here=true] strong": { color: "var(--z-status-success)" },
   },
@@ -1555,12 +1702,24 @@ const Reasons = styled("ul", {
       padding: "24px 18px",
       textAlign: "center",
       borderRadius: "18px",
-      background: "var(--z-bg-frame, var(--z-bg-base))",
       border: "1px solid var(--z-border-soft)",
       fontSize: "14px",
       lineHeight: "20px",
       color: "var(--z-fg-secondary)",
       "--z-icon-color": "var(--z-wings)",
+      background:
+        "radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--z-wings) 9%, transparent), transparent 70%), var(--z-bg-frame, var(--z-bg-base))",
+      transition:
+        "transform .25s ease, box-shadow .25s ease, border-color .25s",
+      "&:hover": {
+        transform: "translateY(-4px)",
+        boxShadow:
+          "0 18px 40px rgb(0 0 0 / 32%), 0 0 0 1px color-mix(in srgb, var(--z-wings) 35%, transparent)",
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        transition: "none",
+        "&:hover": { transform: "none" },
+      },
     },
   },
 });
@@ -1604,6 +1763,11 @@ const Faq = styled("div", {
       },
       _focusVisible: { outline: "2px solid var(--z-focus)" },
     },
+    "& details[open]": {
+      borderColor: "var(--wp-line-strong)",
+      background:
+        "linear-gradient(180deg, rgb(255 214 107 / 6%), transparent 60%), var(--wp-surface)",
+    },
     "& details[open] summary::after": { transform: "rotate(-135deg)" },
     "& p": {
       margin: 0,
@@ -1643,7 +1807,8 @@ const StickyInner = styled("div", {
     background: "color-mix(in srgb, var(--z-bg-frame, #111) 82%, transparent)",
     border: "1px solid var(--z-border-soft)",
     backdropFilter: "blur(14px)",
-    boxShadow: "0 12px 40px rgb(0 0 0 / 45%)",
+    boxShadow:
+      "0 12px 40px rgb(0 0 0 / 45%), 0 0 0 1px color-mix(in srgb, var(--z-wings) 22%, transparent), 0 -1px 0 color-mix(in srgb, var(--z-wings) 45%, transparent) inset",
     "& > bdi": {
       fontWeight: 700,
       fontSize: "14px",
@@ -1692,6 +1857,23 @@ const GiveButton = styled("button", {
     transition: "filter .15s, transform .15s",
     "--z-feather-cut":
       "color-mix(in srgb, var(--z-wings-deep) 55%, transparent)",
+    position: "relative",
+    overflow: "hidden",
+    isolation: "isolate",
+    // a light passing over the gold now and then
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      insetBlock: 0,
+      insetInlineStart: 0,
+      width: "45%",
+      zIndex: -1,
+      background:
+        "linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent)",
+      animation: "zShine 4.2s ease-in-out infinite",
+      pointerEvents: "none",
+    },
+    "&:disabled::after": { display: "none" },
     "& small": { fontSize: "13px", fontWeight: 700, opacity: 0.95 },
     "& > svg": { transition: "transform .25s ease" },
     "&:hover:not(:disabled)": { filter: "brightness(1.07)" },
@@ -1701,6 +1883,7 @@ const GiveButton = styled("button", {
     "@media (prefers-reduced-motion: reduce)": {
       "& > svg": { transition: "none" },
       "&:hover:not(:disabled) > svg": { transform: "none" },
+      "&::after": { display: "none" },
     },
     "&:active:not(:disabled)": { transform: "translateY(1px)" },
     "&:disabled": { opacity: 0.6, cursor: "default" },
@@ -1792,6 +1975,16 @@ const LevelCard = styled("div", {
     borderRadius: "var(--z-box-radius)",
     background: "var(--z-box-bg)",
     border: "var(--z-box-border)",
+    transition: "transform .25s ease, box-shadow .25s ease, border-color .25s",
+    "&:hover": {
+      transform: "translateY(-4px)",
+      boxShadow:
+        "0 18px 40px rgb(0 0 0 / 32%), 0 0 0 1px color-mix(in srgb, var(--z-wings) 35%, transparent)",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+      "&:hover": { transform: "none" },
+    },
     "& ul": {
       margin: 0,
       padding: "8px 16px 16px",
@@ -1826,6 +2019,8 @@ const LevelCard = styled("div", {
     "& li[data-off=true]": { opacity: 0.45 },
     "&[data-unlocked=true]": {
       borderColor: "color-mix(in srgb, var(--z-wings) 55%, transparent)",
+      boxShadow:
+        "0 10px 34px color-mix(in srgb, var(--z-wings) 18%, transparent)",
       "& li bdi": { color: "var(--z-fg-primary)" },
       "& li .z-icon": { "--z-icon-color": WINGS },
     },
@@ -1946,17 +2141,22 @@ const People = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "8px",
-    marginTop: "4px",
+    alignItems: "center",
+    gap: "12px",
   },
 });
 
 const PeopleTitle = styled("div", {
-  base: { fontSize: "12px", fontWeight: 700, color: "var(--z-fg-muted)" },
+  base: { fontSize: "13px", fontWeight: 800, color: WINGS },
 });
 
 const PeopleList = styled("div", {
-  base: { display: "flex", flexWrap: "wrap", gap: "6px" },
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: "8px",
+  },
 });
 
 const Person = styled("div", {
@@ -1964,9 +2164,15 @@ const Person = styled("div", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
-    padding: "3px 10px 3px 3px",
+    padding: "4px 12px 4px 4px",
     borderRadius: "999px",
-    background: "var(--z-bg-input)",
+    background:
+      "linear-gradient(90deg, color-mix(in srgb, var(--z-wings) 14%, transparent), transparent), var(--z-bg-frame, var(--z-bg-base))",
+    border: "1px solid color-mix(in srgb, var(--z-wings) 30%, transparent)",
+    "& > :first-child": {
+      boxShadow: "0 0 0 2px var(--z-wings)",
+      borderRadius: "50%",
+    },
     fontSize: "13px",
     color: "var(--z-fg-primary)",
     "& small": { color: WINGS, fontWeight: 700 },
@@ -2046,5 +2252,94 @@ const Flight = styled("div", {
     pointerEvents: "none",
     zIndex: 2,
     "& > span": { position: "absolute", left: "50%", top: 0, opacity: 0 },
+  },
+});
+
+/** light rays turning slowly behind the hero */
+const Rays = styled("div", {
+  base: {
+    position: "absolute",
+    zIndex: -1,
+    insetInlineStart: "50%",
+    top: "150px",
+    width: "1400px",
+    height: "1400px",
+    background:
+      "repeating-conic-gradient(from 0deg, rgb(255 255 255 / 9%) 0deg 6deg, transparent 6deg 18deg)",
+    maskImage: "radial-gradient(circle, #000 0%, transparent 52%)",
+    transform: "translate(-50%, -50%)",
+    animation: "zRays 90s linear infinite",
+    pointerEvents: "none",
+    "[dir=rtl] &": { insetInlineStart: "auto", insetInlineEnd: "50%" },
+    "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+  },
+});
+
+const Eyebrow = styled("div", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    marginTop: "10px",
+    padding: "5px 12px 5px 10px",
+    borderRadius: "999px",
+    fontSize: "12px",
+    fontWeight: 800,
+    color: "#fff",
+    background: "rgb(0 0 0 / 24%)",
+    border: "1px solid rgb(255 255 255 / 28%)",
+    backdropFilter: "blur(6px)",
+    "--z-feather-cut": "rgb(0 0 0 / 30%)",
+  },
+});
+
+const ReasonIcon = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    width: "56px",
+    height: "56px",
+    borderRadius: "50%",
+    background:
+      "radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--z-wings) 32%, transparent), color-mix(in srgb, var(--z-wings) 8%, transparent) 70%)",
+    boxShadow:
+      "0 0 0 1px color-mix(in srgb, var(--z-wings) 35%, transparent), 0 8px 26px color-mix(in srgb, var(--z-wings) 22%, transparent)",
+  },
+});
+
+/** the last call: a gold band with the button */
+const Finale = styled("div", {
+  base: {
+    position: "relative",
+    isolation: "isolate",
+    overflow: "hidden",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "10px",
+    padding: "52px 24px",
+    textAlign: "center",
+    borderRadius: "28px",
+    color: "#fff",
+    background:
+      "radial-gradient(70% 90% at 50% 0%, rgb(255 255 255 / 28%), transparent 70%), var(--z-wings-hero)",
+    boxShadow:
+      "0 24px 60px color-mix(in srgb, var(--z-wings) 20%, transparent), inset 0 1px 0 rgb(255 255 255 / 30%)",
+    "& h2": {
+      margin: 0,
+      fontSize: "clamp(24px, 3.6vw, 38px)",
+      fontWeight: 900,
+      textWrap: "balance",
+      background: "linear-gradient(180deg, #fff 40%, #ffe7a6 100%)",
+      backgroundClip: "text",
+      color: "transparent",
+    },
+    "& p": {
+      margin: "0 0 10px",
+      maxWidth: "44ch",
+      fontSize: "15px",
+      color: "rgb(255 255 255 / 85%)",
+    },
+    "& > button": { paddingInline: "28px" },
   },
 });

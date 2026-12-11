@@ -49224,3 +49224,15 @@ msgstr "يظهر اسمك في هذه الصفحة بين من أهدوا."
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0, plural, one {# on server perks} other {# on server perks}}"
 msgstr "{0, plural, zero {لا شيء على ميزات السيرفر} one {ريشة على ميزات السيرفر} two {ريشتان على ميزات السيرفر} few {# ريشات على ميزات السيرفر} many {# ريشة على ميزات السيرفر} other {# ريشة على ميزات السيرفر}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Zrzur Wings"
+msgstr "ريش زرزور"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Lift this server higher"
+msgstr "ارفع هذا السيرفر أعلى"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts, and everyone here feels it."
+msgstr "كل ريشة تُحسب، ويشعر بها كل من هنا."

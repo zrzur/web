@@ -28,6 +28,21 @@ export default defineConfig({
   theme: {
     extend: {
       keyframes: {
+        // a light sweeping across a gold button
+        zShine: {
+          "0%, 55%": { transform: "translateX(-130%) skewX(-18deg)" },
+          "100%": { transform: "translateX(230%) skewX(-18deg)" },
+        },
+        // a soft glow breathing behind the server's icon
+        zHalo: {
+          "0%, 100%": { opacity: 0.55, transform: "scale(0.94)" },
+          "50%": { opacity: 1, transform: "scale(1.06)" },
+        },
+        // light rays turning slowly behind the hero
+        zRays: {
+          from: { transform: "translate(-50%, -50%) rotate(0deg)" },
+          to: { transform: "translate(-50%, -50%) rotate(360deg)" },
+        },
         // a rubber stamp pressed onto a card: in from large, settles tilted
         zStamp: {
           "0%": {

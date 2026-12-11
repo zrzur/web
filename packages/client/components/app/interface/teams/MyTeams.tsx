@@ -508,6 +508,5 @@ const Chevron = styled("span", {
     flexShrink: 0,
     marginBlockStart: "8px",
     "--z-icon-color": "var(--z-fg-muted)",
-    "[dir=rtl] &": { transform: "scaleX(-1)" },
   },
 });
