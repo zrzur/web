@@ -8,8 +8,8 @@ import { SettingsSection } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
-  BUILT_IN_BACKGROUNDS,
   type BuiltInBackground,
+  BUILT_IN_BACKGROUNDS,
   backgroundEffectSupported,
   builtInBackgroundUrl,
   customBackground,
@@ -39,7 +39,8 @@ export function CameraBackgroundOptions() {
   const selected = (id: "off" | "blur" | BuiltInBackground | "custom") =>
     id === "off" || id === "blur"
       ? voice.cameraBackground === id
-      : voice.cameraBackground === "image" && voice.cameraBackgroundImage === id;
+      : voice.cameraBackground === "image" &&
+        voice.cameraBackgroundImage === id;
 
   function choose(id: "off" | "blur" | BuiltInBackground | "custom") {
     setError();
@@ -74,13 +75,13 @@ export function CameraBackgroundOptions() {
       description={
         supported ? (
           <Trans>
-            Blur your room or replace it in calls. Done on this device; your
-            own picture stays in this browser.
+            Blur your room or replace it in calls. Done on this device; your own
+            picture stays in this browser.
           </Trans>
         ) : (
           <Trans>
-            This browser cannot change your background (it needs WebGL 2).
-            Try another browser or the desktop app.
+            This browser cannot change your background (it needs WebGL 2). Try
+            another browser or the desktop app.
           </Trans>
         )
       }
@@ -102,7 +103,7 @@ export function CameraBackgroundOptions() {
           onSelect={() => choose("blur")}
         >
           <Blurred>
-            <Icon name="user-focus" size={28} />
+            <Icon name="user-focus" size={24} />
           </Blurred>
         </Tile>
         <For each={BUILT_IN_BACKGROUNDS}>
@@ -159,14 +160,16 @@ export function CameraBackgroundOptions() {
               customBackground() ? t`Replace your picture` : t`Add a picture`
             }
           >
-            <Icon name="plus" size={22} />
-            <span>
+            <span data-frame>
+              <Icon name="plus" size={24} />
+            </span>
+            <Name>
               {customBackground() ? (
                 <Trans>Replace</Trans>
               ) : (
                 <Trans>Add a picture</Trans>
               )}
-            </span>
+            </Name>
           </AddTile>
           <input
             ref={input}
@@ -231,13 +234,19 @@ function Tile(props: {
   );
 }
 
+// four to a row (Off, Blur, the four pictures, yours and Add make two
+// full rows), the same 16 px of air on every side (owner, 2026-12-11)
 const Grid = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(132px, 1fr))",
-    gap: "12px",
-    paddingInline: "16px",
-    paddingBlock: "4px 16px",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    columnGap: "12px",
+    rowGap: "16px",
+    padding: "16px",
+    "@media (max-width: 720px)": {
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    },
+    _phone: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
   },
 });
 
@@ -251,10 +260,14 @@ const Choice = styled("div", {
     borderRadius: "var(--z-shape-card)",
     "&[aria-disabled=true]": { cursor: "not-allowed", opacity: 0.45 },
     "&:focus-visible > div:first-child": {
-      boxShadow: "0 0 0 2px var(--z-focus-ring, var(--md-sys-color-primary))",
+      outline: "2px solid var(--z-focus-ring, var(--md-sys-color-primary))",
+      outlineOffset: "2px",
     },
+    // the choice in use: the frame's own edge in the accent, no ring
+    // round it
     "&[data-checked] > div:first-child": {
-      boxShadow: "0 0 0 2px var(--md-sys-color-primary)",
+      borderColor: "var(--md-sys-color-primary)",
+      boxShadow: "inset 0 0 0 1px var(--md-sys-color-primary)",
     },
     "&:not([aria-disabled=true]):hover > div:first-child": {
       filter: "brightness(1.08)",
@@ -270,7 +283,9 @@ const Frame = styled("div", {
     overflow: "hidden",
     background: "var(--z-bg-input, var(--md-sys-color-surface-container))",
     border: "1px solid var(--z-hairline, rgb(160 170 255 / .08))",
-    transition: "box-shadow .12s ease, filter .12s ease",
+    boxSizing: "border-box",
+    transition:
+      "border-color .12s ease, box-shadow .12s ease, filter .12s ease",
     "& img": {
       display: "block",
       width: "100%",
@@ -296,9 +311,8 @@ const Blurred = styled("div", {
     placeItems: "center",
     width: "100%",
     height: "100%",
-    color: "var(--md-sys-color-on-surface)",
-    background:
-      "radial-gradient(circle at 25% 30%, rgb(224 25 95 / .45), transparent 55%), radial-gradient(circle at 80% 70%, rgb(76 91 212 / .45), transparent 55%), var(--z-bg-raised, #191B2A)",
+    // one flat colour, no gradient (owner, 2026-12-11)
+    color: "var(--md-sys-color-on-surface-variant)",
   },
 });
 
@@ -335,25 +349,30 @@ const Remove = styled("button", {
   },
 });
 
+/** Add a picture: a frame like the others, dashed, its name below */
 const AddTile = styled("button", {
   base: {
+    all: "unset",
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "4px",
-    aspectRatio: "16 / 9",
-    borderRadius: "var(--z-shape-card)",
-    border: "1px dashed var(--z-border-strong, #2E3249)",
-    background: "transparent",
-    color: "var(--md-sys-color-on-surface-variant)",
+    gap: "6px",
+    minWidth: 0,
     cursor: "pointer",
-    fontSize: "13px",
-    "&:hover": {
+    color: "var(--md-sys-color-on-surface-variant)",
+    "& > [data-frame]": {
+      display: "grid",
+      placeItems: "center",
+      aspectRatio: "16 / 9",
+      boxSizing: "border-box",
+      borderRadius: "var(--z-shape-card)",
+      border: "1px dashed var(--z-border-strong, #2E3249)",
+      transition: "border-color .12s ease, color .12s ease",
+    },
+    "&:hover > [data-frame]": {
       color: "var(--md-sys-color-on-surface)",
       borderColor: "var(--md-sys-color-primary)",
     },
-    "&:focus-visible": {
+    "&:focus-visible > [data-frame]": {
       outline: "2px solid var(--md-sys-color-primary)",
       outlineOffset: "2px",
     },
