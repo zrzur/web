@@ -20,6 +20,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - 2026-12-11: server stickers (P7-07): Stickers page in server settings, a sticker picker in the message box, stickers drawn in messages (still frame when motion is reduced or data is saved), Manage Stickers permission, strings in seven languages.
 - 2026-12-11: Leagues (proposal 0030): `/leagues` (seasons by state) and `/leagues/<season>` (table, how points work, prizes not yet decided), a league place chip on the team page, and a Leagues link on Discover › Tournaments.
 - 2026-12-11: Invites to play and Ask to Join (proposal 0031): an "Invite to {game}" button in the message box on the desktop app, an invite card with Join and Not now, an Ask to join button on activities, notices to accept or decline, and a Join requests setting under Privacy.
+- 2026-12-10: end-to-end encryption of direct messages and groups (proposal 0023), shown only where the server switches it on: `packages/e2ee-core` (MLS through OpenMLS, built to `packages/client/vendor/zrzur-e2ee/`), the encryption Worker and controller (`components/client/e2ee/`), Settings › My account › Encryption, the unlock dialog, the bar above the message box and the placeholder of an encrypted message; drafts and unsent messages of encrypted chats are kept off the device's storage.
 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.

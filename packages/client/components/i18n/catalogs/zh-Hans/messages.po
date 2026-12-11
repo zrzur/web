@@ -48393,3 +48393,191 @@ msgctxt "review status"
 msgid "Waiting"
 msgstr "待处理"
 
+#: components/client/e2ee
+msgid "A word does not match. Check your list."
+msgstr "有一个词不匹配。请核对你的列表。"
+
+#: components/client/e2ee
+msgid "Add a passkey"
+msgstr "添加通行密钥"
+
+#: components/client/e2ee
+msgid "Also add a passkey"
+msgstr "同时添加通行密钥"
+
+#: components/client/e2ee
+msgid "Decrypting…"
+msgstr "正在解密…"
+
+#: components/client/e2ee
+msgid "Direct messages and groups can be end-to-end encrypted: only the people in the chat can read them, on devices they unlocked. Zrzur's servers keep only data they cannot read. Who talks to whom, and when, is still visible to the server."
+msgstr "私信和群组可以端到端加密：只有聊天中的人能在他们已解锁的设备上阅读。Zrzur 的服务器只保存它无法读取的数据。谁在何时与谁交谈，服务器仍然可见。"
+
+#: components/client/e2ee
+msgid "Encrypted message. Unlock encryption to read it."
+msgstr "加密消息。解锁加密后即可阅读。"
+
+#: components/client/e2ee
+msgid "Encryption"
+msgstr "加密"
+
+#: components/client/e2ee
+msgid "Encryption is not available on this server."
+msgstr "此服务器不提供加密。"
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab of this browser."
+msgstr "加密已在此浏览器的另一个标签页中解锁。"
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab. Use that tab for encrypted chats."
+msgstr "加密已在另一个标签页中解锁。请在那个标签页使用加密聊天。"
+
+#: components/client/e2ee
+msgid "End-to-end encryption"
+msgstr "端到端加密"
+
+#: components/client/e2ee
+msgid "I wrote them down"
+msgstr "我已记下"
+
+#: components/client/e2ee
+msgid "It locks by itself after 30 minutes without use, when you sign out or close the tab."
+msgstr "闲置 30 分钟、退出登录或关闭标签页时会自动锁定。"
+
+#: components/client/e2ee
+msgid "Lock now"
+msgstr "立即锁定"
+
+#: components/client/e2ee
+msgid "Locked on this device"
+msgstr "在此设备上已锁定"
+
+#: components/client/e2ee
+msgid "Messages here are end-to-end encrypted."
+msgstr "此处的消息已端到端加密。"
+
+#: components/client/e2ee
+msgid "New direct messages and groups with people who turned it on too are encrypted. You get 12 recovery words: with them you unlock on a new device. Without them and without a passkey, encrypted messages cannot be recovered, not even by Zrzur."
+msgstr "与同样开启加密的人的新私信和群组会被加密。你会得到 12 个恢复词：用它们可在新设备上解锁。没有它们也没有通行密钥时，加密消息无法恢复，Zrzur 也做不到。"
+
+#: components/client/e2ee
+msgid "New recovery words"
+msgstr "新的恢复词"
+
+#: components/client/e2ee
+msgid "Or type your 12 recovery words"
+msgstr "或输入你的 12 个恢复词"
+
+#: components/client/e2ee
+msgid "Passkey {0}"
+msgstr "通行密钥 {0}"
+
+#: components/client/e2ee
+msgid "Passkey added"
+msgstr "已添加通行密钥"
+
+#: components/client/e2ee
+msgid "Someone changed this encrypted chat at the same moment. Please try again."
+msgstr "有人在同一时刻更改了这个加密聊天。请重试。"
+
+#: components/client/e2ee
+msgid "That passkey does not unlock encryption. Try another one or use your recovery words."
+msgstr "该通行密钥无法解锁加密。请换一个或使用你的恢复词。"
+
+#: components/client/e2ee
+msgid "These words do not unlock encryption. Check each word and try again."
+msgstr "这些词无法解锁加密。请检查每个词后重试。"
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to read and write here."
+msgstr "此聊天已端到端加密。在此设备上解锁加密后即可在这里阅读和发送。"
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
+msgstr "此聊天已端到端加密。在此设备上解锁加密后即可在这里发送。"
+
+#: components/client/e2ee
+msgid "This device cannot read this message."
+msgstr "此设备无法读取这条消息。"
+
+#: components/client/e2ee
+msgid "This passkey cannot unlock encryption. Try another one."
+msgstr "该通行密钥无法解锁加密。请换一个。"
+
+#: components/client/e2ee
+msgid "Turn on encryption"
+msgstr "开启加密"
+
+#: components/client/e2ee
+msgid "Type these words from your list to check them."
+msgstr "输入你列表中的这些词以进行核对。"
+
+#: components/client/e2ee
+msgid "Unlock encryption"
+msgstr "解锁加密"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey"
+msgstr "使用通行密钥解锁"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey or your 12 recovery words to read and write encrypted chats here."
+msgstr "使用通行密钥或你的 12 个恢复词解锁，即可在这里阅读和发送加密聊天。"
+
+#: components/client/e2ee
+msgid "Unlock with words"
+msgstr "使用恢复词解锁"
+
+#: components/client/e2ee
+msgid "Unlock with your fingerprint, face or security key. Works only with passkeys that support unlocking (PRF)."
+msgstr "使用指纹、面容或安全密钥解锁。仅适用于支持解锁（PRF）的通行密钥。"
+
+#: components/client/e2ee
+msgid "Unlocked on this device"
+msgstr "已在此设备上解锁"
+
+#: components/client/e2ee
+msgid "Ways to unlock"
+msgstr "解锁方式"
+
+#: components/client/e2ee
+msgid "Word {0}"
+msgstr "第 {0} 个词"
+
+#: components/client/e2ee
+msgid "Write these 12 words down, in order, and keep them somewhere safe. Anyone with them can read your encrypted messages."
+msgstr "按顺序写下这 12 个词，并妥善保管。任何拿到它们的人都能读取你的加密消息。"
+
+#: components/client/e2ee
+msgid "Your encrypted chats open only on devices you unlock. The keys stay in this tab's memory until you lock, sign out or close it."
+msgstr "你的加密聊天只会在你解锁的设备上打开。密钥保存在此标签页的内存中，直到你锁定、退出登录或关闭它。"
+
+#: components/client/e2ee
+msgid "Your old words stop working once the new ones are made."
+msgstr "新的恢复词生成后，旧的就会失效。"
+
+#: components/client/e2ee
+msgid "Encrypted message"
+msgstr "加密消息"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "丢失了恢复词和通行密钥？"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "使用新密钥重新开始。之前的加密消息将无人能够读取。你的聊天会保留，新消息会重新加密。"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "重新开始"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "此对话中的消息已端到端加密。只有你和 {name} 能阅读。"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "此群组中的消息已端到端加密。只有群组成员能阅读。"
+

@@ -100,6 +100,14 @@ export abstract class AbstractStore<T extends keyof Store, D extends Store[T]> {
   }
 
   /**
+   * What of this store's value is written to disk (all of it by default).
+   * A store leaves out what must never be stored on the device.
+   */
+  forDisk(value: D): D {
+    return value;
+  }
+
+  /**
    * Get this store's key
    * @returns Key
    */

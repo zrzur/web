@@ -57,6 +57,7 @@ import { Channel } from "@zrzur/sdk/solid";
 import { isSelecting } from "@revolt/app/interface/channels/text/messageSelection";
 import { useMessageKeys } from "@revolt/app/interface/channels/text/useMessageKeys";
 
+import { EncryptionBar } from "@revolt/app/interface/channels/text/EncryptionBar";
 import { useBotDms } from "@revolt/app/interface/channels/text/interactions/botDms";
 import {
   dmBot,
@@ -68,6 +69,7 @@ import {
 } from "@revolt/app/interface/channels/text/interactions/botStartParts";
 import { writeAccess } from "@revolt/app/interface/channels/threadAccess";
 import { SidePanel } from "../SidePanel";
+
 import { MessageComposition } from "./Composition";
 import { isLargeServer } from "./largeServer";
 import { MemberSidebar } from "./MemberSidebar";
@@ -515,6 +517,8 @@ export function TextChannel(props: ChannelPageProps) {
                 </Show>
                 {/* a bot link opened for a conversation with history: Start
                   sits here, the card with it is far up */}
+                {/* end-to-end encryption of this chat (0023) */}
+                <EncryptionBar channel={props.channel} />
                 <Show when={startPlace(client(), props.channel) === "bar"}>
                   <BotStartBar
                     channel={props.channel}

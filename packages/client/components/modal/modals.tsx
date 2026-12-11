@@ -300,6 +300,11 @@ const RemoveTimeoutModal = windowPart(() =>
     default: m.RemoveTimeoutModal,
   })),
 );
+const E2eeUnlockModal = windowPart(() =>
+  import("./modals/E2eeUnlock").then((m) => ({
+    default: m.E2eeUnlockModal,
+  })),
+);
 const RenameSessionModal = windowPart(() =>
   import("./modals/RenameSession").then((m) => ({
     default: m.RenameSessionModal,
@@ -553,6 +558,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <LinkWarningModal {...modalProps} />;
     case "mfa_enable_totp":
       return <MFAEnableTOTPModal {...modalProps} />;
+    case "e2ee_unlock":
+      return <E2eeUnlockModal {...modalProps} />;
     case "mfa_flow":
       return <MFAFlowModal {...modalProps} />;
     case "mfa_recovery":

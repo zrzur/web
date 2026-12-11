@@ -69,6 +69,7 @@ import { createIsTimedOut } from "@revolt/common/lib/createIsTimedOut";
 import { MessageStickerView } from "@revolt/ui/components/features/messaging/stickers/MessageStickerView";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { EditMessage } from "./EditMessage";
+import { EncryptedPlaceholder } from "./EncryptedPlaceholder";
 import { ForwardedFrame } from "./ForwardedFrame";
 import { InteractionHeader } from "./interactions/InteractionHeader";
 import {
@@ -587,6 +588,11 @@ export function Message(props: Props) {
           <Switch>
             <Match when={props.editing}>
               <EditMessage message={props.message} />
+            </Match>
+            <Match
+              when={props.message.e2ee && props.message.e2eeState !== "ok"}
+            >
+              <EncryptedPlaceholder message={props.message} />
             </Match>
             <Match when={props.message.content && !isOnlyGIF()}>
               <BreakText>

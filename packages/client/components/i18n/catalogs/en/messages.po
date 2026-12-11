@@ -50072,3 +50072,191 @@ msgctxt "review status"
 msgid "Waiting"
 msgstr "Waiting"
 
+#: components/client/e2ee
+msgid "A word does not match. Check your list."
+msgstr "A word does not match. Check your list."
+
+#: components/client/e2ee
+msgid "Add a passkey"
+msgstr "Add a passkey"
+
+#: components/client/e2ee
+msgid "Also add a passkey"
+msgstr "Also add a passkey"
+
+#: components/client/e2ee
+msgid "Decrypting…"
+msgstr "Decrypting…"
+
+#: components/client/e2ee
+msgid "Direct messages and groups can be end-to-end encrypted: only the people in the chat can read them, on devices they unlocked. Zrzur's servers keep only data they cannot read. Who talks to whom, and when, is still visible to the server."
+msgstr "Direct messages and groups can be end-to-end encrypted: only the people in the chat can read them, on devices they unlocked. Zrzur's servers keep only data they cannot read. Who talks to whom, and when, is still visible to the server."
+
+#: components/client/e2ee
+msgid "Encrypted message. Unlock encryption to read it."
+msgstr "Encrypted message. Unlock encryption to read it."
+
+#: components/client/e2ee
+msgid "Encryption"
+msgstr "Encryption"
+
+#: components/client/e2ee
+msgid "Encryption is not available on this server."
+msgstr "Encryption is not available on this server."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab of this browser."
+msgstr "Encryption is unlocked in another tab of this browser."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab. Use that tab for encrypted chats."
+msgstr "Encryption is unlocked in another tab. Use that tab for encrypted chats."
+
+#: components/client/e2ee
+msgid "End-to-end encryption"
+msgstr "End-to-end encryption"
+
+#: components/client/e2ee
+msgid "I wrote them down"
+msgstr "I wrote them down"
+
+#: components/client/e2ee
+msgid "It locks by itself after 30 minutes without use, when you sign out or close the tab."
+msgstr "It locks by itself after 30 minutes without use, when you sign out or close the tab."
+
+#: components/client/e2ee
+msgid "Lock now"
+msgstr "Lock now"
+
+#: components/client/e2ee
+msgid "Locked on this device"
+msgstr "Locked on this device"
+
+#: components/client/e2ee
+msgid "Messages here are end-to-end encrypted."
+msgstr "Messages here are end-to-end encrypted."
+
+#: components/client/e2ee
+msgid "New direct messages and groups with people who turned it on too are encrypted. You get 12 recovery words: with them you unlock on a new device. Without them and without a passkey, encrypted messages cannot be recovered, not even by Zrzur."
+msgstr "New direct messages and groups with people who turned it on too are encrypted. You get 12 recovery words: with them you unlock on a new device. Without them and without a passkey, encrypted messages cannot be recovered, not even by Zrzur."
+
+#: components/client/e2ee
+msgid "New recovery words"
+msgstr "New recovery words"
+
+#: components/client/e2ee
+msgid "Or type your 12 recovery words"
+msgstr "Or type your 12 recovery words"
+
+#: components/client/e2ee
+msgid "Passkey {0}"
+msgstr "Passkey {0}"
+
+#: components/client/e2ee
+msgid "Passkey added"
+msgstr "Passkey added"
+
+#: components/client/e2ee
+msgid "Someone changed this encrypted chat at the same moment. Please try again."
+msgstr "Someone changed this encrypted chat at the same moment. Please try again."
+
+#: components/client/e2ee
+msgid "That passkey does not unlock encryption. Try another one or use your recovery words."
+msgstr "That passkey does not unlock encryption. Try another one or use your recovery words."
+
+#: components/client/e2ee
+msgid "These words do not unlock encryption. Check each word and try again."
+msgstr "These words do not unlock encryption. Check each word and try again."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to read and write here."
+msgstr "This chat is end-to-end encrypted. Unlock encryption on this device to read and write here."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
+msgstr "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
+
+#: components/client/e2ee
+msgid "This device cannot read this message."
+msgstr "This device cannot read this message."
+
+#: components/client/e2ee
+msgid "This passkey cannot unlock encryption. Try another one."
+msgstr "This passkey cannot unlock encryption. Try another one."
+
+#: components/client/e2ee
+msgid "Turn on encryption"
+msgstr "Turn on encryption"
+
+#: components/client/e2ee
+msgid "Type these words from your list to check them."
+msgstr "Type these words from your list to check them."
+
+#: components/client/e2ee
+msgid "Unlock encryption"
+msgstr "Unlock encryption"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey"
+msgstr "Unlock with a passkey"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey or your 12 recovery words to read and write encrypted chats here."
+msgstr "Unlock with a passkey or your 12 recovery words to read and write encrypted chats here."
+
+#: components/client/e2ee
+msgid "Unlock with words"
+msgstr "Unlock with words"
+
+#: components/client/e2ee
+msgid "Unlock with your fingerprint, face or security key. Works only with passkeys that support unlocking (PRF)."
+msgstr "Unlock with your fingerprint, face or security key. Works only with passkeys that support unlocking (PRF)."
+
+#: components/client/e2ee
+msgid "Unlocked on this device"
+msgstr "Unlocked on this device"
+
+#: components/client/e2ee
+msgid "Ways to unlock"
+msgstr "Ways to unlock"
+
+#: components/client/e2ee
+msgid "Word {0}"
+msgstr "Word {0}"
+
+#: components/client/e2ee
+msgid "Write these 12 words down, in order, and keep them somewhere safe. Anyone with them can read your encrypted messages."
+msgstr "Write these 12 words down, in order, and keep them somewhere safe. Anyone with them can read your encrypted messages."
+
+#: components/client/e2ee
+msgid "Your encrypted chats open only on devices you unlock. The keys stay in this tab's memory until you lock, sign out or close it."
+msgstr "Your encrypted chats open only on devices you unlock. The keys stay in this tab's memory until you lock, sign out or close it."
+
+#: components/client/e2ee
+msgid "Your old words stop working once the new ones are made."
+msgstr "Your old words stop working once the new ones are made."
+
+#: components/client/e2ee
+msgid "Encrypted message"
+msgstr "Encrypted message"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "Lost your words and passkeys?"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "Start again"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Messages in this group are end-to-end encrypted. Only its members can read them."
+

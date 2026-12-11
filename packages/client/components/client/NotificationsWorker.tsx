@@ -127,7 +127,12 @@ export function NotificationsWorker() {
 
     // Find body/icon
     let body, icon;
-    if (message.content) {
+    if (message.e2ee) {
+      // end-to-end encrypted (0023): the decrypted text never goes to the
+      // system's notifications, which keep their own history
+      body = t`Encrypted message`;
+      icon = message.avatarURL;
+    } else if (message.content) {
       body = message.contentPlain;
       icon = message.avatarURL;
     } else if (message.systemMessage) {

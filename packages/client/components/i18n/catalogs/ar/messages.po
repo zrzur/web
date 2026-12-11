@@ -50235,3 +50235,191 @@ msgctxt "review status"
 msgid "Waiting"
 msgstr "قيد الانتظار"
 
+#: components/client/e2ee
+msgid "A word does not match. Check your list."
+msgstr "كلمة لا تطابق. راجع قائمتك."
+
+#: components/client/e2ee
+msgid "Add a passkey"
+msgstr "إضافة مفتاح مرور"
+
+#: components/client/e2ee
+msgid "Also add a passkey"
+msgstr "أضف مفتاح مرور أيضًا"
+
+#: components/client/e2ee
+msgid "Decrypting…"
+msgstr "جارٍ فك التشفير…"
+
+#: components/client/e2ee
+msgid "Direct messages and groups can be end-to-end encrypted: only the people in the chat can read them, on devices they unlocked. Zrzur's servers keep only data they cannot read. Who talks to whom, and when, is still visible to the server."
+msgstr "يمكن تشفير الرسائل المباشرة والمجموعات من طرف إلى طرف: لا يقرؤها إلا أشخاص المحادثة، على أجهزة فتحوا قفلها. سيرفرات Zrzur لا تحفظ إلا بيانات لا تستطيع قراءتها. أما من يتحدث مع من ومتى، فيبقى ظاهرًا للسيرفر."
+
+#: components/client/e2ee
+msgid "Encrypted message. Unlock encryption to read it."
+msgstr "رسالة مشفّرة. افتح قفل التشفير لقراءتها."
+
+#: components/client/e2ee
+msgid "Encryption"
+msgstr "التشفير"
+
+#: components/client/e2ee
+msgid "Encryption is not available on this server."
+msgstr "التشفير غير متاح على هذا السيرفر."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab of this browser."
+msgstr "التشفير مفتوح في تبويب آخر من هذا المتصفح."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab. Use that tab for encrypted chats."
+msgstr "التشفير مفتوح في تبويب آخر. استخدم ذلك التبويب للمحادثات المشفّرة."
+
+#: components/client/e2ee
+msgid "End-to-end encryption"
+msgstr "التشفير من طرف إلى طرف"
+
+#: components/client/e2ee
+msgid "I wrote them down"
+msgstr "كتبتُها"
+
+#: components/client/e2ee
+msgid "It locks by itself after 30 minutes without use, when you sign out or close the tab."
+msgstr "يُقفل وحده بعد 30 دقيقة دون استخدام، وعند تسجيل الخروج أو إغلاق التبويب."
+
+#: components/client/e2ee
+msgid "Lock now"
+msgstr "أقفل الآن"
+
+#: components/client/e2ee
+msgid "Locked on this device"
+msgstr "مقفل على هذا الجهاز"
+
+#: components/client/e2ee
+msgid "Messages here are end-to-end encrypted."
+msgstr "الرسائل هنا مشفّرة من طرف إلى طرف."
+
+#: components/client/e2ee
+msgid "New direct messages and groups with people who turned it on too are encrypted. You get 12 recovery words: with them you unlock on a new device. Without them and without a passkey, encrypted messages cannot be recovered, not even by Zrzur."
+msgstr "الرسائل المباشرة والمجموعات الجديدة مع أشخاص فعّلوه أيضًا تُشفَّر. ستحصل على 12 كلمة استرداد: بها تفتح القفل على جهاز جديد. من دونها ومن دون مفتاح مرور لا يمكن استرجاع الرسائل المشفّرة، ولا حتى من قِبل Zrzur."
+
+#: components/client/e2ee
+msgid "New recovery words"
+msgstr "كلمات استرداد جديدة"
+
+#: components/client/e2ee
+msgid "Or type your 12 recovery words"
+msgstr "أو اكتب كلمات الاسترداد الـ12"
+
+#: components/client/e2ee
+msgid "Passkey {0}"
+msgstr "مفتاح المرور {0}"
+
+#: components/client/e2ee
+msgid "Passkey added"
+msgstr "أُضيف مفتاح المرور"
+
+#: components/client/e2ee
+msgid "Someone changed this encrypted chat at the same moment. Please try again."
+msgstr "غيّر أحدهم هذه المحادثة المشفّرة في اللحظة نفسها. يرجى المحاولة مرة أخرى."
+
+#: components/client/e2ee
+msgid "That passkey does not unlock encryption. Try another one or use your recovery words."
+msgstr "مفتاح المرور هذا لا يفتح التشفير. جرّب غيره أو استخدم كلمات الاسترداد."
+
+#: components/client/e2ee
+msgid "These words do not unlock encryption. Check each word and try again."
+msgstr "هذه الكلمات لا تفتح التشفير. راجع كل كلمة وحاول مرة أخرى."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to read and write here."
+msgstr "هذه المحادثة مشفّرة من طرف إلى طرف. افتح قفل التشفير على هذا الجهاز لتقرأ وتكتب هنا."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
+msgstr "هذه المحادثة مشفّرة من طرف إلى طرف. افتح قفل التشفير على هذا الجهاز لترسل هنا."
+
+#: components/client/e2ee
+msgid "This device cannot read this message."
+msgstr "لا يستطيع هذا الجهاز قراءة هذه الرسالة."
+
+#: components/client/e2ee
+msgid "This passkey cannot unlock encryption. Try another one."
+msgstr "لا يمكن لمفتاح المرور هذا فتح التشفير. جرّب غيره."
+
+#: components/client/e2ee
+msgid "Turn on encryption"
+msgstr "تفعيل التشفير"
+
+#: components/client/e2ee
+msgid "Type these words from your list to check them."
+msgstr "اكتب هذه الكلمات من قائمتك للتحقق منها."
+
+#: components/client/e2ee
+msgid "Unlock encryption"
+msgstr "فتح قفل التشفير"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey"
+msgstr "الفتح بمفتاح مرور"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey or your 12 recovery words to read and write encrypted chats here."
+msgstr "افتح القفل بمفتاح مرور أو بكلمات الاسترداد الـ12 لتقرأ وتكتب المحادثات المشفّرة هنا."
+
+#: components/client/e2ee
+msgid "Unlock with words"
+msgstr "الفتح بالكلمات"
+
+#: components/client/e2ee
+msgid "Unlock with your fingerprint, face or security key. Works only with passkeys that support unlocking (PRF)."
+msgstr "افتح القفل ببصمتك أو وجهك أو مفتاح أمان. يعمل فقط مع مفاتيح المرور التي تدعم الفتح (PRF)."
+
+#: components/client/e2ee
+msgid "Unlocked on this device"
+msgstr "مفتوح على هذا الجهاز"
+
+#: components/client/e2ee
+msgid "Ways to unlock"
+msgstr "طرق فتح القفل"
+
+#: components/client/e2ee
+msgid "Word {0}"
+msgstr "الكلمة {0}"
+
+#: components/client/e2ee
+msgid "Write these 12 words down, in order, and keep them somewhere safe. Anyone with them can read your encrypted messages."
+msgstr "اكتب هذه الكلمات الـ12 بالترتيب واحفظها في مكان آمن. أي شخص يملكها يستطيع قراءة رسائلك المشفّرة."
+
+#: components/client/e2ee
+msgid "Your encrypted chats open only on devices you unlock. The keys stay in this tab's memory until you lock, sign out or close it."
+msgstr "محادثاتك المشفّرة تُفتح فقط على الأجهزة التي تفتح قفلها. تبقى المفاتيح في ذاكرة هذا التبويب حتى تقفله أو تسجّل الخروج أو تغلقه."
+
+#: components/client/e2ee
+msgid "Your old words stop working once the new ones are made."
+msgstr "تتوقف كلماتك القديمة عن العمل بمجرد إنشاء الجديدة."
+
+#: components/client/e2ee
+msgid "Encrypted message"
+msgstr "رسالة مشفّرة"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "فقدت كلماتك ومفاتيح المرور؟"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "ابدأ من جديد بمفاتيح جديدة. لن يستطيع أحد بعدها قراءة الرسائل المشفّرة السابقة. تبقى محادثاتك، وتُشفَّر الرسائل الجديدة من جديد."
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "ابدأ من جديد"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "الرسائل في هذه المحادثة مشفّرة من طرف إلى طرف. لا يستطيع قراءتها إلا أنت و{name}."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "الرسائل في هذه المجموعة مشفّرة من طرف إلى طرف. لا يستطيع قراءتها إلا أعضاؤها."
+
