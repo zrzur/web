@@ -284,12 +284,21 @@ export function SuperchargeServerModal(
   const no = () => <span aria-label={t`No`}>–</span>;
   const kbps = (bitrate: number) => `${Math.round(bitrate / 1000)} kbps`;
   type LevelEntry = ReturnType<typeof levels>[number];
+  // emoji are a level perk only when a level gives more than a server has
+  // without Feathers (with the store closed every server has the full cap)
+  const freeEmoji = () => plans()?.free_server_emoji ?? 50;
+  const emojiIsPerk = () =>
+    levels().some((entry) => entry.server_emoji > freeEmoji());
   const compareRows = () => [
-    {
-      label: t`Emoji`,
-      free: String(plans()?.free_server_emoji ?? 50),
-      level: (entry: LevelEntry) => String(entry.server_emoji),
-    },
+    ...(emojiIsPerk()
+      ? [
+          {
+            label: t`Emoji`,
+            free: String(freeEmoji()),
+            level: (entry: LevelEntry) => String(entry.server_emoji),
+          },
+        ]
+      : []),
     {
       label: t`Sounds`,
       free: String(freeSounds()),
@@ -520,9 +529,11 @@ export function SuperchargeServerModal(
                   <span>
                     <Trans>Without Feathers</Trans>
                   </span>
-                  <bdi>
-                    {plans()?.free_server_emoji ?? 50} <Trans>Emoji</Trans>
-                  </bdi>
+                  <Show when={emojiIsPerk()}>
+                    <bdi>
+                      {freeEmoji()} <Trans>Emoji</Trans>
+                    </bdi>
+                  </Show>
                   <bdi>
                     {freeSounds()} <Trans>Sounds</Trans>
                   </bdi>
@@ -544,11 +555,15 @@ export function SuperchargeServerModal(
                     {(entry) => {
                       const unlocked = () => level() >= entry.level;
                       const perks = () => [
-                        {
-                          icon: "smiley" as const,
-                          value: String(entry.server_emoji),
-                          label: t`Emoji`,
-                        },
+                        ...(emojiIsPerk()
+                          ? [
+                              {
+                                icon: "smiley" as const,
+                                value: String(entry.server_emoji),
+                                label: t`Emoji`,
+                              },
+                            ]
+                          : []),
                         {
                           icon: "music-note" as const,
                           value: String(sounds(entry)),
