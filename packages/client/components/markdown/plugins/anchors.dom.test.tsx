@@ -45,6 +45,13 @@ vi.mock("@revolt/ui/components/features/messaging/elements/BotInvite", () => ({
     />
   ),
 }));
+// GiftLink pulls in Button, and @solid-aria ships extensionless ESM imports
+// that Node cannot load here
+vi.mock("@revolt/ui/components/features/messaging/elements/GiftLink", () => ({
+  GiftLink: (props: { code?: string }) => (
+    <div data-card="gift" data-code={props.code ?? ""} />
+  ),
+}));
 vi.mock("../../../src/interface/events/EventLinkCard", () => ({
   EventLinkCard: (props: { server?: string; id?: string; share?: string }) => (
     <div

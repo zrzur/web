@@ -5980,8 +5980,8 @@
     },
     {
       "path": "packages/client/components/markdown/plugins/anchors.dom.test.tsx",
-      "sha256": "f0a15e39710c4d3bb6b6db6199af1f58d31611c9b55a8129cd1e2517cacbf913",
-      "bytes": 7620,
+      "sha256": "7dd3148c0c6ac4fcd5a726396da3ed7292ac86ead6e229f89c272ba336a36dad",
+      "bytes": 7918,
       "category": "synthetic-test-source-or-fixture"
     },
     {
