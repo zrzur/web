@@ -49158,3 +49158,7 @@ msgstr "保存贴纸"
 #: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
 msgid "Saved to your stickers"
 msgstr "已保存到你的贴纸"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't remove this sticker."
+msgstr "无法删除此贴纸。"

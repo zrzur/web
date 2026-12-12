@@ -105,6 +105,7 @@ export function MessageStickerView(props: {
               name={saving() === "saved" ? "check" : "bookmark-simple"}
               size={16}
             />
+            <span>{saving() === "saved" ? t`Saved` : t`Save`}</span>
           </SaveButton>
         </Show>
       </Frame>
@@ -126,24 +127,40 @@ const Frame = styled("span", {
 const SaveButton = styled("button", {
   base: {
     position: "absolute",
-    top: "8px",
-    insetInlineEnd: "-36px",
-    display: "grid",
-    placeItems: "center",
-    width: "28px",
-    height: "28px",
-    padding: 0,
+    // inside the sticker's lower corner: it fits a narrow chat too
+    bottom: "6px",
+    insetInlineEnd: "6px",
+    backdropFilter: "blur(6px)",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    height: "30px",
+    paddingInline: "10px 12px",
     border: "1px solid var(--z-border-subtle)",
-    borderRadius: "6px",
+    borderRadius: "999px",
     background: "var(--z-bg-raised)",
-    color: "var(--z-fg-secondary)",
+    color: "var(--z-fg-primary)",
+    fontSize: "13px",
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.3)",
     cursor: "pointer",
     opacity: 0,
-    transition: "opacity 120ms ease",
-    _hover: { color: "var(--z-fg-primary)" },
-    "&[data-state='saved']": { color: "var(--z-success, #3ba55c)" },
+    transition: "opacity 120ms ease, background-color 120ms ease",
+    "--z-icon-color": "currentColor",
+    _hover: {
+      background: "var(--z-accent, #e0195f)",
+      borderColor: "var(--z-accent, #e0195f)",
+      color: "#fff",
+    },
+    "&[data-state='saved']": {
+      color: "var(--z-success, #3ba55c)",
+      background: "var(--z-bg-raised)",
+      borderColor: "var(--z-border-subtle)",
+    },
     "&[data-state='failed']": { color: "var(--z-danger, #e5484d)" },
     "@media (hover: none)": { opacity: 1 },
+    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
   },
 });
 

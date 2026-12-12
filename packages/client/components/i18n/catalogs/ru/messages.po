@@ -49158,3 +49158,7 @@ msgstr "Сохранить стикер"
 #: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
 msgid "Saved to your stickers"
 msgstr "Сохранено в ваших стикерах"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't remove this sticker."
+msgstr "Не удалось удалить этот стикер."

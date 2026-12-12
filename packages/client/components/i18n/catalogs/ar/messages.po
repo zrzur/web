@@ -51000,3 +51000,7 @@ msgstr "احفظ الملصق"
 #: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
 msgid "Saved to your stickers"
 msgstr "حُفظ في ملصقاتك"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't remove this sticker."
+msgstr "تعذّر حذف هذا الملصق."

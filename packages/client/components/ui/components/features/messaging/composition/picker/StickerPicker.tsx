@@ -12,11 +12,13 @@ import {
   Switch,
   createResource,
   createSignal,
+  onCleanup,
   useContext,
 } from "solid-js";
 
 import {
   type StickerLike,
+  deleteOwnSticker,
   matchStickers,
   ownStickers,
   stickerUrl,
@@ -87,7 +89,7 @@ export function StickerPicker(props: { server?: Server }) {
           <Match when={none()}>
             <div class="z-picker-state" role="status" data-stickers-none>
               <div class="z-picker-state-icon">
-                <Icon name="image" size={30} />
+                <Icon name="sticker" size={30} />
               </div>
               <strong>
                 <Trans>No stickers yet</Trans>
@@ -118,6 +120,10 @@ export function StickerPicker(props: { server?: Server }) {
               <StickerGrid
                 stickers={shownMine()}
                 onSelect={(id) => onSticker?.(id)}
+                onRemove={async (id) => {
+                  await deleteOwnSticker(client(), id);
+                  mine().stickers.delete(id);
+                }}
               />
             </Show>
             <Show when={shownServer().length}>
@@ -137,18 +143,80 @@ export function StickerPicker(props: { server?: Server }) {
 function StickerGrid(props: {
   stickers: StickerLike[];
   onSelect: (id: string) => void;
+  /** Your own stickers: each has a remove button */
+  onRemove?: (id: string) => Promise<void>;
 }) {
   return (
     <div class="z-sticker-grid">
       <For each={props.stickers}>
         {(sticker) => (
-          <StickerTile
-            sticker={sticker}
-            onSelect={() => props.onSelect(sticker._id)}
-          />
+          <div class="z-sticker-cell">
+            <StickerTile
+              sticker={sticker}
+              onSelect={() => props.onSelect(sticker._id)}
+            />
+            <Show when={props.onRemove}>
+              <RemoveSticker
+                sticker={sticker}
+                onRemove={() => props.onRemove!(sticker._id)}
+              />
+            </Show>
+          </div>
         )}
       </For>
     </div>
+  );
+}
+
+/**
+ * Remove one of your stickers: the first press asks (the button turns red
+ * and says so), the second, within four seconds, removes it
+ */
+function RemoveSticker(props: {
+  sticker: StickerLike;
+  onRemove: () => Promise<void>;
+}) {
+  const { t } = useLingui();
+  const [state, setState] = createSignal<
+    "idle" | "confirm" | "busy" | "failed"
+  >("idle");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(timer));
+  const label = () =>
+    state() === "confirm"
+      ? t`Press again to remove`
+      : state() === "failed"
+        ? t`Couldn't remove this sticker.`
+        : t`Remove ${props.sticker.name}`;
+  async function press(event: MouseEvent) {
+    event.stopPropagation();
+    clearTimeout(timer);
+    if (state() === "busy") return;
+    if (state() !== "confirm") {
+      setState("confirm");
+      timer = setTimeout(() => setState("idle"), 4000);
+      return;
+    }
+    setState("busy");
+    try {
+      await props.onRemove();
+    } catch {
+      setState("failed");
+      timer = setTimeout(() => setState("idle"), 4000);
+    }
+  }
+  return (
+    <button
+      type="button"
+      class="z-sticker-remove"
+      data-state={state()}
+      data-remove-own-sticker={props.sticker._id}
+      aria-label={label()}
+      title={label()}
+      onClick={press}
+    >
+      <Icon name="trash" size={16} />
+    </button>
   );
 }
 

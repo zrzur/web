@@ -1196,15 +1196,22 @@ export function MessageComposition(props: Props) {
                       </Show>
                       {/* stickers (your own everywhere, a server's in its
                           channels): on phones they are a tab of the emoji
-                          panel */}
+                          panel. Not a data-composer-extra: the button stays
+                          in a narrow box too (owner, 2026-12-12) */}
                       <Show when={draftEmpty() && !phone}>
-                        <MessageBox.InlineIcon data-composer-extra>
+                        <MessageBox.InlineIcon>
                           <IconButton
                             aria-label={t`Open sticker picker`}
                             data-testid="composer-stickers"
+                            use:floating={{
+                              tooltip: {
+                                placement: "top",
+                                content: t`Stickers`,
+                              },
+                            }}
                             onPress={triggerProps.onClickSticker}
                           >
-                            <Icon name="image" size={22} />
+                            <Icon name="sticker" size={22} />
                           </IconButton>
                         </MessageBox.InlineIcon>
                       </Show>
