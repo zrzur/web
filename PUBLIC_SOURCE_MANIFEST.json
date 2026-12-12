@@ -7515,6 +7515,18 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/rtc/reloadRejoin.test.ts",
+      "sha256": "aa85905d4dc86a00c8351b16654c93455845d07295eaec1b167665a2ace38419",
+      "bytes": 1902,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/rtc/reloadRejoin.ts",
+      "sha256": "0ac1880da7b2583877b7870f8c8f9bdb365f65dd75509c04e005ec05aa880e8e",
+      "bytes": 2343,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/rtc/ringRejoin.test.ts",
       "sha256": "624e8b28d0795ca39e2e7e26f3ad193200ae2f9a565ebb167286d531f132c3eb",
       "bytes": 765,
@@ -7618,8 +7630,8 @@
     },
     {
       "path": "packages/client/components/rtc/state.tsx",
-      "sha256": "cb6243fe6455673552a34a6a53ab63cd525620237bafc106dfda181f98580adf",
-      "bytes": 90876,
+      "sha256": "abeee14b9bafb1a5c16f3ec415eb59aa5eaa8223c3a1687514ef15e967e5e51d",
+      "bytes": 92211,
       "category": "product-source-or-build-manifest"
     },
     {
