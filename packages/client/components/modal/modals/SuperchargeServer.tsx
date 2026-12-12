@@ -257,7 +257,7 @@ export function SuperchargeServerModal(
 
   // the server perks (proposal 0025): the catalogue, and which are on
   const tagLabels = useServerTagLabels();
-  const [perkInfo] = createResource(
+  const [perkInfo, { refetch: refetchPerks }] = createResource(
     () => props.server.id,
     (id) =>
       serverTagApi(client())
@@ -271,6 +271,16 @@ export function SuperchargeServerModal(
   const tagWings = () =>
     perkCatalog().find((perk) => perk.id === "server_tag")?.wings ?? 1;
   const tagOn = () => !!perkInfo()?.active.includes("server_tag");
+  // as on Discord: the tag is bought on its own, no level needed. With a
+  // free Wing on the server a manager turns it on here; else give one
+  const tagFree = () => (perkInfo()?.wings.free ?? 0) >= tagWings();
+  const canTurnOnTag = () =>
+    tagFree() && props.server.havePermission("ManageServer");
+  const turnOnTag = () =>
+    run(async () => {
+      await serverTagApi(client()).perkOn(props.server.id, "server_tag");
+      await refetchPerks();
+    });
   // the server's own tag when it has one, else a sample
   const tagPreview = () =>
     serverTagOfServer(props.server) ?? {
@@ -284,12 +294,21 @@ export function SuperchargeServerModal(
   const no = () => <span aria-label={t`No`}>–</span>;
   const kbps = (bitrate: number) => `${Math.round(bitrate / 1000)} kbps`;
   type LevelEntry = ReturnType<typeof levels>[number];
+  // emoji are a level perk only when a level gives more than a server has
+  // without Feathers (with the store closed every server has the full cap)
+  const freeEmoji = () => plans()?.free_server_emoji ?? 50;
+  const emojiIsPerk = () =>
+    levels().some((entry) => entry.server_emoji > freeEmoji());
   const compareRows = () => [
-    {
-      label: t`Emoji`,
-      free: String(plans()?.free_server_emoji ?? 50),
-      level: (entry: LevelEntry) => String(entry.server_emoji),
-    },
+    ...(emojiIsPerk()
+      ? [
+          {
+            label: t`Emoji`,
+            free: String(freeEmoji()),
+            level: (entry: LevelEntry) => String(entry.server_emoji),
+          },
+        ]
+      : []),
     {
       label: t`Sounds`,
       free: String(freeSounds()),
@@ -520,9 +539,11 @@ export function SuperchargeServerModal(
                   <span>
                     <Trans>Without Feathers</Trans>
                   </span>
-                  <bdi>
-                    {plans()?.free_server_emoji ?? 50} <Trans>Emoji</Trans>
-                  </bdi>
+                  <Show when={emojiIsPerk()}>
+                    <bdi>
+                      {freeEmoji()} <Trans>Emoji</Trans>
+                    </bdi>
+                  </Show>
                   <bdi>
                     {freeSounds()} <Trans>Sounds</Trans>
                   </bdi>
@@ -544,11 +565,15 @@ export function SuperchargeServerModal(
                     {(entry) => {
                       const unlocked = () => level() >= entry.level;
                       const perks = () => [
-                        {
-                          icon: "smiley" as const,
-                          value: String(entry.server_emoji),
-                          label: t`Emoji`,
-                        },
+                        ...(emojiIsPerk()
+                          ? [
+                              {
+                                icon: "smiley" as const,
+                                value: String(entry.server_emoji),
+                                label: t`Emoji`,
+                              },
+                            ]
+                          : []),
                         {
                           icon: "music-note" as const,
                           value: String(sounds(entry)),
@@ -682,17 +707,52 @@ export function SuperchargeServerModal(
                         <Show
                           when={tagOn()}
                           fallback={
-                            <Plural
-                              value={tagWings()}
-                              one="# Wing"
-                              other="# Wings"
-                            />
+                            <Show
+                              when={tagWings() > 0}
+                              fallback={<Trans>Free</Trans>}
+                            >
+                              <Plural
+                                value={tagWings()}
+                                one="# Wing"
+                                other="# Wings"
+                              />
+                            </Show>
                           }
                         >
                           <Trans>On</Trans>
                         </Show>
                       </WingsChip>
                     </TagFoot>
+                    <Show when={perkInfo() && !tagOn()}>
+                      <Show
+                        when={canTurnOnTag()}
+                        fallback={
+                          <TagButton
+                            type="button"
+                            data-testid="server-tag-give"
+                            disabled={
+                              pending() ||
+                              (!unplaced().length && !billingAvailable())
+                            }
+                            onClick={() =>
+                              unplaced().length ? void give() : toCheckout()
+                            }
+                          >
+                            <FeatherIcon size={16} tone="plain" />
+                            <Trans>Give a Wing</Trans>
+                          </TagButton>
+                        }
+                      >
+                        <TagButton
+                          type="button"
+                          data-testid="server-tag-turn-on"
+                          disabled={pending()}
+                          onClick={() => void turnOnTag()}
+                        >
+                          <Trans>Turn on</Trans>
+                        </TagButton>
+                      </Show>
+                    </Show>
                   </TagSide>
                 </TagFeature>
               </Section>
@@ -1607,6 +1667,32 @@ const TagBadges = styled("div", {
     "@media (max-width: 640px)": {
       gridTemplateColumns: "repeat(4, 32px)",
       justifyContent: "space-around",
+    },
+  },
+});
+
+/** The tag card's own action: turn the tag on, or give a Wing for it */
+const TagButton = styled("button", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    height: "40px",
+    border: "1px solid var(--wp-line-strong)",
+    borderRadius: "8px",
+    background: "var(--z-wings, var(--z-accent))",
+    color: "var(--z-wings-deep, var(--z-fg-on-accent))",
+    fontSize: "14px",
+    fontWeight: 700,
+    cursor: "pointer",
+    "--z-feather-cut":
+      "color-mix(in srgb, var(--z-wings-deep) 55%, transparent)",
+    "&:hover:not(:disabled)": { filter: "brightness(1.06)" },
+    "&:disabled": { opacity: 0.55, cursor: "not-allowed" },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus, var(--z-accent))",
+      outlineOffset: "2px",
     },
   },
 });

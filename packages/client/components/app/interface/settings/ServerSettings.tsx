@@ -44,6 +44,7 @@ import {
   RolesPage,
   SafetyPage,
   SoundboardPage,
+  StickersPage,
   TicketsPage,
   TournamentsPage,
 } from "./server/pages";
@@ -252,6 +253,8 @@ const Config: SettingsConfiguration<Server> = {
         return <SoundboardPage server={server} />;
       case "server-tag":
         return <ServerTagSettings server={server} />;
+      case "stickers":
+        return <StickersPage server={server} />;
       case "members":
         return <MembersPage server={server} />;
       case "roles":
@@ -418,6 +421,12 @@ const Config: SettingsConfiguration<Server> = {
               <Trans>Server tag</Trans>,
               <Trans>A short tag members can wear after their name.</Trans>,
               !manage(),
+            ),
+            page(
+              "stickers",
+              "image",
+              <Trans>Stickers</Trans>,
+              <Trans>Pictures members send on their own.</Trans>,
             ),
           ],
         },

@@ -278,6 +278,7 @@ Generated from the installed dependency tree, development tools included. Full l
 | @livekit/components-core | 0.12.14 | Apache-2.0 |
 | @livekit/mutex | 1.1.1 | Apache-2.0 |
 | @livekit/protocol | 1.50.4 | Apache-2.0 |
+| @livekit/track-processors | 0.9.0 | Apache-2.0 |
 | @marijn/find-cluster-break | 1.0.2 | MIT |
 | @material-design-icons/svg | 0.14.15 | Apache-2.0 |
 | @material-symbols/svg-400 | 0.35.1 | Apache-2.0 |
@@ -285,6 +286,7 @@ Generated from the installed dependency tree, development tools included. Full l
 | @material/web | 2.3.0 | Apache-2.0 |
 | @mdui/jq | 3.0.2 | MIT |
 | @mdui/shared | 1.0.7 | MIT |
+| @mediapipe/tasks-vision | 0.10.14 | Apache-2.0 |
 | @messageformat/date-skeleton | 1.1.0 | MIT |
 | @messageformat/parser | 5.1.1 | MIT |
 | @minht11/solid-virtual-container | 0.2.1 | MIT |
@@ -1399,3 +1401,164 @@ Generated from the installed dependency tree, development tools included. Full l
 | zod | 4.6.7 | MIT |
 | zod-to-json-schema | 3.25.2 | ISC |
 | zwitch | 2.0.4 | MIT |
+
+## The encryption core (Rust)
+
+The Rust crates `packages/client/vendor/zrzur-e2ee/zrzur_e2ee_bg.wasm` is built from (`packages/e2ee-core`): compiled in, or build-time macros. Exact versions are in its `Cargo.lock`.
+
+| Crate | Version | Licence |
+|---|---|---|
+| aead | 0.5.2 | MIT OR Apache-2.0 |
+| aes | 0.8.4 | MIT OR Apache-2.0 |
+| aes-gcm | 0.10.3 | Apache-2.0 OR MIT |
+| arrayvec | 0.7.9 | MIT OR Apache-2.0 |
+| base16ct | 0.2.0 | Apache-2.0 OR MIT |
+| base64ct | 1.8.3 | Apache-2.0 OR MIT |
+| bip39 | 2.2.2 | CC0-1.0 |
+| bitcoin_hashes | 0.14.101 | CC0-1.0 |
+| block-buffer | 0.10.4 | MIT OR Apache-2.0 |
+| block-buffer | 0.12.2 | MIT OR Apache-2.0 |
+| bumpalo | 3.20.4 | MIT OR Apache-2.0 |
+| cfg-if | 1.0.5 | MIT OR Apache-2.0 |
+| chacha20 | 0.10.2 | MIT OR Apache-2.0 |
+| chacha20 | 0.9.1 | Apache-2.0 OR MIT |
+| chacha20poly1305 | 0.10.1 | Apache-2.0 OR MIT |
+| cipher | 0.4.4 | MIT OR Apache-2.0 |
+| cmov | 0.5.4 | Apache-2.0 OR MIT |
+| const-oid | 0.10.3 | Apache-2.0 OR MIT |
+| const-oid | 0.9.6 | Apache-2.0 OR MIT |
+| crossbeam-deque | 0.8.8 | MIT OR Apache-2.0 |
+| crossbeam-epoch | 0.9.21 | MIT OR Apache-2.0 |
+| crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 |
+| crypto-bigint | 0.5.5 | Apache-2.0 OR MIT |
+| crypto-common | 0.1.7 | MIT OR Apache-2.0 |
+| crypto-common | 0.2.2 | MIT OR Apache-2.0 |
+| ctr | 0.9.2 | MIT OR Apache-2.0 |
+| ctutils | 0.4.9 | Apache-2.0 OR MIT |
+| curve25519-dalek | 4.1.3 | BSD-3-Clause |
+| curve25519-dalek | 5.1.0 | BSD-3-Clause |
+| der | 0.7.10 | Apache-2.0 OR MIT |
+| der | 0.8.3 | Apache-2.0 OR MIT |
+| digest | 0.10.7 | MIT OR Apache-2.0 |
+| digest | 0.11.3 | MIT OR Apache-2.0 |
+| ecdsa | 0.16.9 | Apache-2.0 OR MIT |
+| ed25519 | 2.2.3 | Apache-2.0 OR MIT |
+| ed25519-dalek | 2.2.0 | BSD-3-Clause |
+| either | 1.19.0 | MIT OR Apache-2.0 |
+| elliptic-curve | 0.13.8 | Apache-2.0 OR MIT |
+| ff | 0.13.1 | MIT/Apache-2.0 |
+| generic-array | 0.14.7 | MIT |
+| getrandom | 0.2.17 | MIT OR Apache-2.0 |
+| getrandom | 0.4.4 | MIT OR Apache-2.0 |
+| ghash | 0.5.1 | Apache-2.0 OR MIT |
+| group | 0.13.0 | MIT/Apache-2.0 |
+| hax-lib | 0.3.7 | Apache-2.0 |
+| hax-lib-macros | 0.3.7 | Apache-2.0 |
+| hex-conservative | 0.2.3 | CC0-1.0 |
+| hkdf | 0.12.4 | MIT OR Apache-2.0 |
+| hkdf | 0.13.0 | MIT OR Apache-2.0 |
+| hmac | 0.12.1 | MIT OR Apache-2.0 |
+| hmac | 0.13.0 | MIT OR Apache-2.0 |
+| hpke-rs | 0.7.0 | MPL-2.0 |
+| hpke-rs-crypto | 0.7.0 | MPL-2.0 |
+| hpke-rs-libcrux | 0.7.0 | MPL-2.0 |
+| hpke-rs-rust-crypto | 0.7.0 | MPL-2.0 |
+| hybrid-array | 0.4.16 | MIT OR Apache-2.0 |
+| inout | 0.1.4 | MIT OR Apache-2.0 |
+| itoa | 1.0.19 | MIT OR Apache-2.0 |
+| js-sys | 0.3.83 | MIT OR Apache-2.0 |
+| k256 | 0.13.4 | Apache-2.0 OR MIT |
+| keccak | 0.2.2 | Apache-2.0 OR MIT |
+| kem | 0.3.0 | Apache-2.0 OR MIT |
+| libc | 0.2.191 | MIT OR Apache-2.0 |
+| libcrux-aead | 0.0.9 | Apache-2.0 |
+| libcrux-aes | 0.0.9 | Apache-2.0 |
+| libcrux-chacha20poly1305 | 0.0.9 | Apache-2.0 |
+| libcrux-curve25519 | 0.0.8 | Apache-2.0 |
+| libcrux-ecdh | 0.0.8 | Apache-2.0 |
+| libcrux-hacl-rs | 0.0.5 | Apache-2.0 |
+| libcrux-hkdf | 0.0.8 | Apache-2.0 |
+| libcrux-hmac | 0.0.8 | Apache-2.0 |
+| libcrux-intrinsics | 0.0.8 | Apache-2.0 |
+| libcrux-kem | 0.0.9 | Apache-2.0 |
+| libcrux-macros | 0.0.3 | Apache-2.0 |
+| libcrux-ml-kem | 0.0.10 | Apache-2.0 |
+| libcrux-p256 | 0.0.8 | Apache-2.0 |
+| libcrux-platform | 0.0.3 | Apache-2.0 |
+| libcrux-poly1305 | 0.0.6 | Apache-2.0 |
+| libcrux-secrets | 0.0.6 | Apache-2.0 |
+| libcrux-sha2 | 0.0.8 | Apache-2.0 |
+| libcrux-sha3 | 0.0.10 | Apache-2.0 |
+| libcrux-traits | 0.0.8 | Apache-2.0 |
+| log | 0.4.35 | MIT OR Apache-2.0 |
+| memchr | 2.8.4 | Unlicense OR MIT |
+| ml-dsa | 0.1.3 | Apache-2.0 OR MIT |
+| ml-kem | 0.3.7 | Apache-2.0 OR MIT |
+| module-lattice | 0.2.6 | Apache-2.0 OR MIT |
+| num-traits | 0.2.19 | MIT OR Apache-2.0 |
+| once_cell | 1.21.4 | MIT OR Apache-2.0 |
+| opaque-debug | 0.3.1 | MIT OR Apache-2.0 |
+| openmls | 0.9.2 | MIT |
+| openmls_basic_credential | 0.6.0 | MIT |
+| openmls_memory_storage | 0.6.0 | MIT |
+| openmls_rust_crypto | 0.6.0 | MIT |
+| openmls_serialization_helpers | 0.1.0 | MIT |
+| openmls_traits | 0.6.0 | MIT |
+| p256 | 0.13.2 | Apache-2.0 OR MIT |
+| p384 | 0.13.1 | Apache-2.0 OR MIT |
+| pem-rfc7468 | 0.7.0 | Apache-2.0 OR MIT |
+| pkcs8 | 0.10.2 | Apache-2.0 OR MIT |
+| pkcs8 | 0.11.0 | Apache-2.0 OR MIT |
+| poly1305 | 0.8.0 | Apache-2.0 OR MIT |
+| polyval | 0.6.2 | Apache-2.0 OR MIT |
+| ppv-lite86 | 0.2.21 | MIT OR Apache-2.0 |
+| primeorder | 0.13.6 | Apache-2.0 OR MIT |
+| proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
+| quote | 1.0.47 | MIT OR Apache-2.0 |
+| rand | 0.10.5 | MIT OR Apache-2.0 |
+| rand_chacha | 0.10.0 | MIT OR Apache-2.0 |
+| rand_chacha | 0.3.1 | MIT OR Apache-2.0 |
+| rand_core | 0.10.1 | MIT OR Apache-2.0 |
+| rand_core | 0.6.4 | MIT OR Apache-2.0 |
+| rayon | 1.12.0 | MIT OR Apache-2.0 |
+| rayon-core | 1.13.0 | MIT OR Apache-2.0 |
+| rfc6979 | 0.4.0 | Apache-2.0 OR MIT |
+| sec1 | 0.7.3 | Apache-2.0 OR MIT |
+| serde | 1.0.230 | MIT OR Apache-2.0 |
+| serde_bytes | 0.11.19 | MIT OR Apache-2.0 |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 |
+| serde_derive | 1.0.230 | MIT OR Apache-2.0 |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 |
+| sha2 | 0.10.9 | MIT OR Apache-2.0 |
+| sha2 | 0.11.3 | MIT OR Apache-2.0 |
+| sha3 | 0.12.0 | MIT OR Apache-2.0 |
+| shake | 0.1.0 | MIT OR Apache-2.0 |
+| signature | 2.2.0 | Apache-2.0 OR MIT |
+| signature | 3.0.0 | Apache-2.0 OR MIT |
+| spki | 0.7.3 | Apache-2.0 OR MIT |
+| spki | 0.8.1 | Apache-2.0 OR MIT |
+| sponge-cursor | 0.1.0 | MIT OR Apache-2.0 |
+| subtle | 2.6.1 | BSD-3-Clause |
+| syn | 2.0.119 | MIT OR Apache-2.0 |
+| syn | 3.0.10 | MIT OR Apache-2.0 |
+| thiserror | 2.0.21 | MIT OR Apache-2.0 |
+| thiserror-impl | 2.0.21 | MIT OR Apache-2.0 |
+| tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT |
+| tls_codec | 0.5.0 | Apache-2.0 OR MIT |
+| tls_codec_derive | 0.5.0 | Apache-2.0 OR MIT |
+| typenum | 1.20.1 | MIT OR Apache-2.0 |
+| unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
+| unicode-normalization | 0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 |
+| universal-hash | 0.5.1 | MIT OR Apache-2.0 |
+| wasm-bindgen | 0.2.106 | MIT OR Apache-2.0 |
+| wasm-bindgen-macro | 0.2.106 | MIT OR Apache-2.0 |
+| wasm-bindgen-macro-support | 0.2.106 | MIT OR Apache-2.0 |
+| wasm-bindgen-shared | 0.2.106 | MIT OR Apache-2.0 |
+| web-time | 1.1.0 | MIT OR Apache-2.0 |
+| x-wing | 0.1.1 | Apache-2.0 OR MIT |
+| x25519-dalek | 2.0.1 | BSD-3-Clause |
+| x25519-dalek | 3.0.0 | BSD-3-Clause |
+| zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT |
+| zeroize | 1.9.2 | Apache-2.0 OR MIT |
+| zeroize_derive | 1.5.0 | Apache-2.0 OR MIT |
+| zmij | 1.0.23 | MIT |

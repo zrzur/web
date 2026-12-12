@@ -42,6 +42,10 @@ const NAMES: Record<string, string> = {
   twitch: "Twitch",
   github: "GitHub",
   battlenet: "Battle.net",
+  spotify: "Spotify",
+  xbox: "Xbox",
+  playstation: "PlayStation",
+  bluesky: "Bluesky",
 };
 
 /**
@@ -68,6 +72,7 @@ export function connectionInterests(
 export function ProfileConnectionPanel(props: {
   connection: ProfileConnection;
 }) {
+  const { t } = useLingui();
   return (
     <div class={panel()} data-testid={`profile-${props.connection.service}`}>
       <Switch>
@@ -79,6 +84,15 @@ export function ProfileConnectionPanel(props: {
         </Match>
         <Match when={props.connection.service === "battlenet"}>
           <BattlenetPanel connection={props.connection} />
+        </Match>
+        <Match when={NAMES[props.connection.service]}>
+          {(name) => (
+            <ServiceHead
+              connection={props.connection}
+              name={props.connection.display_name}
+              facts={t`From ${name()}`}
+            />
+          )}
         </Match>
       </Switch>
     </div>

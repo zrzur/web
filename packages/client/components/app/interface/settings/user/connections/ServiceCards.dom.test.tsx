@@ -87,7 +87,7 @@ import type {
   ServiceId,
 } from "./serviceConnectionsApi";
 
-type Connections = Record<ServiceId, ServiceConnection | undefined>;
+type Connections = Partial<Record<ServiceId, ServiceConnection | undefined>>;
 
 let dispose: (() => void) | undefined;
 

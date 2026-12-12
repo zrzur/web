@@ -31,6 +31,7 @@ import {
   type SafetyAppeal,
   type SafetyCase,
   type SafetyCategory,
+  type SafetyLogEntry,
   type SafetyPriority,
   type SafetyStatus,
   type UserRow,
@@ -38,6 +39,12 @@ import {
   WORD_CATEGORIES,
 } from "./staffApi";
 import { CategoryField } from "./usersView";
+
+/** Keeps an ID (and the colon after it) in place inside Arabic text */
+const isolate = (text: string) => `\u2068${text}\u2069`;
+
+/** "From → to" pointing the way the text reads (left in Arabic) */
+const arrow = () => (document.documentElement.dir === "rtl" ? "←" : "→");
 
 const PRIORITIES: SafetyPriority[] = ["Low", "Normal", "High", "Urgent"];
 const OPEN = "Submitted,Queued,UnderReview,MoreInfoRequired,Escalated";
@@ -210,6 +217,46 @@ function CasePage(props: SectionProps & { caseId: string }) {
   const actions = useActions(props);
   const resolve = () => can(props, "platform.reports.resolve");
 
+  /**
+   * The history as shown: every opening of the evidence is recorded, but
+   * one person's views in a row read as one line with a count
+   */
+  const history = (log: SafetyLogEntry[]) => {
+    const rows: { entry: SafetyLogEntry; count: number }[] = [];
+    for (const entry of log) {
+      const last = rows[rows.length - 1];
+      if (
+        last &&
+        entry.event === "EvidenceViewed" &&
+        last.entry.event === "EvidenceViewed" &&
+        last.entry.actor_id === entry.actor_id
+      ) {
+        last.count++;
+      } else {
+        rows.push({ entry, count: 1 });
+      }
+    }
+    return rows;
+  };
+
+  /** What changed in one history entry, in words for its kind of event */
+  const change = (entry: SafetyLogEntry) => {
+    switch (entry.event) {
+      case "Created":
+        // a new case has no status before it
+        return L.caseStatus(entry.to);
+      case "Status":
+        return `${L.caseStatus(entry.from)} ${arrow()} ${L.caseStatus(entry.to)}`;
+      case "Priority":
+        return `${L.priority(entry.from)} ${arrow()} ${L.priority(entry.to)}`;
+      case "LegalHold":
+        return entry.to === "true" ? t`On` : t`Off`;
+      default:
+        // an id: who the case went to, the case it repeats
+        return entry.to ?? "";
+    }
+  };
+
   const [details, refresh] = useLoad(
     props,
     () => props.caseId,
@@ -230,7 +277,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setPublicNote("");
     actions.ask({
       title: t`Change the case`,
-      summary: `${c.reference}: ${L.caseStatus(c.status)} → ${L.caseStatus(to)}`,
+      summary: `${isolate(c.reference)}: ${L.caseStatus(c.status)} ${arrow()} ${L.caseStatus(to)}`,
       fields: () => (
         <Show when={to === "MoreInfoRequired" || to === "NoViolation"}>
           <Field>
@@ -269,7 +316,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setDays(7);
     actions.ask({
       title: t`Take a decision`,
-      summary: t`Decide on ${c.reference}`,
+      summary: t`Decide on ${isolate(c.reference)}`,
       fields: () => (
         <>
           <Field>
@@ -351,7 +398,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setAssignee(undefined);
     actions.ask({
       title: t`Hand the case to someone`,
-      summary: t`${c.reference}: who handles it from now on`,
+      summary: t`${isolate(c.reference)}: who handles it from now on`,
       fields: () => (
         <Field as="div">
           <span>
@@ -379,7 +426,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
   function unassign(c: SafetyCase) {
     actions.ask({
       title: t`Take the case back`,
-      summary: t`${c.reference}: nobody handles it until someone takes it`,
+      summary: t`${isolate(c.reference)}: nobody handles it until someone takes it`,
       run: () => staff.editCase(c._id, { assignee_id: "", version: c.version }),
       done: refresh,
     });
@@ -389,7 +436,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setPriority(c.priority);
     actions.ask({
       title: t`Change the priority`,
-      summary: t`${c.reference}: now ${L.priority(c.priority)}`,
+      summary: t`${isolate(c.reference)}: now ${L.priority(c.priority)}`,
       fields: () => (
         <Field>
           <span>
@@ -419,7 +466,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
     setDuplicate(related[0]?._id ?? "");
     actions.ask({
       title: t`Mark as a duplicate`,
-      summary: t`${c.reference} repeats another case and is closed with it`,
+      summary: t`${isolate(c.reference)} repeats another case and is closed with it`,
       fields: () => (
         <Field>
           <span>
@@ -448,8 +495,8 @@ function CasePage(props: SectionProps & { caseId: string }) {
     actions.ask({
       title: c.legal_hold ? t`End the legal hold` : t`Put on legal hold`,
       summary: c.legal_hold
-        ? t`${c.reference}: its evidence may be deleted on the usual schedule again`
-        : t`${c.reference}: its evidence is kept until the hold ends`,
+        ? t`${isolate(c.reference)}: its evidence may be deleted on the usual schedule again`
+        : t`${isolate(c.reference)}: its evidence is kept until the hold ends`,
       run: () =>
         staff.editCase(c._id, {
           legal_hold: !c.legal_hold,
@@ -587,16 +634,18 @@ function CasePage(props: SectionProps & { caseId: string }) {
 
               <Box title={t`History`}>
                 <Thread>
-                  <For each={d.log}>
-                    {(entry) => (
+                  <For each={history(d.log)}>
+                    {({ entry, count }) => (
                       <li>
                         <header>
-                          <strong>{entry.event}</strong>
+                          <strong>
+                            {L.caseEvent(entry.event)}
+                            <Show when={count > 1}> ({t`${count} times`})</Show>
+                          </strong>
                           <Ago ms={entry.created_at} />
                         </header>
                         <Show when={entry.from || entry.to}>
-                          {L.caseStatus(entry.from)} →{" "}
-                          {L.caseStatus(entry.to)}{" "}
+                          {change(entry)}{" "}
                         </Show>
                         {entry.text}
                       </li>
@@ -747,7 +796,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
                       <ActionButton
                         onClick={() => markDuplicate(d.case, d.related)}
                       >
-                        <Trans>Duplicate</Trans>
+                        <Trans>Mark as a duplicate</Trans>
                       </ActionButton>
                     </Show>
                     <ActionButton
@@ -848,7 +897,9 @@ function Appeals(props: SectionProps) {
             setStatus(e.currentTarget.value as "Pending" | "all")
           }
         >
-          <MenuItem value="Pending">{t`Waiting`}</MenuItem>
+          <MenuItem value="Pending">
+            {t({ message: "Waiting", context: "review status" })}
+          </MenuItem>
           <MenuItem value="all">{t`All`}</MenuItem>
         </FloatingSelect>
       </Filters>
@@ -877,10 +928,23 @@ function Appeals(props: SectionProps) {
                   <p dir="auto">{appeal.statement}</p>
                   <Muted>
                     <Ago ms={appeal.created_at} />
+                    <Show when={appeal.case_id}>
+                      {" · "}
+                      {/* the case shows the decision, its reason and evidence */}
+                      <EntityLink
+                        to={`reports/${appeal.case_id}`}
+                        go={props.go}
+                      >
+                        <Trans>Open the case and its decision</Trans>
+                      </EntityLink>
+                    </Show>
                   </Muted>
                   <Show when={appeal.decision_note}>
                     <Muted>
-                      <Trans>Answer: {appeal.decision_note}</Trans>
+                      {/* isolated, so English reads right inside Arabic */}
+                      <Trans>
+                        Answer: {isolate(appeal.decision_note ?? "")}
+                      </Trans>
                     </Muted>
                   </Show>
                   <Show

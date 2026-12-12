@@ -16,11 +16,13 @@ import { TypeLocale } from "./Locale";
 import { TypeMotion } from "./Motion";
 import { TypeNotificationOptions } from "./NotificationOptions";
 import { TypeOrdering } from "./Ordering";
+import { TypePins } from "./Pins";
 import { TypeReleaseNotes } from "./ReleaseNotes";
 import { TypeServerFolders } from "./ServerFolders";
 import { TypeSettings } from "./Settings";
 import { TypeSounds } from "./Sounds";
 import { TypeSynchronisation } from "./Sync";
+import { TypeTabs } from "./Tabs";
 import { TypeTheme } from "./Theme";
 import { TypeVoice } from "./Voice";
 
@@ -37,6 +39,7 @@ export type UnsyncedStore = {
   settings: TypeSettings;
   sounds: TypeSounds;
   sync: TypeSynchronisation;
+  tabs: TypeTabs;
   theme: TypeTheme;
   voice: TypeVoice;
 };
@@ -48,6 +51,7 @@ export type SyncedStore = {
   "lobby-steps": TypeLobbySteps;
   notifications: TypeNotificationOptions;
   ordering: TypeOrdering;
+  pins: TypePins;
   "release-notes": TypeReleaseNotes;
   "server-folders": TypeServerFolders;
 };
@@ -63,6 +67,7 @@ export const SYNCED_KEYS: (keyof SyncedStore)[] = [
   "lobby-steps",
   "notifications",
   "ordering",
+  "pins",
   "release-notes",
   "server-folders",
 ];
@@ -94,6 +99,14 @@ export abstract class AbstractStore<T extends keyof Store, D extends Store[T]> {
   constructor(state: State, key: T) {
     this.state = state;
     this.key = key;
+  }
+
+  /**
+   * What of this store's value is written to disk (all of it by default).
+   * A store leaves out what must never be stored on the device.
+   */
+  forDisk(value: D): D {
+    return value;
   }
 
   /**

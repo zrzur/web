@@ -302,6 +302,14 @@ export function ChannelPermissionsEditor(props: Props) {
       },
     },
     {
+      key: "ManageStickers",
+      value: 2n ** 5n,
+      title: t`Manage stickers`,
+      description: {
+        Server: t`Add and remove the server's stickers`,
+      },
+    },
+    {
       heading: t`Members`,
       key: "KickMembers",
       value: 2n ** 6n,

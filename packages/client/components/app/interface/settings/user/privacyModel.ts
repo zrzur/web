@@ -1,10 +1,15 @@
 import type { UserPrivacy } from "@zrzur/sdk/solid";
 
+import type { MediaFilter } from "@revolt/client/sensitiveMedia";
+
 /** Who may see a part of you, widest first */
 export type PrivacyAudience = "Mutual" | "Friends" | "Nobody";
 
 /** Who may send you a friend request, widest first */
 export type FriendRequestPrivacy = "Everyone" | "Mutual" | "Nobody";
+
+/** Who may ask to join the game you are playing; off (`Nobody`) until chosen */
+export type JoinRequestPrivacy = "Mutual" | "Friends" | "Nobody";
 
 /**
  * Every privacy setting the server knows. Servers from before 2026-11-30
@@ -23,6 +28,17 @@ export type Privacy = UserPrivacy & {
    * saved ones for when it is off again.
    */
   private_account?: boolean;
+  /**
+   * Who may ask to join the game you are playing (P7-08). Servers from
+   * before game invites don't send it: the row waits.
+   */
+  join_requests?: JoinRequestPrivacy;
+  /**
+   * Sensitive-media filter (proposal 0026): what the app does with pictures
+   * this device flags, for each kind of conversation. Sent by servers with
+   * media safety (2026-12); Show is not kept under 18.
+   */
+  media_filter?: MediaFilter;
 };
 
 /**
@@ -44,5 +60,6 @@ export function narrowToPrivate(privacy: Privacy): Privacy {
   }
   if (privacy.profile === "Mutual") narrowed.profile = "Friends";
   if (privacy.mutuals === "Mutual") narrowed.mutuals = "Friends";
+  if (privacy.join_requests === "Mutual") narrowed.join_requests = "Friends";
   return narrowed;
 }

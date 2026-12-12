@@ -106,7 +106,12 @@ describe("the server menu's applications entries", () => {
     expect(applied).toEqual(["S"]);
   });
 
+  it("shows nothing to a member with no form open to apply to", () => {
+    expect(q("applications-menu")).toBeNull();
+  });
+
   it("opens the person's own applications", () => {
+    setList({ forms: [{ _id: "F", open: true }], manager: false, reviews: [] });
     q("applications-mine")!.click();
     expect(opened).toEqual([{ type: "my_applications" }]);
   });

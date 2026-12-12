@@ -112,12 +112,13 @@ const perksAnswer = (
   chosen: string[],
   active: string[],
   wings = { count: 3, used: 0, free: 3 },
+  price = 1,
 ) => ({
   level: 0,
   limits: {},
   chosen,
   active,
-  catalog: [{ id: "server_tag", wings: 1, badges: [] }],
+  catalog: [{ id: "server_tag", wings: price, badges: [] }],
   wings,
 });
 
@@ -197,6 +198,18 @@ describe("server settings: Server tag", () => {
       type: "supercharge_server",
       server,
     });
+  });
+
+  it("is free while the server sets no price: Turn on, no Wings", async () => {
+    routes["get /servers/S1/perks"] = () =>
+      perksAnswer([], [], { count: 0, used: 0, free: 0 }, 0);
+    await show();
+    const off = byTest("server-tag-off")!.textContent;
+    expect(off).toContain("Free");
+    expect(off).not.toContain("Costs");
+    expect(off).not.toContain("Wings free");
+    expect(byTest("server-tag-give")).toBeNull();
+    expect(byTest("server-tag-turn-on")).not.toBeNull();
   });
 
   it("edits the tag with a live preview and saves it", async () => {
@@ -279,12 +292,18 @@ describe("server settings: Server tag", () => {
     expect(byTest("server-tag-pack-locked")).toBeNull();
   });
 
-  it("opens the tag while Wings are not on sale", async () => {
+  it("opens the tag while Wings are not on sale, once turned on", async () => {
+    // the store closed: the server answers the chosen tag as active
     storeOpen = false;
+    routes["get /servers/S1/perks"] = () =>
+      perksAnswer(["server_tag"], ["server_tag"], {
+        count: 0,
+        used: 0,
+        free: 0,
+      });
     await show();
     expect(byTest("server-tag-text")).not.toBeNull();
     expect(byTest("server-tag-pack-locked")).toBeNull();
-    expect(byTest("server-tag-turn-off")).toBeNull();
   });
 
   it("says when the tag can be changed again", async () => {

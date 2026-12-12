@@ -158,7 +158,8 @@ export function useSafetyLabels() {
     Escalated: t`Escalated`,
     ActionTaken: t`Action taken`,
     NoViolation: t`No violation found`,
-    Duplicate: t`Duplicate`,
+    // the status, not the verb ("Duplizieren" is copying a field)
+    Duplicate: t({ message: "Duplicate", context: "report status" }),
     Closed: t`Closed`,
     Appealed: t`Appealed`,
     AppealResolved: t`Appeal resolved`,
@@ -192,6 +193,7 @@ export function useSafetyLabels() {
     ClearActivity: t`Activity removed`,
     BlockActivityApp: t`App blocked from activities`,
     BlockActivityPicture: t`Picture blocked from activities`,
+    LimitContact: t`New requests paused`,
   };
 
   const appeal: Record<SafetyAppealStatus, string> = {

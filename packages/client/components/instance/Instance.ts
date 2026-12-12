@@ -12,6 +12,7 @@ import { Client, UserLimits } from "@zrzur/sdk/solid";
 
 import { activePlusLimits, myEntitlements } from "@revolt/client/billing";
 import { installServerTagCapture } from "@revolt/client/serverTags";
+import { installE2ee } from "@revolt/client/e2ee";
 import { installTeamCapture } from "@revolt/client/teamTags";
 
 import { DefaultHost } from ".";
@@ -230,11 +231,14 @@ export function _newClient(apiUrl: string, configuration?: RevoltConfig) {
     // serverTags.ts)
     installTeamCapture(client);
     installServerTagCapture(client);
+    // encrypted direct messages and groups (0023)
+    installE2ee(client);
     return client;
   }
   const cli = new Client(options);
   installTeamCapture(cli);
   installServerTagCapture(cli);
+  installE2ee(cli);
   cli.initConfig(overrides);
   return cli;
 }

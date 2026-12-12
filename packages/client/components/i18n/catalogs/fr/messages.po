@@ -43896,13 +43896,13 @@ msgstr "Ancienneté minimale du compte, en jours"
 #. placeholder {0}: graceDays()
 #. placeholder {1}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés {0} jours après ta confirmation par e-mail. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant en écrivant à {1}. Télécharge d’abord une copie de tes données : après ta confirmation, tu ne pourras plus te connecter."
+msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {1}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés {0} jours après ta confirmation par e-mail. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant : connecte-toi et choisis « Garder mon compte », ou écris à {1}. Télécharge d’abord une copie de tes données : après ta confirmation, la connexion sert seulement à garder ton compte."
 
 #. placeholder {0}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés après ta confirmation par e-mail et un délai d’attente. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant en écrivant à {0}. Télécharge d’abord une copie de tes données : après ta confirmation, tu ne pourras plus te connecter."
+msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {0}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "Ton compte et tes données (y compris tes messages et ta liste d’amis) seront effacés après ta confirmation par e-mail et un délai d’attente. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée légale. Tu peux annuler avant : connecte-toi et choisis « Garder mon compte », ou écris à {0}. Télécharge d’abord une copie de tes données : après ta confirmation, la connexion sert seulement à garder ton compte."
 
 #: components/i18n/errors.tsx
 msgid "Your account can't create servers."
@@ -47223,6 +47223,26 @@ msgstr "Tu possèdes un serveur ? Crée une équipe pour lui et recrute des joue
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "Un nom court a 2 à 4 lettres (A–Z ou arabes) ou chiffres."
 
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Their profile shows to people who share a server or a chat with them."
+msgstr "Son profil n'est visible que par les personnes qui partagent un serveur ou une discussion avec cette personne."
+
+#: components/modal/modals/EditUsername.tsx
+msgid "Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+msgstr "Utilise des lettres latines (a-z), des chiffres, des tirets bas (_) ou des points (.)."
+
+#: components/modal/modals/EditUsername.tsx
+msgid "No two dots in a row."
+msgstr "Pas deux points à la suite."
+
+#: components/modal/modals/Onboarding.tsx
+msgid "Latin letters, numbers, _ and . (2 to 32)."
+msgstr "Lettres latines, chiffres, _ et . (2 à 32)."
+
+#: components/i18n/errors.tsx
+msgid "This username is not allowed. Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+msgstr "Ce nom d'utilisateur n'est pas autorisé. Utilise des lettres latines (a-z), des chiffres, des tirets bas (_) ou des points (.)."
+
 #: components/ui/components/features/profiles/ServerTagCard.tsx
 msgid "{0, plural, one {# online} other {# online}}"
 msgstr "{0, plural, one {# en ligne} other {# en ligne}}"
@@ -47555,6 +47575,1132 @@ msgstr "Affiché avant le tag. Tous les badges sont gratuits."
 msgid "{0} badges to choose from, all free."
 msgstr "{0} badges au choix, tous gratuits."
 
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Motion"
+msgstr "Mouvement"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Animations are off now, so nothing moves."
+msgstr "Les animations sont désactivées, donc rien ne bouge."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "All animation settings"
+msgstr "Tous les réglages d'animation"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Under Appearance: when animations play and how each part of the app moves."
+msgstr "Dans Apparence : quand les animations se jouent et comment bouge chaque partie de l'app."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Contrast"
+msgstr "Contraste"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "Lecture"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "The camera background could not start, so your camera stays off."
+msgstr "L'arrière-plan de la caméra n'a pas pu démarrer : ta caméra reste donc éteinte."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Dusk"
+msgstr "Crépuscule"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Blur your room or replace it in calls. Done on this device; your own picture stays in this browser."
+msgstr "Floute ta pièce ou remplace-la pendant les appels. Tout se fait sur cet appareil ; ta propre image reste dans ce navigateur."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This browser cannot change your background (it needs WebGL 2). Try another browser or the desktop app."
+msgstr "Ce navigateur ne peut pas changer ton arrière-plan (il faut WebGL 2). Essaie un autre navigateur ou l'application de bureau."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Camera background"
+msgstr "Arrière-plan de la caméra"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Your picture"
+msgstr "Ton image"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Remove your picture"
+msgstr "Retirer ton image"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace your picture"
+msgstr "Remplacer ton image"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace"
+msgstr "Remplacer"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture is too large to keep in this browser. Try a smaller one."
+msgstr "Cette image est trop lourde pour être gardée dans ce navigateur. Essaie une image plus petite."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture could not be read. Try a PNG or JPEG."
+msgstr "Cette image n'a pas pu être lue. Essaie un PNG ou un JPEG."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "The background could not start here, so a call would keep your camera off. Turn the background off to send your camera as it is."
+msgstr "L'arrière-plan n'a pas pu démarrer ici : ta caméra resterait donc éteinte pendant les appels. Désactive l'arrière-plan pour envoyer ta caméra telle quelle."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Preparing the background…"
+msgstr "Préparation de l'arrière-plan…"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "Show the server's page in search engines"
+msgstr "Afficher la page du serveur dans les moteurs de recherche"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "La page sur discover.zrzur.com ne montre que le nom, l’icône, la description, les étiquettes, la langue et le nombre approximatif de membres, avec un bouton Rejoindre. Jamais de messages ni de membres. Désactivé, les moteurs de recherche sont priés de ne pas la référencer."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Adding emoji… {0} of {1}"
+msgstr "Ajout des emojis… {0} sur {1}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Bring your emoji"
+msgstr "Apportez vos emojis"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles, their colours and the permissions Zrzur has a match for."
+msgstr "Catégories, salons, rôles, leurs couleurs et les permissions qui ont un équivalent sur Zrzur."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Choose emoji files"
+msgstr "Choisir des fichiers d’emoji"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Could not be added: {names}"
+msgstr "Impossible d’ajouter : {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Emoji added: {0}"
+msgstr "Emojis ajoutés : {0}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots and files. A template has no emoji: you add your own once the server is built."
+msgstr "Messages, membres, bots et fichiers. Un modèle ne contient aucun emoji : vous ajoutez les vôtres une fois le serveur créé."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "No room left for more emoji: {names}"
+msgstr "Plus de place pour d’autres emojis : {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Not an image Zrzur can use (PNG, GIF, WebP or JPEG): {names}"
+msgstr "Image inutilisable par Zrzur (PNG, GIF, WebP ou JPEG) : {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Only add emoji you made or have the right to use."
+msgstr "N’ajoutez que des emojis que vous avez créés ou que vous avez le droit d’utiliser."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Save your server's emoji images from Discord to your computer, then choose them here. Each file's name becomes the emoji's name."
+msgstr "Enregistrez sur votre ordinateur les images des emojis de votre serveur Discord, puis choisissez-les ici. Le nom de chaque fichier devient le nom de l’emoji."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Too large for an emoji: {names}"
+msgstr "Trop volumineux pour un emoji : {names}"
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "Pin to top"
+msgstr "Épingler en haut"
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "Vous pouvez épingler jusqu’à {PINS_MAX} discussions et salons. Désépinglez-en un d’abord."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send silently"
+msgstr "Envoyer en silence"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send with notifications"
+msgstr "Envoyer avec notification"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Schedule message"
+msgstr "Programmer le message"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "Sent silently: no one is notified"
+msgstr "Envoyé en silence : personne n’est notifié"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "View scheduled messages"
+msgstr "Voir les messages programmés"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, one {# message programmé} other {# messages programmés}}"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{0, plural, one {# message programmé n’a pas pu être envoyé} other {# messages programmés n’ont pas pu être envoyés}}"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "Choisissez une heure au moins une minute plus tard."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time within the next {0} days."
+msgstr "Choisissez une heure dans les {0} prochains jours."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Write a message first."
+msgstr "Écrivez d’abord un message."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Message scheduled for {0}."
+msgstr "Message programmé pour {0}."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Edit scheduled message"
+msgstr "Modifier le message programmé"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Send at"
+msgstr "Envoyer le"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Scheduled messages"
+msgstr "Messages programmés"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Nothing is scheduled here."
+msgstr "Rien n’est programmé ici."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "You can no longer send messages there."
+msgstr "Vous ne pouvez plus envoyer de messages là-bas."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "This person can't receive your messages right now."
+msgstr "Cette personne ne peut pas recevoir vos messages pour le moment."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Slow mode was on at that moment."
+msgstr "Le mode lent était actif à ce moment-là."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "It could not be sent."
+msgstr "Il n’a pas pu être envoyé."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Send now"
+msgstr "Envoyer maintenant"
+
+#: components/i18n/errors.tsx
+msgid "You have reached the limit of {max} scheduled messages. Cancel one or try again later."
+msgstr "Vous avez atteint la limite de {max} messages programmés. Annulez-en un ou réessayez plus tard."
+
+#: src/interface/navigation/channels/ServerSidebar.tsx
+msgid "Pinned"
+msgstr "Épinglés"
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "Toi seul peux voir ceci. C'est gardé avec ton compte, sur tous tes appareils."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "La note n'a pas pu être enregistrée. Réessaie dans un instant."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "{0} of {1} stickers left."
+msgstr "Il reste {0} stickers sur {1}."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "A PNG, APNG, GIF or WebP picture of up to {0} KB and {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels, then a name of at least 2 characters."
+msgstr "Une image PNG, APNG, GIF ou WebP de {0} Ko et {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels au plus, puis un nom d’au moins 2 caractères."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add a sticker"
+msgstr "Ajouter un sticker"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Add and remove the server's stickers"
+msgstr "Ajouter et retirer les stickers du serveur"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add sticker"
+msgstr "Ajouter le sticker"
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "added the sticker {0}"
+msgstr "a ajouté le sticker {0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "All sticker slots are used. Remove a sticker, or add Wings to the server for more."
+msgstr "Tous les emplacements de stickers sont pris. Retirez un sticker, ou offrez des Plumes au serveur pour en avoir plus."
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't load stickers"
+msgstr "Impossible de charger les stickers"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage stickers"
+msgstr "Gérer les stickers"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "No stickers found"
+msgstr "Aucun sticker trouvé"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "No stickers yet."
+msgstr "Pas encore de stickers."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Open sticker picker"
+msgstr "Ouvrir le sélecteur de stickers"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "People who manage the server can add them in its settings."
+msgstr "Les personnes qui gèrent le serveur peuvent en ajouter dans ses paramètres."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pick a PNG, APNG, GIF or WebP picture."
+msgstr "Choisissez une image PNG, APNG, GIF ou WebP."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pictures members send on their own, larger than emoji."
+msgstr "Des images que les membres envoient seules, plus grandes que les emoji."
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Pictures members send on their own."
+msgstr "Des images que les membres envoient seules."
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "removed the sticker {0}"
+msgstr "a retiré le sticker {0}"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Search stickers"
+msgstr "Rechercher des stickers"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Sticker: {0}"
+msgstr "Sticker : {0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Stickers"
+msgstr "Stickers"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This file can't be read as a picture."
+msgstr "Ce fichier ne peut pas être lu comme une image."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This moving picture is larger than {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels. Make it smaller first, so it keeps moving."
+msgstr "Cette image animée dépasse {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels. Réduisez-la d’abord pour qu’elle reste animée."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This picture is too big. Stickers can be up to {0} KB."
+msgstr "Cette image est trop lourde. Un sticker peut faire jusqu’à {0} Ko."
+
+#: components/i18n/errors.tsx
+msgid "This server has {0} stickers already. Remove one first."
+msgstr "Ce serveur a déjà {0} stickers. Retirez-en un d’abord."
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "This server has no stickers yet"
+msgstr "Ce serveur n’a pas encore de stickers"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, one {# point} other {# points}}"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# team} other {# teams}}"
+msgstr "{0, plural, one {# équipe} other {# équipes}}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} · {1} league"
+msgstr "#{0} · ligue {1}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} in {1}"
+msgstr "#{0} dans {1}"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "1st place"
+msgstr "1re place"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "2nd place"
+msgstr "2e place"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "3rd and 4th"
+msgstr "3e et 4e"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "5th to 8th"
+msgstr "5e à 8e"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A team's best {0, plural, one {# result counts} other {# results count}}, at most {1} from one server."
+msgstr "{0, plural, one {Le meilleur résultat d’une équipe compte} other {Les # meilleurs résultats d’une équipe comptent}}, au plus {1} d’un même serveur."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A tournament counts when it is public, of this game and region, and has at least {0} Zrzur teams."
+msgstr "Un tournoi compte s’il est public, de ce jeu et de cette région, et réunit au moins {0} équipes Zrzur."
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Active"
+msgstr "En cours"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Back to leagues"
+msgstr "Retour aux ligues"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Finished"
+msgstr "Terminée"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "How points work"
+msgstr "Comment fonctionnent les points"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues"
+msgstr "Ligues"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues aren't available here."
+msgstr "Les ligues ne sont pas disponibles ici."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Leagues: team rankings by game and season"
+msgstr "Ligues : classements des équipes par jeu et par saison"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Level teams are ordered by titles, then by top-4 places."
+msgstr "À égalité, les équipes sont départagées par les titres, puis par les places dans le top 4."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season has finished yet."
+msgstr "Aucune saison n’est encore terminée."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is planned yet."
+msgstr "Aucune saison n’est encore prévue."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is running right now."
+msgstr "Aucune saison n’est en cours."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No team has points yet. Points come when a public tournament of this game ends."
+msgstr "Aucune équipe n’a encore de points. Ils arrivent à la fin d’un tournoi public de ce jeu."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Places 1 to 4"
+msgstr "Places 1 à 4"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league table"
+msgid "Played"
+msgstr "Joués"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Points"
+msgstr "Points"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes"
+msgstr "Prix"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes are not decided yet. Nothing is paid out for now."
+msgstr "Les prix ne sont pas encore fixés. Rien n’est versé pour l’instant."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Seasons"
+msgstr "Saisons"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Teams earn ranking points from their places in public tournaments. Each season is one game in one region."
+msgstr "Les équipes gagnent des points de classement selon leurs places dans les tournois publics. Chaque saison couvre un jeu dans une région."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "This season has no prizes."
+msgstr "Cette saison n’a pas de prix."
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Titles"
+msgstr "Titres"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "To be announced"
+msgstr "À annoncer"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Took part"
+msgstr "Participation"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Top 4"
+msgstr "Top 4"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Tournaments played this season"
+msgstr "Tournois joués cette saison"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Upcoming"
+msgstr "À venir"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "With fewer than {LEAGUE_FULL_POINTS_ENTRIES} teams, a tournament gives half points."
+msgstr "Avec moins de {LEAGUE_FULL_POINTS_ENTRIES} équipes, un tournoi rapporte la moitié des points."
+
+#: components/i18n/errors.tsx
+msgid "Leagues are off at the moment."
+msgstr "Les ligues sont désactivées pour le moment."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Friends can ask to join the game you are playing, when the game allows it."
+msgstr "Vos amis peuvent demander à rejoindre le jeu auquel vous jouez, si le jeu le permet."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can ask to join the game you are playing, when the game allows it. You say yes or no each time."
+msgstr "Qui peut demander à rejoindre le jeu auquel vous jouez, si le jeu le permet. Vous acceptez ou refusez à chaque fois."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Invite to play {0}"
+msgstr "Invitation à jouer à {0}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} invites you to play"
+msgstr "{0} vous invite à jouer"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "You invited people to play"
+msgstr "Vous avez invité à jouer"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} of {1} in the group"
+msgstr "{0} sur {1} dans le groupe"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "This invite has expired."
+msgstr "Cette invitation a expiré."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0, plural, one {Valid for # more minute} other {Valid for # more minutes}}"
+msgstr "{0, plural, one {Valable encore # minute} other {Valable encore # minutes}}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "That didn't work. Try again."
+msgstr "Cela n’a pas fonctionné. Réessayez."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Sent to {0}."
+msgstr "Envoyé à {0}."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Opening {0}…"
+msgstr "Ouverture de {0}…"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Meet in voice, then join through the game's friends list."
+msgstr "Retrouvez-vous en vocal, puis rejoignez via la liste d’amis du jeu."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Start {0} and join through its friends list."
+msgstr "Lancez {0} et rejoignez via sa liste d’amis."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Open Zrzur on your computer to join {0}."
+msgstr "Ouvrez Zrzur sur votre ordinateur pour rejoindre {0}."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Join puts people straight into your game."
+msgstr "Rejoindre fait entrer les autres directement dans votre partie."
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Asked. Waiting for an answer…"
+msgstr "Demande envoyée. En attente de réponse…"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Couldn't ask. Try again"
+msgstr "Demande impossible. Réessayez"
+
+#: components/client/GameJoinNotices.tsx
+msgid "{0} asks to join your game {1}"
+msgstr "{0} demande à rejoindre votre partie de {1}"
+
+#: components/client/GameJoinNotices.tsx
+msgid "The request expired before your answer."
+msgstr "La demande a expiré avant votre réponse."
+
+#: components/client/GameJoinNotices.tsx
+msgid "Your request to join was declined."
+msgstr "Votre demande pour rejoindre a été refusée."
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: sent to {game}."
+msgstr "C’est bon : envoyé à {game}."
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: opening {game}…"
+msgstr "C’est bon : ouverture de {game}…"
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in. Start {game} and join through its friends list."
+msgstr "C’est bon. Lancez {game} et rejoignez via sa liste d’amis."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Invite to {0}"
+msgstr "Inviter à {0}"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Garder mon compte"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Votre compte est en attente de suppression"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "Ce compte sera supprimé le {0}. Garde-le, et tout restera comme avant."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "Tu nous as demandé de supprimer ce compte. Garde-le, et tout restera comme avant."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Wasn't it you who changed your e-mail?"
+msgstr "Ce n'est pas vous qui avez changé votre e-mail ?"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address goes back on the account, every device is signed out, the current password stops working, two-factor sign-in and passkeys added since the change are removed, and we send a link to this address to choose a new password."
+msgstr "Votre ancienne adresse e-mail revient sur le compte, tous les appareils sont déconnectés, le mot de passe actuel cesse de fonctionner, la connexion à deux facteurs et les clés d'accès ajoutées depuis le changement sont supprimées, et nous envoyons à cette adresse un lien pour choisir un nouveau mot de passe."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Only do this if you didn't change the address yourself."
+msgstr "Ne faites cela que si vous n'avez pas changé l'adresse vous-même."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Take my account back"
+msgstr "Récupérer mon compte"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your account is yours again"
+msgstr "Votre compte vous appartient à nouveau"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address is back and every device is signed out. Check your inbox for the link to choose a new password."
+msgstr "Votre ancienne adresse e-mail est revenue et tous les appareils sont déconnectés. Consultez votre boîte de réception pour le lien permettant de choisir un nouveau mot de passe."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "We couldn't take your account back"
+msgstr "Nous n'avons pas pu récupérer votre compte"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "This link is invalid, has run out or was already used. If someone else changed your e-mail address, write to <0>{SUPPORT}</0>."
+msgstr "Ce lien n'est pas valide, a expiré ou a déjà été utilisé. Si quelqu'un d'autre a changé votre adresse e-mail, écrivez à <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
+msgstr "Un autre compte utilise désormais cette adresse e-mail. Écrivez à <0>{SUPPORT}</0> depuis cette adresse et nous vous aiderons."
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Blur sensitive pictures for everyone"
+msgstr "Flouter les images sensibles pour tout le monde"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from friends"
+msgstr "Messages privés de vos amis"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Direct messages from others"
+msgstr "Messages privés d'autres personnes"
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Members' devices check pictures and blur the ones that may be sexual, even for members who chose to see them."
+msgstr "Les appareils des membres vérifient les images et floutent celles qui peuvent être à caractère sexuel, même pour les membres qui ont choisi de les voir."
+
+#: components/app/interface/settings/server/ServerMediaFilter.tsx
+msgid "Nothing is checked on Zrzur's servers."
+msgstr "Rien n'est vérifié sur les serveurs de Zrzur."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Sensitive media"
+msgstr "Contenus sensibles"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Sensitive picture hidden"
+msgstr "Image sensible masquée"
+
+#: components/i18n/errors.tsx
+msgid "This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support."
+msgstr "Ce fichier a déjà été retiré pour non-respect des règles et ne peut pas être envoyé à nouveau. La vérification est automatique ; si vous pensez qu'il s'agit d'une erreur, contactez l'assistance."
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "This picture may be sensitive. Your device checked it; nothing was sent anywhere."
+msgstr "Cette image peut être sensible. Votre appareil l'a vérifiée ; rien n'a été envoyé."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, flagged pictures are always blurred or hidden."
+msgstr "Avant 18 ans, les images signalées sont toujours floutées ou masquées."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+msgstr "Votre appareil vérifie les images et masque celles qui peuvent être à caractère sexuel. Rien n'est envoyé."
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "Demandes indésirables"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Demandes de comptes qui semblent envoyer en masse. Elles ne vous notifient pas. Acceptez-en une pour la déplacer dans vos conversations."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Afficher les demandes indésirables ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "Masquer les demandes indésirables"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "Vous avez envoyé beaucoup de demandes en peu de temps. Patientez un peu, puis réessayez."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "Vous avez envoyé trop de demandes de message ou d'ami en peu de temps : les nouvelles demandes sont donc suspendues jusqu'au {date}. Vos amis et vos conversations fonctionnent toujours. Vous pouvez faire appel dans Paramètres > Signalements et sanctions."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "Vous avez envoyé trop de demandes de message ou d'ami en peu de temps : les nouvelles demandes sont donc suspendues pour un moment. Vos amis et vos conversations fonctionnent toujours."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "Nouvelles demandes suspendues"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Clé d'accès"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Clés d'accès"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Clé d'accès ajoutée."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Connectez-vous avec l'empreinte digitale, le visage ou le code PIN de votre appareil au lieu de votre mot de passe."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "Cet appareil a déjà une clé d'accès pour votre compte."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Se connecter avec une clé d'accès"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "Signalement reçu"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "Statut modifié"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "Priorité modifiée"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "Marqué comme doublon"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "Conservation légale sans copie"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "Preuves consultées"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "Preuves enregistrées"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "La personne qui a signalé a ajouté des informations"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "Décision annulée"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "Recours reçu"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} fois"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open the case and its decision"
+msgstr "Ouvrir le dossier et sa décision"
+
+#: src/interface/admin/labels.ts
+#: components/app/interface/safety/labels.tsx
+msgctxt "report status"
+msgid "Duplicate"
+msgstr "Doublon"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Flouter"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
+msgctxt "review status"
+msgid "Waiting"
+msgstr "En attente"
+
+#: components/client/e2ee
+msgid "A word does not match. Check your list."
+msgstr "Un mot ne correspond pas. Vérifie ta liste."
+
+#: components/client/e2ee
+msgid "Add a passkey"
+msgstr "Ajouter une clé d’accès"
+
+#: components/client/e2ee
+msgid "Also add a passkey"
+msgstr "Ajouter aussi une clé d’accès"
+
+#: components/client/e2ee
+msgid "Decrypting…"
+msgstr "Déchiffrement…"
+
+#: components/client/e2ee
+msgid "Direct messages and groups can be end-to-end encrypted: only the people in the chat can read them, on devices they unlocked. Zrzur's servers keep only data they cannot read. Who talks to whom, and when, is still visible to the server."
+msgstr "Les messages privés et les groupes peuvent être chiffrés de bout en bout : seules les personnes de la discussion peuvent les lire, sur les appareils qu’elles ont déverrouillés. Les serveurs de Zrzur ne gardent que des données qu’ils ne peuvent pas lire. Qui parle à qui, et quand, reste visible pour le serveur."
+
+#: components/client/e2ee
+msgid "Encrypted message. Unlock encryption to read it."
+msgstr "Message chiffré. Déverrouille le chiffrement pour le lire."
+
+#: components/client/e2ee
+msgid "Encryption"
+msgstr "Chiffrement"
+
+#: components/client/e2ee
+msgid "Encryption is not available on this server."
+msgstr "Le chiffrement n’est pas disponible sur ce serveur."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab of this browser."
+msgstr "Le chiffrement est déverrouillé dans un autre onglet de ce navigateur."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab. Use that tab for encrypted chats."
+msgstr "Le chiffrement est déverrouillé dans un autre onglet. Utilise cet onglet pour les discussions chiffrées."
+
+#: components/client/e2ee
+msgid "End-to-end encryption"
+msgstr "Chiffrement de bout en bout"
+
+#: components/client/e2ee
+msgid "I wrote them down"
+msgstr "Je les ai notés"
+
+#: components/client/e2ee
+msgid "It locks by itself after 30 minutes without use, when you sign out or close the tab."
+msgstr "Il se verrouille tout seul après 30 minutes sans utilisation, quand tu te déconnectes ou fermes l’onglet."
+
+#: components/client/e2ee
+msgid "Lock now"
+msgstr "Verrouiller maintenant"
+
+#: components/client/e2ee
+msgid "Locked on this device"
+msgstr "Verrouillé sur cet appareil"
+
+#: components/client/e2ee
+msgid "Messages here are end-to-end encrypted."
+msgstr "Les messages ici sont chiffrés de bout en bout."
+
+#: components/client/e2ee
+msgid "New direct messages and groups with people who turned it on too are encrypted. You get 12 recovery words: with them you unlock on a new device. Without them and without a passkey, encrypted messages cannot be recovered, not even by Zrzur."
+msgstr "Les nouveaux messages privés et groupes avec des personnes qui l’ont aussi activé sont chiffrés. Tu reçois 12 mots de récupération : avec eux, tu déverrouilles sur un nouvel appareil. Sans eux et sans clé d’accès, les messages chiffrés ne peuvent pas être récupérés, pas même par Zrzur."
+
+#: components/client/e2ee
+msgid "New recovery words"
+msgstr "Nouveaux mots de récupération"
+
+#: components/client/e2ee
+msgid "Or type your 12 recovery words"
+msgstr "Ou saisis tes 12 mots de récupération"
+
+#: components/client/e2ee
+msgid "Passkey {0}"
+msgstr "Clé d’accès {0}"
+
+#: components/client/e2ee
+msgid "Passkey added"
+msgstr "Clé d’accès ajoutée"
+
+#: components/client/e2ee
+msgid "Someone changed this encrypted chat at the same moment. Please try again."
+msgstr "Quelqu’un a modifié cette discussion chiffrée au même moment. Réessaie."
+
+#: components/client/e2ee
+msgid "That passkey does not unlock encryption. Try another one or use your recovery words."
+msgstr "Cette clé d’accès ne déverrouille pas le chiffrement. Essaie-en une autre ou utilise tes mots de récupération."
+
+#: components/client/e2ee
+msgid "These words do not unlock encryption. Check each word and try again."
+msgstr "Ces mots ne déverrouillent pas le chiffrement. Vérifie chaque mot et réessaie."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to read and write here."
+msgstr "Cette discussion est chiffrée de bout en bout. Déverrouille le chiffrement sur cet appareil pour lire et écrire ici."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
+msgstr "Cette discussion est chiffrée de bout en bout. Déverrouille le chiffrement sur cet appareil pour envoyer ici."
+
+#: components/client/e2ee
+msgid "This device cannot read this message."
+msgstr "Cet appareil ne peut pas lire ce message."
+
+#: components/client/e2ee
+msgid "This passkey cannot unlock encryption. Try another one."
+msgstr "Cette clé d’accès ne peut pas déverrouiller le chiffrement. Essaie-en une autre."
+
+#: components/client/e2ee
+msgid "Turn on encryption"
+msgstr "Activer le chiffrement"
+
+#: components/client/e2ee
+msgid "Type these words from your list to check them."
+msgstr "Saisis ces mots de ta liste pour les vérifier."
+
+#: components/client/e2ee
+msgid "Unlock encryption"
+msgstr "Déverrouiller le chiffrement"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey"
+msgstr "Déverrouiller avec une clé d’accès"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey or your 12 recovery words to read and write encrypted chats here."
+msgstr "Déverrouille avec une clé d’accès ou tes 12 mots de récupération pour lire et écrire les discussions chiffrées ici."
+
+#: components/client/e2ee
+msgid "Unlock with words"
+msgstr "Déverrouiller avec les mots"
+
+#: components/client/e2ee
+msgid "Unlock with your fingerprint, face or security key. Works only with passkeys that support unlocking (PRF)."
+msgstr "Déverrouille avec ton empreinte, ton visage ou une clé de sécurité. Ne fonctionne qu’avec les clés d’accès qui prennent en charge le déverrouillage (PRF)."
+
+#: components/client/e2ee
+msgid "Unlocked on this device"
+msgstr "Déverrouillé sur cet appareil"
+
+#: components/client/e2ee
+msgid "Ways to unlock"
+msgstr "Moyens de déverrouiller"
+
+#: components/client/e2ee
+msgid "Word {0}"
+msgstr "Mot {0}"
+
+#: components/client/e2ee
+msgid "Write these 12 words down, in order, and keep them somewhere safe. Anyone with them can read your encrypted messages."
+msgstr "Note ces 12 mots, dans l’ordre, et garde-les en lieu sûr. Quiconque les possède peut lire tes messages chiffrés."
+
+#: components/client/e2ee
+msgid "Your encrypted chats open only on devices you unlock. The keys stay in this tab's memory until you lock, sign out or close it."
+msgstr "Tes discussions chiffrées ne s’ouvrent que sur les appareils que tu déverrouilles. Les clés restent dans la mémoire de cet onglet jusqu’à ce que tu verrouilles, te déconnectes ou le fermes."
+
+#: components/client/e2ee
+msgid "Your old words stop working once the new ones are made."
+msgstr "Tes anciens mots cessent de fonctionner dès que les nouveaux sont créés."
+
+#: components/client/e2ee
+msgid "Encrypted message"
+msgstr "Message chiffré"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "Mots et clés d’accès perdus ?"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "Recommencer avec de nouvelles clés. Plus personne ne pourra lire les messages chiffrés d’avant. Vos discussions restent, et les nouveaux messages sont de nouveau chiffrés."
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "Recommencer"
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted. Unlock encryption to join it."
+msgstr "Cet appel est chiffré de bout en bout. Déverrouille le chiffrement pour le rejoindre."
+
+#: components/rtc/messages.ts
+msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."
+msgstr "Ce navigateur ne peut pas chiffrer les appels. Utilise un Chrome, Edge, Firefox ou Safari récent, ou l'application de bureau."
+
+#: components/rtc/messages.ts
+msgid "This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment."
+msgstr "Cet appel est chiffré de bout en bout, et cet appareil ne peut pas encore rejoindre son chiffrement. Réessaie dans un instant."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "End-to-end encrypted"
+msgstr "Chiffré de bout en bout"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Not everyone in this call is encrypted"
+msgstr "Tout le monde dans cet appel n'est pas chiffré"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "Can't decrypt someone in this call. They may need to update the app."
+msgstr "Impossible de déchiffrer quelqu'un dans cet appel. Cette personne doit peut-être mettre l'application à jour."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Les messages de cette conversation sont chiffrés de bout en bout. Seuls toi et {name} pouvez les lire."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Les messages de ce groupe sont chiffrés de bout en bout. Seuls ses membres peuvent les lire."
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Tabs"
+msgstr "Onglets"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab, {mod}+T a new tab, Ctrl+Tab the next one and {mod}+1 to 9 a tab by its position. Saved on this device only."
+msgstr "Gardez plusieurs salons, conversations et serveurs ouverts dans des onglets en haut. {mod}+clic ouvre un lieu dans un nouvel onglet, {mod}+T un nouvel onglet, Ctrl+Tab le suivant et {mod}+1 à 9 un onglet selon sa position. Enregistré sur cet appareil uniquement."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Keep several channels, conversations and servers open in tabs at the top. {mod}+click opens a place in a new tab; right-click a tab for more. Saved on this device only."
+msgstr "Gardez plusieurs salons, conversations et serveurs ouverts dans des onglets en haut. {mod}+clic ouvre un lieu dans un nouvel onglet ; clic droit sur un onglet pour plus d’options. Enregistré sur cet appareil uniquement."
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pin tab"
+msgstr "Épingler l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unpin tab"
+msgstr "Désépingler l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Pinned tab"
+msgstr "Onglet épinglé"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tab"
+msgstr "Fermer l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close other tabs"
+msgstr "Fermer les autres onglets"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the right"
+msgstr "Fermer les onglets à droite"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close tabs to the left"
+msgstr "Fermer les onglets à gauche"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "New tab"
+msgstr "Nouvel onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Tab options"
+msgstr "Options de l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Unread messages"
+msgstr "Messages non lus"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "You can have up to 9 tabs"
+msgstr "Vous pouvez ouvrir jusqu’à 9 onglets"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Go forward"
+msgstr "Avancer"
+
+#: components/i18n/errors.tsx
+msgid "You keep {0} notes about people already. Remove one first."
+msgstr "Vous avez déjà {0} notes sur des personnes. Supprimez-en une d'abord."
+
+#: components/i18n/errors.tsx
+msgid "This game isn't in the game list."
+msgstr "Ce jeu ne figure pas dans la liste des jeux."
+
+#: components/i18n/errors.tsx
+msgid "The game list isn't available right now. Try again later."
+msgstr "La liste des jeux n'est pas disponible pour le moment. Réessayez plus tard."
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "Vue partagée"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "Ouvrir en vue partagée"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "Fermer la vue partagée"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "Inverser les côtés"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "Affiché en vue partagée"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "Déposer pour ouvrir en vue partagée"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Choose"
+msgstr "Choisir"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Open"
+msgstr "Ouvrir"
+
+#: components/modal/modals/QuickSwitcher.tsx
+msgctxt "quick switcher"
+msgid "Close"
+msgstr "Fermer"
+
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/i18n/errors.tsx
@@ -47568,3 +48714,503 @@ msgstr "Qu'est-ce que le tag du serveur, et en quoi diffère-t-il des niveaux ?"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
 msgstr "Le propriétaire du serveur active le tag dans les paramètres du serveur. Il utilise une plume à lui seul et tous les badges sont inclus, gratuitement ; le niveau compte les autres plumes."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Next tab"
+msgstr "Onglet suivant"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Previous tab"
+msgstr "Onglet précédent"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Pin or unpin the tab"
+msgstr "Épingler ou détacher l’onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open or close split view"
+msgstr "Ouvrir ou fermer la vue partagée"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Move to the other side of split view"
+msgstr "Passer à l’autre côté de la vue partagée"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Swap the sides of split view"
+msgstr "Inverser les côtés de la vue partagée"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "When tabs are on (Settings, Advanced)."
+msgstr "Quand les onglets sont activés (Paramètres, Avancé)."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open a link in a new tab"
+msgstr "Ouvrir un lien dans un nouvel onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Close a tab"
+msgstr "Fermer un onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Middle click"
+msgstr "Clic du milieu"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: new tab, close tab"
+msgstr "Application de bureau : nouvel onglet, fermer l’onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: next and previous tab"
+msgstr "Application de bureau : onglet suivant et précédent"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: a tab by its place"
+msgstr "Application de bureau : un onglet par sa position"
+
+#: src/interface/common/CommonHeader.tsx
+msgid "Show or hide the channel list"
+msgstr "Afficher ou masquer la liste des salons"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen the last closed tab"
+msgstr "Rouvrir le dernier onglet fermé"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate the tab"
+msgstr "Dupliquer l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Desktop app: new tab, close tab, reopen it"
+msgstr "Application de bureau : nouvel onglet, fermer l’onglet, le rouvrir"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate tab"
+msgstr "Dupliquer l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen closed tab"
+msgstr "Rouvrir l’onglet fermé"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "{0} Wings, {length}"
+msgstr "{0} ailes, {length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "1 Wing, {length}"
+msgstr "1 aile, {length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Zrzur Feather, {length}"
+msgstr "Zrzur Feather, {length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "A gift from {0}"
+msgstr "Un cadeau de {0}"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Anyone with this link can redeem it once. Send it to the person it is for."
+msgstr "Toute personne qui a ce lien peut l'utiliser une fois. Envoie-le à la personne à qui il est destiné."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Buy a gift link"
+msgstr "Acheter un lien cadeau"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Buy for {0}"
+msgstr "Acheter pour {0}"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Feather or Wings, paid once, given by a link. Whoever opens it first redeems it."
+msgstr "Feather ou des ailes, payés une fois, offerts par un lien. La première personne qui l'ouvre l'utilise."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Fewer"
+msgstr "Moins"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "For a server or a team"
+msgstr "Pour un serveur ou une équipe"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "For one person"
+msgstr "Pour une personne"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "From a gift. Ends on {0}, nothing renews."
+msgstr "Offert. Se termine le {0}, rien ne se renouvelle."
+
+#: components/modal/modals/GiftRedeem.tsx
+msgid "Gift"
+msgstr "Cadeau"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Gift link"
+msgstr "Lien cadeau"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Gift links"
+msgstr "Liens cadeaux"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "How many Wings?"
+msgstr "Combien d'ailes ?"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "No friends to show. Copy the link and share it yourself."
+msgstr "Aucun ami à afficher. Copie le lien et partage-le toi-même."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Paid once. You get a link to send; whoever opens it first gets the gift."
+msgstr "Payé une fois. Tu reçois un lien à envoyer ; la première personne qui l'ouvre reçoit le cadeau."
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Redeem"
+msgstr "Utiliser"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Redeemed by {0} on {1}"
+msgstr "Utilisé par {0} le {1}"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Send it to a friend"
+msgstr "L'envoyer à un ami"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Someone redeemed this gift already."
+msgstr "Quelqu'un a déjà utilisé ce cadeau."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "The gift was paid. Its link is under Subscriptions."
+msgstr "Le cadeau est payé. Son lien est dans Abonnements."
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "This gift link doesn't exist."
+msgstr "Ce lien cadeau n'existe pas."
+
+#: components/i18n/errors.tsx
+msgid "This gift link was redeemed already, or refunded."
+msgstr "Ce lien cadeau a déjà été utilisé ou remboursé."
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "This gift was refunded."
+msgstr "Ce cadeau a été remboursé."
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Waiting to be redeemed"
+msgstr "En attente d'utilisation"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "What is it?"
+msgstr "Qu'est-ce que c'est ?"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "You redeemed this gift."
+msgstr "Tu as utilisé ce cadeau."
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Your gift link"
+msgstr "Ton lien cadeau"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Your gift, waiting to be redeemed"
+msgstr "Ton cadeau, en attente d'utilisation"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "{0} months"
+msgstr "{0} mois"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "{length} months"
+msgstr "{length} mois"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A DNS TXT record named"
+msgstr "Un enregistrement DNS TXT nommé"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A text file at"
+msgstr "Un fichier texte à l’adresse"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Anywhere in your Bluesky profile description"
+msgstr "N’importe où dans la description de ton profil Bluesky"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky can't be linked on this server yet."
+msgstr "Bluesky ne peut pas encore être lié sur ce serveur."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky handle"
+msgstr "Identifiant Bluesky"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Connect Bluesky"
+msgstr "Lier Bluesky"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Drop"
+msgstr "Retirer"
+
+#: components/ui/components/features/profiles/ProfileConnections.tsx
+msgid "From {0}"
+msgstr "Depuis {0}"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Gamertag"
+msgstr "Gamertag"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Get code"
+msgstr "Obtenir le code"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me."
+msgstr "J’accepte que Zrzur copie ceci et l’affiche sur mon profil, y compris ce que cela peut révéler sur moi."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Link your {0} account first in Settings, Connections."
+msgstr "Lie d’abord ton compte {0} dans Paramètres, Connexions."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role"
+msgstr "Rôle lié"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role service"
+msgstr "Service du rôle lié"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked roles"
+msgstr "Rôles liés"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "Les membres prennent ce rôle eux-mêmes une fois qu’ils ont lié un compte sur ce service, et le perdent quand ils le délient. Seulement pour les rôles sans droits de modération."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Needs a linked {0} account"
+msgstr "Nécessite un compte {0} lié"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "PSN online ID"
+msgstr "ID en ligne PSN"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Put this code in one of these places, then press Check:"
+msgstr "Place ce code à l’un de ces endroits, puis appuie sur Vérifier :"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you."
+msgstr "Lu une fois lors de la liaison. Déconnecter le supprime aussitôt et retire les rôles de serveur qu’il t’a donnés."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Spotify profile"
+msgstr "Profil Spotify"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "We could not find the code for this handle yet. Changes to DNS can take a few minutes."
+msgstr "Nous n’avons pas encore trouvé le code pour cet identifiant. Les changements DNS peuvent prendre quelques minutes."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "we read it once, when you link. Link again to update it. We keep no sign-in."
+msgstr "nous le lisons une fois, lors de la liaison. Lie à nouveau pour le mettre à jour. Nous ne gardons aucune connexion."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You can remove the code again once the link is made."
+msgstr "Tu peux retirer le code une fois la liaison faite."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this."
+msgstr "Tu prouves que l’identifiant est à toi en plaçant un code là où toi seul le peux. Bluesky ne te demande jamais de te connecter pour cela."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Your Bluesky handle."
+msgstr "Ton identifiant Bluesky."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your gamertag, and nothing else, and keep it in the EU."
+msgstr "ton gamertag, et rien d’autre, et le gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your gamertag, so friends can add you."
+msgstr "Ton gamertag, pour que tes amis puissent t’ajouter."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "your handle, its account id, your display name and picture, and keep them in the EU."
+msgstr "ton identifiant, son ID de compte, ton nom d’affichage et ta photo, et les gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your PSN online ID, and nothing else, and keep it in the EU."
+msgstr "ton ID en ligne PSN, et rien d’autre, et le gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your PSN online ID, so friends can add you."
+msgstr "Ton ID en ligne PSN, pour que tes amis puissent t’ajouter."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU."
+msgstr "ton nom d’affichage Spotify, ta photo et le lien de ton profil, rien sur ce que tu écoutes, et les gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your Spotify profile."
+msgstr "Ton profil Spotify."
+
+#: src/interface/admin/billingView.tsx
+msgid "{0} goes back to tier {1}."
+msgstr "{0} revient au palier {1}."
+
+#: src/interface/admin/billingView.tsx
+msgid "Back to the built-in tier"
+msgstr "Retour au palier intégré"
+
+#: src/interface/admin/billingView.tsx
+msgid "built-in: tier {0}"
+msgstr "intégré : palier {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Countries not listed pay the base price (tier 1). The country is the billing address of the buyer's last payment, else where the request comes from."
+msgstr "Les pays non listés paient le prix de base (palier 1). Le pays est l’adresse de facturation du dernier paiement de l’acheteur, sinon l’endroit d’où vient la requête."
+
+#: src/interface/admin/billingView.tsx
+msgid "Country code (two letters)"
+msgstr "Code pays (deux lettres)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country"
+msgstr "Déplacer un pays"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country to another tier"
+msgstr "Déplacer un pays vers un autre palier"
+
+#: src/interface/admin/billingView.tsx
+msgid "Orders made from now on pay the new tier's share. Orders already made keep their price."
+msgstr "Les commandes créées à partir de maintenant paient la part du nouveau palier. Les commandes existantes gardent leur prix."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Price for {0}"
+msgstr "Prix pour {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Prices by country"
+msgstr "Prix par pays"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier (1 to 5)"
+msgstr "Palier (1 à 5)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier {0}"
+msgstr "Palier {0}"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Or pick one of ours"
+msgstr "Ou choisissez l’une des nôtres"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Use banner {0}"
+msgstr "Utiliser la bannière {0}"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Shown at the top of your server's channel list."
+msgstr "Affichée en haut de la liste des salons de votre serveur."
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Upload your own picture"
+msgstr "Importer votre propre image"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your own stickers: send them in any chat, larger than emoji."
+msgstr "Vos propres stickers : envoyez-les dans n’importe quelle discussion, plus grands que les emojis."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used. Remove a sticker, or get Zrzur Plus for more."
+msgstr "Tous vos emplacements de stickers sont utilisés. Supprimez un sticker, ou prenez Zrzur Plus pour en avoir plus."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "My stickers"
+msgstr "Mes stickers"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "No stickers yet"
+msgstr "Pas encore de stickers"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save a sticker you like from a chat, or add your own in Settings → Profile → My stickers."
+msgstr "Enregistrez un sticker qui vous plaît depuis une discussion, ou ajoutez les vôtres dans Paramètres → Profil → Mes stickers."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your stickers"
+msgstr "Vos stickers"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used."
+msgstr "Tous vos emplacements de stickers sont utilisés."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Couldn't save this sticker."
+msgstr "Impossible d’enregistrer ce sticker."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save sticker"
+msgstr "Enregistrer le sticker"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Saved to your stickers"
+msgstr "Enregistré dans vos stickers"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't remove this sticker."
+msgstr "Impossible de supprimer ce sticker."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call and new messages over your game. Press its key in a game for the call's controls and a chat."
+msgstr "Qui est dans votre appel et les nouveaux messages par-dessus votre jeu. Appuyez sur sa touche en jeu pour les commandes de l’appel et une discussion."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Key to open it"
+msgstr "Touche pour l’ouvrir"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game."
+msgstr "Appuyez dessus en jeu pour les commandes de l’appel et une discussion. Échap ou la touche à nouveau vous ramène au jeu."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "New messages over the game"
+msgstr "Nouveaux messages par-dessus le jeu"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Direct messages and mentions show for a few seconds. Open the overlay and click one to answer."
+msgstr "Les messages privés et les mentions s’affichent quelques secondes. Ouvrez l’overlay et cliquez sur l’un d’eux pour répondre."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names"
+msgstr "Noms"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Always"
+msgstr "Toujours"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "While speaking"
+msgstr "Pendant qu’on parle"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Large pictures"
+msgstr "Grandes images"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bigger pictures in the voice box."
+msgstr "Des images plus grandes dans le cadre vocal."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Where the voice box starts. Open the overlay to drag it anywhere."
+msgstr "Où le cadre vocal apparaît d’abord. Ouvrez l’overlay pour le déplacer où vous voulez."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Support Zrzur"
+msgstr "Soutenir Zrzur"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur has no ads and no investors: the people who use it keep it running"
+msgstr "Zrzur n'a ni publicité ni investisseurs : ce sont ses utilisateurs qui le font vivre"

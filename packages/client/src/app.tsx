@@ -9,6 +9,7 @@ import { Route } from "@solidjs/router";
 import { MountContext, loginRoutes, renderRoutes } from "./mount";
 import {
   BotRedirect,
+  GiftRedirect,
   InviteRedirect,
   PWARedirect,
   SettingsRedirect,
@@ -60,6 +61,12 @@ const EventsPage = lazy(() =>
 const ApplicationsPage = lazy(() =>
   import("./interface/applications/ApplicationsPage").then((m) => ({
     default: m.ApplicationsPage,
+  })),
+);
+// leagues (proposal 0030): seasons and team rankings, their own chunk
+const LeaguesRoute = lazy(() =>
+  import("./interface/leagues/Leagues").then((m) => ({
+    default: m.LeaguesRoute,
   })),
 );
 const TournamentsPage = lazy(() =>
@@ -158,12 +165,14 @@ const appRoutes = () => (
       <Route path="/settings/:page" component={SettingsRedirect} />
       <Route path="/invite-dialog/:code" component={InviteRedirect} />
       <Route path="/bot/:code" component={BotRedirect} />
+      <Route path="/gift/:code" component={GiftRedirect} />
       {/* the short form, for a server whose short-link origin is the app itself */}
       <Route path="/b/:code" component={BotRedirect} />
       <Route path="/friends" component={Friends} />
       <Route path="/events" component={MyEventsPage} />
       <Route path="/teams/:page?" component={TeamsHome} />
       <Route path="/team/:team/:tab?" component={TeamRoute} />
+      <Route path="/leagues/:season?" component={LeaguesRoute} />
       <Route path="/you" component={You} />
       <Route path="/server/:server/*">
         <Route path="/channel/:channel/*" component={ChannelPage} />

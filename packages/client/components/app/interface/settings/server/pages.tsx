@@ -11,6 +11,7 @@ import { useSettingsNavigation } from "../Settings";
 import { Discoverable } from "../shared/Discoverable";
 
 import { useClient } from "@revolt/client";
+import { mediaSafetyOn } from "@revolt/client/sensitiveMedia";
 import { applicationsOpen } from "../user/badges/programsApi";
 import { AutoModSettings } from "./AutoModSettings";
 import { EventsLobbySwitches } from "./EventsLobbySwitches";
@@ -21,6 +22,7 @@ import { ServerAccess } from "./ServerAccess";
 import { ServerBots } from "./ServerApps";
 import { ServerDefaultNotifications } from "./ServerDefaultNotifications";
 import { ServerEmergency } from "./ServerEmergency";
+import { ServerMediaFilter } from "./ServerMediaFilter";
 import { ServerOwnership } from "./ServerOwnership";
 import { ServerPreview } from "./ServerPreview";
 import { ServerVerification } from "./ServerVerification";
@@ -49,6 +51,7 @@ import { PageSave } from "./pageSave";
 import { RoleQuestions } from "./roles/RoleQuestions";
 import { ServerRoleOverview } from "./roles/ServerRoleOverview";
 import { SoundboardList } from "./soundboard/SoundboardList";
+import { StickerList } from "./stickers/StickerList";
 import { showsVerifiedServer } from "./verifiedServer";
 import { ServerWebhooks } from "./webhooks/ServerWebhooks";
 
@@ -323,8 +326,30 @@ export function SoundboardPage(props: { server: Server }) {
   );
 }
 
+/**
+ * Stickers: the server's own stickers. Manage Customisation (emoji) covers
+ * them too, so the page asks for Manage Stickers only from someone with
+ * neither.
+ */
+export function StickersPage(props: { server: Server }) {
+  return (
+    <PageStack>
+      <Anchor
+        id="stickers"
+        needs={
+          missing(props.server, "ManageCustomisation") &&
+          missing(props.server, "ManageStickers")
+        }
+      >
+        <StickerList server={props.server} />
+      </Anchor>
+    </PageStack>
+  );
+}
+
 /** Safety: pause the server during a raid, and filters for spam and words */
 export function SafetyPage(props: { server: Server }) {
+  const client = useClient();
   return (
     <PageStack>
       <Anchor
@@ -343,6 +368,15 @@ export function SafetyPage(props: { server: Server }) {
       >
         <AutoModSettings server={props.server} />
       </Anchor>
+      <Show when={mediaSafetyOn(client())}>
+        <Anchor
+          id="sensitive-media"
+          needs={missing(props.server, "ManageServer")}
+          title={<Trans>Sensitive media</Trans>}
+        >
+          <ServerMediaFilter server={props.server} />
+        </Anchor>
+      </Show>
     </PageStack>
   );
 }

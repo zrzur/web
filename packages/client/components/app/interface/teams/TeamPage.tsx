@@ -16,6 +16,12 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import {
+  type LeagueBadge,
+  leadBadge,
+  leagueApi,
+  leaguesAvailable,
+} from "@revolt/client/leagues";
+import {
   type Team,
   type TeamMember,
   type TeamPerks,
@@ -82,6 +88,7 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
   const [perks, setPerks] = createSignal<TeamPerks>();
   const [mine, setMine] = createSignal<TeamRequest[]>([]);
   const [failed, setFailed] = createSignal<unknown>();
+  const [league, setLeague] = createSignal<LeagueBadge>();
   const [error, setError] = createSignal<unknown>();
   const [busy, setBusy] = createSignal(false);
   const [applying, setApplying] = createSignal(false);
@@ -91,7 +98,7 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
     const ask = ++latest;
     const id = props.teamId;
     try {
-      const [read, people, requests, wings] = await Promise.all([
+      const [read, people, requests, wings, badges] = await Promise.all([
         api().get(id),
         api().members(id),
         api()
@@ -101,9 +108,16 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
         api()
           .perks(id)
           .catch(() => undefined),
+        // its place in a league (proposal 0030); none on an older server
+        leaguesAvailable(client())
+          ? leagueApi(client())
+              .badges(id)
+              .catch(() => [] as LeagueBadge[])
+          : Promise.resolve([] as LeagueBadge[]),
       ]);
       if (ask !== latest) return;
       setPerks(wings);
+      setLeague(leadBadge(badges));
       // kept for the tag beside names and the team chat's picture
       noteTeam(read);
       setTeam(read);
@@ -346,6 +360,34 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                             <img src={server().icon} alt="" />
                           </Show>
                           <bdi>{server().name}</bdi>
+                        </HomeChip>
+                      )}
+                    </Show>
+                    <Show when={league()}>
+                      {(badge) => (
+                        <HomeChip
+                          href={`/leagues/${badge().season}`}
+                          data-testid="team-league-chip"
+                          data-tone="league"
+                          title={badge().name}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            navigate(`/leagues/${badge().season}`);
+                          }}
+                        >
+                          <Icon name="medal" size={14} />
+                          <Show
+                            when={badge().state === "Active"}
+                            fallback={
+                              <span>
+                                {t`#${badge().rank} in ${badge().name}`}
+                              </span>
+                            }
+                          >
+                            <span>
+                              {t`#${badge().rank} · ${badge().game.name} league`}
+                            </span>
+                          </Show>
                         </HomeChip>
                       )}
                     </Show>
@@ -998,6 +1040,8 @@ const HomeChip = styled("a", {
       background: "color-mix(in srgb, var(--z-accent) 18%, transparent)",
     },
     "&:not([href])": { paddingInlineStart: "6px" },
+    // a league place: an icon, not a picture, at the start
+    "&[data-tone=league]": { paddingInlineStart: "8px" },
     "& img": {
       width: "18px",
       height: "18px",

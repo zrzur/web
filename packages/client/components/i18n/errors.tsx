@@ -353,6 +353,10 @@ export function useError() {
         const { max } = err as unknown as { max?: number };
         return t`You have ${max} reminders waiting already. Cancel one first.`;
       }
+      if ((err.type as string) === "TooManyScheduledMessages") {
+        const { max } = err as unknown as { max?: number };
+        return t`You have reached the limit of ${max} scheduled messages. Cancel one or try again later.`;
+      }
       if ((err.type as string) === "CommunityDailyLimit") {
         const { max } = err as unknown as { max?: number };
         return t`You can share ${max} new designs a day. Try again tomorrow.`;
@@ -468,6 +472,9 @@ export function useError() {
       }
       // "Copy a server setup": the dialog words these itself; these lines
       // are for anywhere else the errors may surface
+      if ((err.type as string) === "MediaBlocked") {
+        return t`This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support.`;
+      }
       if ((err.type as string) === "ImportInvalid") {
         return t`This is not a complete server template. Copy the whole text and paste it again.`;
       }
@@ -553,6 +560,8 @@ export function useError() {
           wait_seconds?: number;
         };
         const minutes = Math.max(1, Math.ceil((wait_seconds ?? 60) / 60));
+        if (requirement === "captcha")
+          return t`You've sent a lot of requests in a short time. Wait a little, then try again.`;
         if (requirement === "email")
           return t`This server asks you to verify your email address before you talk here.`;
         if (requirement === "account_age")
@@ -575,6 +584,20 @@ export function useError() {
       }
       if ((err.type as string) === "InvitesPaused") {
         return t`This server paused new members for now. Try again later.`;
+      }
+      if ((err.type as string) === "ContactLimited") {
+        const { until } = err as unknown as { until?: number };
+        if (typeof until === "number") {
+          const date = new Date(until)
+            .toLocaleString(i18n().locale, {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })
+            // one unit: the time never breaks away from its "AM"/"ص"
+            .replace(/ /g, "\u00a0");
+          return t`You sent too many message or friend requests in a short time, so new requests are paused until ${date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing.`;
+        }
+        return t`You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work.`;
       }
       if ((err.type as string) === "DirectMessagesPaused") {
         return t`A server you share paused direct messages between members for now.`;
@@ -637,6 +660,8 @@ export function useError() {
         TooManyFollowups: () => t`This action has too many replies.`,
         TooManySupercharges: () =>
           t`You've used all your Wings. You can give up to ${max}.`,
+        GiftCodeUsed: () =>
+          t`This gift link was redeemed already, or refunded.`,
         PromotionSlotsFull: () =>
           t`Every place is taken and the line is too long right now. Nothing was charged. Try again later.`,
         NotOnDiscover: () => t`This server has to be on Discover first.`,
@@ -762,6 +787,8 @@ export function useError() {
               : t`This picture is too large for a team logo.`;
           case "TeamsDisabled":
             return t`Teams are off at the moment.`;
+          case "LeaguesDisabled":
+            return t`Leagues are off at the moment.`;
           case "TeamNameTaken":
             return t`Another team already has this name or tag.`;
           case "TooManyTeams":
@@ -997,6 +1024,10 @@ export function useError() {
           return t`The security check didn't work. Please try again.`;
         case "CannotEditMessage":
           return t`Cannot edit this message.`;
+        case "E2eeConflict":
+          return t`Someone changed this encrypted chat at the same moment. Please try again.`;
+        case "E2eeRequired":
+          return t`This chat is end-to-end encrypted. Unlock encryption on this device to send here.`;
         case "CannotGiveMissingPermissions":
           return t`You cannot give yourself missing permissions.`;
         case "CannotJoinCall":
@@ -1045,7 +1076,7 @@ export function useError() {
         case "InvalidSession":
           return t`Please log in again.`;
         case "InvalidUsername":
-          return t`This username is not allowed.`;
+          return t`This username is not allowed. Use Latin letters (a-z), numbers, underscores (_) or dots (.).`;
         case "MissingPermission":
           if (err.permission === "CreateThreads")
             return t`You can't start threads in this channel.`;
@@ -1070,10 +1101,18 @@ export function useError() {
           return t`This username is already taken.`;
         case "TooManyEmoji":
           return t`You can't have more than ${err.max} emojis on this server.`;
+        case "TooManyStickers":
+          return t`This server has ${err.max} stickers already. Remove one first.`;
         case "TooManySounds":
           return t`The soundboard has ${err.max} sounds already. Remove one first.`;
         case "SoundAlreadyAdded":
           return t`This sound is on the soundboard already.`;
+        case "TooManyUserNotes":
+          return t`You keep ${err.max} notes about people already. Remove one first.`;
+        case "GameNotFound":
+          return t`This game isn't in the game list.`;
+        case "GameCatalogueUnavailable":
+          return t`The game list isn't available right now. Try again later.`;
         case "SoundLibraryUnavailable":
           return t`The sound library isn't ready yet. Try again in a minute.`;
         case "TooManySpeakers":

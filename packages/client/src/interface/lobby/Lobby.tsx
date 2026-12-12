@@ -35,6 +35,7 @@ import { useState } from "@revolt/state";
 import type { LobbyStep } from "@revolt/state/stores/LobbySteps";
 import { Avatar, Header, UserStatus } from "@revolt/ui";
 import { SlideState } from "@revolt/ui/components/navigation/SlideDrawer";
+import { GoldFeather } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { RulesIcon } from "@revolt/ui/icons/RulesIcon";
 
@@ -748,7 +749,7 @@ function Lobby(props: { server: Server }) {
                 <Show when={props.server.supercharge?.level}>
                   {(level) => (
                     <span data-wings>
-                      <Icon name="lightning" size={16} />
+                      <GoldFeather size={16} />
                       {t`Wings level ${level()}`}
                     </span>
                   )}

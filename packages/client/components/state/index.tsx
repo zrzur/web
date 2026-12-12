@@ -32,11 +32,13 @@ import { Locale } from "./stores/Locale";
 import { Motion } from "./stores/Motion";
 import { NotificationOptions } from "./stores/NotificationOptions";
 import { Ordering } from "./stores/Ordering";
+import { Pins } from "./stores/Pins";
 import { ReleaseNotes } from "./stores/ReleaseNotes";
 import { ServerFolders } from "./stores/ServerFolders";
 import { Settings } from "./stores/Settings";
 import { Sounds } from "./stores/Sounds";
 import { Sync } from "./stores/Sync";
+import { Tabs } from "./stores/Tabs";
 import { Theme } from "./stores/Theme";
 import { Voice } from "./stores/Voice";
 
@@ -96,10 +98,12 @@ export class State {
   motion = new Motion(this);
   notifications = new NotificationOptions(this);
   ordering = new Ordering(this);
+  pins = new Pins(this);
   "server-folders" = new ServerFolders(this);
   "release-notes" = new ReleaseNotes(this);
   settings = new Settings(this);
   sync = new Sync(this);
+  tabs = new Tabs(this);
   theme = new Theme(this);
   voice = new Voice(this);
   sounds = new Sounds(this);
@@ -188,11 +192,8 @@ export class State {
     clearTimeout(this.writeQueue[key]);
     delete this.writeQueue[key];
 
-    // write the entire key to storage
-    diskSet(
-      key,
-      JSON.parse(JSON.stringify((this.store as Record<string, unknown>)[key])),
-    );
+    // write the entire key to storage (less what the store keeps off disk)
+    diskSet(key, this.diskCopy(key));
 
     if (import.meta.env.DEV) {
       console.info("[store.save] Wrote state to disk.");
@@ -205,10 +206,18 @@ export class State {
   async saveNow(key: keyof Store) {
     clearTimeout(this.writeQueue[key]);
     delete this.writeQueue[key];
-    await diskSet(
-      key,
-      JSON.parse(JSON.stringify((this.store as Record<string, unknown>)[key])),
+    await diskSet(key, this.diskCopy(key));
+  }
+
+  /**
+   * A copy of one key as it may be written to the device
+   */
+  private diskCopy(key: string): unknown {
+    const copy = JSON.parse(
+      JSON.stringify((this.store as Record<string, unknown>)[key]),
     );
+    const store = this.iterStores().find((entry) => entry.getKey() === key);
+    return store ? store.forDisk(copy as never) : copy;
   }
 
   /**
@@ -218,13 +227,7 @@ export class State {
   private flushWrites = () => {
     for (const key of Object.keys(this.writeQueue)) {
       // the page may be gone before IndexedDB finishes: keep a copy
-      stashPending(
-        pageStorage(),
-        key,
-        JSON.parse(
-          JSON.stringify((this.store as Record<string, unknown>)[key]),
-        ),
-      );
+      stashPending(pageStorage(), key, this.diskCopy(key));
       this.persist(key);
     }
   };

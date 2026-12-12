@@ -19,6 +19,7 @@ import {
 
 import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { NotificationContextMenu } from "./shared/NotificationContextMenu";
+import { PinContextMenuButton } from "./shared/PinContextMenuButton";
 
 // bot commands in the menu: loaded when a menu first opens, not with the app
 const AppsSubMenu = lazyRetry(
@@ -381,6 +382,7 @@ export function UserContextMenu(props: {
     return (
       <ContextMenu class="UserContextMenu">
         <Show when={props.channel?.type === "DirectMessage"}>
+          <PinContextMenuButton channel={props.channel!} />
           <NotificationContextMenu channel={props.channel!} />
         </Show>
       </ContextMenu>
@@ -571,6 +573,7 @@ export function UserContextMenu(props: {
       {/* DM-specific section */}
       <Show when={props.channel?.type === "DirectMessage"}>
         <ContextMenuDivider />
+        <PinContextMenuButton channel={props.channel!} />
         <ContextMenuButton
           symbol={
             <IconSlot>

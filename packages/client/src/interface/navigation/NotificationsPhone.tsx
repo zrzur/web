@@ -20,6 +20,7 @@ import { savedRemindersEnabled } from "@revolt/app/interface/saved/savedModel";
 import { arrivedReminders } from "@revolt/app/interface/saved/savedStore";
 import { useClient } from "@revolt/client";
 import { holdMessages } from "@revolt/client/messagePruner";
+import { isSpamFriendRequest } from "@revolt/client/spamRequests";
 
 import { useTime } from "@revolt/i18n/dayjs";
 import { renderSimpleMarkdown } from "@revolt/markdown";
@@ -59,7 +60,11 @@ export function NotificationsPhone(props: { onClose: () => void }) {
   );
 
   const requests = createMemo(() =>
-    client().users.filter((user) => user.relationship === "Incoming"),
+    // requests in the Spam folder stay there (Friends, Pending)
+    client().users.filter(
+      (user) =>
+        user.relationship === "Incoming" && !isSpamFriendRequest(user.id),
+    ),
   );
 
   /** the messages by day: today, yesterday, then everything earlier */

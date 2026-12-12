@@ -3,11 +3,13 @@ import {
   type ImportReport,
   type ServerLayout,
   asksForText,
+  emojiName,
   hasWarnings,
   importAvailability,
   importFailure,
   openingChannelId,
   openingKey,
+  planEmoji,
   previewRows,
   sourceOf,
 } from "./serverImport";
@@ -242,5 +244,53 @@ describe("availability", () => {
         client({ server_import: true, server_import_link: true }),
       ),
     ).toEqual({ open: true, byLink: true });
+  });
+});
+
+describe("emoji brought after the build", () => {
+  it("makes a name from a file name", () => {
+    const none = new Set<string>();
+    expect(emojiName("Party Parrot.gif", none)).toBe("party_parrot");
+    expect(emojiName("pepe-HYPE!!.png", none)).toBe("pepe_hype");
+    expect(emojiName("Café.webp", none)).toBe("cafe");
+    expect(emojiName("صقر.png", none)).toBe("emoji");
+    expect(emojiName("___.png", none)).toBe("emoji");
+    expect(emojiName(`${"a".repeat(40)}.png`, none)).toBe("a".repeat(32));
+    for (const name of ["party_parrot", "pepe_hype", "cafe", "emoji"])
+      expect(name).toMatch(/^[a-z0-9_]{1,32}$/);
+  });
+
+  it("never gives two emoji one name", () => {
+    expect(emojiName("wave.png", new Set(["wave"]))).toBe("wave_2");
+    expect(emojiName("wave.png", new Set(["wave", "wave_2"]))).toBe("wave_3");
+    const long = "b".repeat(32);
+    expect(emojiName(`${long}.png`, new Set([long]))).toBe(
+      `${"b".repeat(30)}_2`,
+    );
+  });
+
+  it("adds what fits and says why the rest stays out", () => {
+    const file = (name: string, type = "image/png", size = 1000) => ({
+      name,
+      type,
+      size,
+    });
+    const { add, skipped } = planEmoji(
+      [
+        file("gg.png"),
+        file("gg.png"),
+        file("notes.txt", "text/plain"),
+        file("huge.gif", "image/gif", 600_000),
+        file("hype.webp", "image/webp"),
+        file("late.png"),
+      ],
+      { room: 3, maxBytes: 500_000, taken: ["hype"] },
+    );
+    expect(add.map((entry) => entry.name)).toEqual(["gg", "gg_2", "hype_2"]);
+    expect(skipped.map((entry) => [entry.file.name, entry.why])).toEqual([
+      ["notes.txt", "type"],
+      ["huge.gif", "size"],
+      ["late.png", "room"],
+    ]);
   });
 });

@@ -13,6 +13,8 @@ import { Column, Form2, SettingsSection, humanFileSize } from "@revolt/ui";
 import { useModals } from "@revolt/modal";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { ServerSettingsProps } from "../ServerSettings";
+import { type BannerPreset, BANNER_PRESETS, presetFile } from "./bannerPresets";
+import { Anchor } from "./layout";
 import { SaveSlot } from "./pageSave";
 
 /** What the profile fields hold while being edited */
@@ -176,6 +178,16 @@ export default function ServerOverview(
     setError(undefined);
   }
 
+  /** A ready-made banner, drawn and put in as the server's new banner */
+  async function pickPreset(preset: BannerPreset) {
+    const file = await presetFile(preset).catch(() => undefined);
+    if (!file) return;
+    const control = editGroup.controls.banner;
+    control.setErrors(null);
+    control.setValue([file]);
+    control.markDirty(true);
+  }
+
   return (
     <form
       onSubmit={(e) => {
@@ -185,97 +197,122 @@ export default function ServerOverview(
     >
       <Column gap="xl">
         <SettingsSection>
-          {/* two rows: the picture beside the name, the banner beside the
-              description, each centred on its field (owner, 2026-12-08) */}
-          <ProfileGrid>
-            <MediaCell data-testid="server-icon-cell">
-              <Form2.FileInput
-                control={editGroup.controls.icon}
-                accept="image/*"
-                label={t`Change server icon`}
-                removeCorner
-                removeLabel={t`Remove server icon`}
-                imageJustify={false}
-                imageHeight={96}
-                hideMaxSize
-                maxSize={instance.limits().file_upload_size_limits["icons"]}
-                process={cropProcess({
-                  ratio: 1,
-                  ratioLabel: t`Square`,
-                  openModal,
-                  circularMask: true,
-                  allowModeToggle: false,
-                  dialogTitle: t`Crop server icon`,
-                })}
-              />
-              <Caption>
-                <PictureCaption
-                  text={t`512 × 512 px · up to ${humanFileSize(
-                    instance.limits().file_upload_size_limits["icons"],
-                  )}`}
+          {/* who the server is: the icon beside the name (centred on the
+              name's box), the description under them (owner, 2026-12-12) */}
+          <ProfileBox>
+            <IdentityRow>
+              <IconCell data-testid="server-icon-cell">
+                <Form2.FileInput
+                  control={editGroup.controls.icon}
+                  accept="image/*"
+                  label={t`Change server icon`}
+                  removeCorner
+                  removeLabel={t`Remove server icon`}
+                  imageJustify={false}
+                  imageHeight={ICON_SIZE}
+                  hideMaxSize
+                  maxSize={instance.limits().file_upload_size_limits["icons"]}
+                  process={cropProcess({
+                    ratio: 1,
+                    ratioLabel: t`Square`,
+                    openModal,
+                    circularMask: true,
+                    allowModeToggle: false,
+                    dialogTitle: t`Crop server icon`,
+                  })}
                 />
-              </Caption>
-            </MediaCell>
-            <FieldCell>
-              <Form2.TextField
-                minlength={1}
-                maxlength={32}
-                counter
-                name="name"
-                control={editGroup.controls.name}
-                label={t`Server name`}
-              />
-            </FieldCell>
-            <MediaCell data-testid="server-banner-cell">
-              <Form2.FileInput
-                control={editGroup.controls.banner}
-                accept="image/*"
-                label={t`Change server banner`}
-                removeCorner
-                removeLabel={t`Remove server banner`}
-                imageAspect="16/9"
-                imageRounded={false}
-                imageJustify={false}
-                imageHeight={72}
-                hideMaxSize
-                maxSize={instance.limits().file_upload_size_limits["banners"]}
-                process={cropProcess({
-                  ratio: 16 / 9,
-                  ratioLabel: t`Banner`,
-                  openModal,
-                  allowModeToggle: false,
-                  dialogTitle: t`Crop server banner`,
-                  // sharp on large screens, small enough to load fast
-                  maxWidth: 2560,
-                  outputType: "image/webp",
-                  outputQuality: 0.92,
-                })}
-              />
-              <Caption>
-                <strong>
-                  <Trans>Server banner</Trans>
-                </strong>
-                <PictureCaption
-                  text={t`1920 × 1080 px · up to ${humanFileSize(
-                    instance.limits().file_upload_size_limits["banners"],
-                  )}`}
+              </IconCell>
+              <NameCell>
+                <Form2.TextField
+                  minlength={1}
+                  maxlength={32}
+                  counter
+                  name="name"
+                  control={editGroup.controls.name}
+                  label={t`Server name`}
                 />
-              </Caption>
-            </MediaCell>
-            <FieldCell>
-              <Form2.TextField
-                autosize
-                min-rows={3}
-                maxlength={1024}
-                counter
-                name="description"
-                control={editGroup.controls.description}
-                label={t`Description`}
-                placeholder={t`This server is about...`}
-              />
-            </FieldCell>
-          </ProfileGrid>
+              </NameCell>
+            </IdentityRow>
+            <Form2.TextField
+              autosize
+              min-rows={3}
+              maxlength={1024}
+              counter
+              name="description"
+              control={editGroup.controls.description}
+              label={t`Description`}
+              placeholder={t`This server is about...`}
+            />
+          </ProfileBox>
         </SettingsSection>
+
+        {/* the banner in a box of its own (owner, 2026-12-12): the
+            picture with its size, then ready-made scenes to pick */}
+        <Anchor
+          id="banner"
+          title={<Trans>Server banner</Trans>}
+          description={
+            <Trans>Shown at the top of your server's channel list.</Trans>
+          }
+        >
+          <SettingsSection>
+            <BannerBox data-testid="server-banner-cell">
+              <BannerRow>
+                <Form2.FileInput
+                  control={editGroup.controls.banner}
+                  accept="image/*"
+                  label={t`Change server banner`}
+                  removeCorner
+                  removeLabel={t`Remove server banner`}
+                  imageAspect="16/9"
+                  imageRounded={false}
+                  imageJustify={false}
+                  imageHeight={BANNER_HEIGHT}
+                  hideMaxSize
+                  maxSize={instance.limits().file_upload_size_limits["banners"]}
+                  process={cropProcess({
+                    ratio: 16 / 9,
+                    ratioLabel: t`Banner`,
+                    openModal,
+                    allowModeToggle: false,
+                    dialogTitle: t`Crop server banner`,
+                    // sharp on large screens, small enough to load fast
+                    maxWidth: 2560,
+                    outputType: "image/webp",
+                    outputQuality: 0.92,
+                  })}
+                />
+                <BannerHint>
+                  <span>
+                    <Trans>Upload your own picture</Trans>
+                  </span>
+                  <MediaHint>
+                    {t`1920 × 1080 px · up to ${humanFileSize(
+                      instance.limits().file_upload_size_limits["banners"],
+                    )}`}
+                  </MediaHint>
+                </BannerHint>
+              </BannerRow>
+              <PresetLabel>
+                <Trans>Or pick one of ours</Trans>
+              </PresetLabel>
+              <PresetGrid>
+                <For each={BANNER_PRESETS}>
+                  {(preset, index) => (
+                    <PresetButton
+                      type="button"
+                      aria-label={t`Use banner ${index() + 1}`}
+                      style={{ "background-color": preset.colour }}
+                      onClick={() => void pickPreset(preset)}
+                    >
+                      <img src={preset.src} alt="" loading="lazy" />
+                    </PresetButton>
+                  )}
+                </For>
+              </PresetGrid>
+            </BannerBox>
+          </SettingsSection>
+        </Anchor>
 
         <SaveSlot
           show={editGroup.isDirty}
@@ -288,59 +325,119 @@ export default function ServerOverview(
   );
 }
 
-/** A picture's size line, its parts (split at " · ") one per line */
-function PictureCaption(props: { text: string }) {
-  return (
-    <For each={props.text.split(" · ")}>
-      {(part) => <span style={{ display: "block" }}>{part}</span>}
-    </For>
-  );
-}
+/** The icon: as high as the name field beside it (20px label, 8px gap,
+ * 44px box) */
+const ICON_SIZE = 72;
 
-/**
- * The profile box: a column of pictures and a column of fields, one row
- * each (picture and name, banner and description), each picture centred
- * on its field. One column on narrow screens.
- */
-const ProfileGrid = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "136px minmax(0, 1fr)",
-    alignItems: "center",
-    columnGap: "24px",
-    rowGap: "20px",
-    padding: "16px",
-    "@media (max-width: 600px)": {
-      gridTemplateColumns: "minmax(0, 1fr)",
-      rowGap: "16px",
-    },
-  },
-});
-
-const MediaCell = styled("div", {
+/** The profile box: the server's icon and name, its description, then
+ * its banner on its own */
+const ProfileBox = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
-    gap: "8px",
-    minWidth: 0,
+    gap: "20px",
+    padding: "16px",
   },
 });
 
-const FieldCell = styled("div", { base: { minWidth: 0 } });
-
-const Caption = styled("div", {
+const IdentityRow = styled("div", {
   base: {
-    textAlign: "center",
+    display: "flex",
+    alignItems: "flex-end",
+    gap: "16px",
+  },
+});
+
+/** The icon centred on the name's box (72px circle, 44px box): it hangs
+ * 14px below the row, into the gap before the description */
+const IconCell = styled("div", {
+  base: { flexShrink: 0, marginBottom: "-14px" },
+});
+
+/** The banner picture: 16:9, small enough not to fill the box */
+const BANNER_HEIGHT = 112;
+
+const PresetLabel = styled("span", {
+  base: {
+    marginTop: "4px",
     fontSize: "12px",
     lineHeight: "16px",
     color: "var(--z-fg-muted)",
-    "& strong": {
+  },
+});
+
+const PresetGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    gap: "8px",
+  },
+});
+
+const PresetButton = styled("button", {
+  base: {
+    display: "block",
+    padding: 0,
+    border: "1px solid var(--z-border-subtle)",
+    borderRadius: "6px",
+    overflow: "hidden",
+    aspectRatio: "16 / 9",
+    cursor: "pointer",
+    "& img": {
       display: "block",
-      fontSize: "13px",
-      lineHeight: "18px",
-      fontWeight: 600,
-      color: "var(--z-fg-primary)",
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
     },
+    _hover: { borderColor: "var(--z-fg-muted)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+  },
+});
+
+const NameCell = styled("div", { base: { flex: 1, minWidth: 0 } });
+
+/** The banner box: the picture and its size, then the ready-made ones */
+const BannerBox = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    padding: "16px",
+  },
+});
+
+const BannerRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "16px",
+    flexWrap: "wrap",
+  },
+});
+
+const BannerHint = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
+    fontSize: "13px",
+    fontWeight: 600,
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+const MediaHint = styled("span", {
+  base: {
+    fontSize: "12px",
+    lineHeight: "16px",
+    color: "var(--z-fg-muted)",
+    whiteSpace: "nowrap",
+    fontVariantNumeric: "tabular-nums",
+    // its own direction: "1920 × 1080" keeps its order in Arabic
+    unicodeBidi: "plaintext",
   },
 });

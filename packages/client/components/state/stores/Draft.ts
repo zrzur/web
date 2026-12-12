@@ -6,9 +6,15 @@ import { ulid } from "ulid";
 import { insecureUniqueId } from "@revolt/common";
 import { useInstance } from "@revolt/instance";
 
+import { encryptedChats } from "@revolt/client/e2ee/registry";
 import { AbstractStore } from ".";
 import { State } from "..";
+import {
+  flagsFor,
+  takeSilentPrefix,
+} from "../../app/interface/scheduled/silent";
 import { LAYOUT_SECTIONS } from "./Layout";
+
 import { outboxRetryDelay, outcomeOfError, waitsToBeSent } from "./outboxRules";
 
 export interface DraftData {
@@ -26,6 +32,12 @@ export interface DraftData {
    * IDs of cached files
    */
   files?: string[];
+
+  /**
+   * Send without notifying anyone ("Send silently" in the composer's menu;
+   * a leading `@silent` does the same)
+   */
+  silent?: boolean;
 }
 
 export type UnsentMessage = {
@@ -153,6 +165,20 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
       drafts: {},
       outbox: {},
     };
+  }
+
+  /**
+   * Drafts and unsent messages of end-to-end encrypted chats (0023) never
+   * reach the device's storage: their text exists only in this page
+   */
+  forDisk(value: TypeDraft): TypeDraft {
+    const drafts = { ...value.drafts };
+    const outbox = { ...value.outbox };
+    for (const channel of encryptedChats) {
+      delete drafts[channel];
+      delete outbox[channel];
+    }
+    return { ...value, drafts, outbox };
   }
 
   /**
@@ -318,8 +344,9 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
   async sendDraft(client: Client, channel: Channel, existingDraft?: DraftData) {
     const draft = existingDraft ?? this.popDraft(channel.id);
 
-    // Check if this is something we can even send
-    if (!draft.content && !draft.files?.length) return;
+    // Check if this is something we can even send (a bare "@silent" is not)
+    if (!takeSilentPrefix(draft.content).content.trim() && !draft.files?.length)
+      return;
 
     // Add message to the outbox. A message keeps its key for life: a retry
     // posts under the same one, so the server never takes it twice.
@@ -342,7 +369,11 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
     if (offline) return;
 
     // Try sending the message
-    const { content, replies, files } = draft;
+    const { replies, files } = draft;
+    // `@silent` at the start, or the composer's choice: no notifications
+    const typed = takeSilentPrefix(draft.content);
+    const content = draft.content === undefined ? undefined : typed.content;
+    const flags = flagsFor(!!draft.silent || typed.silent);
 
     // Construct message object
     const attachments: string[] = [];
@@ -350,9 +381,11 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
       content,
       replies,
       attachments,
+      ...(flags ? { flags } : {}),
     };
 
     // Add any files if attached
+    let uploadFailure: unknown;
     if (files?.length) {
       // TODO: keep track of % upload progress
       // we could visually show this in chat like
@@ -379,7 +412,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
         const xhr = new XMLHttpRequest();
 
         const [success, response] = await new Promise<
-          [boolean, { id: string }]
+          [boolean, { id?: string; type?: string } | null]
         >((resolve) => {
           xhr.upload.addEventListener("progress", (event) => {
             if (event.lengthComputable) {
@@ -409,7 +442,13 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
           xhr.send(body);
         });
 
-        if (!success) throw "Upload Error";
+        if (!success || !response?.id) {
+          // an answer from the server ({ type }) marks the message failed
+          // with its reason (MediaBlocked, FileTooLarge…); no answer means
+          // the network failed and it waits like any other message
+          uploadFailure = response?.type ? response : "Upload Error";
+          break;
+        }
 
         attachments.push(response.id);
         this.fileCache[fileId].autumnId = response.id;
@@ -423,6 +462,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
 
     // Send the message and clear the draft
     try {
+      if (uploadFailure) throw uploadFailure;
       await channel.sendMessage(data, idempotencyKey);
 
       if (files) {
@@ -522,19 +562,22 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    * @returns Object with all required data
    */
   popDraft(channelId: string) {
-    const { content, replies, files } = this.getDraft(channelId);
+    const { content, replies, files, silent } = this.getDraft(channelId);
     const maxAttachments = this.instance.limits().message_attachments;
 
+    // "Send silently" is for one message: the next one notifies again
     this.setDraft(channelId, {
       content: "",
       replies: [],
       files: files?.splice(maxAttachments),
+      silent: false,
     });
 
     return {
       content,
       replies,
       files: files?.slice(0, maxAttachments),
+      silent,
     };
   }
 

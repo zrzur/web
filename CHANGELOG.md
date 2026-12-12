@@ -4,6 +4,81 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.5.0] - 2026-12-12
+
+Security and safety, stickers, scheduled messages, leagues, server tags, in-app tabs and more. Direct messages and groups can now be end-to-end encrypted, and accounts can use passkeys. New tools against spam and unwanted pictures. Also new: stickers, scheduled and silent messages, pinned chats, camera backgrounds, leagues, connections and linked roles, invites to play, server tags, public server pages, gift links and tabs. Several features need the server to switch them on; the backend changelog names the settings.
+
+### Added
+
+- End-to-end encryption for direct messages and groups (MLS), shown only where the server turns it on. Turn it on in Settings › My account › Encryption with 12 recovery words and, if you like, a passkey. Then unlock with either, lock, add or remove passkeys, or make new words. Lost both? "Start again" makes new keys; older messages stay unreadable, and the chats go on. Keys live only in a worker in the tab's memory, which locks when you close the tab, sign out, lock it or stay idle for 30 minutes. A reload of the same tab stays unlocked for up to 12 hours. Encrypted chats say so at their start, notifications say "Encrypted message" and never the text, and drafts of encrypted chats are not saved on the device. Files cannot be sent in encrypted chats yet.
+- Encrypted calls in encrypted direct messages and groups, where the server turns them on: every audio and video frame is encrypted with the chat's key, which changes when someone joins or leaves. The app refuses to join rather than place a call in the clear, and warns when someone is not encrypted. Tested in Chrome only so far.
+- Passkeys: add and remove them under Account › Security, and "Sign in with a passkey" on the sign-in page. Passkeys are offered only on a domain name or localhost, not on an IP address.
+- Keep my account: signing in to an account you asked to delete shows the deletion date and lets you keep the account. "This wasn't me": the link sent to your old address after an e-mail change undoes the change and says what it does.
+- Sensitive pictures: pictures in messages are checked on your own device when the server offers it. Under Privacy › Sensitive media you choose to blur, hide or show them for friends, others and servers. Servers have their own filter. A refused re-upload of a removed file says why and is not retried.
+- Spam folders: message requests and friend requests the server marks as spam wait in a closed Spam folder that counts as nothing unread. A message request has Accept, Block, Report and Ignore above the message box. When an account is limited, a message says until when.
+- Stickers: a server's own stickers (Server settings › Stickers, a Manage Stickers permission), and up to 15 of your own (more with Zrzur Plus) under Profile › My stickers, or saved from a message. The sticker button in the message box opens your stickers first, then the server's, in every chat. Moving stickers show a still frame while motion is reduced or data is saved.
+- Scheduled messages: schedule a message from the message box's + menu, optionally silent. A clock in the message box counts them, and its list edits, sends now, cancels or says why one failed.
+- Silent messages: start with `@silent` or choose "Send silently".
+- Pinned chats: pin up to 20 direct messages, groups or channels to the top. Pins follow you to every device.
+- Camera background in calls: blur, one of four pictures of our own, or your own picture (kept only in this browser), under Voice & Video › Camera. Everything is served by Zrzur. If the effect cannot start, the camera stays off rather than sending an unblurred picture.
+- Leagues: the season list, each season's table and how points work, and the team's league place on its page.
+- Connections to Spotify, Xbox, PlayStation and Bluesky in settings and on profiles. Linked roles in the role editor.
+- Invites to play and Ask to Join (desktop app): "Invite to {game}" in the message box while you play, an invite card with Join, and "Ask to join" on someone's activity when their game takes people in and they allow it. A new Join requests privacy row is off by default.
+- Server tags: wear a server's tag and badge beside your name, in messages, member lists and profiles. Set the tag up in Server settings › Server tag, with a live preview, 84 badges in groups and a colour. Clicking a tag opens the server's card, with Join. The tag is free until the server sets a price.
+- Server Wings as a full page, with levels, perks, a comparison table, givers and questions. You can buy a Wing for a team.
+- Gift links: buy Zrzur Plus or Wings for 1, 3 or 12 months as a link, copy it or send it to a friend. A gift link in a message shows as a card with Redeem. Gifts show the base price. The store is still closed, so nothing can be bought yet.
+- Local prices: the Plus page names the region a lower price is for, and staff get a Prices tab.
+- In-app tabs, off by default (Settings › Advanced). Tabs show in the title bar, each with its own history. Ctrl/Cmd+click opens a place in a background tab. You can pin, drag, reopen and duplicate tabs, and use split view with two whole views side by side. Every action has a changeable shortcut. The tab bar mirrors in Arabic.
+- Public server pages: an owner can let a Discover server's page appear in search engines (Server settings › Discovery, off by default). The page shows the server in the visitor's language, with Join and Report.
+- Copy a server setup from Discord: paste a template link, then "Bring your emoji" from your own computer.
+- An Accessibility page under Look & language: reduce motion, text size, high contrast, transparency.
+- Profile notes are kept with your account, the same on every device. Servers without notes keep them in the browser as before.
+- Ten attachments per message.
+- Server overview: the banner has its own section, with eight ready-made painted banners to pick from.
+- A "Support Zrzur" button with a heart in the title bar (shown when `VITE_SUPPORT_URL` is set).
+- Game overlay (desktop app on Windows): the page now handles the overlay's call controls, chat and notifications, feeds it camera and screen stills and what you play, and gains overlay settings.
+- A reload during a call takes you back into the same voice room.
+
+### Changed
+
+- Server limits raised to 250 emoji, 250 roles and 500 channels.
+- Teams: only a server's owner can make its team, and the team stays on that server. 2 Wings turn on every team feature. A Teams row is on Home and on the phone's You page, and your teams show as cards. The team's "Tag" is now its "Short name".
+- In server voice rooms, the chat no longer shows "started a call" lines.
+- Go to (Ctrl+K) is tidier, with a key guide at the foot.
+- Mention badges show the real number up to 99.
+- Arabic and German call the subscription Zrzur Plus everywhere; Feathers are only the server currency.
+- The Wings and Feathers windows use the gold feather of Zrzur's art instead of a lightning bolt. No icon or badge uses a cross shape.
+- The sign-in page fits short windows, and its showcase shows the app's icons behind the Zrzur mark.
+- The account card's picture is 44 px inside the card.
+- Designs lists show still pictures and play only the one pointed at. Home no longer downloads about 10 MB of animated designs on every start.
+- The staff console shows case histories in words, links each appeal to its case, and closes duplicates properly.
+
+### Security
+
+- From the 26.5 security review:
+  - The app can no longer be framed by other sites.
+  - The web container serves no dotfiles, and a developer token is used only in a dev server.
+  - Source maps are kept out of the image.
+  - Error reports no longer include console lines, request bodies or cookies.
+  - Locking or signing out deletes the key that let a tab reopen encryption after a reload.
+  - Setting up encryption the first time asks for your password or two-factor code.
+- The encryption core gives each device a random id and keeps a last-resort key, so a device can always be added to a chat.
+
+### Fixed
+
+- Reactions show at once, quick clicks send one request, the picker closes after a pick, and picking your own reaction again removes it.
+- A context menu no longer closes on the press that opened it (macOS Ctrl+click).
+- A refused upload marks the message as failed with its reason, instead of leaving it on "sending".
+- Spam requests no longer count on the Home, Mentions or phone badges.
+- Notifications for people without a picture show Zrzur's default avatar.
+- Split view puts the keyboard in the message box of the view you click. Dragging a channel without the right to move channels no longer drags its link.
+- A team member's profile you may not see says so at once, instead of loading for ever. Text people wrote lines up with the page side.
+- Camera background pictures with see-through parts are no longer black.
+- In an encrypted chat, a device added just before a new message could not read it.
+- After a reload, encrypted messages open faster, without a "locked" flash.
+- The settings dialog opens in browsers without audio worklets (some WebKit builds, plain-http pages): noise suppression loads only where it can run.
+- Many right-to-left and translation fixes found in the visual review: game names, dates, arrows and statuses in Arabic, and the German and French wording.
+
 ## [26.4.1] - 2026-12-10
 
 Fixes and small additions after 26.4.0: team tags that show what the team chose, a Server features section, and teams that follow their home server's level.

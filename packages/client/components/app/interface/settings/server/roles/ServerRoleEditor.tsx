@@ -30,6 +30,7 @@ import { createMaterialColourVariables } from "@revolt/ui/themes";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { useSettingsNavigation } from "../../Settings";
 import { ChannelPermissionsEditor } from "../../channel/permissions/ChannelPermissionsEditor";
+import { LinkedRoleRow } from "./LinkedRoleRow";
 import { ViewAsRoleRow } from "./ViewAsRoleRow";
 
 function RoleColourPicker(props: {
@@ -312,6 +313,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
 
         <SettingsSection title={<Trans>Manage</Trans>}>
           <ViewAsRoleRow server={props.context} roleIds={[props.roleId]} />
+          <LinkedRoleRow server={props.context} roleId={props.roleId} />
           <SettingsRow
             icon={<Icon name="identification-card" size={20} />}
             title={<Trans>Role ID</Trans>}

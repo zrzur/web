@@ -520,7 +520,13 @@ export function Messages(props: Props) {
       }
     };
 
-    const arr = messages();
+    // no call log in a server's voice room: only DMs and groups keep
+    // "started a call" (owner, 2026-12-12; the server no longer posts
+    // it there, this hides the ones posted before)
+    const arr = messages().filter(
+      (message) =>
+        !(message.server && message.systemMessage?.type === "call_started"),
+    );
     arr.forEach((message, index) => {
       const next = arr[index + 1];
       let tail = true;

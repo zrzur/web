@@ -1,4 +1,5 @@
 import {
+  For,
   Match,
   Show,
   Switch,
@@ -7,9 +8,12 @@ import {
   createSignal,
 } from "solid-js";
 
+import { detect } from "detect-browser";
+
 import { Trans, useLingui } from "@lingui/solid/macro";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
+import { createPasskey, passkeysSupported } from "@revolt/client/passkeys";
 import {
   createMfaResource,
   createOwnProfileResource,
@@ -286,7 +290,129 @@ function Security() {
           </Show>
         )}
       />
+      <Passkeys />
     </SettingsSection>
+  );
+}
+
+type PasskeyInfo = {
+  id: string;
+  name: string;
+  created_at: string;
+  last_used_at?: string;
+};
+
+/** Passkeys one account may have (the server's limit) */
+const PASSKEY_LIMIT = 10;
+
+/**
+ * Passkeys: sign in with the device's lock (fingerprint, face, PIN) or a
+ * password manager instead of the password. Adding or removing one asks
+ * for the password (or a code) first.
+ */
+function Passkeys() {
+  const client = useClient();
+  const mfa = createMfaResource();
+  const snackbar = useSnackbar();
+  const { t } = useLingui();
+  const { mfaFlow, showError } = useModals();
+  const [passkeys, { refetch }] = createResource(
+    () => client().api.get("/auth/passkey/" as never) as Promise<PasskeyInfo[]>,
+  );
+
+  /** A name for the passkey from this device, which can be changed later */
+  function deviceName() {
+    const browser = detect();
+    return browser && "os" in browser && browser.os
+      ? `${browser.name} (${browser.os})`
+      : t`Passkey`;
+  }
+
+  async function add() {
+    const ticket = await mfaFlow(mfa.data!);
+    if (!ticket) return;
+    try {
+      await createPasskey(client().api as never, ticket.token, deviceName());
+      snackbar.show({ message: t`Passkey added.` });
+      refetch();
+    } catch (error) {
+      if (error === "PasskeyCancelled") return;
+      if (error === "PasskeyExists") {
+        snackbar.show({
+          message: t`This device already has a passkey for your account.`,
+        });
+        return;
+      }
+      showError(error);
+    }
+  }
+
+  async function remove(passkey: PasskeyInfo) {
+    const ticket = await mfaFlow(mfa.data!);
+    if (!ticket) return;
+    try {
+      await client().api.delete(
+        `/auth/passkey/${encodeURIComponent(passkey.id)}` as never,
+        undefined as never,
+        { headers: { "X-MFA-Ticket": ticket.token } } as never,
+      );
+      refetch();
+    } catch (error) {
+      showError(error);
+    }
+  }
+
+  return (
+    <Show when={passkeysSupported()}>
+      <SettingsRow
+        icon={<Icon name="shield-check" size={20} />}
+        title={<Trans>Passkeys</Trans>}
+        description={
+          <Trans>
+            Sign in with your device's fingerprint, face or PIN instead of your
+            password.
+          </Trans>
+        }
+        control={() => (
+          <Button
+            size="sm"
+            variant="tonal"
+            data-testid="passkey-add"
+            isDisabled={
+              mfa.isLoading ||
+              passkeys.loading ||
+              (passkeys()?.length ?? 0) >= PASSKEY_LIMIT
+            }
+            onPress={add}
+          >
+            <Trans>Add</Trans>
+          </Button>
+        )}
+      />
+      <For each={passkeys() ?? []}>
+        {(passkey) => (
+          <SettingsRow
+            icon={<Icon name="key" size={20} />}
+            title={<bdi>{passkey.name}</bdi>}
+            description={
+              <Trans>
+                Added {new Date(passkey.created_at).toLocaleDateString()}
+              </Trans>
+            }
+            data-testid="passkey-row"
+            control={() => (
+              <Button
+                size="sm"
+                variant="outlined"
+                onPress={() => remove(passkey)}
+              >
+                <Trans>Remove</Trans>
+              </Button>
+            )}
+          />
+        )}
+      </For>
+    </Show>
   );
 }
 
@@ -378,9 +504,9 @@ function ManageAccount() {
                     friends list) will be erased after you confirm by email and
                     a waiting period. Some records we must keep by law, such as
                     payments, stay for the time the law requires. You can cancel
-                    before then by writing to {contact()}. Download a copy of
-                    your data first: after you confirm, you can no longer sign
-                    in.
+                    before then: sign in and choose Keep my account, or write to{" "}
+                    {contact()}. Download a copy of your data first: after you
+                    confirm, signing in only lets you keep your account.
                   </Trans>
                 }
               >
@@ -389,8 +515,9 @@ function ManageAccount() {
                   friends list) will be erased {graceDays()} days after you
                   confirm by email. Some records we must keep by law, such as
                   payments, stay for the time the law requires. You can cancel
-                  before then by writing to {contact()}. Download a copy of your
-                  data first: after you confirm, you can no longer sign in.
+                  before then: sign in and choose Keep my account, or write to{" "}
+                  {contact()}. Download a copy of your data first: after you
+                  confirm, signing in only lets you keep your account.
                 </Trans>
               </Show>
             }

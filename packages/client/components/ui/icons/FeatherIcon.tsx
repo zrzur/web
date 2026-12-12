@@ -25,10 +25,7 @@ export function FeatherIcon(props: {
   const tone = () => props.tone ?? "color";
 
   return (
-    <Show
-      when={tone() !== "color"}
-      fallback={<DrawnFeather tone="crimson" size={size()} />}
-    >
+    <Show when={tone() !== "color"} fallback={<GoldFeather size={size()} />}>
       <svg
         width={size()}
         height={size()}
@@ -57,4 +54,14 @@ export function FeatherIcon(props: {
       </svg>
     </Show>
   );
+}
+
+/**
+ * The Feather in colour: our own drawn feather (the gold one of the Plus
+ * badges, `plus_24m`), the currency that raises servers and teams (owner,
+ * 2026-12-10: "use our ready-made feathers, not a lightning bolt"). Cropped
+ * to the feather, so it fills its box at any size.
+ */
+export function GoldFeather(props: { size?: number }) {
+  return <DrawnFeather tone="gold" size={props.size ?? 20} crop />;
 }

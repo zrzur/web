@@ -42,8 +42,10 @@ import {
 import pkg from "../../../../../../package.json";
 
 import { SettingsConfiguration } from ".";
+import { StickerList } from "./server/stickers/StickerList";
 import { SettingsTabs } from "./SettingsTabs";
 import { AccountCard, BackCard } from "./user/_AccountCard";
+import { AccessibilitySettings } from "./user/Accessibility";
 import { MyAccount } from "./user/Account";
 import { ActivitySettings } from "./user/activity/ActivitySettings";
 import { adminEntryShown } from "./user/adminEntry";
@@ -54,6 +56,7 @@ import { MyBadges } from "./user/badges/MyBadges";
 import { BlockedUsers } from "./user/BlockedUsers";
 import { ConnectedApps } from "./user/ConnectedApps";
 import { Connections } from "./user/connections/Connections";
+import { EncryptionSettings } from "./user/Encryption";
 import { Feedback } from "./user/Feedback";
 import { IgnoredUsers } from "./user/IgnoredUsers";
 import { KeybindsSettings } from "./user/Keybinds";
@@ -118,6 +121,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
     switch (id) {
       case "account":
       case "sessions":
+      case "encryption":
         return (
           <SettingsTabs
             label={t`My account`}
@@ -134,11 +138,19 @@ const Config: SettingsConfiguration<{ server: Server }> = {
                 label: <Trans>Devices</Trans>,
                 render: () => <Sessions />,
               },
+              {
+                // end-to-end encryption of direct messages and groups (0023)
+                id: "encryption",
+                label: <Trans>Encryption</Trans>,
+                render: () => <EncryptionSettings />,
+              },
             ]}
           />
         );
       case "appearance":
         return <AppearanceMenu />;
+      case "accessibility":
+        return <AccessibilitySettings />;
       case "advanced":
         return <AdvancedSettings />;
       case "plugins":
@@ -151,6 +163,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
       case "profile":
       case "server-profiles":
       case "badges":
+      case "stickers":
         return (
           <SettingsTabs
             label={t`Profile`}
@@ -172,6 +185,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
                 id: "badges",
                 label: <Trans>Badges</Trans>,
                 render: () => <MyBadges />,
+              },
+              {
+                // stickers of your own, sent in any chat (owner, 2026-12-12)
+                id: "stickers",
+                label: <Trans>My stickers</Trans>,
+                render: () => <StickerList own />,
               },
             ]}
           />
@@ -480,14 +499,14 @@ const Config: SettingsConfiguration<{ server: Server }> = {
           entries: [
             {
               id: "account",
-              pages: ["sessions"],
+              pages: ["sessions", "encryption"],
               // the account and the profile had two look-alike people
               icon: <Icon name="user-gear" size={20} />,
               title: <Trans>My account</Trans>,
             },
             {
               id: "profile",
-              pages: ["server-profiles", "badges"],
+              pages: ["server-profiles", "badges", "stickers"],
               icon: <Icon name="user-edit" size={20} />,
               title: <Trans>Profile</Trans>,
             },
@@ -509,8 +528,10 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             ...(
               [
                 ["sessions", <Trans>My account</Trans>],
+                ["encryption", <Trans>My account</Trans>],
                 ["server-profiles", <Trans>Profile</Trans>],
                 ["badges", <Trans>Profile</Trans>],
+                ["stickers", <Trans>Profile</Trans>],
                 ["ignored", <Trans>Privacy & safety</Trans>],
                 ["blocked", <Trans>Privacy & safety</Trans>],
                 ["my-data", <Trans>Privacy & safety</Trans>],
@@ -557,6 +578,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               id: "appearance",
               icon: <MdPalette {...iconSize(20)} />,
               title: <Trans>Appearance</Trans>,
+            },
+            {
+              id: "accessibility",
+              icon: <Icon name="person-arms-spread" size={20} />,
+              title: <Trans>Accessibility</Trans>,
             },
             {
               id: "language",

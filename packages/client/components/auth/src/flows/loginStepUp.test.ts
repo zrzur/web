@@ -30,4 +30,16 @@ describe("sign-in step-up", () => {
       captcha: "token",
     });
   });
+
+  it("asks to keep the account only when the person chose to", () => {
+    expect(loginCredentials("a@b.c", "pw", undefined, false)).toEqual({
+      email: "a@b.c",
+      password: "pw",
+    });
+    expect(loginCredentials("a@b.c", "pw", undefined, true)).toEqual({
+      email: "a@b.c",
+      password: "pw",
+      keep_account: true,
+    });
+  });
 });

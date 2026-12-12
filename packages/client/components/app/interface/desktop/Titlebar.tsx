@@ -11,18 +11,22 @@ import {
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { conversationName } from "@revolt/app/interface/channels/conversationName";
-import { useClient, useClientLifecycle } from "@revolt/client";
+import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
+import { CONFIGURATION } from "@revolt/common";
 import { lazy } from "@revolt/common/lib/lazyPart";
-import { useLocation, useSmartParams } from "@revolt/routing";
+import { useModals } from "@revolt/modal";
+import { useLocation } from "@revolt/routing";
 import { Avatar, Button } from "@revolt/ui";
-import { Icon, IconName } from "@revolt/ui/icons/Icon";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { pendingUpdate } from "../../../../src/serviceWorkerInterface";
+import { usePlaceLabel } from "./placeLabel";
+import { useTabs } from "./tabs/TabsContext";
 import titlebarMark from "./titlebar-mark.png?url";
 
 const isMacOS = navigator.platform.startsWith("Mac");
+
 const isNative = !!window.native;
 
 /**
@@ -59,13 +63,16 @@ const GroupPicture = lazy(() =>
   ),
 );
 
+// in-app tabs: only for people who turned them on, so not in the first download
+const TabStrip = lazy(() =>
+  import("./tabs/TabStrip").then((module) => ({ default: module.TabStrip })),
+);
+
 export function Titlebar(props: { bare?: boolean }) {
   const [isMaximised, setIsMaximised] = createSignal(
     isNative ? window.desktopConfig.get().windowState.isMaximised : false,
   );
   const { lifecycle } = useClientLifecycle();
-  const client = useClient();
-  const params = useSmartParams();
   const location = useLocation();
   const { t } = useLingui();
 
@@ -115,64 +122,38 @@ export function Titlebar(props: { bare?: boolean }) {
   }
 
   /** What the centre of the bar shows for the current route */
-  const context = createMemo(
-    (): {
-      name: string;
-      image?: string;
-      icon?: IconName;
-      group?: { id: string; type: string; name?: string; iconURL?: string };
-    } => {
-      const c = client();
-      const { serverId, channelId } = params();
-      const server = serverId ? c?.servers.get(serverId) : undefined;
-      if (server) return { name: server.name, image: server.animatedIconURL };
-
-      const channel = channelId ? c?.channels.get(channelId) : undefined;
-      if (channel) {
-        return channel.type === "SavedMessages"
-          ? { name: t`Saved notes`, icon: "notebook" }
-          : {
-              // a direct message goes by the person's name, as in the sidebar
-              name: conversationName(channel) ?? "",
-              image: channel.animatedIconURL,
-              // a group (a team chat too) is drawn as in the sidebar
-              group: channel.type === "Group" ? channel : undefined,
-            };
-      }
-
-      if (location.pathname.startsWith("/friends"))
-        return { name: t`Friends`, icon: "users" };
-      if (location.pathname.startsWith("/discover"))
-        return { name: t`Discover`, icon: "compass" };
-      if (location.pathname.startsWith("/events"))
-        return { name: t`My events`, icon: "calendar" };
-      if (location.pathname.startsWith("/admin"))
-        return { name: t`Admin panel`, icon: "shield-check" };
-      if (location.pathname.startsWith("/designs/studio"))
-        return { name: t`Creator Studio`, icon: "upload-simple" };
-      if (location.pathname.startsWith("/designs"))
-        return { name: t`Designs`, icon: "palette" };
-      // the Teams pages said "Home" (owner test, 2026-12-08)
-      if (/^\/teams?(\/|$)/.test(location.pathname))
-        return { name: t`Teams`, icon: "users-three" };
-      if (location.pathname.startsWith("/you"))
-        return { name: t`You`, icon: "user-circle" };
-      return { name: t`Home`, icon: "house" };
-    },
-  );
+  const placeLabel = usePlaceLabel();
+  // in-app tabs (off unless turned on): the bar takes the centre's place
+  const tabs = useTabs();
+  // no tabs over any settings (user, server, channel, bot…): owner,
+  // 2026-12-11, the bar must not show there at all
+  const modals = useModals();
+  const tabsOn = () =>
+    !props.bare && !!tabs?.barVisible() && !modals?.isOpen("settings");
+  // tabs on: the same bar from the first tab on, its height, back/forward,
+  // search and + never come and go (owner, 2026-12-11)
+  const showTabs = () => tabsOn();
+  const context = createMemo(() => placeLabel(location.pathname));
 
   return (
     <Base
       data-desktop-titlebar
       data-disconnected={isDisconnected()}
       data-native={isNative}
+      data-tabs={showTabs()}
       // phones show a waiting update on top of the tab bar (PhoneUpdateRow)
       data-phone-show={phoneShow()}
       style={{ "-webkit-user-select": "none", "-webkit-app-region": "drag" }}
+      // Arabic mirrors the whole bar: tabs from the right, the window's
+      // buttons on the left (as Windows does for right-to-left apps). A
+      // Mac keeps its traffic lights on the left, so the bar stays as is.
+      dir={isMacOS && isNative ? "ltr" : undefined}
     >
       {/* room for the macOS traffic lights */}
       <Side data-macos={isMacOS && isNative}>
-        <Show when={ownsFrame()}>
+        {/* with tabs, back and forward stand where the logo was
+            (owner, 2026-12-11) */}
+        <Show when={ownsFrame() && !showTabs()}>
           <img
             src={titlebarMark}
             alt="Zrzur"
@@ -212,7 +193,7 @@ export function Titlebar(props: { bare?: boolean }) {
                     />
                   </Show>
                 </Show>
-                <span>{context().name}</span>
+                <span dir="auto">{context().name}</span>
               </Context>
             }
           >
@@ -231,11 +212,28 @@ export function Titlebar(props: { bare?: boolean }) {
                 {t`Zrzur is reconnecting…`}
               </Status>
             </Match>
+            <Match when={showTabs()}>
+              <TabStrip />
+            </Match>
           </Switch>
         </Show>
       </Centre>
 
       <Side data-end>
+        <Show when={!props.bare && CONFIGURATION.SUPPORT_URL}>
+          {(url) => (
+            <Support
+              href={url()}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t`Zrzur has no ads and no investors: the people who use it keep it running`}
+              style={{ "-webkit-app-region": "no-drag" }}
+            >
+              <Icon name="heart" size={14} />
+              <span>{t`Support Zrzur`}</span>
+            </Support>
+          )}
+        </Show>
         <Show when={pendingUpdate()}>
           <UpdateSlot
             style={{ "-webkit-app-region": "no-drag" }}
@@ -288,7 +286,8 @@ const Base = styled("div", {
     flexShrink: 0,
     position: "relative",
     zIndex: 100,
-    direction: "ltr",
+    // mirrors in Arabic (the window's buttons go left); a Mac keeps it
+    // left to right through the dir attribute
     display: "grid",
     gridTemplateColumns: "1fr auto 1fr",
     alignItems: "center",
@@ -298,6 +297,14 @@ const Base = styled("div", {
     background: "var(--z-bg-frame)",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-icon-muted)",
+
+    // tabs: the bar starts at the logo and fills the width
+    "&[data-tabs='true']": {
+      // a taller row, so tabs are easy to hit
+      height: "42px",
+      gridTemplateColumns: "auto minmax(0, 1fr) auto",
+      "& > :nth-child(2)": { maxWidth: "none", justifyContent: "flex-start" },
+    },
 
     "&[data-disconnected='true']": {
       background:
@@ -437,9 +444,37 @@ const Status = styled("div", {
 });
 
 /** "Update" in the bar; phones have their own row above the tab bar */
+const Support = styled("a", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    height: "24px",
+    paddingInline: "10px",
+    marginInline: "6px",
+    borderRadius: "999px",
+    fontSize: "12px",
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    textDecoration: "none",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "var(--z-accent, #E0195F)",
+    background: "transparent",
+    transition: "background-color 0.1s ease, color 0.1s ease",
+    _hover: {
+      background: "var(--z-nav-hover)",
+      color: "var(--z-fg-primary)",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-accent, #E0195F)",
+      outlineOffset: "1px",
+    },
+    _phone: { display: "none" },
+  },
+});
+
 const UpdateSlot = styled("div", {
   base: {
-    // the bar is always left to right; the label reads in its own direction
     direction: "inherit",
     _phone: { display: "none" },
   },

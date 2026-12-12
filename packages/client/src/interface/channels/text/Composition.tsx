@@ -66,13 +66,20 @@ import {
 } from "@revolt/app/interface/channels/text/poll/pollShortcut";
 import { startAccess } from "@revolt/app/interface/channels/threadAccess";
 import { ContextMenu, ContextMenuButton } from "@revolt/app/menus/ContextMenu";
+import { desktopDetected } from "@revolt/client/ActivityWorker";
 import Breakpoint from "@revolt/common/Breakpoint";
 import { deviceMac, shortcutFor } from "@revolt/keybinds/active";
 import { ariaKeys } from "@revolt/keybinds/keyLabels";
 import type { ShortcutId } from "@revolt/keybinds/keymap";
 import { isMac } from "@revolt/keybinds/shortcuts";
+import { useVoice } from "@revolt/rtc";
+import {
+  ownGame,
+  ownJoinSecret,
+} from "@revolt/ui/components/features/gameInvites/gameInvites";
 import { flySend } from "@revolt/ui/motion/micro";
 import type { AddChoice } from "./ComposerAddPanel";
+import { ScheduledMark, SilentMark } from "./ComposerScheduling";
 import { RulesGate } from "./RulesGate";
 
 // phones only, fetched on the first tap on the "+": kept out of the files
@@ -129,7 +136,7 @@ export function MessageComposition(props: Props) {
   const client = useClient();
   const botDms = useBotDms();
   const { limits } = useInstance();
-  const { openModal, isOpen } = useModals();
+  const { openModal, isOpen, showError } = useModals();
 
   const isTimedOut = createIsTimedOut(
     () => props.channel.server?.member?.timeout,
@@ -266,6 +273,31 @@ export function MessageComposition(props: Props) {
   // buttons. They used to follow !canSend(), so a message over the length
   // limit (it cannot be sent) brought all three back while the text was
   // still there, and the text column was squeezed to a few pixels
+  /** Scheduling and "Send silently": text messages where one may write */
+  const canSchedule = () =>
+    props.channel.havePermission("SendMessage") &&
+    !client()?.user?.bot &&
+    props.channel.type !== "SavedMessages";
+
+  /** "Send silently": for the next message only */
+  function toggleSilent() {
+    state.draft.setDraft(props.channel.id, { silent: !draft().silent });
+  }
+
+  /** "Schedule message": the text goes out later */
+  function openSchedule() {
+    const content = draft()?.content ?? "";
+    if (!content.trim()) return;
+    openModal({
+      type: "schedule_message",
+      channel: props.channel,
+      content,
+      replies: draft()?.replies,
+      silent: draft()?.silent,
+      onScheduled: () => setInitialValue([""]),
+    });
+  }
+
   const draftEmpty = createMemo(
     () =>
       !(draft()?.content ?? "").trim().length && !(draft()?.files ?? []).length,
@@ -415,6 +447,24 @@ export function MessageComposition(props: Props) {
     state.draft.sendDraft(client(), props.channel);
   }
 
+  /** A sticker goes out at once, on its own, like a GIF */
+  function sendSticker(stickerId: string) {
+    if (props.channel.userSlowmode()) return;
+    stopTyping();
+    props.onMessageSend?.();
+    const replies = draft()?.replies;
+    void props.channel
+      .sendMessage({
+        sticker: stickerId,
+        ...(replies?.length ? { replies } : {}),
+      })
+      .then(() => {
+        if (replies?.length)
+          state.draft.setDraft(props.channel.id, { ...draft(), replies: [] });
+      })
+      .catch((error) => openModal({ type: "error2", error }));
+  }
+
   /**
    * Shorthand for updating the draft
    */
@@ -512,6 +562,51 @@ export function MessageComposition(props: Props) {
   function createPoll() {
     if (!canPoll()) return;
     openModal({ type: "create_poll", channel: props.channel });
+  }
+
+  // Invite to play (P7-08): the game the desktop app sees you playing, in a
+  // chat where you may write; the join secret (when the game gave one) goes
+  // to the server, never into the message
+  const voice = useVoice();
+  const inviteGame = createMemo(() =>
+    props.channel.type === "SavedMessages" ||
+    !props.channel.havePermission("SendMessage") ||
+    isTimedOut() ||
+    announcementOnly()
+      ? undefined
+      : ownGame(desktopDetected()),
+  );
+  const [inviting, setInviting] = createSignal(false);
+  async function inviteToGame() {
+    const own = inviteGame();
+    if (!own || inviting()) return;
+    setInviting(true);
+    try {
+      const secret = own.joinable
+        ? await ownJoinSecret(own.game.application_id)
+        : undefined;
+      // where to meet: the call you are in, when it is this chat or a
+      // voice channel of this server
+      const call = voice?.channel();
+      const meet =
+        call &&
+        (call.id === props.channel.id ||
+          (props.channel.serverId && call.serverId === props.channel.serverId))
+          ? call.id
+          : undefined;
+      await props.channel.sendMessage({
+        game_invite: {
+          game: own.game,
+          ...(own.party ? { party: own.party } : {}),
+          ...(secret ? { secret } : {}),
+          ...(meet ? { voice_channel: meet } : {}),
+        },
+      });
+    } catch (error) {
+      showError(error);
+    } finally {
+      setInviting(false);
+    }
   }
 
   // Ctrl+Shift+8 (Command on a Mac) opens "Create poll" for the message box
@@ -842,16 +937,16 @@ export function MessageComposition(props: Props) {
                 {/* phones: the plus opens a sheet of things to add; wider
                     screens upload a file with one click, and a right-click
                     offers a file or a poll where polls can be posted. In a
-                    narrow box (MessageBox COMPOSER_COMPACT_WIDTH) the poll,
-                    GIF and voice buttons are hidden and the plus opens a
-                    menu with them on a click */}
+                    narrow box (MessageBox COMPOSER_COMPACT_WIDTH) the poll
+                    and GIF buttons are hidden and the plus opens a menu with
+                    them on a click; voice stays beside the emoji */}
                 <div
                   ref={addButton}
                   // a box of its own (not display: contents): the "+" menu and
                   // the GIF picker opened from it are placed against it
                   style={{ display: "flex" }}
                   use:floating={
-                    !phone && (canPoll() || compact())
+                    !phone
                       ? {
                           contextMenu: () => {
                             onMount(() => setMenuOpen(true));
@@ -859,7 +954,7 @@ export function MessageComposition(props: Props) {
                             return (
                               <ContextMenu>
                                 {/* one order with the phone sheet: files, GIF,
-                                    voice, poll */}
+                                    poll (voice stays in the row) */}
                                 <Show when={canUploadFiles()}>
                                   <ContextMenuButton
                                     icon={<Icon name="file" size={20} />}
@@ -892,21 +987,6 @@ export function MessageComposition(props: Props) {
                                     {t`GIF picker`}
                                   </ContextMenuButton>
                                 </Show>
-                                <Show
-                                  when={
-                                    compact() &&
-                                    draftEmpty() &&
-                                    canUploadFiles() &&
-                                    !recording()
-                                  }
-                                >
-                                  <ContextMenuButton
-                                    icon={<Icon name="microphone" size={20} />}
-                                    onClick={() => setRecording(true)}
-                                  >
-                                    {t`Voice message`}
-                                  </ContextMenuButton>
-                                </Show>
                                 <Show when={canPoll()}>
                                   <ContextMenuButton
                                     icon={<Icon name="poll" size={20} />}
@@ -915,6 +995,40 @@ export function MessageComposition(props: Props) {
                                   >
                                     {t`Create poll`}
                                   </ContextMenuButton>
+                                </Show>
+                                {/* the next message: no notifications, or
+                                    sent later (P7-09) */}
+                                <Show when={canSchedule()}>
+                                  <ContextMenuButton
+                                    icon={
+                                      <Symbol size={20}>
+                                        {draft().silent
+                                          ? "notifications"
+                                          : "notifications_off"}
+                                      </Symbol>
+                                    }
+                                    onClick={toggleSilent}
+                                    data-testid="composer-silent"
+                                  >
+                                    {draft().silent
+                                      ? t`Send with notifications`
+                                      : t`Send silently`}
+                                  </ContextMenuButton>
+                                  <Show
+                                    when={
+                                      !draftEmpty() && !draft().files?.length
+                                    }
+                                  >
+                                    <ContextMenuButton
+                                      icon={
+                                        <Symbol size={20}>schedule_send</Symbol>
+                                      }
+                                      onClick={openSchedule}
+                                      data-testid="composer-schedule"
+                                    >
+                                      {t`Schedule message`}
+                                    </ContextMenuButton>
+                                  </Show>
                                 </Show>
                               </ContextMenu>
                             );
@@ -1002,8 +1116,11 @@ export function MessageComposition(props: Props) {
                 </MessageBox.FloatingAction>
               </Show>
               <MessageBox.ActionContainer>
+                <ScheduledMark channel={props.channel} />
+                <SilentMark channel={props.channel} />
                 <CompositionMediaPicker
                   onMessage={sendMessage}
+                  onSticker={sendSticker}
                   onTextReplacement={(text) => setNodeReplacement([text])}
                   channel={props.channel}
                   add={
@@ -1024,6 +1141,24 @@ export function MessageComposition(props: Props) {
                       {void (pickerTriggers = triggerProps)}
                       {/* polls: their own button where they can be posted
                           (phones have it in the "+" sheet) */}
+                      <Show when={inviteGame() && draftEmpty() && !phone}>
+                        <MessageBox.InlineIcon data-composer-extra>
+                          <IconButton
+                            aria-label={t`Invite to ${inviteGame()!.game.name}`}
+                            data-testid="composer-game-invite"
+                            isDisabled={inviting()}
+                            use:floating={{
+                              tooltip: {
+                                placement: "top",
+                                content: t`Invite to ${inviteGame()!.game.name}`,
+                              },
+                            }}
+                            onPress={() => void inviteToGame()}
+                          >
+                            <Icon name="game-controller" size={22} />
+                          </IconButton>
+                        </MessageBox.InlineIcon>
+                      </Show>
                       <Show when={canPoll() && draftEmpty() && !phone}>
                         <MessageBox.InlineIcon data-composer-extra>
                           <IconButton
@@ -1056,6 +1191,27 @@ export function MessageComposition(props: Props) {
                             onPress={triggerProps.onClickGif}
                           >
                             <Icon name="gif" size={22} />
+                          </IconButton>
+                        </MessageBox.InlineIcon>
+                      </Show>
+                      {/* stickers (your own everywhere, a server's in its
+                          channels): on phones they are a tab of the emoji
+                          panel. Not a data-composer-extra: the button stays
+                          in a narrow box too (owner, 2026-12-12) */}
+                      <Show when={draftEmpty() && !phone}>
+                        <MessageBox.InlineIcon>
+                          <IconButton
+                            aria-label={t`Open sticker picker`}
+                            data-testid="composer-stickers"
+                            use:floating={{
+                              tooltip: {
+                                placement: "top",
+                                content: t`Stickers`,
+                              },
+                            }}
+                            onPress={triggerProps.onClickSticker}
+                          >
+                            <Icon name="sticker" size={22} />
                           </IconButton>
                         </MessageBox.InlineIcon>
                       </Show>
@@ -1099,7 +1255,9 @@ export function MessageComposition(props: Props) {
                     draftEmpty() && canUploadFiles() && !recording() && !phone
                   }
                 >
-                  <MessageBox.InlineIcon data-composer-extra>
+                  {/* always beside the emoji, also in a narrow box (owner,
+                      2026-12-09): not moved into the "+" menu */}
+                  <MessageBox.InlineIcon>
                     <IconButton
                       aria-label={t`Record a voice message`}
                       onPress={() => setRecording(true)}

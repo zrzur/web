@@ -4,7 +4,11 @@ import lnk from "lnk";
 import { lstat, readdir, readlink, rmdir, unlink } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { copyDeepFilter, copyRnnoise } from "./rnnoiseAssets.mjs";
+import {
+  copyDeepFilter,
+  copyMediapipe,
+  copyRnnoise,
+} from "./rnnoiseAssets.mjs";
 
 const publicFolder = resolve("public");
 const path = resolve("public", "assets");
@@ -57,3 +61,5 @@ try {
 const assets = await createSymlink();
 console.info(`Noise filter files in ${copyRnnoise(assets)}.`);
 console.info(`DeepFilterNet files in ${copyDeepFilter(assets)}.`);
+// and the camera background's segmenter: /assets/mediapipe/
+console.info(`Camera background files in ${copyMediapipe(assets)}.`);

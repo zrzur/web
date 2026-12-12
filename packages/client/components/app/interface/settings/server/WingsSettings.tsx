@@ -278,7 +278,9 @@ function PerksSection(props: { server: Server; storeClosed: boolean }) {
               title={labels.perk(perk.id)}
               description={
                 <PerkState>
-                  <Plural value={perk.wings} one="# Wing" other="# Wings" />
+                  <Show when={perk.wings > 0} fallback={<Trans>Free</Trans>}>
+                    <Plural value={perk.wings} one="# Wing" other="# Wings" />
+                  </Show>
                   <span aria-hidden="true">·</span>
                   <Show
                     when={isActive(perk.id)}

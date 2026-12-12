@@ -54,6 +54,11 @@ import {
 } from "./NotificationsController";
 import { reconnectDelay } from "./reconnectDelay";
 import { DESKTOP_DEVICE } from "./sessionName";
+import {
+  attachSpamRequests,
+  forgetSpamRequests,
+  isSpamConversation,
+} from "./spamRequests";
 
 // Switching accounts loads only when used (scripts/precacheShell.mjs)
 const accountSwitch = () => import("./accountSwitch");
@@ -210,13 +215,18 @@ class Lifecycle {
     // (ignored.ts): no unread mark, no count
     forgetIgnored();
     attachIgnored(this.client);
+    // and so is a request in the Spam folder (spamRequests.ts)
+    forgetSpamRequests();
+    attachSpamRequests(this.client);
     this.client.options.channelIsMuted = (ch) =>
       this.#controller.state.notifications.isMuted(ch) ||
-      isIgnoredConversation(ch);
+      isIgnoredConversation(ch) ||
+      isSpamConversation(ch);
 
     this.client.options.channelExclusiveMuted = (ch) =>
       this.#controller.state.notifications.isChannelMuted(ch) ||
-      isIgnoredConversation(ch);
+      isIgnoredConversation(ch) ||
+      isSpamConversation(ch);
 
     this.client.events.on("state", this.onState);
     this.client.on("ready", this.onReady);
@@ -799,10 +809,20 @@ export default class ClientController {
       const { captcha: _captcha, ...again } = credentials as API.DataLogin & {
         captcha?: string;
       };
+      // "Keep my account" holds for the code step too: the server decides
+      // after the code
+      const keep =
+        (credentials as { keep_account?: boolean }).keep_account === true
+          ? { keep_account: true }
+          : {};
       const step = new MfaLoginStep(
         session.ticket,
         (answer) =>
-          this.api.post("/auth/session/login", { ...answer, friendly_name }),
+          this.api.post("/auth/session/login", {
+            ...answer,
+            ...keep,
+            friendly_name,
+          } as typeof answer & { friendly_name: string }),
         () =>
           this.api.post("/auth/session/login", {
             ...(again as API.DataLogin),

@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { Match, Switch, createSignal, onCleanup, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { User } from "@zrzur/sdk/solid";
@@ -7,39 +7,85 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 
 import { ProfileSection } from "./ProfileCard";
+import {
+  MAX_NOTE,
+  loadNote,
+  localNoteKey,
+  readLocalNote,
+  saveNote,
+  writeLocalNote,
+} from "./profileNoteSync";
 
-const MAX_NOTE = 256;
+/** Pause in typing before the note is saved, in ms */
+const SAVE_AFTER_MS = 700;
+
+const storage = () => {
+  try {
+    return localStorage;
+  } catch {
+    return undefined;
+  }
+};
 
 /**
- * A note about someone, for your eyes only. There is no API for notes yet, so
- * it stays in this browser and is never sent anywhere; the line under the
- * field says so.
+ * A note about someone, for your eyes only. It is kept with your account, so
+ * it is the same on every device (`profileNoteSync.ts`); a note written in
+ * this browser before that moves to the account the first time the profile
+ * opens. On a server without notes it stays in this browser, as the line
+ * under the field then says.
  */
 export function ProfileNote(props: { user: User }) {
   const { t } = useLingui();
   const client = useClient();
 
-  const key = () => `zrzur:note:${client().user?.id}:${props.user.id}`;
+  const me = () => client().user?.id;
+  const key = () => localNoteKey(me(), props.user.id);
 
-  function read() {
+  // the browser's copy while the account's note loads
+  const [value, setValue] = createSignal(readLocalNote(storage(), key()));
+  const [loaded, setLoaded] = createSignal(false);
+  const [synced, setSynced] = createSignal(true);
+  const [failed, setFailed] = createSignal(false);
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  /** what the account has, to skip saving the same text twice */
+  let saved = "";
+
+  onMount(async () => {
+    const answer = await loadNote(client().api, storage(), me(), props.user.id);
+    saved = answer.note;
+    setSynced(answer.synced);
+    setValue(answer.note);
+    setLoaded(true);
+  });
+
+  async function flush() {
+    clearTimeout(timer);
+    timer = undefined;
+    const text = value();
+    if (!synced() || text.trim() === saved.trim()) return;
     try {
-      return localStorage.getItem(key()) ?? "";
+      saved = await saveNote(client().api, props.user.id, text);
+      setFailed(false);
     } catch {
-      return "";
+      setFailed(true);
     }
   }
-
-  const [value, setValue] = createSignal(read());
 
   function write(text: string) {
     setValue(text);
-    try {
-      if (text.trim()) localStorage.setItem(key(), text);
-      else localStorage.removeItem(key());
-    } catch {
-      // private browsing without storage: the note lasts until the dialog closes
+    if (!synced()) {
+      writeLocalNote(storage(), key(), text);
+      return;
     }
+    clearTimeout(timer);
+    timer = setTimeout(() => void flush(), SAVE_AFTER_MS);
   }
+
+  // closing the profile saves what was typed last
+  onCleanup(() => {
+    if (timer) void flush();
+  });
 
   return (
     <ProfileSection title={<Trans>Note</Trans>}>
@@ -47,13 +93,30 @@ export function ProfileNote(props: { user: User }) {
         rows={2}
         maxLength={MAX_NOTE}
         value={value()}
+        readOnly={!loaded()}
         aria-label={t`Note`}
+        aria-busy={!loaded()}
         placeholder={t`Add a note`}
         dir="auto"
         onInput={(e) => write(e.currentTarget.value)}
+        onBlur={() => void flush()}
       />
-      <Hint>
-        <Trans>Only you can see this. It stays on this device.</Trans>
+      <Hint role={failed() ? "alert" : undefined}>
+        <Switch
+          fallback={
+            <Trans>
+              Only you can see this. It is kept with your account, on all your
+              devices.
+            </Trans>
+          }
+        >
+          <Match when={failed()}>
+            <Trans>The note could not be saved. Try again in a moment.</Trans>
+          </Match>
+          <Match when={!synced()}>
+            <Trans>Only you can see this. It stays on this device.</Trans>
+          </Match>
+        </Switch>
       </Hint>
     </ProfileSection>
   );
@@ -88,5 +151,6 @@ const Hint = styled("p", {
     fontSize: "12px",
     lineHeight: "16px",
     color: "var(--profile-ink-2, var(--z-fg-muted))",
+    "&[role=alert]": { color: "var(--z-danger, var(--z-fg-secondary))" },
   },
 });

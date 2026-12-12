@@ -84,7 +84,12 @@ function load(file) {
   return entry;
 }
 
+// never a dotfile or dot-folder (.env, .git, …) that ended up in the build,
+// except the public /.well-known/
+const HIDDEN = /(^|\/)\.(?!well-known(\/|$))/;
+
 function resolveFile(path) {
+  if (HIDDEN.test(path)) return null;
   const file = join(ROOT, path);
   if (file !== ROOT && !file.startsWith(ROOT + sep)) return null;
   try {

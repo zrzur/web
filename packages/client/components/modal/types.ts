@@ -214,6 +214,23 @@ export type Modals =
       reminder?: { _id: string; due_at: number };
     }
   | {
+      type: "schedule_message";
+      channel: Channel;
+      /** The composer's text (or the scheduled message's when editing) */
+      content: string;
+      replies?: { id: string; mention: boolean }[];
+      /** "Send silently" was on in the composer */
+      silent?: boolean;
+      /** Edit this scheduled message instead of making one */
+      scheduled?: import("@revolt/app/interface/scheduled/scheduledModel").ScheduledMessage;
+      /** Called once the message is scheduled */
+      onScheduled?: () => void;
+    }
+  | {
+      type: "scheduled_messages";
+      channel: Channel;
+    }
+  | {
       type: "poll_voters";
       message: Message;
     }
@@ -288,6 +305,16 @@ export type Modals =
       checkout?: OrderCheckout;
     }
   | {
+      /** buy a gift link (P7-14) */
+      type: "gift_link";
+      kind?: "Plus" | "Wings";
+    }
+  | {
+      /** a gift link opened by its address */
+      type: "gift_redeem";
+      code: string;
+    }
+  | {
       type: "gift_plus";
       /** preselected friend */
       user?: User;
@@ -349,6 +376,11 @@ export type Modals =
       type: "policy_change";
       changes: ProtocolV1["types"]["policyChange"][];
       acknowledge: () => Promise<void>;
+    }
+  | {
+      /** Unlock end-to-end encryption on this device (0023) */
+      type: "e2ee_unlock";
+      e2ee: import("@revolt/client/e2ee").E2ee;
     }
   | {
       type: "rename_session";

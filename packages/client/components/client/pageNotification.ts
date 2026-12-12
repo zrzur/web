@@ -1,3 +1,5 @@
+import { withDefaultAvatar } from "../ui/components/features/profiles/sampleAvatars";
+
 /** As stored in settings (`notifications:desktop`) */
 type NotificationPermissionState =
   | "default"
@@ -166,3 +168,37 @@ export function repairedDesktopState(
     ? "default"
     : stored;
 }
+
+/**
+ * The picture a notification shows for a person: ours when they have none
+ * of their own (the server's fallback is the old picture, owner,
+ * 2026-12-11), drawn as a PNG, since system notifications (Windows' toasts,
+ * Chrome) cannot show an SVG. The address as it is when it cannot be drawn.
+ */
+export async function notificationPicture(
+  src: string | undefined,
+): Promise<string | undefined> {
+  const picture = withDefaultAvatar(src);
+  if (!picture || !/\.svg(?:[?#]|$)/i.test(picture)) return picture;
+  const cached = drawn.get(picture);
+  if (cached) return cached;
+  try {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = picture;
+    await img.decode();
+    const size = 128;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    canvas.getContext("2d")?.drawImage(img, 0, 0, size, size);
+    const png = canvas.toDataURL("image/png");
+    drawn.set(picture, png);
+    return png;
+  } catch {
+    return picture;
+  }
+}
+
+/** Pictures already drawn as PNG, by address (a few dozen at most) */
+const drawn = new Map<string, string>();

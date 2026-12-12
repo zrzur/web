@@ -28,6 +28,7 @@ import {
 } from "@revolt/rtc/weakNetwork";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { CallEncryptionLock } from "../callCard/CallEncryptionLock";
 import { useVoiceRegion } from "./voiceRegion";
 
 /** Round trip times kept for the little graph (one a second) */
@@ -308,6 +309,9 @@ export default function ConnectionDetailsPanel(props: {
           </For>
         </Rows>
       </Show>
+
+      {/* last, as Discord does: whether the call is end-to-end encrypted */}
+      <CallEncryptionLock footer />
     </Box>
   );
 }

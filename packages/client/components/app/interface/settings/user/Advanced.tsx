@@ -18,6 +18,13 @@ import { useSettingsNavigation } from "../Settings";
 /**
  * Advanced settings
  */
+const isNative = typeof window !== "undefined" && !!window.native;
+/** The key that goes with a click or a letter for tabs: Ctrl, or ⌘ on a Mac */
+const mod =
+  typeof navigator !== "undefined" && navigator.platform.startsWith("Mac")
+    ? "⌘"
+    : "Ctrl";
+
 export default function AdvancedSettings() {
   const state = useState();
   const { t } = useLingui();
@@ -31,7 +38,8 @@ export default function AdvancedSettings() {
       | "appearance:compact_mode"
       | "appearance:profile_effects"
       | "appearance:name_styles"
-      | "advanced:copy_id",
+      | "advanced:copy_id"
+      | "advanced:tabs",
     icon: IconName,
     title: string,
     description: string,
@@ -83,6 +91,16 @@ export default function AdvancedSettings() {
           "text-aa",
           t`Show name styles`,
           t`Fonts, colours and effects people chose for their names. Off shows every name plain.`,
+        )}
+      </SettingsSection>
+      <SettingsSection title={<Trans>Tabs</Trans>}>
+        {settingRow(
+          "advanced:tabs",
+          "app-window",
+          t`Tabs`,
+          isNative
+            ? t`Keep several channels, conversations and servers open in tabs at the top. ${mod}+click opens a place in a new tab, ${mod}+T a new tab, Ctrl+Tab the next one and ${mod}+1 to 9 a tab by its position. Saved on this device only.`
+            : t`Keep several channels, conversations and servers open in tabs at the top. ${mod}+click opens a place in a new tab; right-click a tab for more. Saved on this device only.`,
         )}
       </SettingsSection>
       <SettingsSection title={<Trans>Developer tools</Trans>}>

@@ -22,6 +22,8 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { useModals } from "..";
 import { Modals } from "../types";
 
+import { MemberLinkedRoles } from "@revolt/app/interface/settings/server/roles/LinkedRoleRow";
+
 import { cropProcess } from "./CropProcess";
 
 /**
@@ -273,6 +275,12 @@ export function ServerIdentityModal(
               />
             </Show>
           </Fields>
+          <Show when={self}>
+            <MemberLinkedRoles
+              server={props.member.server!}
+              memberRoles={props.member.roles ?? []}
+            />
+          </Show>
         </Layout>
       </form>
     </Dialog>

@@ -30,6 +30,7 @@ import {
   roughMembers,
 } from "./invite.mjs";
 import { designSvg, renderPng, serverSvg, siteSvg } from "./og.mjs";
+import { injectServer, serverBlock } from "./serverPage.mjs";
 
 /**
  * The public sites discover.zrzur.com, designs.zrzur.com and
@@ -54,6 +55,8 @@ import { designSvg, renderPng, serverSvg, siteSvg } from "./og.mjs";
  *                reaches them (for the page policy), when API_URL / MEDIA_URL
  *                are internal addresses
  * CONNECT_EXTRA  more origins the page may connect to (space separated)
+ * APP_ORIGIN     the chat app, for Join on a server's page (https://app.zrzur.com)
+ * WEBSITE_ORIGIN the website, for Report on a server's page (https://zrzur.com)
  */
 
 const env = process.env;
@@ -71,6 +74,9 @@ const DIST = resolve(
   env.DIST ?? fileURLToPath(new URL("../../client/dist", import.meta.url)),
 );
 const PORT = Number(env.PORT ?? 8080);
+const APP = (env.APP_ORIGIN ?? "https://app.zrzur.com").replace(/\/+$/, "");
+const WEBSITE = (env.WEBSITE_ORIGIN ?? "https://zrzur.com").replace(/\/+$/, "");
+const PUBLIC_MEDIA = (env.PUBLIC_MEDIA_URL ?? MEDIA).replace(/\/+$/, "");
 
 const TYPES = {
   ".js": "text/javascript; charset=utf-8",
@@ -136,8 +142,13 @@ const SECURITY = {
   // An invite page is the whole app: the person joins and carries on in the
   // same document (voice, GIFs, link previews), so the public sites' policy
   // would break it. The app's host keeps the policy it has.
+  // It may still never be framed by another site (clickjacking of the
+  // signed-in app): a policy with only frame-ancestors restricts nothing else.
   ...(SITE === "invite"
-    ? {}
+    ? {
+        "Content-Security-Policy": "frame-ancestors 'none'",
+        "X-Frame-Options": "DENY",
+      }
     : { "Content-Security-Policy": contentSecurityPolicy() }),
   "Permissions-Policy": "interest-cohort=()",
 };
@@ -434,8 +445,11 @@ async function sitemap() {
         (await api(`/discover/servers?limit=100&offset=${offset}`).catch(
           () => null,
         )) ?? [];
+      // only servers whose owner let search engines in (P7-17)
       urls.push(
-        ...page.map((card) => `/${encodeURIComponent(card.link ?? card._id)}`),
+        ...page
+          .filter((card) => card.public_page === true)
+          .map((card) => `/${encodeURIComponent(card.link ?? card._id)}`),
       );
       if (page.length < 100) break;
     }
@@ -577,9 +591,23 @@ export async function handle(req, res) {
       data === undefined && meta.status === 404 && route.kind !== "other"
         ? 200
         : meta.status;
-    return send(res, status, TYPES[".html"], injectHead(index(), meta), {
+    let html = injectHead(index(), meta);
+    if (route.kind === "server" && data)
+      html = injectServer(
+        html,
+        serverBlock({
+          data,
+          lang: meta.lang,
+          canonical: meta.canonical,
+          app: APP,
+          media: PUBLIC_MEDIA,
+          website: WEBSITE,
+        }),
+      );
+    return send(res, status, TYPES[".html"], html, {
       "Cache-Control": "public, max-age=60",
       "Content-Language": meta.lang,
+      ...(meta.noindex ? { "X-Robots-Tag": "noindex" } : {}),
     });
   } catch (error) {
     console.error(error);

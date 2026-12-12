@@ -4,6 +4,8 @@ import { State } from "..";
 
 import { AbstractSyncedStore } from ".";
 import { isIgnoredConversation } from "../../client/ignored";
+import { pinnedFirst } from "./Pins";
+import { isSpamConversation } from "../../client/spamRequests";
 import { ServerFolder } from "./ServerFolders";
 
 /**
@@ -291,14 +293,42 @@ export class Ordering extends AbstractSyncedStore<"ordering", TypeOrdering> {
    * All known active DM conversations ordered by last updated
    * @returns List of Channel objects
    */
+  /**
+   * Message requests in the Spam folder, newest first (spamRequests.ts)
+   */
+  spamConversations(client: Client) {
+    return client.channels
+      .toList()
+      .filter(
+        (channel) =>
+          channel.type === "DirectMessage" &&
+          channel.active &&
+          isSpamConversation(channel),
+      )
+      .sort((a, b) => +b.updatedAt - +a.updatedAt);
+  }
+
   orderedConversations(client: Client) {
+    // pinned conversations first, in pin order (stores/Pins.ts)
+    return pinnedFirst(
+      this.#conversations(client),
+      this.state.pins.list(),
+      (channel) => channel.id,
+    );
+  }
+
+  /**
+   * Active conversations, newest first
+   */
+  #conversations(client: Client) {
     return (
       client.channels
         .toList()
         .filter(
           (channel) =>
-            (channel.type === "DirectMessage" && channel.active) ||
-            channel.type === "Group",
+            ((channel.type === "DirectMessage" && channel.active) ||
+              channel.type === "Group") &&
+            !isSpamConversation(channel),
         )
         // newest first; a conversation with someone ignored goes below
         // the rest, out of the way (client/ignored.ts)

@@ -82,6 +82,31 @@
 }
 
 /* full screen and fold: quiet, in the corner, shown on hover or focus */
+/* the call's end-to-end encryption (0029), always in view while it is on */
+/* a status line at the top of the stage, in the flow above the tiles (as
+   the folded bar shows it beside the time): it never covers a tile, and
+   leaves the top corner to the full screen and fold buttons */
+.z-dmcall-lock {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-block-end: -4px;
+  pointer-events: none;
+}
+.z-dmcall-lock:empty {
+  display: none;
+}
+.z-dmcall-lock > [data-call-e2ee] {
+  margin-inline-start: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--z-border-subtle);
+  border-radius: 999px;
+  background: var(--z-bg-raised);
+}
+.z-dmcall-bar-text > [data-call-e2ee] {
+  margin-inline-start: 0;
+}
+
 .z-dmcall-corner {
   position: absolute;
   inset-block-start: 12px;

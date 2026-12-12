@@ -22,6 +22,7 @@ import { styled } from "styled-system/jsx";
 
 import { UserContextMenu } from "@revolt/app";
 import { useClient } from "@revolt/client";
+import { isSpamFriendRequest } from "@revolt/client/spamRequests";
 import { useDevice } from "@revolt/common";
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import { TextWithEmoji } from "@revolt/markdown";
@@ -69,6 +70,7 @@ export function Friends() {
   const { layout } = useDevice();
   const [page, setPage] = createSignal<Page>("online");
   const [query, setQuery] = createSignal("");
+  const [showSpam, setShowSpam] = createSignal(false);
   const location = useLocation();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
@@ -119,7 +121,17 @@ export function Friends() {
       friends,
       online: friends.filter((user) => user.online),
       incoming: list
-        .filter((user) => user.relationship === "Incoming")
+        .filter(
+          (user) =>
+            user.relationship === "Incoming" && !isSpamFriendRequest(user.id),
+        )
+        .sort(byName),
+      // the Spam folder (proposal 0026): shown on request, never counted
+      spam: list
+        .filter(
+          (user) =>
+            user.relationship === "Incoming" && isSpamFriendRequest(user.id),
+        )
         .sort(byName),
       outgoing: list
         .filter((user) => user.relationship === "Outgoing")
@@ -244,6 +256,23 @@ export function Friends() {
     </Search>
   );
 
+  /** Opens and closes the Spam folder of friend requests */
+  const spamToggle = () => (
+    <SpamToggle
+      type="button"
+      aria-expanded={showSpam()}
+      onClick={() => setShowSpam((value) => !value)}
+    >
+      <Show
+        when={showSpam()}
+        fallback={
+          <Trans>Show spam requests ({matches(lists().spam).length})</Trans>
+        }
+      >
+        <Trans>Hide spam requests</Trans>
+      </Show>
+    </SpamToggle>
+  );
   return (
     <Base ref={base}>
       <Header placement="primary">
@@ -386,7 +415,8 @@ export function Friends() {
                   <Show
                     when={
                       matches(lists().incoming).length ||
-                      matches(lists().outgoing).length
+                      matches(lists().outgoing).length ||
+                      (showSpam() && matches(lists().spam).length)
                     }
                     fallback={
                       <EmptyState
@@ -397,6 +427,12 @@ export function Friends() {
                           <Trans>
                             Friend requests you send or receive wait here.
                           </Trans>
+                        }
+                        action={
+                          // only spam waits: its folder opens from here
+                          <Show when={matches(lists().spam).length}>
+                            {spamToggle()}
+                          </Show>
                         }
                       />
                     }
@@ -414,6 +450,16 @@ export function Friends() {
                         users={matches(lists().outgoing)}
                         kind="outgoing"
                       />
+                    </Show>
+                    <Show when={matches(lists().spam).length}>
+                      {spamToggle()}
+                      <Show when={showSpam()}>
+                        <Group
+                          title={<Trans>Spam requests</Trans>}
+                          users={matches(lists().spam)}
+                          kind="incoming"
+                        />
+                      </Show>
                     </Show>
                   </Show>
                 </Match>
@@ -837,6 +883,28 @@ const Actions = styled("div", {
         background:
           "color-mix(in srgb, var(--z-fg-primary) 10%, transparent) !important",
       },
+    },
+  },
+});
+
+/** Opens the Spam folder of friend requests */
+const SpamToggle = styled("button", {
+  base: {
+    alignSelf: "flex-start",
+    marginBlock: "var(--gap-md)",
+    paddingBlock: "var(--gap-sm)",
+    paddingInline: "var(--gap-md)",
+    border: "none",
+    borderRadius: "var(--borderRadius-md)",
+    background: "transparent",
+    color: "var(--md-sys-color-primary)",
+    cursor: "pointer",
+    font: "inherit",
+    fontSize: "14px",
+    _hover: { textDecoration: "underline" },
+    _focusVisible: {
+      outline: "2px solid var(--md-sys-color-primary)",
+      outlineOffset: "2px",
     },
   },
 });

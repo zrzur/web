@@ -1,11 +1,12 @@
 import { Match, Show, Switch, createResource } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import { Channel } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
 import { useClient } from "@revolt/client";
+import { encryptedChats } from "@revolt/client/e2ee/registry";
 import { Markdown } from "@revolt/markdown";
 import { useNavigate } from "@revolt/routing";
 import { Avatar } from "@revolt/ui/components/design";
@@ -58,7 +59,41 @@ export function ConversationStart(props: Props) {
             </Match>
           </Switch>
         </Description>
+        <E2eeStart channel={props.channel} />
       </Base>
+    </Show>
+  );
+}
+
+/**
+ * An end-to-end encrypted DM or group (0023) says so once, where it
+ * begins, not on a bar above the message box: only the lock and
+ * "End-to-end encrypted", one colour, no box (owner, 2026-12-11)
+ */
+function E2eeStart(props: Props) {
+  const { t } = useLingui();
+  const text = () => {
+    if (props.channel.type === "Group")
+      return t`Messages in this group are end-to-end encrypted. Only its members can read them.`;
+    const name =
+      props.channel.recipient?.displayName ??
+      props.channel.recipient?.username ??
+      "";
+    return t`Messages in this conversation are end-to-end encrypted. Only you and ${name} can read them.`;
+  };
+  return (
+    <Show
+      when={
+        (props.channel.type === "DirectMessage" ||
+          props.channel.type === "Group") &&
+        encryptedChats.has(props.channel.id)
+      }
+    >
+      {/* the full sentence on hover and for screen readers */}
+      <E2eeNote data-e2ee-start title={text()} aria-label={text()}>
+        <Icon name="lock-simple" size={16} />
+        <span aria-hidden="true">{t`End-to-end encrypted`}</span>
+      </E2eeNote>
     </Show>
   );
 }
@@ -184,6 +219,21 @@ const Description = styled("p", {
     fontSize: "15px",
     lineHeight: "24px",
     color: "var(--z-fg-secondary)",
+  },
+});
+
+const E2eeNote = styled("p", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    alignSelf: "flex-start",
+    margin: "12px 0 0",
+    fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "currentColor",
   },
 });
 

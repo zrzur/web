@@ -11,6 +11,13 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { richPresenceEnabled } from "@revolt/client/ActivityWorker";
 import { directMessagesFriendsOnly } from "@revolt/client/age";
+import {
+  type MediaFilter,
+  type MediaFilterAction,
+  DEFAULT_MEDIA_FILTER,
+  mediaSafetyOn,
+  rememberMediaFilter,
+} from "@revolt/client/sensitiveMedia";
 import { useModals } from "@revolt/modal";
 import {
   Button,
@@ -28,12 +35,13 @@ import {
   playerProvider,
   setAlwaysLoadMediaPlayers,
 } from "@revolt/ui/components/features/messaging/elements/embedSettings";
-import { Icon } from "@revolt/ui/icons/Icon";
+import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { useSettingsNavigation } from "../Settings";
 
 import {
   type FriendRequestPrivacy,
+  type JoinRequestPrivacy,
   type Privacy,
   type PrivacyAudience,
   narrowToPrivate,
@@ -59,9 +67,11 @@ export function PrivacySettings() {
   const { t } = useLingui();
   const { navigate } = useSettingsNavigation();
 
-  const [privacy, { mutate }] = createResource(
-    () => client().users.fetchPrivacy() as Promise<Privacy>,
-  );
+  const [privacy, { mutate }] = createResource(async () => {
+    const answer = (await client().users.fetchPrivacy()) as Privacy;
+    rememberMediaFilter(answer.media_filter);
+    return answer;
+  });
 
   // a server without these settings, or one that can't be reached
   const unavailable = () => !!privacy.error;
@@ -83,11 +93,11 @@ export function PrivacySettings() {
     // the private account narrows every row at once, as the server will
     mutate(update.private_account ? narrowToPrivate(next) : next);
     try {
-      mutate(
-        (await client().users.editPrivacy(
-          update as Partial<UserPrivacy>,
-        )) as Privacy,
-      );
+      const answer = (await client().users.editPrivacy(
+        update as Partial<UserPrivacy>,
+      )) as Privacy;
+      rememberMediaFilter(answer.media_filter);
+      mutate(answer);
     } catch (error) {
       mutate(before);
       showError(error);
@@ -272,6 +282,53 @@ export function PrivacySettings() {
         />
       </SettingsSection>
 
+      <Show when={richPresenceEnabled(client())}>
+        <SettingsSection title={<Trans>Games</Trans>}>
+          <SettingsRow
+            icon={<Icon name="game-controller" size={20} />}
+            title={<Trans>Join requests</Trans>}
+            description={
+              current().join_requests === undefined && !disabled() ? (
+                <Trans>Not available on this server yet.</Trans>
+              ) : locked() || young() ? (
+                <Trans>
+                  Friends can ask to join the game you are playing, when the
+                  game allows it.
+                </Trans>
+              ) : (
+                <Trans>
+                  Who can ask to join the game you are playing, when the game
+                  allows it. You say yes or no each time.
+                </Trans>
+              )
+            }
+            disabled={disabled() || current().join_requests === undefined}
+            control={(ids) => (
+              <Choice
+                ids={ids}
+                disabled={disabled() || current().join_requests === undefined}
+                value={current().join_requests ?? "Nobody"}
+                onChange={(value) =>
+                  change({ join_requests: value as JoinRequestPrivacy })
+                }
+              >
+                <MenuItem value="Nobody">
+                  <Trans>Off</Trans>
+                </MenuItem>
+                <MenuItem value="Friends">
+                  <Trans>Friends only</Trans>
+                </MenuItem>
+                <Show when={!young() && !locked()}>
+                  <MenuItem value="Mutual">
+                    <Trans>Friends and server members</Trans>
+                  </MenuItem>
+                </Show>
+              </Choice>
+            )}
+          />
+        </SettingsSection>
+      </Show>
+
       <SettingsSection title={<Trans>Who can see you</Trans>}>
         <SettingsRow
           icon={<Icon name="user-circle" size={20} />}
@@ -351,6 +408,52 @@ export function PrivacySettings() {
         />
       </SettingsSection>
 
+      <Show when={mediaSafetyOn(client()) && current().media_filter}>
+        <SettingsSection
+          title={<Trans>Sensitive media</Trans>}
+          description={
+            young() ? (
+              <Trans>
+                Under 18, flagged pictures are always blurred or hidden.
+              </Trans>
+            ) : (
+              <Trans>
+                Your device checks pictures and covers the ones that may be
+                sexual. Nothing is sent anywhere.
+              </Trans>
+            )
+          }
+        >
+          <MediaFilterRow
+            icon="users"
+            title={<Trans>Direct messages from friends</Trans>}
+            context="friends"
+            filter={current().media_filter!}
+            young={young()}
+            disabled={disabled()}
+            onChange={(media_filter) => change({ media_filter })}
+          />
+          <MediaFilterRow
+            icon="user"
+            title={<Trans>Direct messages from others</Trans>}
+            context="others"
+            filter={current().media_filter!}
+            young={young()}
+            disabled={disabled()}
+            onChange={(media_filter) => change({ media_filter })}
+          />
+          <MediaFilterRow
+            icon="hash"
+            title={<Trans>Servers</Trans>}
+            context="servers"
+            filter={current().media_filter!}
+            young={young()}
+            disabled={disabled()}
+            onChange={(media_filter) => change({ media_filter })}
+          />
+        </SettingsSection>
+      </Show>
+
       <SettingsSection title={<Trans>Media from other sites</Trans>}>
         <SettingsRow
           icon={<Icon name="play" size={20} />}
@@ -412,6 +515,57 @@ function Choice(props: {
         {props.children}
       </FloatingSelect>
     </SelectWidth>
+  );
+}
+
+/**
+ * One kind of conversation in the sensitive-media filter: Show, Blur or
+ * Hide (Show is not offered under 18)
+ */
+function MediaFilterRow(props: {
+  icon: IconName;
+  title: JSX.Element;
+  context: keyof MediaFilter;
+  filter: MediaFilter;
+  young: boolean;
+  disabled: boolean;
+  onChange: (filter: MediaFilter) => void;
+}) {
+  const { t } = useLingui();
+  const value = () =>
+    (props.filter ?? DEFAULT_MEDIA_FILTER)[props.context] ?? "Blur";
+  return (
+    <SettingsRow
+      icon={<Icon name={props.icon} size={20} />}
+      title={props.title}
+      disabled={props.disabled}
+      control={(ids) => (
+        <Choice
+          ids={ids}
+          disabled={props.disabled}
+          value={value()}
+          onChange={(next) =>
+            props.onChange({
+              ...DEFAULT_MEDIA_FILTER,
+              ...props.filter,
+              [props.context]: next as MediaFilterAction,
+            })
+          }
+        >
+          <Show when={!props.young}>
+            <MenuItem value="Show">
+              <Trans>Show</Trans>
+            </MenuItem>
+          </Show>
+          <MenuItem value="Blur">
+            {t({ message: "Blur", context: "sensitive media" })}
+          </MenuItem>
+          <MenuItem value="Hide">
+            <Trans>Hide</Trans>
+          </MenuItem>
+        </Choice>
+      )}
+    />
   );
 }
 

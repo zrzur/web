@@ -66,14 +66,17 @@ import {
 
 import { findThread } from "@revolt/client/threads";
 import { createIsTimedOut } from "@revolt/common/lib/createIsTimedOut";
+import { MessageStickerView } from "@revolt/ui/components/features/messaging/stickers/MessageStickerView";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { EditMessage } from "./EditMessage";
+import { EncryptedPlaceholder } from "./EncryptedPlaceholder";
 import { ForwardedFrame } from "./ForwardedFrame";
 import { InteractionHeader } from "./interactions/InteractionHeader";
 import {
   MessageComponents,
   placedAttachments,
 } from "./interactions/MessageComponents";
+
 import { MessageEmbeds } from "./MessageEmbeds";
 import { isSelecting } from "./messageSelection";
 import { ThreadChip } from "./ThreadChip";
@@ -86,6 +89,12 @@ const MessageSelectOverlay = lazy(() =>
 );
 const PollCard = lazy(() =>
   import("./poll/PollCard").then((m) => ({ default: m.PollCard })),
+);
+// Invites to play are rare too: their card loads with the first one
+const GameInviteCard = lazy(() =>
+  import("./gameInvite/GameInviteCard").then((m) => ({
+    default: m.GameInviteCard,
+  })),
 );
 
 interface Props {
@@ -551,15 +560,23 @@ export function Message(props: Props) {
               replies: [{ id: props.message.id, mention: true }],
             })
           }
-          onTextReplacement={(emoji) =>
-            react(
-              emoji.startsWith(":")
-                ? emoji.slice(1, emoji.length - 1)
-                : startsWithPackPUA(emoji)
-                  ? emoji.slice(1)
-                  : emoji,
-            )
-          }
+          onTextReplacement={(emoji) => {
+            const id = emoji.startsWith(":")
+              ? emoji.slice(1, emoji.length - 1)
+              : startsWithPackPUA(emoji)
+                ? emoji.slice(1)
+                : emoji;
+            // picking one you already reacted with takes it back, as a
+            // click on its chip does (it used to send a second add)
+            if (props.message.reactions.get(id)?.has(client().user!.id)) {
+              void unreact(id);
+            } else {
+              void react(id);
+            }
+          }}
+          // the picker closes after a pick: left open, it looked as if the
+          // pick had done nothing
+          closeOnPick
         >
           {(trigProps) => {
             trigProps.ref(msgRef);
@@ -572,12 +589,25 @@ export function Message(props: Props) {
             <Match when={props.editing}>
               <EditMessage message={props.message} />
             </Match>
+            <Match
+              when={props.message.e2ee && props.message.e2eeState !== "ok"}
+            >
+              <EncryptedPlaceholder message={props.message} />
+            </Match>
             <Match when={props.message.content && !isOnlyGIF()}>
               <BreakText>
                 <Markdown content={props.message.content!} />
               </BreakText>
             </Match>
           </Switch>
+          <Show when={props.message.sticker}>
+            {(sticker) => (
+              <MessageStickerView
+                sticker={sticker()}
+                messageId={props.message.id}
+              />
+            )}
+          </Show>
           <For
             each={media().attachments?.filter(
               (file) =>
@@ -592,6 +622,9 @@ export function Message(props: Props) {
         </ForwardedFrame>
         <Show when={props.message.poll}>
           <PollCard message={props.message} />
+        </Show>
+        <Show when={props.message.gameInvite}>
+          <GameInviteCard message={props.message} />
         </Show>
         <MessageComponents
           blocks={props.message.components}

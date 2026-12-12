@@ -1,6 +1,5 @@
 import { For, Show, createEffect, createSignal, on, onCleanup } from "solid-js";
 
-import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
@@ -164,26 +163,9 @@ export function DiscoverTournaments(
           <Trans>Public tournaments of every server on Zrzur.</Trans>
         </p>
       </Hero>
-      <header>
-        <Show when={summary()}>
-          {(line) => (
-            <Summary data-testid="discover-summary">
-              <span>
-                <Icon name="calendar" size={16} />
-                {t`${plural(line().starting_today, { one: "# starts today", other: "# start today" })}`}
-              </span>
-              <span>
-                <Icon name="user-plus" size={16} />
-                {t`${plural(line().open_registration, { one: "# open for sign-up", other: "# open for sign-up" })}`}
-              </span>
-              <span data-live={line().live_now > 0 ? "" : undefined}>
-                <Icon name="waveform" size={16} />
-                {t`${plural(line().live_now, { one: "# live now", other: "# live now" })}`}
-              </span>
-            </Summary>
-          )}
-        </Show>
-      </header>
+      {/* no "0 start today · 0 open · 0 live" line under the title
+          (owner, 2026-12-11): the list says it; the sky still glows when
+          something is live */}
 
       <Show when={!props.query}>
         <Filters role="search">
@@ -354,25 +336,6 @@ const Wrap = styled("section", {
       display: "flex",
       flexDirection: "column",
       gap: "8px",
-    },
-  },
-});
-
-const Summary = styled("p", {
-  base: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "8px 16px",
-    margin: 0,
-    fontSize: "13px",
-    color: "var(--z-fg-secondary)",
-    fontVariantNumeric: "tabular-nums",
-    "--z-icon-color": "var(--z-fg-muted)",
-    "& span": { display: "inline-flex", alignItems: "center", gap: "6px" },
-    "& [data-live]": {
-      color: "var(--z-fg-primary)",
-      fontWeight: 600,
-      "--z-icon-color": "var(--z-danger)",
     },
   },
 });

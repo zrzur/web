@@ -330,42 +330,32 @@ export function ChannelPanel(props: { title?: string; children: JSX.Element }) {
   );
 }
 
-/** What a style looks like in a conversation */
+/** What a style looks like in a conversation: your own message, alone
+ *  (owner, 2026-12-11: only you, no other people) */
 export function ChatScene(props: { style: UserStyle }) {
   const { t } = useLingui();
-  const cast = useCast();
   const time = useSampleTime();
   return (
     <ChannelPanel>
-      <ChatLine style={{}} person={cast.omar()} time={time(12)}>
-        {t`Who is up for a match tonight?`}
-      </ChatLine>
       <ChatLine style={props.style} time={time(14)}>
         {t`Count me in. Give me ten minutes.`}
-      </ChatLine>
-      <ChatLine style={{}} person={cast.lina()} time={time(15)}>
-        {t`Nice new look, by the way.`}
       </ChatLine>
     </ChannelPanel>
   );
 }
 
-/** What a style looks like in a member list: your own row, on its own */
+/** What a style looks like in a member list: your own row, alone, in a
+ *  panel the same size as the chat's (owner, 2026-12-11) */
 export function MembersScene(props: { style: UserStyle }) {
   const { t } = useLingui();
-  const cast = useCast();
   return (
-    // the width of a server's member list: the plate is stretched to its
-    // row, so a wider list drew it long and thin (owner, 2026-11-30)
-    <Panel class={memberListWidth}>
+    <Panel>
       <PanelBar>
         <Icon name="users-three" size={16} />
         <span>{t`Online`}</span>
       </PanelBar>
       <Rows>
-        <ListMember style={{}} other={cast.all()[1]} />
         <ListMember style={props.style} />
-        <ListMember style={{}} other={cast.all()[2]} />
       </Rows>
     </Panel>
   );
@@ -373,12 +363,12 @@ export function MembersScene(props: { style: UserStyle }) {
 
 /**
  * Exactly as wide as a server's member list (MemberSidebar), never wider
- * than the room it has, in the middle of it
+ * than the room it has, at the start under its caption (owner, 2026-12-11:
+ * centred, it left an empty strip beside it)
  */
 export const memberListWidth = css({
   width: "var(--z-member-width, var(--layout-width-member-sidebar, 240px))",
   maxWidth: "100%",
-  marginInline: "auto",
 });
 
 const Blank = styled("span", {
@@ -433,7 +423,13 @@ const Lines = styled("div", {
     flexDirection: "column",
     justifyContent: "space-evenly",
     gap: "16px",
-    padding: "16px",
+    // the message's avatar starts where the member list's does, 16 px in
+    // (the message keeps 14 px of its own), and the box is only as tall as
+    // the message (owner, 2026-12-11)
+    paddingBlock: "12px",
+    paddingInline: "2px",
+    // no gap over the first message, as a message group has in a channel
+    "& > * > *": { marginTop: 0 },
   },
 });
 

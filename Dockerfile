@@ -51,6 +51,8 @@ ENV VITE_DESIGNS_HOST=__VITE_DESIGNS_HOST__
 ENV VITE_DOCS_URL=__VITE_DOCS_URL__
 # "beta" shows the Beta label by the logo; unset: a stable release
 ENV VITE_RELEASE_CHANNEL=__VITE_RELEASE_CHANNEL__
+# the "Support Zrzur" button and Home link (zrzur.com/support); unset: hidden
+ENV VITE_SUPPORT_URL=__VITE_SUPPORT_URL__
 
 # Source of this build, shown as the "Source code" link (AGPL section 13).
 # The image has no .git, so pass the commit (and the tag, if any) as build args:
@@ -67,6 +69,10 @@ ENV PWA_SCOPE=${PWA_SCOPE}
 
 # plugin-legacy's polyfill detection needs more than Node's default heap
 RUN NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=4096" pnpm --filter client exec vite build
+
+# Source maps stay in this build stage (/build/sourcemaps, for uploading to
+# the error tracker), never in the served image
+RUN cd packages/client/dist && find . -name '*.map' | while read -r map; do       mkdir -p "/build/sourcemaps/$(dirname "$map")" && mv "$map" "/build/sourcemaps/$map";     done
 
 # The documentation pages as plain HTML (dist/docs-pages), served by
 # `npm run docs` with each page's own head

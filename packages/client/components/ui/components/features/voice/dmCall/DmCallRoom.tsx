@@ -42,6 +42,7 @@ import { useState } from "@revolt/state";
 import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { CallEncryptionLock } from "../callCard/CallEncryptionLock";
 import { FocusedParticipant, watchCallSize } from "../callCard/CallFocus";
 import { IosShareNote } from "../callCard/IosShareNote";
 import { ParticipantTile } from "../callCard/ParticipantTile";
@@ -206,6 +207,11 @@ function DesktopStage(props: { channel: Channel }) {
           aria-label={t`Call`}
           style={{ height: `${height()}px` }}
         >
+          {/* a warning about the call's encryption, above the tiles; that
+              it is encrypted is told in the connection details */}
+          <div class="z-dmcall-lock">
+            <CallEncryptionLock warningsOnly />
+          </div>
           <Tiles channel={props.channel} />
           {/* mic, camera, screen share and hang up are in the voice panel
               of the sidebar: the stage keeps only what it alone does */}
@@ -267,6 +273,7 @@ function FoldedBar(props: { channel: Channel }) {
           <bdi>{conversationName(props.channel)}</bdi>
         </strong>
         <span class="z-dmcall-time">{status()}</span>
+        <CallEncryptionLock warningsOnly />
       </div>
       <div class="z-dmcall-bar-actions">
         <MicButton size="xs" />
@@ -392,6 +399,7 @@ function PhoneCall(props: { channel: Channel }) {
             <bdi>{conversationName(props.channel)}</bdi>
           </strong>
           <span class="z-dmcall-time">{status()}</span>
+          <CallEncryptionLock iconOnly warningsOnly />
         </button>
         <span
           style={{ display: "contents" }}

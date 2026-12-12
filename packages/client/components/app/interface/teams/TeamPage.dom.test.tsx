@@ -224,6 +224,57 @@ describe("TeamPage", () => {
     expect(byTest("team-wear")).toBeNull();
   });
 
+  it("shows the team's league place and leads to the season", async () => {
+    const features = client.configuration.features as Record<string, unknown>;
+    features.leagues = true;
+    features.teams = true;
+    routes["get /teams/T1/leagues"] = () => [
+      {
+        season: "OLD",
+        name: "Winter Season",
+        game: { id: "steam:570", name: "Dota 2" },
+        region: "Mena",
+        state: "Closed",
+        rank: 1,
+        points: 300,
+      },
+      {
+        season: "NOW",
+        name: "Spring Season",
+        game: { id: "steam:570", name: "Dota 2" },
+        region: "Mena",
+        state: "Active",
+        rank: 2,
+        points: 120,
+      },
+    ];
+    try {
+      show();
+      await settle();
+      const chip = byTest("team-league-chip");
+      expect(chip?.textContent).toBe("#2 · Dota 2 league");
+      expect(chip?.getAttribute("href")).toBe("/leagues/NOW");
+      chip!.click();
+      expect(navigate).toHaveBeenCalledWith("/leagues/NOW");
+    } finally {
+      delete features.leagues;
+      delete features.teams;
+    }
+  });
+
+  it("shows no league chip when leagues are off or the call fails", async () => {
+    routes["get /teams/T1/leagues"] = () => {
+      throw { type: "LeaguesDisabled" };
+    };
+    show();
+    await settle();
+    expect(byTest("team-name")?.textContent).toBe("Zrzur Falcons");
+    expect(byTest("team-league-chip")).toBeNull();
+    expect(raw.mock.calls.some((call) => call[1] === "/teams/T1/leagues")).toBe(
+      false,
+    );
+  });
+
   it("asks the captain for a new home when the home server is gone", async () => {
     routes["get /teams/T1/members"] = () => [
       { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },

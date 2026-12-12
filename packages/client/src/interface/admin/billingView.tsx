@@ -25,9 +25,14 @@ import { Ago, Box, Columns, CopyId, Facts, OutLink, Page } from "./page";
 import { Field } from "./parts";
 import { EntityLink } from "./serverMore";
 import { PersonPicker } from "./serverParts";
-import type { AdminOrder, BillingAuditEntry, UserRow } from "./staffApi";
+import type {
+  AdminOrder,
+  BillingAuditEntry,
+  PriceRegionView,
+  UserRow,
+} from "./staffApi";
 
-type Tab = "orders" | "webhooks" | "issues" | "record" | "grants";
+type Tab = "orders" | "webhooks" | "issues" | "record" | "grants" | "prices";
 
 /**
  * Billing: what was bought and what reached the person, the payment
@@ -128,6 +133,7 @@ function BillingHome(props: SectionProps) {
           { id: "webhooks", label: t`Payment events` },
           { id: "issues", label: t`Mismatches` },
           { id: "record", label: t`Billing record` },
+          { id: "prices", label: t`Prices by country` },
           ...(manages(props)
             ? [{ id: "grants" as const, label: t`Grants` }]
             : []),
@@ -283,6 +289,9 @@ function BillingHome(props: SectionProps) {
       </Show>
       <Show when={tab() === "grants" && manages(props)}>
         <Grants {...props} ask={actions.ask} />
+      </Show>
+      <Show when={tab() === "prices"}>
+        <PriceRegionsBox {...props} ask={actions.ask} />
       </Show>
       <actions.Dialog />
     </Stack>
@@ -553,6 +562,157 @@ function Grants(props: SectionProps & { ask: Ask }) {
         </ActionButton>
       </Buttons>
     </Box>
+  );
+}
+
+/**
+ * Prices by country (P7-06): which purchasing-power tier each country is in.
+ * A tier is a share of the base (euro) price. Moving a country changes
+ * orders made from then on; orders already made keep their price.
+ */
+function PriceRegionsBox(props: SectionProps & { ask: Ask }) {
+  const { t, i18n } = useLingui();
+  const staff = useStaff(props);
+  const [list, reload] = useLoad(
+    props,
+    () => true,
+    () => staff.priceRegions(),
+  );
+  const [tier, setTier] = createSignal(1);
+  const [country, setCountry] = createSignal("");
+  const names = () => {
+    try {
+      return new Intl.DisplayNames([i18n().locale], { type: "region" });
+    } catch {
+      return undefined;
+    }
+  };
+  const nameOf = (code: string) => names()?.of(code) ?? code;
+  const codeOk = () => /^[A-Za-z]{2}$/.test(country());
+
+  function move(row?: PriceRegionView) {
+    setCountry(row?.country ?? "");
+    setTier(row?.tier ?? 1);
+    props.ask({
+      title: t`Move a country to another tier`,
+      summary: t`Orders made from now on pay the new tier's share. Orders already made keep their price.`,
+      fields: () => (
+        <>
+          <Field>
+            <span>
+              <Trans>Country code (two letters)</Trans>
+            </span>
+            <input
+              dir="ltr"
+              maxLength={2}
+              data-testid="admin-price-country"
+              value={country()}
+              onInput={(e) =>
+                setCountry(e.currentTarget.value.trim().toUpperCase())
+              }
+            />
+          </Field>
+          <Field>
+            <span>
+              <Trans>Tier (1 to 5)</Trans>
+            </span>
+            <input
+              type="number"
+              min={1}
+              max={5}
+              data-testid="admin-price-tier"
+              value={tier()}
+              onInput={(e) => setTier(Number(e.currentTarget.value))}
+            />
+          </Field>
+        </>
+      ),
+      fieldsReady: () =>
+        codeOk() && Number.isInteger(tier()) && tier() >= 1 && tier() <= 5,
+      reason: true,
+      run: (reason) => staff.setPriceRegion(country(), tier(), reason),
+      done: reload,
+    });
+  }
+
+  function reset(row: PriceRegionView) {
+    setCountry(row.country);
+    props.ask({
+      title: t`Back to the built-in tier`,
+      summary: t`${nameOf(row.country)} goes back to tier ${row.built_in_tier}.`,
+      reason: true,
+      run: (reason) => staff.setPriceRegion(row.country, null, reason),
+      done: reload,
+    });
+  }
+
+  return (
+    <Loaded data={list}>
+      {(regions) => (
+        <Box
+          title={t`Prices by country`}
+          testid="admin-prices"
+          aside={
+            <Status tone={regions.enabled ? "good" : undefined}>
+              {regions.enabled ? t`On` : t`Off`}
+            </Status>
+          }
+        >
+          <Muted>
+            <Trans>
+              Countries not listed pay the base price (tier 1). The country is
+              the billing address of the buyer's last payment, else where the
+              request comes from.
+            </Trans>
+          </Muted>
+          <Facts
+            rows={regions.tiers.map(
+              (percent, index) =>
+                [t`Tier ${index + 1}`, `${num(percent)} %`] as [string, string],
+            )}
+          />
+          <Show when={manages(props)}>
+            <Buttons>
+              <ActionButton testid="admin-price-move" onClick={() => move()}>
+                <Trans>Move a country</Trans>
+              </ActionButton>
+            </Buttons>
+          </Show>
+          <Rows>
+            <For each={regions.countries}>
+              {(row) => (
+                <li data-testid="admin-price-row">
+                  <div>
+                    <span class="grow">
+                      <strong>{nameOf(row.country)}</strong>{" "}
+                      <small dir="ltr">{row.country}</small>
+                      <br />
+                      <small>
+                        {t`Tier ${row.tier}`} · {num(row.percent)} %
+                        <Show when={row.changed}>
+                          {" "}
+                          · {t`built-in: tier ${row.built_in_tier}`}
+                        </Show>
+                      </small>
+                    </span>
+                    <Show when={manages(props)}>
+                      <ActionButton onClick={() => move(row)}>
+                        <Trans>Move</Trans>
+                      </ActionButton>
+                      <Show when={row.changed}>
+                        <ActionButton onClick={() => reset(row)}>
+                          <Trans>Reset</Trans>
+                        </ActionButton>
+                      </Show>
+                    </Show>
+                  </div>
+                </li>
+              )}
+            </For>
+          </Rows>
+        </Box>
+      )}
+    </Loaded>
   );
 }
 

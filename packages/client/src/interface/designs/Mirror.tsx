@@ -1,33 +1,24 @@
-import { Match, Show, Switch, createEffect, createSignal, on } from "solid-js";
+import { Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { LineTabs } from "@revolt/ui";
 import { ProfileEffect } from "@revolt/ui/components/features/profiles/effects/ProfileEffect";
 import { ProfilePreview } from "@revolt/ui/components/features/profiles/frames/ProfilePreview";
 import type { UserStyle } from "@revolt/ui/components/features/profiles/userStyle";
 
 import { StyleCard } from "./Looks";
-import {
-  ChatLine,
-  ChatScene,
-  ListMember,
-  MembersScene,
-  memberListWidth,
-} from "./Scenes";
+import { ChatScene, MembersScene } from "./Scenes";
 import type { Place } from "./gallery";
-
-type View = Place | "all";
 
 /**
  * A style in the places people will see it: the profile, a conversation and
  * a member list, drawn as they really are. The same picture everywhere in
  * Designs.
  *
- * `place` opens the view where the design in hand is seen best, and follows
- * it as it changes; with `whole`, nothing in hand shows everything at once.
+ * All three at once, one under the other (owner, 2026-12-11: no tabs).
+ * `place` and `whole` are kept for the callers and no longer change it.
  */
 export function Mirror(props: {
   style: UserStyle;
@@ -45,17 +36,6 @@ export function Mirror(props: {
 }) {
   const { t } = useLingui();
   const client = useClient();
-  const start = (): View => props.place ?? (props.whole ? "all" : "profile");
-  const [view, setView] = createSignal<View>(start());
-  // a new design in hand: the view goes where it is seen
-  createEffect(on(start, setView, { defer: true }));
-
-  const options = () => [
-    ...(props.whole ? [{ value: "all" as View, label: t`Everything` }] : []),
-    { value: "profile" as View, label: t`Profile` },
-    { value: "chat" as View, label: t`Chat` },
-    { value: "members" as View, label: t`Members` },
-  ];
 
   const profile = () => (
     // signed in: your own profile card as people see it, wearing what you
@@ -88,52 +68,19 @@ export function Mirror(props: {
     </Show>
   );
 
+  // one place shows it all, as the app draws it: no tabs between the
+  // profile, the chat and the member list (owner, 2026-12-11)
   return (
-    <Base data-sticky-tabs={props.stickyTabs ? "" : undefined}>
-      <LineTabs
-        ruled
-        aria-label={props.label ?? t`Where to preview`}
-        value={view()}
-        onChange={setView}
-        options={options()}
-      />
-      <Switch>
-        <Match when={view() === "all"}>
-          <Whole>
-            <Well data-flush>{profile()}</Well>
-            <Caption>
-              <Trans>In a chat</Trans>
-            </Caption>
-            <Well data-tight>
-              <ChatLine style={props.style}>
-                {t`Count me in. Give me ten minutes.`}
-              </ChatLine>
-            </Well>
-            <Caption>
-              <Trans>In the member list</Trans>
-            </Caption>
-            <Well data-tight>
-              {/* a server's member list is this wide: the plate as there */}
-              <div class={memberListWidth}>
-                <ListMember style={props.style} />
-              </div>
-            </Well>
-          </Whole>
-        </Match>
-        <Match when={view() === "profile"}>
-          <Well data-flush>{profile()}</Well>
-        </Match>
-        <Match when={view() === "chat"}>
-          <Well>
-            <ChatScene style={props.style} />
-          </Well>
-        </Match>
-        <Match when={view() === "members"}>
-          <Well data-fit>
-            <MembersScene style={props.style} />
-          </Well>
-        </Match>
-      </Switch>
+    <Base aria-label={props.label ?? t`Where to preview`} role="group">
+      <Well data-flush>{profile()}</Well>
+      <Caption>
+        <Trans>In a chat</Trans>
+      </Caption>
+      <ChatScene style={props.style} />
+      <Caption>
+        <Trans>In the member list</Trans>
+      </Caption>
+      <MembersScene style={props.style} />
     </Base>
   );
 }
@@ -142,19 +89,14 @@ const Base = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "12px",
+    gap: "6px",
     minWidth: 0,
-    "&[data-sticky-tabs] > :first-child": {
-      position: "sticky",
-      top: 0,
-      zIndex: 2,
-      background: "var(--dz-tabs-ground, var(--z-designs-page))",
-    },
+    // one column as wide as the profile card (ProfilePreview, 360 px): the
+    // card, the chat and the member list the same size (owner, 2026-12-11)
+    width: "100%",
+    maxWidth: "360px",
+    marginInline: "auto",
   },
-});
-
-const Whole = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "6px", minWidth: 0 },
 });
 
 /** the name of a place, small, over its picture */

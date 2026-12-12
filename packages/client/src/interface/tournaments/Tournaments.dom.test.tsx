@@ -1705,8 +1705,7 @@ describe("Discover tournaments", () => {
     const { DiscoverTournaments } = await import("./DiscoverTournaments");
     mount(() => <DiscoverTournaments />);
     await settle();
-    expect($("discover-summary")?.textContent).toContain("2 start today");
-    expect($("discover-summary")?.textContent).toContain("1 live now");
+    expect($("discover-summary")).toBeNull();
     expect($("discover-featured")?.textContent).toContain("Big Cup");
     expect($("discover-list")?.textContent).toContain("Small Cup");
     expect($("discover-list")?.textContent).toContain("Club");

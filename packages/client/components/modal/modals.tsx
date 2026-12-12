@@ -252,6 +252,16 @@ const PinMessageModal = windowPart(() =>
 const StartCallModal = windowPart(() =>
   import("./modals/StartCall").then((m) => ({ default: m.StartCallModal })),
 );
+const ScheduleMessageModal = windowPart(() =>
+  import("./modals/ScheduleMessage").then((m) => ({
+    default: m.ScheduleMessageModal,
+  })),
+);
+const ScheduledMessagesModal = windowPart(() =>
+  import("./modals/ScheduledMessages").then((m) => ({
+    default: m.ScheduledMessagesModal,
+  })),
+);
 const RemindMessageModal = windowPart(() =>
   import("./modals/RemindMessage").then((m) => ({
     default: m.RemindMessageModal,
@@ -288,6 +298,11 @@ const RemoveMemberModal = windowPart(() =>
 const RemoveTimeoutModal = windowPart(() =>
   import("./modals/RemoveTimeout").then((m) => ({
     default: m.RemoveTimeoutModal,
+  })),
+);
+const E2eeUnlockModal = windowPart(() =>
+  import("./modals/E2eeUnlock").then((m) => ({
+    default: m.E2eeUnlockModal,
   })),
 );
 const RenameSessionModal = windowPart(() =>
@@ -364,6 +379,12 @@ const UserProfileRolesModal = windowPart(() =>
 // big windows load the first time they open (smaller start-up bundle)
 const ChangelogModal = windowPart(() =>
   import("./modals/Changelog").then((m) => ({ default: m.ChangelogModal })),
+);
+const GiftLinkModal = windowPart(() =>
+  import("./modals/GiftLink").then((m) => ({ default: m.GiftLinkModal })),
+);
+const GiftRedeemModal = windowPart(() =>
+  import("./modals/GiftRedeem").then((m) => ({ default: m.GiftRedeemModal })),
 );
 const GiftPlusModal = windowPart(() =>
   import("./modals/GiftPlus").then((m) => ({ default: m.GiftPlusModal })),
@@ -530,6 +551,10 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <BillingCheckoutStatusModal {...modalProps} />;
     case "gift_plus":
       return <GiftPlusModal {...modalProps} />;
+    case "gift_link":
+      return <GiftLinkModal {...modalProps} />;
+    case "gift_redeem":
+      return <GiftRedeemModal {...modalProps} />;
     case "supercharge_server":
       return <SuperchargeServerModal {...modalProps} />;
     case "supercharge_team":
@@ -543,6 +568,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <LinkWarningModal {...modalProps} />;
     case "mfa_enable_totp":
       return <MFAEnableTOTPModal {...modalProps} />;
+    case "e2ee_unlock":
+      return <E2eeUnlockModal {...modalProps} />;
     case "mfa_flow":
       return <MFAFlowModal {...modalProps} />;
     case "mfa_recovery":
@@ -597,6 +624,10 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <CreatePollModal {...modalProps} />;
     case "remind_message":
       return <RemindMessageModal {...modalProps} />;
+    case "schedule_message":
+      return <ScheduleMessageModal {...modalProps} />;
+    case "scheduled_messages":
+      return <ScheduledMessagesModal {...modalProps} />;
     case "poll_voters":
       return <PollVotersModal {...modalProps} />;
     case "end_poll":

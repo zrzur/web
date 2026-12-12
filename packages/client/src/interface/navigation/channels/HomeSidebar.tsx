@@ -23,6 +23,7 @@ import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialL
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
 import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
+import { useState } from "@revolt/state";
 import {
   Avatar,
   Deferred,
@@ -43,10 +44,12 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { eventsEnabled } from "../../events/EventsLink";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { isSpamFriendRequest } from "@revolt/client/spamRequests";
 import { teamOfChat } from "@revolt/client/teamTags";
 import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { ConversationSlot } from "./ConversationSlot";
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
+import { SpamFolder } from "./SpamFolder";
 import { SidebarBase } from "./common";
 
 interface Props {
@@ -109,7 +112,10 @@ const HomeSidebarWide = (props: Props) => {
 
   const pendingRequests = createMemo(() => {
     return client().users.filter(
-      (user) => user.relationship === "Incoming" && !isIgnored(user.id),
+      (user) =>
+        user.relationship === "Incoming" &&
+        !isIgnored(user.id) &&
+        !isSpamFriendRequest(user.id),
     ).length;
   });
 
@@ -373,6 +379,17 @@ const HomeSidebarWide = (props: Props) => {
               )}
             </VirtualContainer>
           </Deferred>
+          <SpamFolder>
+            {(channel) => (
+              <Entry
+                // @ts-expect-error missing type on Entry
+                role="listitem"
+                channel={channel}
+                active={channel.id === props.channelId}
+                isMobile={isMobile}
+              />
+            )}
+          </SpamFolder>
         </List>
       </div>
     </SidebarBase>
@@ -475,6 +492,15 @@ function Entry(
 
   const { t } = useLingui();
   const client = useClient();
+  const state = useState();
+  /** a small pin after the name of a pinned conversation (stores/Pins.ts) */
+  const pin = () => (
+    <Show when={state.pins.isPinned(local.channel.id)}>
+      <PinMark aria-label={t`Pinned`} role="img" data-pinned="">
+        <Symbol size={14}>push_pin</Symbol>
+      </PinMark>
+    </Show>
+  );
 
   /**
    * Determine user status if present
@@ -567,6 +593,7 @@ function Entry(
           <Match when={local.channel.type === "Group"}>
             <OverflowingText>
               <TextWithEmoji content={local.channel.name!} />
+              {pin()}
             </OverflowingText>
             <span class={typography({ class: "_status" })}>
               <Show when={teamOfChat(client(), local.channel.id)}>
@@ -589,6 +616,7 @@ function Entry(
                 {" "}
                 <OfficialLabel />
               </Show>
+              {pin()}
             </OverflowingText>
             <Show when={status()}>
               <Tooltip
@@ -622,6 +650,16 @@ const List = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "4px",
+  },
+});
+
+/** The pin after a pinned conversation's name: small and quiet */
+const PinMark = styled("span", {
+  base: {
+    display: "inline-flex",
+    verticalAlign: "middle",
+    marginInlineStart: "4px",
+    color: "var(--z-fg-muted)",
   },
 });
 

@@ -46,6 +46,7 @@ import {
   levelPerks,
   voiceBitrateFor,
 } from "@revolt/client/billing";
+import { e2eeOf } from "@revolt/client/e2ee";
 import { assertAllowedServiceUrl } from "@revolt/common/lib/env";
 import { translatedError } from "@revolt/i18n/errors";
 import { useInstance } from "@revolt/instance";
@@ -73,11 +74,23 @@ import {
 } from "../keybinds/shortcuts";
 import { ALONE_CALL_MS, endsWhenAlone } from "./aloneCall";
 import {
+  type BackgroundEffect,
+  CAMERA_EFFECT_NAME,
+  chosenBackgroundEffect,
+} from "./cameraBackground";
+import {
   audioCaptureFor,
   audioPublishFor,
   callBitrate,
   watchAudioSettings,
 } from "./audioQuality";
+import {
+  type CallEncryption,
+  callEncryptionOf,
+  canEncryptFrames,
+  e2eeFlagOf,
+  encryptedCallsOffered,
+} from "./callE2ee";
 import { createCallTracks } from "./callFocus";
 import { deviceFallback } from "./callHealth";
 import {
@@ -94,6 +107,7 @@ import { type VoiceRuntime, loadVoiceRuntime } from "./loadVoiceRuntime";
 import { useVoiceError } from "./messages";
 import { voiceErrorType } from "./moderation";
 import { keepsTrying, lostConnection, rejoinDelay } from "./rejoinPolicy";
+import { keepForReload, takeReload } from "./reloadRejoin";
 import {
   clearOutgoingRing,
   followRinging,
@@ -172,10 +186,13 @@ export type CallNotice =
   | "inputFallback"
   | "inputRestored"
   | "outputFallback"
-  | "outputRestored";
+  | "outputRestored"
+  | "cameraEffectFailed";
 
 /** How long a call notice stays */
 const NOTICE_MS = 6000;
+/** How long frames must keep failing to decrypt before the call says so */
+const DECRYPT_FAILING_MS = 3000;
 
 /** Global push to talk (desktop): not asked, holding the combination, refused */
 export type GlobalPttState = "off" | "on" | "unavailable";
@@ -325,6 +342,20 @@ class Voice {
   voiceOnly: Accessor<boolean>;
   #setVoiceOnly: Setter<boolean>;
 
+  /**
+   * End-to-end encryption of this call (0029): off; on (this device and
+   * everyone else encrypt); partial (someone sends without it); failing
+   * (someone's frames cannot be decrypted for a while)
+   */
+  callEncryption: Accessor<CallEncryption>;
+  #setCallEncryption: Setter<CallEncryption>;
+  /** Stops following the chat's call key (a new key at every MLS epoch) */
+  #stopCallKey?: () => void;
+  /** When frames last failed to decrypt, and since when they keep failing */
+  #decryptFailedAt?: number;
+  #decryptFailingSince?: number;
+  #decryptTimer?: ReturnType<typeof setInterval>;
+
   layout: Accessor<VoiceLayout>;
   #setLayout: Setter<VoiceLayout>;
 
@@ -463,6 +494,10 @@ class Voice {
     const [voiceOnly, setVoiceOnly] = createSignal(false);
     this.voiceOnly = voiceOnly;
     this.#setVoiceOnly = setVoiceOnly;
+    const [callEncryption, setCallEncryption] =
+      createSignal<CallEncryption>("off");
+    this.callEncryption = callEncryption;
+    this.#setCallEncryption = setCallEncryption;
 
     const [layout, setLayout] = createSignal<VoiceLayout>();
     this.layout = layout;
@@ -518,6 +553,20 @@ class Voice {
       if (this.state() !== "CONNECTED" || !room) return;
       untrack(() => void this.applyCameraSize(room, saving));
     });
+
+    // Camera background chosen, changed or turned off while the camera
+    // runs: the running camera follows (one change at a time, in order)
+    createEffect(
+      on(
+        () => JSON.stringify(this.#cameraEffect() ?? null),
+        () => {
+          const room = this.room();
+          if (this.state() !== "CONNECTED" || !room) return;
+          void this.#applyCameraBackground(room);
+        },
+        { defer: true },
+      ),
+    );
 
     // The voice server does not report a mute or a deafen: tell the server,
     // so people who look at the channel from outside the call see it. This
@@ -687,6 +736,7 @@ class Voice {
     const keptCap = sameRoom ? this.shareCap() : undefined;
     const keptBitrate = sameRoom ? this.shareBitrate() : undefined;
     const keptVoiceOnly = sameRoom ? this.voiceOnly() : false;
+    const keptE2ee = sameRoom && this.callEncryption() !== "off";
 
     const ringing = previousSession ? ringState().outgoing : undefined;
     // a rejoin after a network drop is the same call: it keeps its start
@@ -704,6 +754,22 @@ class Voice {
     this.#setCanRejoin(true);
 
     void this.device.setWakeLocked().catch(() => undefined);
+
+    // a chat known here to be encrypted (0029): refuse before the server is
+    // asked, so nobody is rung for a call this device cannot encrypt. The
+    // join answer is checked again below (a chat encrypted elsewhere).
+    if (
+      !auth &&
+      !previousSession &&
+      encryptedCallsOffered(this.#client(), channel) &&
+      e2eeOf(this.#client()).isEncrypted(channel.id)
+    ) {
+      const refusal = this.#e2eeRefusal(canEncryptFrames());
+      if (refusal) {
+        this.#refuseE2eeCall(refusal);
+        return;
+      }
+    }
 
     // the call carries the voice quality of the server's level; the call
     // bar shows the same number
@@ -732,9 +798,43 @@ class Voice {
     }
     if (attempt !== this.#connectionAttempt) return;
 
+    // an encrypted chat's call (0029): the server says so in the join answer,
+    // and the room needs its encryption before it is made. Never a plain
+    // call instead: no key, no join.
+    let e2eeCall = false;
+    if (encryptedCallsOffered(this.#client(), channel)) {
+      try {
+        e2eeCall = e2eeFlagOf(await authRequest) ?? keptE2ee;
+      } catch {
+        // the join answer failed: reported below, where it is awaited again
+      }
+      if (attempt !== this.#connectionAttempt) return;
+    }
+    let keys: InstanceType<VoiceRuntime["CallKeyProvider"]> | undefined;
+    let firstKey: { key: CryptoKey; epoch: number } | undefined;
+    if (e2eeCall) {
+      try {
+        const refusal = this.#e2eeRefusal(lk.isE2EESupported());
+        if (refusal) throw JSON.stringify({ type: refusal });
+        const e2ee = e2eeOf(this.#client());
+        firstKey = await e2ee.callKey(channel.id).catch(() => {
+          throw JSON.stringify({ type: "E2eeCallNotReady" });
+        });
+        keys = new lk.CallKeyProvider();
+      } catch (error) {
+        if (attempt !== this.#connectionAttempt) return;
+        this.#refuseE2eeCall(error);
+        return;
+      }
+    }
+
     /** The voice node's address, once the join token came */
     let joinedUrl: string | undefined;
     const room = new lk.Room({
+      // frames encrypted on this device, decrypted on the listener's (0029)
+      e2ee: keys
+        ? { keyProvider: keys, worker: lk.newE2eeWorker() }
+        : undefined,
       // one peer connection for sending and receiving (/rtc/v1): fewer round
       // trips to join. The voice server (LiveKit 1.13) serves it; an older
       // server answers 404 and the client falls back to two connections.
@@ -823,6 +923,12 @@ class Voice {
       if (options?.video || cameraWasOn) void this.toggleCamera();
       const share = this.#takeCarried();
       if (share) void this.#resumeShare(room, share);
+      // the first in an encrypted call renews the chat's keys: this call
+      // gets a key no earlier call used (0029); everyone follows the commit
+      if (keys && room.remoteParticipants.size === 0)
+        void e2eeOf(this.#client())
+          .renewForCall(channel.id)
+          .catch((error) => console.warn("[rtc] call key not renewed", error));
       // a DM or group call nobody else is in yet rings the others (the
       // server rings them; this side plays the tone and ends the call when
       // nobody answers)
@@ -968,6 +1074,19 @@ class Voice {
       this.#setVoiceOnly(flag === undefined ? keptVoiceOnly : !flag);
       assertAllowedServiceUrl(auth.url, "livekit joinCall url");
       joinedUrl = auth.url;
+      if (keys && firstKey) {
+        // the key before anything is published; then every new epoch's
+        // (someone joined or left the chat, a call started)
+        keys.use(firstKey.key, firstKey.epoch);
+        await room.setE2EEEnabled(true);
+        this.#stopCallKey?.();
+        this.#stopCallKey = e2eeOf(this.#client()).watchCallKey(
+          channel.id,
+          firstKey.epoch,
+          (next) => keys.use(next.key, next.epoch),
+        );
+        this.#watchCallEncryption(room);
+      }
       // the microphone opens while the connection is made, so it can be
       // published the moment the room is joined
       this.#earlyMic = this.#captureEarly(lk, room);
@@ -984,7 +1103,9 @@ class Voice {
       // minutes, as Discord keeps a dropped call); a server refusal is final.
       const type = voiceErrorType(e);
       const refused =
-        type === "AlreadyConnected" || type === "VoiceRejoinRefused";
+        type === "AlreadyConnected" ||
+        type === "VoiceRejoinRefused" ||
+        type.startsWith("E2eeCall");
       if (previousSession && !refused) this.#droppedAt ??= Date.now();
       if (previousSession && !refused && keepsTrying(this.#droppedAt!)) {
         this.#setState("RECONNECTING");
@@ -1092,6 +1213,47 @@ class Voice {
     }
   }
 
+  /**
+   * Keep callEncryption() current: whether everyone else's tracks arrive
+   * encrypted, and whether someone's keep failing to decrypt (0029)
+   */
+  #watchCallEncryption(room: Room) {
+    const update = () => {
+      if (this.room() !== room && this.room()) return;
+      this.#setCallEncryption(
+        callEncryptionOf(
+          true,
+          [...room.remoteParticipants.values()],
+          !!this.#decryptFailingSince &&
+            Date.now() - this.#decryptFailingSince > DECRYPT_FAILING_MS,
+        ),
+      );
+    };
+    this.#setCallEncryption("on");
+    for (const event of [
+      "participantEncryptionStatusChanged",
+      "participantConnected",
+      "participantDisconnected",
+      "trackPublished",
+      "trackUnpublished",
+    ] as const)
+      room.on(event, update);
+    room.on("encryptionError", () => {
+      const now = Date.now();
+      this.#decryptFailedAt = now;
+      this.#decryptFailingSince ??= now;
+      // a key change makes a moment of failures: only lasting ones count
+      this.#decryptTimer ??= setInterval(() => {
+        if (Date.now() - (this.#decryptFailedAt ?? 0) > DECRYPT_FAILING_MS) {
+          this.#decryptFailingSince = undefined;
+          clearInterval(this.#decryptTimer);
+          this.#decryptTimer = undefined;
+        }
+        update();
+      }, 1000);
+    });
+  }
+
   /** Start the caller's side of ringing when nobody else is in the call */
   #ringOthers(room: Room, channel: Channel) {
     if (channel.type !== "DirectMessage" && channel.type !== "Group") return;
@@ -1128,6 +1290,12 @@ class Voice {
     this.#setShareCap(undefined);
     this.#setShareBitrate(undefined);
     this.#setVoiceOnly(false);
+    this.#stopCallKey?.();
+    this.#stopCallKey = undefined;
+    clearInterval(this.#decryptTimer);
+    this.#decryptTimer = undefined;
+    this.#decryptFailedAt = this.#decryptFailingSince = undefined;
+    this.#setCallEncryption("off");
     ++this.#connectionAttempt;
     this.device.releaseWakeLock();
     try {
@@ -1371,9 +1539,15 @@ class Voice {
         turningOn && saveData(),
         this.#lk?.VideoPresets.h360,
       );
+      // the background effect starts with the camera, so not even the
+      // first frame shows the room
+      const processor = turningOn
+        ? await this.#newCameraEffect(room)
+        : undefined;
+      if (processor === null) return;
       await room.localParticipant.setCameraEnabled(
         turningOn,
-        small?.capture,
+        processor ? { ...small?.capture, processor } : small?.capture,
         small?.publish,
       );
       if (turningOn) this.#cameraSmall = !!small;
@@ -1789,6 +1963,94 @@ class Voice {
     return !!this.channel()?.havePermission("Video");
   }
 
+  /** The camera background effect's code, loaded when first used */
+  #effects?: Promise<typeof import("./cameraBackgroundEffect")>;
+  /** Changes to the running camera's effect, one after the other */
+  #effectQueue: Promise<void> = Promise.resolve();
+
+  /** The background effect the person chose on this device, if any */
+  #cameraEffect(): BackgroundEffect | undefined {
+    return chosenBackgroundEffect(
+      this.#settings.cameraBackground,
+      this.#settings.cameraBackgroundImage,
+    );
+  }
+
+  #loadEffects() {
+    this.#effects ??= import("./cameraBackgroundEffect").catch((error) => {
+      this.#effects = undefined;
+      throw error;
+    });
+    return this.#effects;
+  }
+
+  /**
+   * A processor for a camera about to start, or undefined when no effect
+   * is chosen. Null: an effect is chosen but cannot run (its code did not
+   * load, or this browser lacks WebGL 2), so the camera stays off rather
+   * than showing the room; the notice and the settings say why.
+   */
+  async #newCameraEffect(room: Room) {
+    const effect = untrack(() => this.#cameraEffect());
+    if (!effect) return undefined;
+    try {
+      const fx = await this.#loadEffects();
+      if (!fx.effectSupported()) throw new Error("not supported here");
+      return new fx.CameraBackgroundEffect(effect, () =>
+        this.#cameraEffectFailed(room),
+      );
+    } catch (error) {
+      console.warn("[rtc] camera background not loaded", error);
+      this.showNotice("cameraEffectFailed");
+      return null;
+    }
+  }
+
+  /**
+   * The effect could not start: the camera has sent black so far; turn it
+   * off and say why, instead of showing the room
+   */
+  #cameraEffectFailed(room: Room) {
+    this.showNotice("cameraEffectFailed");
+    queueMicrotask(() => {
+      if (this.room() !== room) return;
+      void room.localParticipant
+        .setCameraEnabled(false)
+        .catch(() => undefined)
+        .finally(() => this.#setVideo(room.localParticipant.isCameraEnabled));
+    });
+  }
+
+  /** Put the chosen effect on the running camera, change it or take it off */
+  #applyCameraBackground(room: Room) {
+    const run = async () => {
+      const track = room.localParticipant.getTrackPublication(
+        TrackSource.Camera,
+      )?.videoTrack as LocalVideoTrack | undefined;
+      if (!track || this.room() !== room) return;
+      const effect = untrack(() => this.#cameraEffect());
+      const current = track.getProcessor();
+      if (!effect) {
+        if (current?.name === CAMERA_EFFECT_NAME) await track.stopProcessor();
+        return;
+      }
+      const fx = await this.#loadEffects();
+      if (!fx.effectSupported()) return;
+      if (current instanceof fx.CameraBackgroundEffect && !current.failed)
+        await current.switchTo(effect);
+      else
+        await track.setProcessor(
+          new fx.CameraBackgroundEffect(effect, () =>
+            this.#cameraEffectFailed(room),
+          ),
+        );
+    };
+    this.#effectQueue = this.#effectQueue.then(run).catch((error) => {
+      console.warn("[rtc] camera background not changed", error);
+    });
+    return this.#effectQueue;
+  }
+
   /** Whether the running camera was last set to the saving size */
   #cameraSmall = false;
   /** The camera's bitrate caps before Save data lowered them */
@@ -1975,6 +2237,42 @@ class Voice {
       this.#settings.micOn = false;
       this.onErr(error);
     }
+  }
+
+  /**
+   * Why this device cannot join an encrypted call (0029), if it cannot: a
+   * browser without frame encryption, or encryption locked (the unlock
+   * window opens, so one step joins after)
+   */
+  #e2eeRefusal(
+    supported: boolean,
+  ): "E2eeCallUnsupported" | "E2eeCallLocked" | undefined {
+    if (!supported) return "E2eeCallUnsupported";
+    const e2ee = e2eeOf(this.#client());
+    if (e2ee.status() !== "unlocked") {
+      this.openModal({ type: "e2ee_unlock", e2ee });
+      return "E2eeCallLocked";
+    }
+    return undefined;
+  }
+
+  /**
+   * An encrypted call not joined: said where the call would show, and, as a
+   * DM or group call has no card to say it on, in a window too (not when
+   * locked: the unlock window is already open)
+   */
+  #refuseE2eeCall(error: unknown) {
+    if (typeof error === "string" && !error.startsWith("{"))
+      error = JSON.stringify({ type: error });
+    this.#setCanRejoin(true);
+    this.#setState("DISCONNECTED");
+    this.device.releaseWakeLock();
+    this.onErr(error);
+    if (!String(error).includes("E2eeCallLocked"))
+      this.openModal({
+        type: "error2",
+        error: translatedError(this.#errorMessage(error) ?? ""),
+      });
   }
 
   private onErr(e: unknown) {
@@ -2247,6 +2545,42 @@ export function VoiceContext(props: { children: JSX.Element }) {
   });
 
   onCleanup(() => voice.disconnect());
+
+  // A reload during a call goes back into the same room, as on Discord
+  // (reloadRejoin.ts). LiveKit leaves the room on beforeunload: this listener
+  // is added first, so it still sees the call.
+  const keepCall = () => {
+    const channel = voice.channel();
+    const session = voice.room()?.localParticipant.sid;
+    const state = voice.state();
+    if (channel && session && state !== "DISCONNECTED" && state !== "READY")
+      keepForReload({ channelId: channel.id, session });
+  };
+  window.addEventListener("beforeunload", keepCall);
+  window.addEventListener("pagehide", keepCall);
+  onCleanup(() => {
+    window.removeEventListener("beforeunload", keepCall);
+    window.removeEventListener("pagehide", keepCall);
+  });
+  createEffect(
+    on(
+      () => client()?.ready(),
+      (ready) => {
+        if (!ready) return;
+        const call = takeReload();
+        // nothing joined yet on this page ("READY"), nor left
+        const state = voice.state();
+        if (
+          !call ||
+          voice.channel() ||
+          (state !== "READY" && state !== "DISCONNECTED")
+        )
+          return;
+        const channel = client().channels.get(call.channelId);
+        if (channel) void voice.connect(channel, undefined, call.session);
+      },
+    ),
+  );
 
   // Signed out (by the person, by another device, or an expired session):
   // the call ends with it. It used to stay connected, with its card still

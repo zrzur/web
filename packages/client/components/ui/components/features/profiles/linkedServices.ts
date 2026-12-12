@@ -18,7 +18,14 @@ export type LinkedRepo = {
 
 /** A linked account as another person sees it */
 export type ProfileConnection = {
-  service: "twitch" | "github" | "battlenet";
+  service:
+    | "twitch"
+    | "github"
+    | "battlenet"
+    | "spotify"
+    | "xbox"
+    | "playstation"
+    | "bluesky";
   display_name: string;
   /** Empty for Battle.net */
   profile_url: string;
@@ -52,6 +59,9 @@ export function profileConnections(profile?: UserProfile): ProfileConnection[] {
 const HOSTS: Record<string, string> = {
   twitch: "www.twitch.tv",
   github: "github.com",
+  spotify: "open.spotify.com",
+  xbox: "www.xbox.com",
+  bluesky: "bsky.app",
 };
 
 /** A link from a linked account, only when it goes to that service itself */
@@ -76,6 +86,8 @@ export function serviceUrl(service: string, url?: string): URL | undefined {
 const IMAGE_HOSTS: Record<string, string> = {
   twitch: "static-cdn.jtvnw.net",
   github: "avatars.githubusercontent.com",
+  spotify: "i.scdn.co",
+  bluesky: "cdn.bsky.app",
 };
 
 /**

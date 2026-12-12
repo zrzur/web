@@ -40,18 +40,34 @@ import {
 /** The linked-accounts part of the privacy policy */
 const PRIVACY_URL = "https://zrzur.com/legal/privacy#linked-accounts";
 
-const ICONS: Record<ServiceId, IconName> = {
+export const ICONS: Record<ServiceId | "bluesky", IconName> = {
   twitch: "video-camera",
   github: "code",
   battlenet: "identification-badge",
+  spotify: "music-note",
+  xbox: "game-controller",
+  playstation: "game-controller",
+  bluesky: "at",
 };
 
 /** The service's name: a proper name, the same in every language */
-const NAMES: Record<ServiceId, string> = {
+export const NAMES: Record<ServiceId | "bluesky", string> = {
   twitch: "Twitch",
   github: "GitHub",
   battlenet: "Battle.net",
+  spotify: "Spotify",
+  xbox: "Xbox",
+  playstation: "PlayStation",
+  bluesky: "Bluesky",
 };
+
+/**
+ * Companies in the US without the EU–US Data Privacy Framework: the consent
+ * names the transfer. GitHub and Xbox (Microsoft) are under the Framework;
+ * Spotify is in Sweden.
+ */
+const US_TRANSFER: ServiceId[] = ["twitch", "battlenet", "playstation"];
+const IN_EU: ServiceId[] = ["spotify"];
 
 /**
  * Twitch, GitHub and Battle.net, each in its own card under Steam. Same
@@ -59,11 +75,22 @@ const NAMES: Record<ServiceId, string> = {
  * preview, then the person chooses to show it.
  */
 export function ServiceCards(props: {
-  connections: Record<ServiceId, ServiceConnection | undefined>;
+  connections: Partial<Record<ServiceId, ServiceConnection | undefined>>;
   onChange: (service: ServiceId, account?: ServiceAccount) => void;
 }) {
   return (
-    <For each={["twitch", "github", "battlenet"] as ServiceId[]}>
+    <For
+      each={
+        [
+          "twitch",
+          "github",
+          "battlenet",
+          "spotify",
+          "xbox",
+          "playstation",
+        ] as ServiceId[]
+      }
+    >
       {(service) => (
         <Show
           when={props.connections[service]?.account}
@@ -114,8 +141,15 @@ export function MayReveal() {
 }
 
 /** The box the person ticks: the copy, what it may reveal, the transfer */
-export function ConsentLabel(props: { name: string }) {
+export function ConsentLabel(props: { name: string; inEu?: boolean }) {
   const name = props.name;
+  if (props.inEu)
+    return (
+      <Trans>
+        I agree that Zrzur copies this and shows it on my profile, including
+        anything it may reveal about me.
+      </Trans>
+    );
   return (
     <Trans>
       I agree that Zrzur copies this and shows it on my profile, including
@@ -157,7 +191,7 @@ function KeepInMind(props: { service: ServiceId }) {
         <Trans>Keep in mind:</Trans>
       </strong>{" "}
       <Trans>This ties your {name()} account to your Zrzur account.</Trans>{" "}
-      <Show when={props.service !== "github"}>
+      <Show when={US_TRANSFER.includes(props.service)}>
         <UsTransfer name={name()} />{" "}
       </Show>
       <MayReveal />{" "}
@@ -219,6 +253,18 @@ function WhatWeCopy(props: { service: ServiceId }) {
       <Match when={props.service === "battlenet"}>
         <Trans>your BattleTag, and nothing else, and keep it in the EU.</Trans>
       </Match>
+      <Match when={props.service === "spotify"}>
+        <Trans>
+          your Spotify display name, picture and profile link, and nothing about
+          what you listen to, and keep them in the EU.
+        </Trans>
+      </Match>
+      <Match when={props.service === "xbox"}>
+        <Trans>your gamertag, and nothing else, and keep it in the EU.</Trans>
+      </Match>
+      <Match when={props.service === "playstation"}>
+        <Trans>your PSN online ID, and nothing else, and keep it in the EU.</Trans>
+      </Match>
     </Switch>
   );
 }
@@ -248,6 +294,12 @@ function HowItUpdates(props: { service: ServiceId }) {
           sign-in.
         </Trans>
       </Match>
+      <Match when={IN_EU.includes(props.service) || props.service === "xbox" || props.service === "playstation"}>
+        <Trans>
+          we read it once, when you link. Link again to update it. We keep no
+          sign-in.
+        </Trans>
+      </Match>
     </Switch>
   );
 }
@@ -263,6 +315,15 @@ function ConnectLine(props: { service: ServiceId }): JSX.Element {
       </Match>
       <Match when={props.service === "battlenet"}>
         <Trans>Your BattleTag, so friends can add you.</Trans>
+      </Match>
+      <Match when={props.service === "spotify"}>
+        <Trans>Your Spotify profile.</Trans>
+      </Match>
+      <Match when={props.service === "xbox"}>
+        <Trans>Your gamertag, so friends can add you.</Trans>
+      </Match>
+      <Match when={props.service === "playstation"}>
+        <Trans>Your PSN online ID, so friends can add you.</Trans>
       </Match>
     </Switch>
   );
@@ -361,7 +422,7 @@ function ServiceConnect(props: { service: ServiceId; available: boolean }) {
               checked={agreed()}
               onChange={(event) => setAgreed(event.currentTarget.checked)}
             >
-              <ConsentLabel name={name()} />
+              <ConsentLabel name={name()} inEu={IN_EU.includes(props.service)} />
             </Checkbox>
             <Show when={error()}>
               <ErrorLine role="alert">
@@ -397,7 +458,7 @@ function ServiceConnect(props: { service: ServiceId; available: boolean }) {
 }
 
 /** A linked service: preview, what shows, and its own buttons */
-function ServiceLinked(props: {
+export function ServiceLinked(props: {
   account: ServiceAccount;
   onChange: (account?: ServiceAccount) => void;
 }) {
@@ -448,7 +509,7 @@ function ServiceLinked(props: {
     try {
       const { url } = await serviceConnectionsApi.start(
         client(),
-        service(),
+        service() as ServiceId,
         window.location.origin,
       );
       leaveForSignIn(url, () => {
@@ -520,6 +581,18 @@ function ServiceLinked(props: {
                 {t`Confirm within ${number(days())} days`}
               </Warn>
             </Match>
+            <Match when={service() === "spotify"}>
+              <Trans>Spotify profile</Trans>
+            </Match>
+            <Match when={service() === "xbox"}>
+              <Trans>Gamertag</Trans>
+            </Match>
+            <Match when={service() === "playstation"}>
+              <Trans>PSN online ID</Trans>
+            </Match>
+            <Match when={service() === "bluesky"}>
+              <Trans>Bluesky handle</Trans>
+            </Match>
           </Switch>
         }
         control={(ids) => (
@@ -543,27 +616,27 @@ function ServiceLinked(props: {
               {t`Updated consent for ${name()}`}
             </ConsentTitle>
             <p>
-              <ConsentAgainLine service={service()} />
+              <ConsentAgainLine service={service() as ServiceId} />
             </p>
             <p>
               <strong>
                 <Trans>We will copy:</Trans>
               </strong>{" "}
-              <WhatWeCopy service={service()} />
+              <WhatWeCopy service={service() as ServiceId} />
             </p>
             <p>
               <strong>
                 <Trans>Updates:</Trans>
               </strong>{" "}
-              <HowItUpdates service={service()} />{" "}
+              <HowItUpdates service={service() as ServiceId} />{" "}
               <Trans>Disconnecting deletes everything we copied.</Trans>
             </p>
-            <KeepInMind service={service()} />
+            <KeepInMind service={service() as ServiceId} />
             <Checkbox
               checked={agreeNew()}
               onChange={(event) => setAgreeNew(event.currentTarget.checked)}
             >
-              <ConsentLabel name={name()} />
+              <ConsentLabel name={name()} inEu={IN_EU.includes(service() as ServiceId)} />
             </Checkbox>
             <Actions>
               <Button
@@ -686,6 +759,12 @@ function ServiceLinked(props: {
                 <Trans>
                   Live status updates by itself. Disconnecting deletes
                   everything Zrzur copied from Twitch at once.
+                </Trans>
+              </Match>
+              <Match when={service() !== "github"}>
+                <Trans>
+                  Read once when you linked. Disconnecting deletes it at once,
+                  and takes back any server roles it gave you.
                 </Trans>
               </Match>
             </Switch>
@@ -948,3 +1027,4 @@ const RepoFacts = styled("span", {
     color: "var(--z-fg-secondary)",
   },
 });
+export { Actions, Body, Consent, ConsentTitle, ErrorLine, Note, PolicyLink, Small };
