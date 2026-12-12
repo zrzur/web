@@ -1696,8 +1696,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/Overview.tsx",
-      "sha256": "bd9befb3e38d1fb50bbdff47e3b2ffc4e89bc86c443d4c3acb18a33aee85fa0b",
-      "bytes": 10717,
+      "sha256": "79a8ef976741c973774bac6581eab270474c803e433435bd61492541fe4786b4",
+      "bytes": 10892,
       "category": "product-source-or-build-manifest"
     },
     {
