@@ -107,6 +107,7 @@ import { type VoiceRuntime, loadVoiceRuntime } from "./loadVoiceRuntime";
 import { useVoiceError } from "./messages";
 import { voiceErrorType } from "./moderation";
 import { keepsTrying, lostConnection, rejoinDelay } from "./rejoinPolicy";
+import { keepForReload, takeReload } from "./reloadRejoin";
 import {
   clearOutgoingRing,
   followRinging,
@@ -2544,6 +2545,42 @@ export function VoiceContext(props: { children: JSX.Element }) {
   });
 
   onCleanup(() => voice.disconnect());
+
+  // A reload during a call goes back into the same room, as on Discord
+  // (reloadRejoin.ts). LiveKit leaves the room on beforeunload: this listener
+  // is added first, so it still sees the call.
+  const keepCall = () => {
+    const channel = voice.channel();
+    const session = voice.room()?.localParticipant.sid;
+    const state = voice.state();
+    if (channel && session && state !== "DISCONNECTED" && state !== "READY")
+      keepForReload({ channelId: channel.id, session });
+  };
+  window.addEventListener("beforeunload", keepCall);
+  window.addEventListener("pagehide", keepCall);
+  onCleanup(() => {
+    window.removeEventListener("beforeunload", keepCall);
+    window.removeEventListener("pagehide", keepCall);
+  });
+  createEffect(
+    on(
+      () => client()?.ready(),
+      (ready) => {
+        if (!ready) return;
+        const call = takeReload();
+        // nothing joined yet on this page ("READY"), nor left
+        const state = voice.state();
+        if (
+          !call ||
+          voice.channel() ||
+          (state !== "READY" && state !== "DISCONNECTED")
+        )
+          return;
+        const channel = client().channels.get(call.channelId);
+        if (channel) void voice.connect(channel, undefined, call.session);
+      },
+    ),
+  );
 
   // Signed out (by the person, by another device, or an expired session):
   // the call ends with it. It used to stay connected, with its card still
