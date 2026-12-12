@@ -26,6 +26,10 @@ export default defineConfig([
       // DeepFilterNet: wasm-bindgen glue as built, and the worker and audio
       // worklet that load it (no DOM globals there); vendor/deepfilter/SOURCES.md
       "**/vendor/deepfilter/**",
+      // zrzur-e2ee: wasm-bindgen glue as built (vendor/zrzur-e2ee/SOURCES.md),
+      // and the e2ee-core browser test page, which runs as plain browser scripts
+      "**/vendor/zrzur-e2ee/**",
+      "packages/e2ee-core/browser-test/**",
       "**/scripts/assets_fallback/**",
 
       // submodules, linted in their own repositories
