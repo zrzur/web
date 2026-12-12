@@ -748,8 +748,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Messages.tsx",
-      "sha256": "10ed3d491b313d57093530d4956d0185c6926f12d7db13013f4c8ec2d2976fec",
-      "bytes": 28927,
+      "sha256": "fdc9e38d1691d73702fcef8ef8189e990f3636599c8f2fcc24b984c370586bbb",
+      "bytes": 29230,
       "category": "product-source-or-build-manifest"
     },
     {
