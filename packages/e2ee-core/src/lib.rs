@@ -171,6 +171,19 @@ impl Device {
         bundle.key_package().tls_serialize_detached().map_err(crypto)
     }
 
+    /// A last-resort KeyPackage (serialised): the server hands it out only
+    /// when this device has no other left, and its private key is kept
+    /// after a Welcome, so it can let the device in more than once
+    pub fn last_resort_key_package(&self) -> Result<Vec<u8>, E2eeError> {
+        let bundle = KeyPackage::builder()
+            .mark_as_last_resort()
+            // its leaf says it knows the extension it carries
+            .leaf_node_capabilities(Capabilities::new(None, None, Some(&[ExtensionType::LastResort]), None, None))
+            .build(CIPHERSUITE, &self.provider, &self.signer, self.credential.clone())
+            .map_err(crypto)?;
+        bundle.key_package().tls_serialize_detached().map_err(crypto)
+    }
+
     fn create_config() -> MlsGroupCreateConfig {
         MlsGroupCreateConfig::builder()
             .ciphersuite(CIPHERSUITE)
@@ -487,6 +500,39 @@ mod tests {
     use super::*;
 
     const CHAT: &[u8] = b"01DMCHANNEL";
+
+    #[test]
+    fn a_last_resort_key_package_lets_a_device_in_more_than_once() {
+        let mut a = Device::new(b"a:D1").unwrap();
+        let b = Device::new(b"b:D2").unwrap();
+        let last = b.last_resort_key_package().unwrap();
+        // the device is saved and opened again between the two
+        let mut b = Device::restore(&b.export_state()).unwrap();
+
+        a.create_group(CHAT).unwrap();
+        let (_, welcome) = a.add(CHAT, &[last.clone()]).unwrap();
+        assert_eq!(b.join(&welcome).unwrap(), CHAT);
+        let mut b = Device::restore(&b.export_state()).unwrap();
+
+        const OTHER: &[u8] = b"01OTHERGROUP";
+        a.create_group(OTHER).unwrap();
+        let (_, welcome) = a.add(OTHER, &[last]).unwrap();
+        assert_eq!(b.join(&welcome).unwrap(), OTHER);
+        let sealed = a.encrypt(OTHER, b"again").unwrap();
+        assert_eq!(b.read(OTHER, &sealed).unwrap(), Incoming::Text { sender: b"a:D1".to_vec(), text: b"again".to_vec() });
+
+        // a regular one is single use
+        let mut c = Device::new(b"c:D3").unwrap();
+        let once = c.key_package().unwrap();
+        const THIRD: &[u8] = b"01THIRDGROUP";
+        const FOURTH: &[u8] = b"01FOURTHGROUP";
+        a.create_group(THIRD).unwrap();
+        a.create_group(FOURTH).unwrap();
+        let (_, first) = a.add(THIRD, &[once.clone()]).unwrap();
+        let (_, second) = a.add(FOURTH, &[once]).unwrap();
+        c.join(&first).unwrap();
+        assert!(c.join(&second).is_err());
+    }
 
     #[test]
     fn two_people_talk_and_share_a_call_key() {

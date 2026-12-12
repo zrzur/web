@@ -27,6 +27,7 @@ import type {
 } from "@zrzur/sdk/solid";
 
 import { fromBase64, fromBase64Url, toBase64, toBase64Url } from "./base64";
+import { newDeviceId } from "./deviceId";
 import { KeyWorker } from "./keyWorker";
 import { createPasskey, passkeySecret } from "./passkey";
 import { encryptedChats, markEncryptedChat } from "./registry";
@@ -98,6 +99,8 @@ export class E2ee implements MessageCodec {
   /** Serialises every MLS step: one at a time, in order */
   #queue: Promise<unknown> = Promise.resolve();
   #stateVersion = 0;
+  /** Set once the device is opened or made */
+  #deviceId: string | undefined;
   #saveTimer: ReturnType<typeof setTimeout> | undefined;
   #idleTimer: ReturnType<typeof setTimeout> | undefined;
   /** Unlocking from this tab's local wrap (no new wrap is made then) */
@@ -142,6 +145,14 @@ export class E2ee implements MessageCodec {
     return this.#client.sessionId!;
   }
 
+  /**
+   * This device's id, as others see it: a random id it chose, or the
+   * session id for a device made before those
+   */
+  get #device() {
+    return this.#deviceId ?? this.#session;
+  }
+
   /** Whether the server offers encryption */
   static available(client: Client): boolean {
     const flag = (
@@ -184,10 +195,8 @@ export class E2ee implements MessageCodec {
   async #startWorker(): Promise<KeyWorker> {
     this.#worker?.end();
     const worker = new KeyWorker();
-    await worker.call("start", {
-      account: this.#account,
-      device: this.#session,
-    });
+    await worker.call("start", { account: this.#account });
+    this.#deviceId = undefined;
     this.#worker = worker;
     return worker;
   }
@@ -289,8 +298,7 @@ export class E2ee implements MessageCodec {
     // this session's device from before (state, KeyPackages, Welcomes under
     // the old keys) goes: it becomes a new device
     if (startOver) await this.#dropDevice();
-    await worker.call("newDevice");
-    await this.#saveState(0);
+    await this.#newDevice();
     await this.#afterUnlock();
   }
 
@@ -331,6 +339,17 @@ export class E2ee implements MessageCodec {
   async #dropDevice() {
     await this.#client.api.delete("/e2ee/devices/@me" as never);
     this.#stateVersion = 0;
+  }
+
+  /**
+   * This session becomes a device, under a random id: others never see
+   * the session id
+   */
+  async #newDevice() {
+    const device = newDeviceId();
+    await this.#w().call("newDevice", { device });
+    this.#deviceId = device;
+    await this.#saveState(0);
   }
 
   /** Asks the person to confirm who they are; returns an MFA ticket token */
@@ -445,7 +464,7 @@ export class E2ee implements MessageCodec {
     // the device's saved state comes while the Worker starts and opens
     const state = this.#client.api.get(
       "/e2ee/devices/@me/state" as never,
-    ) as Promise<{ state?: string; version: number }>;
+    ) as Promise<{ state?: string; version: number; device?: string }>;
     state.catch(() => undefined);
     try {
       const worker = await this.#startWorker();
@@ -458,7 +477,12 @@ export class E2ee implements MessageCodec {
       let opened = false;
       if (saved.state) {
         try {
-          await worker.call("openDevice", { locked: fromBase64(saved.state) });
+          const device = saved.device ?? this.#session;
+          await worker.call("openDevice", {
+            locked: fromBase64(saved.state),
+            device,
+          });
+          this.#deviceId = device;
           this.#stateVersion = saved.version;
           opened = true;
         } catch {
@@ -469,8 +493,7 @@ export class E2ee implements MessageCodec {
       }
       if (!opened) {
         // this session's first unlock: it becomes a device
-        await worker.call("newDevice");
-        await this.#saveState(0);
+        await this.#newDevice();
       }
       await this.#afterUnlock();
       return true;
@@ -572,13 +595,13 @@ export class E2ee implements MessageCodec {
   #listen() {
     const onEvent = (event: E2eeEvent) => {
       if (event.type === "E2eeWelcome") {
-        if (event.device !== this.#session) return;
+        if (event.device !== this.#device) return;
         void this.#run(() => this.#acceptWelcomes()).then(() =>
           this.#retryChannel(event.channel),
         );
       } else if (event.type === "E2eeCommit") {
         markEncryptedChat(event.channel);
-        if (event.device === this.#session) return;
+        if (event.device === this.#device) return;
         void this.#run(() => this.#catchUp(event.channel)).catch(
           () => undefined,
         );
@@ -634,8 +657,13 @@ export class E2ee implements MessageCodec {
     const locked = await this.#w().call("lockDevice");
     const saved = (await this.#client.api.put(
       "/e2ee/devices/@me/state" as never,
-      { state: toBase64(locked), if_version: version } as never,
-    )) as { version: number };
+      {
+        state: toBase64(locked),
+        if_version: version,
+        // the first save names the device's id
+        ...(version === 0 ? { device: this.#device } : {}),
+      } as never,
+    )) as { version: number; device?: string };
     this.#stateVersion = saved.version;
   }
 
@@ -652,10 +680,20 @@ export class E2ee implements MessageCodec {
     const fresh = await this.#w().call("keyPackages", { count: 1 });
     // a KeyPackage's private key must be saved before anyone can claim it
     await this.#saveState();
-    const { count } = (await this.#client.api.post(
+    const { count, last_resort } = (await this.#client.api.post(
       "/e2ee/devices/@me/key_packages" as never,
       { key_packages: fresh.map(toBase64) } as never,
-    )) as { count: number };
+    )) as { count: number; last_resort?: boolean };
+    if (!last_resort) {
+      // kept by the server for when every other one is taken: the device
+      // can always be added to a chat
+      const last = await this.#w().call("lastResortKeyPackage");
+      await this.#saveState();
+      await this.#client.api.post(
+        "/e2ee/devices/@me/key_packages" as never,
+        { last_resort: toBase64(last) } as never,
+      );
+    }
     if (count >= KEY_PACKAGES) return;
     const more = await this.#w().call("keyPackages", {
       count: KEY_PACKAGES - count,
@@ -713,7 +751,7 @@ export class E2ee implements MessageCodec {
       let at = local;
       for (const commit of answer.commits) {
         if (commit.epoch < at) continue;
-        if (commit.epoch > at || commit.device === this.#session)
+        if (commit.epoch > at || commit.device === this.#device)
           throw new Error("behind");
         const result = await worker.call("read", {
           group: channel,
@@ -821,7 +859,7 @@ export class E2ee implements MessageCodec {
     const worker = this.#w();
     for (let attempt = 0; attempt < 4; attempt++) {
       const members = await worker.call("members", { group: id });
-      const me = `${this.#account}:${this.#session}`;
+      const me = `${this.#account}:${this.#device}`;
       const have = members.map((member) => member.split(":")[1] ?? "");
       const claim = (await this.#client.api.post(
         "/e2ee/key_packages/claim" as never,
@@ -926,7 +964,7 @@ export class E2ee implements MessageCodec {
         ...rest,
         e2ee: {
           epoch: result.epoch,
-          device: this.#session,
+          device: this.#device,
           data: result.ciphertext,
         },
       },
@@ -956,7 +994,7 @@ export class E2ee implements MessageCodec {
     return {
       e2ee: {
         epoch: result.epoch,
-        device: this.#session,
+        device: this.#device,
         data: result.ciphertext,
       },
     };
@@ -1037,7 +1075,7 @@ export class E2ee implements MessageCodec {
     if (!e2ee || !this.#worker) return;
     const worker = this.#w();
     const group = message.channelId;
-    if (e2ee.device === this.#session) {
+    if (e2ee.device === this.#device) {
       // this device's own message, not in the archive: it cannot be read
       // back (MLS does not decrypt its own messages)
       return message.setDecrypted(undefined);

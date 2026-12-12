@@ -42,7 +42,7 @@ const ops: WorkerOps = {
   async start(args) {
     await init({ module_or_path: wasmUrl });
     account = args.account;
-    deviceId = args.device;
+    deviceId = "";
     return true;
   },
   create() {
@@ -65,13 +65,15 @@ const ops: WorkerOps = {
   },
   wrapPasskey: ({ credentialId, prf }) =>
     needVault().wrapForPasskey(account, credentialId, prf),
-  openDevice({ locked }) {
-    device = needVault().openDevice(account, deviceId, locked);
+  openDevice({ locked, device: id }) {
+    device = needVault().openDevice(account, id, locked);
+    deviceId = id;
     return true;
   },
-  newDevice() {
+  newDevice({ device: id }) {
     needVault();
-    device = new Device(bytes(`${account}:${deviceId}`));
+    device = new Device(bytes(`${account}:${id}`));
+    deviceId = id;
     return true;
   },
   lockDevice: () => needVault().lockDevice(account, deviceId, needDevice()),
@@ -80,6 +82,7 @@ const ops: WorkerOps = {
     for (let i = 0; i < count; i++) out.push(needDevice().keyPackage());
     return out;
   },
+  lastResortKeyPackage: () => needDevice().lastResortKeyPackage(),
   hasGroup: ({ group }) => !!device?.hasGroup(bytes(group)),
   epoch: ({ group }) => needDevice().epoch(bytes(group)),
   members: ({ group }) =>
