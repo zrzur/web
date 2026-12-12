@@ -16,6 +16,11 @@ import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 
 import { useClient } from ".";
+import {
+  overlayWatched,
+  setOverlayWants,
+  setOverlayWatched,
+} from "./overlayShared";
 
 type OverlayPerson = {
   id: string;
@@ -28,6 +33,24 @@ type OverlayPerson = {
   sharing?: boolean;
   /** How loud you hear them (1 as they are, up to 3) */
   volume?: number;
+};
+
+type OverlayCall = {
+  channel?: string;
+  server?: string;
+  connected?: boolean;
+  camera?: boolean;
+  sharing?: boolean;
+  people: OverlayPerson[];
+  tiles?: {
+    id: string;
+    person: string;
+    name: string;
+    kind: "camera" | "screen";
+    watching?: boolean;
+    me?: boolean;
+  }[];
+  playing?: { name: string; since?: number; picture?: string } | null;
 };
 
 export type OverlayChatView = {
@@ -46,7 +69,16 @@ export type OverlayChatView = {
 
 export type OverlayAction =
   | { type: "open"; open: boolean }
-  | { type: "toggleMute" | "toggleDeafen" | "leave" }
+  | {
+      type:
+        | "toggleMute"
+        | "toggleDeafen"
+        | "leave"
+        | "toggleCamera"
+        | "toggleShare";
+    }
+  | { type: "frames"; camera: boolean; screen: boolean }
+  | { type: "watch"; id: string }
   | { type: "volume"; id: string; value: number }
   | { type: "openChat" | "openInApp"; channel?: string }
   | { type: "send"; channel: string; text: string };
@@ -58,7 +90,7 @@ export type OverlayAction =
  * page reports and carries out what the person does there; the app draws.
  */
 export type DesktopOverlay = {
-  update(call: { channel?: string; people: OverlayPerson[] } | null): void;
+  update(call: OverlayCall | null): void;
   /** Older desktop builds have only `update` */
   notify?(toast: {
     title: string;
@@ -68,6 +100,8 @@ export type DesktopOverlay = {
   }): void;
   chat?(view: OverlayChatView | null): void;
   onAction?(cb: (action: OverlayAction) => void): () => void;
+  /** Stills of cameras and screens (newer desktop builds) */
+  frames?(frames: Record<string, string>): void;
 };
 
 /** The overlay bridge, when this desktop app has one */
@@ -98,7 +132,11 @@ export function OverlayWorker() {
   // no call: say so, also when this page starts (the app may still show a
   // call from before a reload)
   createEffect(() => {
-    if (overlay && !inCall()) overlay.update(null);
+    if (overlay && !inCall()) {
+      overlay.update(null);
+      // a new call starts with nobody's screen chosen
+      setOverlayWatched(new Set<string>());
+    }
   });
   return (
     <Show when={overlay}>
@@ -144,6 +182,24 @@ function OverlayActions(props: { overlay: DesktopOverlay }) {
           break;
         case "leave":
           voice.disconnect();
+          break;
+        case "toggleCamera":
+          void voice.toggleCamera();
+          break;
+        case "toggleShare":
+          // starting one picks a screen in the app's window (the app
+          // brought it forward); stopping is right away
+          void voice.toggleScreenshare();
+          break;
+        case "frames":
+          setOverlayWants({
+            camera: action.camera === true,
+            screen: action.screen === true,
+          });
+          break;
+        case "watch":
+          if (typeof action.id === "string" && action.id.length <= 128)
+            setOverlayWatched(new Set([...overlayWatched(), action.id]));
           break;
         case "volume":
           if (typeof action.id === "string" && Number.isFinite(action.value))

@@ -44,10 +44,19 @@ declare type DesktopConfig = {
   overlayBigAvatars?: boolean;
   /** names: 0 always, 1 while speaking, 2 never */
   overlayNames?: number;
-  /** where the voice box was dragged to (-1: its corner) */
-  overlayVoiceX?: number;
-  overlayVoiceY?: number;
+  /** the overlay's widgets: place, pin, size, opacity (the app checks them) */
+  overlayWidgets?: Record<string, Record<string, unknown>>;
 };
+
+/** These widgets back in their own place, the rest as they are */
+function movedBack(
+  widgets: DesktopConfig["overlayWidgets"],
+  ...names: string[]
+): NonNullable<DesktopConfig["overlayWidgets"]> {
+  const next = { ...(widgets ?? {}) };
+  for (const name of names) next[name] = { ...next[name], x: -1, y: -1 };
+  return next;
+}
 
 /** What the desktop app says about its overlay (`overlay.state()`) */
 type OverlayState = {
@@ -61,6 +70,7 @@ type OverlayState = {
   notifications?: boolean;
   bigAvatars?: boolean;
   names?: number;
+  widgets?: Record<string, Record<string, unknown>>;
 };
 
 /** Keys the overlay can open with (Discord's first) */
@@ -134,8 +144,7 @@ type Switchable = keyof Omit<
   | "overlayCorner"
   | "overlayKey"
   | "overlayNames"
-  | "overlayVoiceX"
-  | "overlayVoiceY"
+  | "overlayWidgets"
 >;
 
 /**
@@ -164,6 +173,7 @@ export default function Native() {
         overlayNotifications: state.notifications !== false,
         overlayBigAvatars: state.bigAvatars === true,
         overlayNames: state.names ?? 0,
+        overlayWidgets: state.widgets ?? {},
       }));
       return true;
     } catch {
@@ -384,11 +394,14 @@ export default function Native() {
                   aria-labelledby={ids.labelId}
                   value={String(config().overlayCorner ?? 0)}
                   onChange={(e) =>
-                    // a corner chosen here puts the dragged box back in it
                     set({
                       overlayCorner: Number(e.currentTarget.value),
-                      overlayVoiceX: -1,
-                      overlayVoiceY: -1,
+                      // the voice and notifications widgets go back there
+                      overlayWidgets: movedBack(
+                        config().overlayWidgets,
+                        "voice",
+                        "notifications",
+                      ),
                     })
                   }
                 >
