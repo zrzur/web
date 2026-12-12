@@ -1,5 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
-import { createEffect, createSignal, on } from "solid-js";
+import { For, createEffect, createSignal, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -13,6 +13,12 @@ import { Column, Form2, SettingsSection, humanFileSize } from "@revolt/ui";
 import { useModals } from "@revolt/modal";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { ServerSettingsProps } from "../ServerSettings";
+import {
+  type BannerPreset,
+  BANNER_PRESETS,
+  presetFile,
+  presetUrl,
+} from "./bannerPresets";
 import { SaveSlot } from "./pageSave";
 
 /** What the profile fields hold while being edited */
@@ -176,6 +182,16 @@ export default function ServerOverview(
     setError(undefined);
   }
 
+  /** A ready-made banner, drawn and put in as the server's new banner */
+  async function pickPreset(preset: BannerPreset) {
+    const file = await presetFile(preset).catch(() => undefined);
+    if (!file) return;
+    const control = editGroup.controls.banner;
+    control.setErrors(null);
+    control.setValue([file]);
+    control.markDirty(true);
+  }
+
   return (
     <form
       onSubmit={(e) => {
@@ -253,6 +269,7 @@ export default function ServerOverview(
                 imageAspect="16/9"
                 imageRounded={false}
                 imageJustify={false}
+                imageHeight={BANNER_HEIGHT}
                 hideMaxSize
                 maxSize={instance.limits().file_upload_size_limits["banners"]}
                 process={cropProcess({
@@ -267,6 +284,25 @@ export default function ServerOverview(
                   outputQuality: 0.92,
                 })}
               />
+              {/* ready-made banners: one press puts it in, as a picture of
+                  their own would (owner, 2026-12-12) */}
+              <PresetLabel>
+                <Trans>Or pick one of ours</Trans>
+              </PresetLabel>
+              <PresetGrid>
+                <For each={BANNER_PRESETS}>
+                  {(preset, index) => (
+                    <PresetButton
+                      type="button"
+                      aria-label={t`Use banner ${index() + 1}`}
+                      style={{ "background-color": preset.colour }}
+                      onClick={() => void pickPreset(preset)}
+                    >
+                      <img src={presetUrl(preset)} alt="" />
+                    </PresetButton>
+                  )}
+                </For>
+              </PresetGrid>
             </BannerBlock>
           </ProfileBox>
         </SettingsSection>
@@ -305,7 +341,54 @@ const IdentityRow = styled("div", {
   },
 });
 
-const IconCell = styled("div", { base: { flexShrink: 0 } });
+/** The icon centred on the name's box (72px circle, 44px box): it hangs
+ * 14px below the row, into the gap before the description */
+const IconCell = styled("div", {
+  base: { flexShrink: 0, marginBottom: "-14px" },
+});
+
+/** The banner picture: 16:9, small enough not to fill the box */
+const BANNER_HEIGHT = 112;
+
+const PresetLabel = styled("span", {
+  base: {
+    marginTop: "4px",
+    fontSize: "12px",
+    lineHeight: "16px",
+    color: "var(--z-fg-muted)",
+  },
+});
+
+const PresetGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    gap: "8px",
+  },
+});
+
+const PresetButton = styled("button", {
+  base: {
+    display: "block",
+    padding: 0,
+    border: "1px solid var(--z-border-subtle)",
+    borderRadius: "6px",
+    overflow: "hidden",
+    aspectRatio: "16 / 9",
+    cursor: "pointer",
+    "& img": {
+      display: "block",
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+    },
+    _hover: { borderColor: "var(--z-fg-muted)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+  },
+});
 
 const NameCell = styled("div", { base: { flex: 1, minWidth: 0 } });
 
@@ -318,8 +401,6 @@ const BannerBlock = styled("div", {
     gap: "8px",
     paddingTop: "20px",
     borderTop: "1px solid var(--z-border-subtle)",
-    "& [role='button']": { width: "100%", height: "auto" },
-    "& > div:last-child, & > div:last-child > div": { width: "100%" },
   },
 });
 

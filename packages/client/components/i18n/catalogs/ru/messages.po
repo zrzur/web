@@ -49102,3 +49102,11 @@ msgstr "Уровень (от 1 до 5)"
 #: src/interface/admin/billingView.tsx
 msgid "Tier {0}"
 msgstr "Уровень {0}"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Or pick one of ours"
+msgstr "Или выберите один из наших"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Use banner {0}"
+msgstr "Использовать баннер {0}"
