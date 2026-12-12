@@ -8,6 +8,7 @@ import {
   billingPlans,
   checkoutAvailable,
   formatPrice,
+  giftMonthly,
   newOrderKey,
 } from "@revolt/client/billing";
 import { Avatar, ChoiceCards, Dialog, DialogProps } from "@revolt/ui";
@@ -57,7 +58,7 @@ export function GiftPlusModal(
       // what that length costs, under its name
       detail: plans()
         ? formatPrice(
-            (plans()?.plus_price ?? 0) * count,
+            giftMonthly(plans()).plus * count,
             plans()?.currency ?? "",
             i18n().locale,
           )
@@ -65,7 +66,7 @@ export function GiftPlusModal(
     }));
   const total = () =>
     formatPrice(
-      (plans()?.plus_price ?? 0) * Number(months()),
+      giftMonthly(plans()).plus * Number(months()),
       plans()?.currency ?? "",
       i18n().locale,
     );
