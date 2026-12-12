@@ -22,7 +22,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "c8dcc6484470dcdb0a87cfd0bd969e5e867f5d727897cf4a286e9096934be3fa",
+      "sha256": "eb89cab84f8c4ff4cb366dcc6c44b8c700f155e7be397de3fa843b3a42e368bf",
       "bytes": 4149,
       "category": "reviewed-build-and-ci"
     },
@@ -280,7 +280,7 @@
     },
     {
       "path": "Dockerfile",
-      "sha256": "2bd55f5024486162b88b1a8ba2221a9b6c87a38f593e852f9f3509044e73f1aa",
+      "sha256": "e85fd2efdd110cb54cba458b9ee5e27fa0def92fd90b2e23134cfe8d44b29091",
       "bytes": 4042,
       "category": "product-source-or-build-manifest"
     },
