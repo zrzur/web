@@ -1774,8 +1774,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/ServerTagSettings.tsx",
-      "sha256": "bd35221b4c0760fa46010f13ba70eb6de02689e06bbebaf413433f97f4b820e6",
-      "bytes": 25789,
+      "sha256": "41c6e4f2d2fbf67b6e08e0e55747e5c087ccca89bb7e97c9781c8ab625d41678",
+      "bytes": 25638,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5050,8 +5050,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "c9522642d2598116f1f5e2c8dd82467008538fb343eb14aea4088b532f0ab312",
-      "bytes": 1840457,
+      "sha256": "59a511765e9d11f0d8e3e1c717439b1f337c60654eb555ad2e15356fd1706d44",
+      "bytes": 1840487,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6838,8 +6838,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeServer.tsx",
-      "sha256": "ef17ebf3bb0e16f92fc016898970512bd57d838c837c644a98bf7f430e49ce47",
-      "bytes": 72632,
+      "sha256": "a985a0ac6249e2751c051b563e02e077dfd0512d9b3d84b1d85dc2e2c0e72743",
+      "bytes": 75230,
       "category": "product-source-or-build-manifest"
     },
     {
