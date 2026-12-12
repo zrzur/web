@@ -59,7 +59,13 @@ export class Auth extends AbstractStore<"auth", TypeAuth> {
    * Hydrate external context
    */
   hydrate(): void {
-    if (CONFIGURATION.DEVELOPMENT_TOKEN && CONFIGURATION.DEVELOPMENT_USER_ID) {
+    // a developer's token from .env.local: only in `vite dev`, never in a
+    // build that could reach other people
+    if (
+      import.meta.env.DEV &&
+      CONFIGURATION.DEVELOPMENT_TOKEN &&
+      CONFIGURATION.DEVELOPMENT_USER_ID
+    ) {
       this.setSession({
         _id: CONFIGURATION.DEVELOPMENT_SESSION_ID ?? "0",
         token: CONFIGURATION.DEVELOPMENT_TOKEN,
