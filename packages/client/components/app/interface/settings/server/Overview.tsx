@@ -300,19 +300,28 @@ function PictureCaption(props: { text: string }) {
 /**
  * The profile box: a column of pictures and a column of fields, one row
  * each (picture and name, banner and description), each picture centred
- * on its field. One column on narrow screens.
+ * on its field's box. One column on narrow screens.
  */
 const ProfileGrid = styled("div", {
   base: {
     display: "grid",
     gridTemplateColumns: "136px minmax(0, 1fr)",
-    alignItems: "center",
+    // each picture lines up with its box, not with the label above it
+    // (owner, 2026-12-12): a field's label and gap take 28px, the name box
+    // is 44px high, the description box 84px
+    alignItems: "start",
     columnGap: "24px",
     rowGap: "20px",
     padding: "16px",
+    // the 96px picture centred on the name box: 28 + 22 - 48
+    "& > [data-testid='server-icon-cell']": { paddingTop: "2px" },
+    // the 72px banner centred on the description box: 28 + 42 - 36
+    "& > [data-testid='server-banner-cell']": { paddingTop: "34px" },
     "@media (max-width: 600px)": {
       gridTemplateColumns: "minmax(0, 1fr)",
       rowGap: "16px",
+      "& > [data-testid='server-icon-cell'], & > [data-testid='server-banner-cell']":
+        { paddingTop: 0 },
     },
   },
 });
