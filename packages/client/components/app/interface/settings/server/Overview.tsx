@@ -185,16 +185,13 @@ export default function ServerOverview(
     >
       <Column gap="xl">
         <SettingsSection>
-          {/* the two pictures side by side, the same height, each with its
-              name above and its size below, like the fields under them;
-              then the name and the description (owner, 2026-12-12: the
-              picture beside each field was not in order) */}
+          {/* who the server is: the icon beside the name (the same height
+              as the name's label and box), the description under them;
+              then the banner on its own, at the box's full width (owner,
+              2026-12-12) */}
           <ProfileBox>
-            <MediaRow>
-              <MediaCell data-testid="server-icon-cell">
-                <MediaLabel>
-                  <Trans>Icon</Trans>
-                </MediaLabel>
+            <IdentityRow>
+              <IconCell data-testid="server-icon-cell">
                 <Form2.FileInput
                   control={editGroup.controls.icon}
                   accept="image/*"
@@ -202,7 +199,7 @@ export default function ServerOverview(
                   removeCorner
                   removeLabel={t`Remove server icon`}
                   imageJustify={false}
-                  imageHeight={MEDIA_HEIGHT}
+                  imageHeight={ICON_SIZE}
                   hideMaxSize
                   maxSize={instance.limits().file_upload_size_limits["icons"]}
                   process={cropProcess({
@@ -214,55 +211,18 @@ export default function ServerOverview(
                     dialogTitle: t`Crop server icon`,
                   })}
                 />
-                <MediaHint>
-                  {t`512 × 512 px · up to ${humanFileSize(
-                    instance.limits().file_upload_size_limits["icons"],
-                  )}`}
-                </MediaHint>
-              </MediaCell>
-              <MediaCell data-testid="server-banner-cell">
-                <MediaLabel>
-                  <Trans>Server banner</Trans>
-                </MediaLabel>
-                <Form2.FileInput
-                  control={editGroup.controls.banner}
-                  accept="image/*"
-                  label={t`Change server banner`}
-                  removeCorner
-                  removeLabel={t`Remove server banner`}
-                  imageAspect="16/9"
-                  imageRounded={false}
-                  imageJustify={false}
-                  imageHeight={MEDIA_HEIGHT}
-                  hideMaxSize
-                  maxSize={instance.limits().file_upload_size_limits["banners"]}
-                  process={cropProcess({
-                    ratio: 16 / 9,
-                    ratioLabel: t`Banner`,
-                    openModal,
-                    allowModeToggle: false,
-                    dialogTitle: t`Crop server banner`,
-                    // sharp on large screens, small enough to load fast
-                    maxWidth: 2560,
-                    outputType: "image/webp",
-                    outputQuality: 0.92,
-                  })}
+              </IconCell>
+              <NameCell>
+                <Form2.TextField
+                  minlength={1}
+                  maxlength={32}
+                  counter
+                  name="name"
+                  control={editGroup.controls.name}
+                  label={t`Server name`}
                 />
-                <MediaHint>
-                  {t`1920 × 1080 px · up to ${humanFileSize(
-                    instance.limits().file_upload_size_limits["banners"],
-                  )}`}
-                </MediaHint>
-              </MediaCell>
-            </MediaRow>
-            <Form2.TextField
-              minlength={1}
-              maxlength={32}
-              counter
-              name="name"
-              control={editGroup.controls.name}
-              label={t`Server name`}
-            />
+              </NameCell>
+            </IdentityRow>
             <Form2.TextField
               autosize
               min-rows={3}
@@ -273,6 +233,41 @@ export default function ServerOverview(
               label={t`Description`}
               placeholder={t`This server is about...`}
             />
+            <BannerBlock data-testid="server-banner-cell">
+              <BannerHead>
+                <MediaLabel>
+                  <Trans>Server banner</Trans>
+                </MediaLabel>
+                <MediaHint>
+                  {t`1920 × 1080 px · up to ${humanFileSize(
+                    instance.limits().file_upload_size_limits["banners"],
+                  )}`}
+                </MediaHint>
+              </BannerHead>
+              <Form2.FileInput
+                control={editGroup.controls.banner}
+                accept="image/*"
+                label={t`Change server banner`}
+                removeCorner
+                removeLabel={t`Remove server banner`}
+                imageAspect="16/9"
+                imageRounded={false}
+                imageJustify={false}
+                hideMaxSize
+                maxSize={instance.limits().file_upload_size_limits["banners"]}
+                process={cropProcess({
+                  ratio: 16 / 9,
+                  ratioLabel: t`Banner`,
+                  openModal,
+                  allowModeToggle: false,
+                  dialogTitle: t`Crop server banner`,
+                  // sharp on large screens, small enough to load fast
+                  maxWidth: 2560,
+                  outputType: "image/webp",
+                  outputQuality: 0.92,
+                })}
+              />
+            </BannerBlock>
           </ProfileBox>
         </SettingsSection>
 
@@ -287,10 +282,12 @@ export default function ServerOverview(
   );
 }
 
-/** Height of both pictures: the icon a circle, the banner 16:9 */
-const MEDIA_HEIGHT = 80;
+/** The icon: as high as the name field beside it (20px label, 8px gap,
+ * 44px box) */
+const ICON_SIZE = 72;
 
-/** The profile box: the pictures in a row, then the fields, one column */
+/** The profile box: the server's icon and name, its description, then
+ * its banner on its own */
 const ProfileBox = styled("div", {
   base: {
     display: "flex",
@@ -300,22 +297,38 @@ const ProfileBox = styled("div", {
   },
 });
 
-const MediaRow = styled("div", {
+const IdentityRow = styled("div", {
   base: {
     display: "flex",
-    flexWrap: "wrap",
-    alignItems: "flex-start",
-    gap: "24px",
+    alignItems: "flex-end",
+    gap: "16px",
   },
 });
 
-const MediaCell = styled("div", {
+const IconCell = styled("div", { base: { flexShrink: 0 } });
+
+const NameCell = styled("div", { base: { flex: 1, minWidth: 0 } });
+
+/** The banner on its own: a line above, its name and size on one row,
+ * the picture at the full width */
+const BannerBlock = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    alignItems: "flex-start",
     gap: "8px",
-    minWidth: 0,
+    paddingTop: "20px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    "& [role='button']": { width: "100%", height: "auto" },
+    "& > div:last-child, & > div:last-child > div": { width: "100%" },
+  },
+});
+
+const BannerHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    gap: "12px",
   },
 });
 
