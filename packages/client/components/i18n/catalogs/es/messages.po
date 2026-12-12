@@ -49162,3 +49162,47 @@ msgstr "Guardado en tus stickers"
 #: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
 msgid "Couldn't remove this sticker."
 msgstr "No se pudo eliminar este sticker."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call and new messages over your game. Press its key in a game for the call's controls and a chat."
+msgstr "Quién está en tu llamada y los mensajes nuevos sobre tu juego. Pulsa su tecla en el juego para ver los controles de la llamada y un chat."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Key to open it"
+msgstr "Tecla para abrirlo"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game."
+msgstr "Púlsala en el juego para ver los controles de la llamada y un chat. Esc o la misma tecla otra vez te devuelve al juego."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "New messages over the game"
+msgstr "Mensajes nuevos sobre el juego"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Direct messages and mentions show for a few seconds. Open the overlay and click one to answer."
+msgstr "Los mensajes directos y las menciones aparecen unos segundos. Abre el overlay y haz clic en uno para responder."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names"
+msgstr "Nombres"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Always"
+msgstr "Siempre"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "While speaking"
+msgstr "Al hablar"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Large pictures"
+msgstr "Imágenes grandes"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bigger pictures in the voice box."
+msgstr "Imágenes más grandes en el cuadro de voz."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Where the voice box starts. Open the overlay to drag it anywhere."
+msgstr "Dónde empieza el cuadro de voz. Abre el overlay para arrastrarlo a cualquier sitio."

@@ -49162,3 +49162,47 @@ msgstr "Сохранено в ваших стикерах"
 #: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
 msgid "Couldn't remove this sticker."
 msgstr "Не удалось удалить этот стикер."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call and new messages over your game. Press its key in a game for the call's controls and a chat."
+msgstr "Кто в вашем звонке и новые сообщения поверх игры. Нажмите его клавишу в игре, чтобы открыть управление звонком и чат."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Key to open it"
+msgstr "Клавиша открытия"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game."
+msgstr "Нажмите её в игре, чтобы открыть управление звонком и чат. Esc или та же клавиша вернут вас в игру."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "New messages over the game"
+msgstr "Новые сообщения поверх игры"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Direct messages and mentions show for a few seconds. Open the overlay and click one to answer."
+msgstr "Личные сообщения и упоминания появляются на несколько секунд. Откройте оверлей и нажмите на одно, чтобы ответить."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names"
+msgstr "Имена"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Always"
+msgstr "Всегда"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "While speaking"
+msgstr "Во время речи"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Large pictures"
+msgstr "Крупные изображения"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bigger pictures in the voice box."
+msgstr "Изображения побольше в окне голоса."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Where the voice box starts. Open the overlay to drag it anywhere."
+msgstr "Где окно голоса появляется сначала. Откройте оверлей, чтобы перетащить его куда угодно."

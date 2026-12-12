@@ -14,6 +14,7 @@ import { Track } from "livekit-client";
 
 import { useClient } from "@revolt/client";
 import { useVoice } from "@revolt/rtc";
+import { useState } from "@revolt/state";
 
 import type { DesktopOverlay } from "./OverlayWorker";
 
@@ -72,6 +73,7 @@ function OneParticipant(props: {
   const participant = useEnsureParticipant();
   const voice = useVoice();
   const client = useClient();
+  const state = useState();
   const muted = useIsMuted({
     participant,
     source: Track.Source.Microphone,
@@ -99,6 +101,8 @@ function OneParticipant(props: {
       muted: muted(),
       deafened: channel?.voiceParticipants.get(id)?.isReceiving() === false,
       me: participant.isLocal,
+      // the overlay's volume slider shows and sets this
+      volume: participant.isLocal ? 1 : state.voice.getUserVolume(id),
     });
   });
   onCleanup(() => props.report(id, undefined));

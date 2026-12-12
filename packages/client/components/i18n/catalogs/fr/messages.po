@@ -49162,3 +49162,47 @@ msgstr "Enregistré dans vos stickers"
 #: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
 msgid "Couldn't remove this sticker."
 msgstr "Impossible de supprimer ce sticker."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call and new messages over your game. Press its key in a game for the call's controls and a chat."
+msgstr "Qui est dans votre appel et les nouveaux messages par-dessus votre jeu. Appuyez sur sa touche en jeu pour les commandes de l’appel et une discussion."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Key to open it"
+msgstr "Touche pour l’ouvrir"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game."
+msgstr "Appuyez dessus en jeu pour les commandes de l’appel et une discussion. Échap ou la touche à nouveau vous ramène au jeu."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "New messages over the game"
+msgstr "Nouveaux messages par-dessus le jeu"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Direct messages and mentions show for a few seconds. Open the overlay and click one to answer."
+msgstr "Les messages privés et les mentions s’affichent quelques secondes. Ouvrez l’overlay et cliquez sur l’un d’eux pour répondre."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names"
+msgstr "Noms"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Always"
+msgstr "Toujours"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "While speaking"
+msgstr "Pendant qu’on parle"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Large pictures"
+msgstr "Grandes images"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bigger pictures in the voice box."
+msgstr "Des images plus grandes dans le cadre vocal."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Where the voice box starts. Open the overlay to drag it anywhere."
+msgstr "Où le cadre vocal apparaît d’abord. Ouvrez l’overlay pour le déplacer où vous voulez."

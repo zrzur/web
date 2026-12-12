@@ -1,4 +1,4 @@
-import { Show, createResource, createSignal, onMount } from "solid-js";
+import { For, Show, createResource, createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
@@ -36,10 +36,42 @@ declare type DesktopConfig = {
   overlaySpeakingOnly?: boolean;
   /** 0 top left, 1 top right, 2 bottom left, 3 bottom right */
   overlayCorner?: number;
+  /** the key that opens the overlay ("Shift+Backquote") */
+  overlayKey?: string;
+  /** new messages over the game */
+  overlayNotifications?: boolean;
+  /** large pictures in the voice box */
+  overlayBigAvatars?: boolean;
+  /** names: 0 always, 1 while speaking, 2 never */
+  overlayNames?: number;
+  /** where the voice box was dragged to (-1: its corner) */
+  overlayVoiceX?: number;
+  overlayVoiceY?: number;
 };
 
 /** What the desktop app says about its overlay (`overlay.state()`) */
-type OverlayState = { available?: boolean };
+type OverlayState = {
+  available?: boolean;
+  on?: boolean;
+  always?: boolean;
+  speakingOnly?: boolean;
+  corner?: number;
+  key?: string;
+  keyLabel?: string;
+  notifications?: boolean;
+  bigAvatars?: boolean;
+  names?: number;
+};
+
+/** Keys the overlay can open with (Discord's first) */
+const OVERLAY_KEYS = [
+  ["Shift+Backquote", "Shift+`"],
+  ["Ctrl+Backquote", "Ctrl+`"],
+  ["Alt+Backquote", "Alt+`"],
+  ["Shift+F1", "Shift+F1"],
+  ["Ctrl+Shift+KeyO", "Ctrl+Shift+O"],
+  ["Alt+KeyZ", "Alt+Z"],
+] as const;
 
 declare global {
   interface Window {
@@ -96,7 +128,14 @@ declare global {
 
 type Switchable = keyof Omit<
   DesktopConfig,
-  "windowState" | "firstLaunch" | "language" | "overlayCorner"
+  | "windowState"
+  | "firstLaunch"
+  | "language"
+  | "overlayCorner"
+  | "overlayKey"
+  | "overlayNames"
+  | "overlayVoiceX"
+  | "overlayVoiceY"
 >;
 
 /**
@@ -113,7 +152,20 @@ export default function Native() {
       const state = (await window.native.overlay?.state()) as
         | OverlayState
         | undefined;
-      return state?.available === true;
+      if (state?.available !== true) return false;
+      // the overlay's settings are the app's: shown as it has them
+      setConfig((conf) => ({
+        ...conf,
+        overlay: state.on === true,
+        overlayAlways: state.always === true,
+        overlaySpeakingOnly: state.speakingOnly !== false,
+        overlayCorner: state.corner ?? 0,
+        overlayKey: state.key ?? "Shift+Backquote",
+        overlayNotifications: state.notifications !== false,
+        overlayBigAvatars: state.bigAvatars === true,
+        overlayNames: state.names ?? 0,
+      }));
+      return true;
     } catch {
       return false;
     }
@@ -146,7 +198,9 @@ export default function Native() {
   // the app's defaults: the overlay off until the person turns it on, and
   // then only who is speaking unless they choose otherwise
   const isOn = (key: Switchable) =>
-    key === "overlaySpeakingOnly" ? config()[key] !== false : !!config()[key];
+    key === "overlaySpeakingOnly" || key === "overlayNotifications"
+      ? config()[key] !== false
+      : !!config()[key];
   const toggle = (key: Switchable) => () => set({ [key]: !isOn(key) });
 
   /** One setting with a switch, as on the other settings pages */
@@ -250,8 +304,8 @@ export default function Native() {
           title={<Trans>Game overlay</Trans>}
           description={
             <Trans>
-              Who is in your call, in a corner over your game. It shows while
-              someone else is in the call with you.
+              Who is in your call and new messages over your game. Press its key
+              in a game for the call's controls and a chat.
             </Trans>
           }
         >
@@ -262,6 +316,30 @@ export default function Native() {
             description={t`Names and pictures of the people in your call, with a ring around whoever speaks.`}
           />
           <Show when={isOn("overlay")}>
+            <SettingsRow
+              icon={<Icon name="keyboard" size={20} />}
+              title={t`Key to open it`}
+              description={t`Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game.`}
+              control={(ids) => (
+                <FloatingSelect
+                  aria-labelledby={ids.labelId}
+                  value={config().overlayKey ?? "Shift+Backquote"}
+                  onChange={(e) => set({ overlayKey: e.currentTarget.value })}
+                >
+                  <For each={OVERLAY_KEYS}>
+                    {([value, label]) => (
+                      <MenuItem value={value}>{label}</MenuItem>
+                    )}
+                  </For>
+                </FloatingSelect>
+              )}
+            />
+            <SwitchRow
+              key="overlayNotifications"
+              icon="bell"
+              title={t`New messages over the game`}
+              description={t`Direct messages and mentions show for a few seconds. Open the overlay and click one to answer.`}
+            />
             <SwitchRow
               key="overlayAlways"
               icon="app-window"
@@ -275,14 +353,43 @@ export default function Native() {
               description={t`Lists a person only while they talk.`}
             />
             <SettingsRow
+              icon={<Icon name="user-circle" size={20} />}
+              title={t`Names`}
+              control={(ids) => (
+                <FloatingSelect
+                  aria-labelledby={ids.labelId}
+                  value={String(config().overlayNames ?? 0)}
+                  onChange={(e) =>
+                    set({ overlayNames: Number(e.currentTarget.value) })
+                  }
+                >
+                  <MenuItem value="0">{t`Always`}</MenuItem>
+                  <MenuItem value="1">{t`While speaking`}</MenuItem>
+                  <MenuItem value="2">{t`Never`}</MenuItem>
+                </FloatingSelect>
+              )}
+            />
+            <SwitchRow
+              key="overlayBigAvatars"
+              icon="image"
+              title={t`Large pictures`}
+              description={t`Bigger pictures in the voice box.`}
+            />
+            <SettingsRow
               icon={<Icon name="squares-four" size={20} />}
               title={t`Corner`}
+              description={t`Where the voice box starts. Open the overlay to drag it anywhere.`}
               control={(ids) => (
                 <FloatingSelect
                   aria-labelledby={ids.labelId}
                   value={String(config().overlayCorner ?? 0)}
                   onChange={(e) =>
-                    set({ overlayCorner: Number(e.currentTarget.value) })
+                    // a corner chosen here puts the dragged box back in it
+                    set({
+                      overlayCorner: Number(e.currentTarget.value),
+                      overlayVoiceX: -1,
+                      overlayVoiceY: -1,
+                    })
                   }
                 >
                   <MenuItem value="0">{t`Top left`}</MenuItem>

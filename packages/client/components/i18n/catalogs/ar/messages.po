@@ -51004,3 +51004,47 @@ msgstr "حُفظ في ملصقاتك"
 #: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
 msgid "Couldn't remove this sticker."
 msgstr "تعذّر حذف هذا الملصق."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call and new messages over your game. Press its key in a game for the call's controls and a chat."
+msgstr "من في مكالمتك والرسائل الجديدة فوق لعبتك. اضغط مفتاحها داخل اللعبة لتظهر أزرار المكالمة والدردشة."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Key to open it"
+msgstr "مفتاح فتحها"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game."
+msgstr "اضغطه داخل اللعبة لتظهر أزرار المكالمة والدردشة. Esc أو المفتاح نفسه مرة أخرى يعيدك إلى اللعبة."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "New messages over the game"
+msgstr "الرسائل الجديدة فوق اللعبة"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Direct messages and mentions show for a few seconds. Open the overlay and click one to answer."
+msgstr "تظهر الرسائل المباشرة والإشارات بضع ثوانٍ. افتح الطبقة وانقر إحداها لترد."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names"
+msgstr "الأسماء"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Always"
+msgstr "دائمًا"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "While speaking"
+msgstr "أثناء التحدث"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Large pictures"
+msgstr "صور كبيرة"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bigger pictures in the voice box."
+msgstr "صور أكبر في مربع الصوت."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Where the voice box starts. Open the overlay to drag it anywhere."
+msgstr "مكان مربع الصوت في البداية. افتح الطبقة لتسحبه إلى أي مكان."

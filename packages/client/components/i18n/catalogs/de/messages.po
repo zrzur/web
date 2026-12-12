@@ -50843,3 +50843,47 @@ msgstr "In deinen Stickern gespeichert"
 #: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
 msgid "Couldn't remove this sticker."
 msgstr "Dieser Sticker konnte nicht entfernt werden."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call and new messages over your game. Press its key in a game for the call's controls and a chat."
+msgstr "Wer in deinem Anruf ist und neue Nachrichten über deinem Spiel. Drück im Spiel die Taste für die Anrufsteuerung und einen Chat."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Key to open it"
+msgstr "Taste zum Öffnen"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game."
+msgstr "Drück sie im Spiel für die Anrufsteuerung und einen Chat. Esc oder die Taste noch einmal bringt dich zurück ins Spiel."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "New messages over the game"
+msgstr "Neue Nachrichten über dem Spiel"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Direct messages and mentions show for a few seconds. Open the overlay and click one to answer."
+msgstr "Direktnachrichten und Erwähnungen erscheinen für ein paar Sekunden. Öffne das Overlay und klick eine an, um zu antworten."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names"
+msgstr "Namen"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Always"
+msgstr "Immer"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "While speaking"
+msgstr "Beim Sprechen"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Large pictures"
+msgstr "Große Bilder"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bigger pictures in the voice box."
+msgstr "Größere Bilder im Sprachfeld."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Where the voice box starts. Open the overlay to drag it anywhere."
+msgstr "Wo das Sprachfeld anfangs steht. Öffne das Overlay, um es beliebig zu verschieben."

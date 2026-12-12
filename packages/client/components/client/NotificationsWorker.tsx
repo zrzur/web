@@ -22,6 +22,7 @@ import {
   openFromNotification,
   skipDesktopNotification,
 } from "./notificationRules";
+import { desktopOverlay } from "./OverlayWorker";
 import { pageFocused } from "./pageFocus";
 import {
   browserHost,
@@ -259,6 +260,14 @@ export function NotificationsWorker() {
     // the service worker instead (pageNotification.ts)
     // our picture for someone with none of their own, as a PNG
     const picture = notificationPicture(icon);
+    // over a game, the desktop overlay shows it too (it decides whether: a
+    // game in front, the person wants them); its own picture, https only
+    desktopOverlay()?.notify?.({
+      title: title!,
+      body: hidePreview ? t`New message` : (body ?? ""),
+      avatar: icon?.startsWith("https://") ? icon : "",
+      channel: message.channelId,
+    });
     void picture.then((icon) =>
       showPageNotification(browserHost(), {
         title: title!,

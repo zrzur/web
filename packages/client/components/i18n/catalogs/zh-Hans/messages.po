@@ -49162,3 +49162,47 @@ msgstr "已保存到你的贴纸"
 #: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
 msgid "Couldn't remove this sticker."
 msgstr "无法删除此贴纸。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call and new messages over your game. Press its key in a game for the call's controls and a chat."
+msgstr "在游戏上方显示通话成员和新消息。在游戏中按它的快捷键，即可使用通话控制和聊天。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Key to open it"
+msgstr "打开快捷键"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Press it in a game for the call's controls and a chat. Esc or the key again goes back to the game."
+msgstr "在游戏中按下它即可使用通话控制和聊天。按 Esc 或再次按该键返回游戏。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "New messages over the game"
+msgstr "在游戏上方显示新消息"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Direct messages and mentions show for a few seconds. Open the overlay and click one to answer."
+msgstr "私信和提及会显示几秒钟。打开浮层并点击其中一条即可回复。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names"
+msgstr "名称"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Always"
+msgstr "始终"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "While speaking"
+msgstr "说话时"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Large pictures"
+msgstr "大头像"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bigger pictures in the voice box."
+msgstr "语音框中的头像更大。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Where the voice box starts. Open the overlay to drag it anywhere."
+msgstr "语音框最初的位置。打开浮层即可拖到任意位置。"
