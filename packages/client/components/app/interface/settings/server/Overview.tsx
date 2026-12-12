@@ -1,5 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
-import { For, createEffect, createSignal, on } from "solid-js";
+import { createEffect, createSignal, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -185,96 +185,95 @@ export default function ServerOverview(
     >
       <Column gap="xl">
         <SettingsSection>
-          {/* two rows: the picture beside the name, the banner beside the
-              description, each centred on its field (owner, 2026-12-08) */}
-          <ProfileGrid>
-            <MediaCell data-testid="server-icon-cell">
-              <Form2.FileInput
-                control={editGroup.controls.icon}
-                accept="image/*"
-                label={t`Change server icon`}
-                removeCorner
-                removeLabel={t`Remove server icon`}
-                imageJustify={false}
-                imageHeight={96}
-                hideMaxSize
-                maxSize={instance.limits().file_upload_size_limits["icons"]}
-                process={cropProcess({
-                  ratio: 1,
-                  ratioLabel: t`Square`,
-                  openModal,
-                  circularMask: true,
-                  allowModeToggle: false,
-                  dialogTitle: t`Crop server icon`,
-                })}
-              />
-              <Caption>
-                <PictureCaption
-                  text={t`512 × 512 px · up to ${humanFileSize(
+          {/* the two pictures side by side, the same height, each with its
+              name above and its size below, like the fields under them;
+              then the name and the description (owner, 2026-12-12: the
+              picture beside each field was not in order) */}
+          <ProfileBox>
+            <MediaRow>
+              <MediaCell data-testid="server-icon-cell">
+                <MediaLabel>
+                  <Trans>Icon</Trans>
+                </MediaLabel>
+                <Form2.FileInput
+                  control={editGroup.controls.icon}
+                  accept="image/*"
+                  label={t`Change server icon`}
+                  removeCorner
+                  removeLabel={t`Remove server icon`}
+                  imageJustify={false}
+                  imageHeight={MEDIA_HEIGHT}
+                  hideMaxSize
+                  maxSize={instance.limits().file_upload_size_limits["icons"]}
+                  process={cropProcess({
+                    ratio: 1,
+                    ratioLabel: t`Square`,
+                    openModal,
+                    circularMask: true,
+                    allowModeToggle: false,
+                    dialogTitle: t`Crop server icon`,
+                  })}
+                />
+                <MediaHint>
+                  {t`512 × 512 px · up to ${humanFileSize(
                     instance.limits().file_upload_size_limits["icons"],
                   )}`}
-                />
-              </Caption>
-            </MediaCell>
-            <FieldCell>
-              <Form2.TextField
-                minlength={1}
-                maxlength={32}
-                counter
-                name="name"
-                control={editGroup.controls.name}
-                label={t`Server name`}
-              />
-            </FieldCell>
-            <MediaCell data-testid="server-banner-cell">
-              <Form2.FileInput
-                control={editGroup.controls.banner}
-                accept="image/*"
-                label={t`Change server banner`}
-                removeCorner
-                removeLabel={t`Remove server banner`}
-                imageAspect="16/9"
-                imageRounded={false}
-                imageJustify={false}
-                imageHeight={72}
-                hideMaxSize
-                maxSize={instance.limits().file_upload_size_limits["banners"]}
-                process={cropProcess({
-                  ratio: 16 / 9,
-                  ratioLabel: t`Banner`,
-                  openModal,
-                  allowModeToggle: false,
-                  dialogTitle: t`Crop server banner`,
-                  // sharp on large screens, small enough to load fast
-                  maxWidth: 2560,
-                  outputType: "image/webp",
-                  outputQuality: 0.92,
-                })}
-              />
-              <Caption>
-                <strong>
+                </MediaHint>
+              </MediaCell>
+              <MediaCell data-testid="server-banner-cell">
+                <MediaLabel>
                   <Trans>Server banner</Trans>
-                </strong>
-                <PictureCaption
-                  text={t`1920 × 1080 px · up to ${humanFileSize(
+                </MediaLabel>
+                <Form2.FileInput
+                  control={editGroup.controls.banner}
+                  accept="image/*"
+                  label={t`Change server banner`}
+                  removeCorner
+                  removeLabel={t`Remove server banner`}
+                  imageAspect="16/9"
+                  imageRounded={false}
+                  imageJustify={false}
+                  imageHeight={MEDIA_HEIGHT}
+                  hideMaxSize
+                  maxSize={instance.limits().file_upload_size_limits["banners"]}
+                  process={cropProcess({
+                    ratio: 16 / 9,
+                    ratioLabel: t`Banner`,
+                    openModal,
+                    allowModeToggle: false,
+                    dialogTitle: t`Crop server banner`,
+                    // sharp on large screens, small enough to load fast
+                    maxWidth: 2560,
+                    outputType: "image/webp",
+                    outputQuality: 0.92,
+                  })}
+                />
+                <MediaHint>
+                  {t`1920 × 1080 px · up to ${humanFileSize(
                     instance.limits().file_upload_size_limits["banners"],
                   )}`}
-                />
-              </Caption>
-            </MediaCell>
-            <FieldCell>
-              <Form2.TextField
-                autosize
-                min-rows={3}
-                maxlength={1024}
-                counter
-                name="description"
-                control={editGroup.controls.description}
-                label={t`Description`}
-                placeholder={t`This server is about...`}
-              />
-            </FieldCell>
-          </ProfileGrid>
+                </MediaHint>
+              </MediaCell>
+            </MediaRow>
+            <Form2.TextField
+              minlength={1}
+              maxlength={32}
+              counter
+              name="name"
+              control={editGroup.controls.name}
+              label={t`Server name`}
+            />
+            <Form2.TextField
+              autosize
+              min-rows={3}
+              maxlength={1024}
+              counter
+              name="description"
+              control={editGroup.controls.description}
+              label={t`Description`}
+              placeholder={t`This server is about...`}
+            />
+          </ProfileBox>
         </SettingsSection>
 
         <SaveSlot
@@ -288,43 +287,25 @@ export default function ServerOverview(
   );
 }
 
-/** A picture's size line, on one line */
-function PictureCaption(props: { text: string }) {
-  return <span style={{ display: "block" }}>{props.text}</span>;
-}
+/** Height of both pictures: the icon a circle, the banner 16:9 */
+const MEDIA_HEIGHT = 80;
 
-/**
- * The profile box: a column of pictures and a column of fields, one row
- * each (picture and name, banner and description), each picture centred
- * on its field's box. One column on narrow screens.
- */
-const ProfileGrid = styled("div", {
+/** The profile box: the pictures in a row, then the fields, one column */
+const ProfileBox = styled("div", {
   base: {
-    display: "grid",
-    gridTemplateColumns: "164px minmax(0, 1fr)",
-    // each picture lines up with its box, not with the label above it
-    // (owner, 2026-12-12): a field's label and gap take 28px, the name box
-    // is 44px high, the description box 84px
-    alignItems: "start",
-    columnGap: "24px",
-    rowGap: "28px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
     padding: "16px",
-    // the 96px picture centred on the name box (28 + 22 - 48); its caption
-    // hangs into the gap below instead of making the name's row taller
-    // (2 + 96 + 8 + 16 = 122, the name field is 72; the caption is one
-    // line in the 164px column)
-    "& > [data-testid='server-icon-cell']": {
-      paddingTop: "2px",
-      marginBottom: "-50px",
-    },
-    // the 72px banner centred on the description box (28 + 42 - 36)
-    "& > [data-testid='server-banner-cell']": { paddingTop: "34px" },
-    "@media (max-width: 600px)": {
-      gridTemplateColumns: "minmax(0, 1fr)",
-      rowGap: "16px",
-      "& > [data-testid='server-icon-cell'], & > [data-testid='server-banner-cell']":
-        { paddingTop: 0, marginBottom: 0 },
-    },
+  },
+});
+
+const MediaRow = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
+    gap: "24px",
   },
 });
 
@@ -332,27 +313,28 @@ const MediaCell = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
+    alignItems: "flex-start",
     gap: "8px",
     minWidth: 0,
   },
 });
 
-const FieldCell = styled("div", { base: { minWidth: 0 } });
-
-const Caption = styled("div", {
+/** As a text field's label, so the four read as one form */
+const MediaLabel = styled("span", {
   base: {
-    textAlign: "center",
-    whiteSpace: "nowrap",
+    fontSize: "13px",
+    fontWeight: 600,
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+const MediaHint = styled("span", {
+  base: {
     fontSize: "12px",
     lineHeight: "16px",
     color: "var(--z-fg-muted)",
-    "& strong": {
-      display: "block",
-      fontSize: "13px",
-      lineHeight: "18px",
-      fontWeight: 600,
-      color: "var(--z-fg-primary)",
-    },
+    whiteSpace: "nowrap",
+    fontVariantNumeric: "tabular-nums",
   },
 });
