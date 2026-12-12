@@ -2530,8 +2530,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/Native.tsx",
-      "sha256": "0ea1de5f4fa4bbc6ea6b451f48e1241b06d05ce1e79adaed6f88c776ed689692",
-      "bytes": 16198,
+      "sha256": "9cb81f2220129b55f0470b73bf14b2b31ddd6b291aafdca0ddb94eb713a06297",
+      "bytes": 16751,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4114,14 +4114,14 @@
     },
     {
       "path": "packages/client/components/client/OverlayFeed.tsx",
-      "sha256": "8ad04bb0f5f611218b4b4cee3f59656d8c227562164aa199c54025000f77e0fb",
-      "bytes": 3220,
+      "sha256": "ea9785d10fbe8916debc1443d411f9b35b4d38f7468cf3d4a9ad059f6c83889c",
+      "bytes": 10026,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/client/OverlayWorker.tsx",
-      "sha256": "4aabcbc48ec97e7505b93427d182f54d34f5bad39819287097efe56ca2028fc5",
-      "bytes": 8444,
+      "sha256": "65593fa61464e55bee9101543366f192ac2d070dd636c7292e30b68e8fc2fc8d",
+      "bytes": 9928,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4374,6 +4374,12 @@
       "path": "packages/client/components/client/offline/vault.ts",
       "sha256": "a9f92d0663b8066ffe142afb5e7235558df2705a10dca3db9f89dec00060499c",
       "bytes": 9021,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/client/overlayShared.ts",
+      "sha256": "2913dd6826694a030aaf6db9914ef59886eb2a79114ed9c3786ae815a53290b5",
+      "bytes": 981,
       "category": "product-source-or-build-manifest"
     },
     {
