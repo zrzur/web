@@ -46,7 +46,7 @@ export function Anchor(props: {
   return (
     <SectionBox data-section={props.id} aria-labelledby={`sec-${props.id}`}>
       <Show when={props.title}>
-        <Head>
+        <Head data-head>
           <h2 id={`sec-${props.id}`}>{props.title}</h2>
           <Show when={props.description}>
             <p>{props.description}</p>
@@ -164,8 +164,18 @@ const Grid = styled("div", {
     gap: "24px",
     alignItems: "start",
 
+    // the preview is level with the first box: below the first section's
+    // heading (24px line and 12px gap) when it has one, at the top when it
+    // starts with its box (the server tag page). A fixed offset left the
+    // preview lower than a first box without a heading.
+    "&:has(> :first-child > [data-section]:first-child > [data-head]) > aside":
+      {
+        marginTop: "36px",
+      },
+
     "@media (max-width: 1100px)": {
       gridTemplateColumns: "minmax(0, 1fr)",
+      "& > aside": { marginTop: "0 !important" },
     },
   },
 });
@@ -174,9 +184,8 @@ const Aside = styled("aside", {
   base: {
     position: "sticky",
     top: "16px",
-    // level with the first section's box, below its heading (24px line
-    // and 12px gap), not with the heading itself
-    marginTop: "36px",
+    // level with the first box (see Grid)
+    marginTop: 0,
 
     "@media (max-width: 1100px)": {
       position: "static",

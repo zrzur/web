@@ -82,8 +82,7 @@ export function ServerTagSettings(props: { server: Server }) {
   const perks = () => serverPerks(client(), props.server.id);
   const reloadPerks = () => loadPerks(client(), props.server.id, true);
 
-  const isActive = (perk: string) =>
-    !!perks().active?.includes(perk);
+  const isActive = (perk: string) => !!perks().active?.includes(perk);
   const isChosen = (perk: string) => !!perks().chosen?.includes(perk);
   const tagOn = () => isActive("server_tag");
   const price = (perk: string) =>
@@ -263,29 +262,38 @@ export function ServerTagSettings(props: { server: Server }) {
                   <IntroPrice>
                     <Icon name="feather" size={16} />
                     <span>
-                      <Plural
-                        value={price("server_tag")}
-                        one="Costs # Wing"
-                        other="Costs # Wings"
-                      />
-                    </span>
-                    <small>
+                      {/* free while the server sets no price (Maher,
+                          2026-12-12: free first, paid later) */}
                       <Show
-                        when={isChosen("server_tag")}
-                        fallback={
-                          <Plural
-                            value={free()}
-                            one="The server has # Wing free."
-                            other="The server has # Wings free."
-                          />
-                        }
+                        when={price("server_tag") > 0}
+                        fallback={<Trans>Free</Trans>}
                       >
-                        <Trans>
-                          Turned on, but the server's Wings don't pay for it
-                          now. Give Wings to bring it back.
-                        </Trans>
+                        <Plural
+                          value={price("server_tag")}
+                          one="Costs # Wing"
+                          other="Costs # Wings"
+                        />
                       </Show>
-                    </small>
+                    </span>
+                    <Show when={price("server_tag") > 0}>
+                      <small>
+                        <Show
+                          when={isChosen("server_tag")}
+                          fallback={
+                            <Plural
+                              value={free()}
+                              one="The server has # Wing free."
+                              other="The server has # Wings free."
+                            />
+                          }
+                        >
+                          <Trans>
+                            Turned on, but the server's Wings don't pay for it
+                            now. Give Wings to bring it back.
+                          </Trans>
+                        </Show>
+                      </small>
+                    </Show>
                   </IntroPrice>
                   <Show
                     when={

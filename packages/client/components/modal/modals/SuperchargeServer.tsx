@@ -707,11 +707,16 @@ export function SuperchargeServerModal(
                         <Show
                           when={tagOn()}
                           fallback={
-                            <Plural
-                              value={tagWings()}
-                              one="# Wing"
-                              other="# Wings"
-                            />
+                            <Show
+                              when={tagWings() > 0}
+                              fallback={<Trans>Free</Trans>}
+                            >
+                              <Plural
+                                value={tagWings()}
+                                one="# Wing"
+                                other="# Wings"
+                              />
+                            </Show>
                           }
                         >
                           <Trans>On</Trans>

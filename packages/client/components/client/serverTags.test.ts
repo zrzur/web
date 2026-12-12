@@ -113,8 +113,8 @@ describe("perks (GET /servers/:id/perks)", () => {
     const state = readPerkState({ level: 0 });
     expect(state.chosen).toEqual([]);
     expect(state.catalog).toEqual(DEFAULT_PERKS);
-    expect(DEFAULT_PERKS).toEqual([{ id: "server_tag", wings: 1 }]);
-    expect(perkWings(state, "server_tag")).toBe(1);
+    expect(DEFAULT_PERKS).toEqual([{ id: "server_tag", wings: 0 }]);
+    expect(perkWings(state, "server_tag")).toBe(0);
   });
 
   it("moves a perk one place up or down", () => {
