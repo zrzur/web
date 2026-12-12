@@ -111,8 +111,9 @@ export default function FlowRevertEmail() {
           subtitle={
             <Trans>
               Your old e-mail address goes back on the account, every device is
-              signed out, two-factor sign-in is turned off and we send a link to
-              this address to choose a new password.
+              signed out, the current password stops working, two-factor sign-in
+              and passkeys added since the change are removed, and we send a link
+              to this address to choose a new password.
             </Trans>
           }
         >
