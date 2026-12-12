@@ -526,8 +526,8 @@
     },
     {
       "path": "eslint.config.mjs",
-      "sha256": "b91c35ba159c4945c4a513378451127d64f0432da8237dd86e6b1739b2464fa2",
-      "bytes": 4822,
+      "sha256": "1b61a96ad880e4d4f1a4eaccaa9aaa416dac4d418e2f833a849c701c97b2f895",
+      "bytes": 5061,
       "category": "product-source-or-build-manifest"
     },
     {
