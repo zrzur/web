@@ -227,7 +227,9 @@ export default defineConfig(({ command }) => {
           },
         },
       },
-      sourcemap: true,
+      // maps are made (for error reports) but the code doesn't point to
+      // them, and the image doesn't ship them (Dockerfile)
+      sourcemap: "hidden",
     },
     optimizeDeps: {
       exclude: ["hast"],

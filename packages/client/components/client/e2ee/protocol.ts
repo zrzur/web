@@ -12,7 +12,7 @@ export type ReadResult = {
 };
 
 export interface WorkerOps {
-  start: Op<{ account: string; device: string }, boolean>;
+  start: Op<{ account: string }, boolean>;
   /** Switching encryption on: a new bundle key and recovery words */
   create: Op<object, { words: string; recoveryWrap: Uint8Array }>;
   wordsValid: Op<{ words: string }, boolean>;
@@ -23,10 +23,14 @@ export interface WorkerOps {
     boolean
   >;
   wrapPasskey: Op<{ credentialId: Uint8Array; prf: Uint8Array }, Uint8Array>;
-  openDevice: Op<{ locked: Uint8Array }, boolean>;
-  newDevice: Op<object, boolean>;
+  /** `device`: the device id the state was locked with */
+  openDevice: Op<{ locked: Uint8Array; device: string }, boolean>;
+  /** `device`: the new device's id */
+  newDevice: Op<{ device: string }, boolean>;
   lockDevice: Op<object, Uint8Array>;
   keyPackages: Op<{ count: number }, Uint8Array[]>;
+  /** A last-resort KeyPackage: kept, used when no other is left */
+  lastResortKeyPackage: Op<object, Uint8Array>;
   hasGroup: Op<{ group: string }, boolean>;
   epoch: Op<{ group: string }, number>;
   members: Op<{ group: string }, string[]>;

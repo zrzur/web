@@ -346,6 +346,27 @@ export class Device {
         }
     }
     /**
+     * @returns {Uint8Array}
+     */
+    lastResortKeyPackage() {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            wasm.device_lastResortKeyPackage(retptr, this.__wbg_ptr);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+            if (r3) {
+                throw takeObject(r2);
+            }
+            var v1 = getArrayU8FromWasm0(r0, r1).slice();
+            wasm.__wbindgen_export4(r0, r1 * 1, 1);
+            return v1;
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+    /**
      * @param {Uint8Array} identity
      */
     constructor(identity) {
@@ -416,6 +437,13 @@ export class Device {
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
         }
+    }
+    /**
+     * Close this device: its state is gone from memory
+     */
+    close() {
+        const ptr = this.__destroy_into_raw();
+        wasm.device_close(ptr);
     }
     /**
      * The group's epoch, as a number
@@ -642,13 +670,6 @@ export class Device {
         const len0 = WASM_VECTOR_LEN;
         const ret = wasm.device_hasGroup(this.__wbg_ptr, ptr0, len0);
         return ret !== 0;
-    }
-    /**
-     * Close this device: its state is gone from memory
-     */
-    close() {
-        const ptr = this.__destroy_into_raw();
-        wasm.device_close(ptr);
     }
 }
 if (Symbol.dispose) Device.prototype[Symbol.dispose] = Device.prototype.free;

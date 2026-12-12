@@ -12,6 +12,7 @@ export class Device {
    * Returns [group id, commit, GroupInfo of the new epoch | undefined]
    */
   joinExternal(group_info: Uint8Array): Array<any>;
+  lastResortKeyPackage(): Uint8Array;
   constructor(identity: Uint8Array);
   join(welcome: Uint8Array): Uint8Array;
   /**
@@ -19,6 +20,10 @@ export class Device {
    * `{ kind: "removed" }`
    */
   read(group_id: Uint8Array, message: Uint8Array): object;
+  /**
+   * Close this device: its state is gone from memory
+   */
+  close(): void;
   /**
    * The group's epoch, as a number
    */
@@ -47,10 +52,6 @@ export class Device {
   callKey(group_id: Uint8Array): Uint8Array;
   identity(): Uint8Array;
   hasGroup(group_id: Uint8Array): boolean;
-  /**
-   * Close this device: its state is gone from memory
-   */
-  close(): void;
 }
 
 export class Vault {
@@ -112,6 +113,7 @@ export interface InitOutput {
   readonly device_join: (a: number, b: number, c: number, d: number) => void;
   readonly device_joinExternal: (a: number, b: number, c: number, d: number) => void;
   readonly device_keyPackage: (a: number, b: number) => void;
+  readonly device_lastResortKeyPackage: (a: number, b: number) => void;
   readonly device_members: (a: number, b: number, c: number, d: number) => void;
   readonly device_new: (a: number, b: number, c: number) => void;
   readonly device_read: (a: number, b: number, c: number, d: number, e: number, f: number) => void;

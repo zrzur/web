@@ -412,12 +412,30 @@ export type GiftCode = {
 /** A gift code: 16 letters without 0/O/1/I/l (as the server makes them) */
 export const GIFT_CODE = /^[2-9A-HJKMNP-Za-hjkmnp-z]{16}$/;
 
+/**
+ * Monthly prices for gifts: always the base price, never a country's
+ * (a gift can be passed on). Older servers: the shown prices.
+ */
+export function giftMonthly(plans: BillingPlans | undefined) {
+  const gift = plans as
+    | (BillingPlans & {
+        gift_plus_price?: number;
+        gift_supercharge_price?: number;
+      })
+    | undefined;
+  return {
+    plus: gift?.gift_plus_price || (gift?.plus_price ?? 0),
+    supercharge: gift?.gift_supercharge_price || (gift?.supercharge_price ?? 0),
+  };
+}
+
 /** What a gift link costs in minor units: months times the monthly price */
 export function giftPrice(item: GiftItem, plans: BillingPlans | undefined) {
   if (!plans) return 0;
+  const monthly = giftMonthly(plans);
   return item.type === "Plus"
-    ? plans.plus_price * item.months
-    : plans.supercharge_price * item.count * item.months;
+    ? monthly.plus * item.months
+    : monthly.supercharge * item.count * item.months;
 }
 
 const [plans, setPlans] = createSignal<BillingPlans>();

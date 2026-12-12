@@ -48184,8 +48184,8 @@ msgid "Wasn't it you who changed your e-mail?"
 msgstr "不是你更改的电子邮件地址吗？"
 
 #: components/auth/src/flows/FlowRevertEmail.tsx
-msgid "Your old e-mail address goes back on the account, every device is signed out, two-factor sign-in is turned off and we send a link to this address to choose a new password."
-msgstr "你的旧电子邮件地址会恢复到账号上，所有设备都会退出登录，两步验证会关闭，我们会向此地址发送一个设置新密码的链接。"
+msgid "Your old e-mail address goes back on the account, every device is signed out, the current password stops working, two-factor sign-in and passkeys added since the change are removed, and we send a link to this address to choose a new password."
+msgstr "你的旧电子邮件地址会恢复到账号上，所有设备都会退出登录，当前密码将失效，更改后添加的两步验证和通行密钥会被移除，我们会向此地址发送一个设置新密码的链接。"
 
 #: components/auth/src/flows/FlowRevertEmail.tsx
 msgid "Only do this if you didn't change the address yourself."

@@ -8,14 +8,18 @@
  * keeps in IndexedDB as non-extractable (it can be used, never read out).
  * A reload unwraps it again without a passkey or the words.
  *
- * Never sent to the server. Gone when the tab closes (sessionStorage), and
- * removed on lock, idle lock and sign-out.
+ * Never sent to the server. Gone when the tab closes (sessionStorage), 12
+ * hours after the unlock it came from, and on lock, idle lock and sign-out,
+ * when the device key is deleted too, so no copy left anywhere opens again.
  */
 
 const DB = "zrzur-e2ee";
 const STORE = "keys";
 const KEY_ID = "resume";
 const PREFIX = "zrzur-e2ee-resume:";
+
+/** How long a reload stays unlocked after the unlock it came from */
+export const RESUME_FOR_MS = 12 * 60 * 60 * 1000;
 
 /** Marks the local wrap; never a real passkey's credential id */
 export const RESUME_ID = new TextEncoder().encode("zrzur-tab-resume");
@@ -84,7 +88,12 @@ export async function saveResume(
   );
   sessionStorage.setItem(
     PREFIX + session,
-    JSON.stringify({ w: b64(wrap), s: b64(sealed), iv: b64(iv) }),
+    JSON.stringify({
+      w: b64(wrap),
+      s: b64(sealed),
+      iv: b64(iv),
+      t: Date.now(),
+    }),
   );
 }
 
@@ -94,7 +103,17 @@ export async function loadResume(
 ): Promise<{ wrap: Uint8Array; secret: Uint8Array } | undefined> {
   const raw = sessionStorage.getItem(PREFIX + session);
   if (!raw) return undefined;
-  const { w, s, iv } = JSON.parse(raw) as { w: string; s: string; iv: string };
+  const { w, s, iv, t } = JSON.parse(raw) as {
+    w: string;
+    s: string;
+    iv: string;
+    t?: number;
+  };
+  // older than 12 hours (or from before the limit): unlock again
+  if (!t || Date.now() - t > RESUME_FOR_MS || t > Date.now() + 60_000) {
+    sessionStorage.removeItem(PREFIX + session);
+    return undefined;
+  }
   const key = await storageKey(false);
   if (!key) return undefined;
   const secret = new Uint8Array(
@@ -112,6 +131,31 @@ export function hasResume(session: string): boolean {
     return !!sessionStorage.getItem(PREFIX + session);
   } catch {
     return false;
+  }
+}
+
+/**
+ * Delete the device key the secrets are sealed under (lock, idle lock,
+ * sign-out): a wrap left in any tab, or in a browser's restored session on
+ * disk, then opens nothing. The next unlock makes a new key.
+ */
+export async function forgetResumeKey(): Promise<void> {
+  try {
+    const db = await openDb();
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const del = db
+          .transaction(STORE, "readwrite")
+          .objectStore(STORE)
+          .delete(KEY_ID);
+        del.onsuccess = () => resolve();
+        del.onerror = () => reject(del.error);
+      });
+    } finally {
+      db.close();
+    }
+  } catch {
+    // storage blocked: there is no key to forget
   }
 }
 

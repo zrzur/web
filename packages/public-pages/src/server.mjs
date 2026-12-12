@@ -142,8 +142,13 @@ const SECURITY = {
   // An invite page is the whole app: the person joins and carries on in the
   // same document (voice, GIFs, link previews), so the public sites' policy
   // would break it. The app's host keeps the policy it has.
+  // It may still never be framed by another site (clickjacking of the
+  // signed-in app): a policy with only frame-ancestors restricts nothing else.
   ...(SITE === "invite"
-    ? {}
+    ? {
+        "Content-Security-Policy": "frame-ancestors 'none'",
+        "X-Frame-Options": "DENY",
+      }
     : { "Content-Security-Policy": contentSecurityPolicy() }),
   "Permissions-Policy": "interest-cohort=()",
 };

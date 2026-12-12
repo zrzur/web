@@ -21,6 +21,11 @@ impl WasmDevice {
         self.0.key_package().map_err(js)
     }
 
+    #[wasm_bindgen(js_name = lastResortKeyPackage)]
+    pub fn last_resort_key_package(&self) -> Result<Vec<u8>, JsError> {
+        self.0.last_resort_key_package().map_err(js)
+    }
+
     #[wasm_bindgen(js_name = createGroup)]
     pub fn create_group(&mut self, group_id: &[u8]) -> Result<(), JsError> {
         self.0.create_group(group_id).map_err(js)
