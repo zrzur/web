@@ -68,6 +68,10 @@ ENV PWA_SCOPE=${PWA_SCOPE}
 # plugin-legacy's polyfill detection needs more than Node's default heap
 RUN NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=4096" pnpm --filter client exec vite build
 
+# Source maps stay in this build stage (/build/sourcemaps, for uploading to
+# the error tracker), never in the served image
+RUN cd packages/client/dist && find . -name '*.map' | while read -r map; do       mkdir -p "/build/sourcemaps/$(dirname "$map")" && mv "$map" "/build/sourcemaps/$map";     done
+
 # The documentation pages as plain HTML (dist/docs-pages), served by
 # `npm run docs` with each page's own head
 RUN pnpm --filter client exec node scripts/bot-api/prerender-docs.mjs
