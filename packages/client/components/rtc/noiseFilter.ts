@@ -1,4 +1,3 @@
-import { RNNoiseNode } from "livekit-rnnoise-processor";
 
 import { CONFIGURATION } from "@revolt/common";
 
@@ -16,6 +15,15 @@ import { rnnoiseFolder } from "./rnnoiseUrl";
  * Neither isolates one voice from other people talking: that needs a
  * speaker model too heavy for a live call on a laptop.
  */
+/**
+ * The RNNoise package declares `class extends AudioWorkletNode` when it loads,
+ * so a static import throws wherever that API is missing (plain-http pages
+ * other than localhost, some WebKit builds) and breaks every screen that
+ * imports this file, settings included. Load it only once we know it can run.
+ */
+const loadRNNoise = () =>
+  import("livekit-rnnoise-processor").then((module) => module.RNNoiseNode);
+
 export type NoiseFilterKind = "rnnoise" | "deepfilter";
 
 /** A running filter: its node in the graph and how hard it works */
@@ -110,6 +118,7 @@ export function prepareNoiseFilter(
       try {
         if (kind === "rnnoise") {
           // its typings ask for a live context; an offline one works too
+          const RNNoiseNode = await loadRNNoise();
           await RNNoiseNode.loadModule(
             context as AudioContext,
             rnnoiseFolder(
@@ -150,6 +159,7 @@ export async function createNoiseFilter(
   if (context.state === "closed") return undefined;
   try {
     if (kind === "rnnoise") {
+      const RNNoiseNode = await loadRNNoise();
       const node = new RNNoiseNode(context as AudioContext);
       const setStrong = (on: boolean) =>
         node.port?.postMessage({
