@@ -2284,8 +2284,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/stickers/StickerList.tsx",
-      "sha256": "d42a343d5727f723fe93beb42a5e2ee009baddd7016d5ed63a51f6092df1a70b",
-      "bytes": 16223,
+      "sha256": "dbe37257327478d5258cba1060c2ffce0d4ab6d999dd777c04ea2216dfbe3825",
+      "bytes": 16249,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3496,8 +3496,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx",
-      "sha256": "9597fae484b00e445f568ec3fd618454996454c5e520cb7399a3978d0e7cd4bc",
-      "bytes": 10768,
+      "sha256": "3776c33f86919664c557bea0840f275d56290b29dc9540f0e85f349be36ba476",
+      "bytes": 10794,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4912,8 +4912,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "cd47e0120643a8835dd238a63bea101722850ca7cdcb6fe59c3517b424e73ffc",
-      "bytes": 2094435,
+      "sha256": "55984a1f3e4204dd9317c3952ffd9891b9284eca37b10fd23ca06afd2aa450ce",
+      "bytes": 2094441,
       "category": "product-source-or-build-manifest"
     },
     {
