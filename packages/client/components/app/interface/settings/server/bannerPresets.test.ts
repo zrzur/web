@@ -1,6 +1,11 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
-import { BANNER_PRESETS, presetUrl } from "./bannerPresets";
+import { BANNER_PRESETS } from "./bannerPresets";
+
+const publicDir = resolve(__dirname, "../../../../../public");
 
 describe("ready-made server banners", () => {
   it("has eight, each with its own id", () => {
@@ -8,11 +13,11 @@ describe("ready-made server banners", () => {
     expect(new Set(BANNER_PRESETS.map((p) => p.id)).size).toBe(8);
   });
 
-  it("draws each at 1920 × 1080, flat, as an image address", () => {
+  it("serves each as a 1920 × 1080 picture", () => {
     for (const preset of BANNER_PRESETS) {
-      expect(preset.svg).toContain('viewBox="0 0 1920 1080"');
-      expect(preset.svg).not.toMatch(/Gradient/);
-      expect(presetUrl(preset)).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
+      expect(preset.src).toBe(`/banners/${preset.id}.svg`);
+      const svg = readFileSync(resolve(publicDir, `.${preset.src}`), "utf8");
+      expect(svg).toContain('viewBox="0 0 1920 1080"');
     }
   });
 });

@@ -13,12 +13,8 @@ import { Column, Form2, SettingsSection, humanFileSize } from "@revolt/ui";
 import { useModals } from "@revolt/modal";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { ServerSettingsProps } from "../ServerSettings";
-import {
-  type BannerPreset,
-  BANNER_PRESETS,
-  presetFile,
-  presetUrl,
-} from "./bannerPresets";
+import { type BannerPreset, BANNER_PRESETS, presetFile } from "./bannerPresets";
+import { Anchor } from "./layout";
 import { SaveSlot } from "./pageSave";
 
 /** What the profile fields hold while being edited */
@@ -201,10 +197,8 @@ export default function ServerOverview(
     >
       <Column gap="xl">
         <SettingsSection>
-          {/* who the server is: the icon beside the name (the same height
-              as the name's label and box), the description under them;
-              then the banner on its own, at the box's full width (owner,
-              2026-12-12) */}
+          {/* who the server is: the icon beside the name (centred on the
+              name's box), the description under them (owner, 2026-12-12) */}
           <ProfileBox>
             <IdentityRow>
               <IconCell data-testid="server-icon-cell">
@@ -249,43 +243,56 @@ export default function ServerOverview(
               label={t`Description`}
               placeholder={t`This server is about...`}
             />
-            <BannerBlock data-testid="server-banner-cell">
-              <BannerHead>
-                <MediaLabel>
-                  <Trans>Server banner</Trans>
-                </MediaLabel>
-                <MediaHint>
-                  {t`1920 × 1080 px · up to ${humanFileSize(
-                    instance.limits().file_upload_size_limits["banners"],
-                  )}`}
-                </MediaHint>
-              </BannerHead>
-              <Form2.FileInput
-                control={editGroup.controls.banner}
-                accept="image/*"
-                label={t`Change server banner`}
-                removeCorner
-                removeLabel={t`Remove server banner`}
-                imageAspect="16/9"
-                imageRounded={false}
-                imageJustify={false}
-                imageHeight={BANNER_HEIGHT}
-                hideMaxSize
-                maxSize={instance.limits().file_upload_size_limits["banners"]}
-                process={cropProcess({
-                  ratio: 16 / 9,
-                  ratioLabel: t`Banner`,
-                  openModal,
-                  allowModeToggle: false,
-                  dialogTitle: t`Crop server banner`,
-                  // sharp on large screens, small enough to load fast
-                  maxWidth: 2560,
-                  outputType: "image/webp",
-                  outputQuality: 0.92,
-                })}
-              />
-              {/* ready-made banners: one press puts it in, as a picture of
-                  their own would (owner, 2026-12-12) */}
+          </ProfileBox>
+        </SettingsSection>
+
+        {/* the banner in a box of its own (owner, 2026-12-12): the
+            picture with its size, then ready-made scenes to pick */}
+        <Anchor
+          id="banner"
+          title={<Trans>Server banner</Trans>}
+          description={
+            <Trans>Shown at the top of your server's channel list.</Trans>
+          }
+        >
+          <SettingsSection>
+            <BannerBox data-testid="server-banner-cell">
+              <BannerRow>
+                <Form2.FileInput
+                  control={editGroup.controls.banner}
+                  accept="image/*"
+                  label={t`Change server banner`}
+                  removeCorner
+                  removeLabel={t`Remove server banner`}
+                  imageAspect="16/9"
+                  imageRounded={false}
+                  imageJustify={false}
+                  imageHeight={BANNER_HEIGHT}
+                  hideMaxSize
+                  maxSize={instance.limits().file_upload_size_limits["banners"]}
+                  process={cropProcess({
+                    ratio: 16 / 9,
+                    ratioLabel: t`Banner`,
+                    openModal,
+                    allowModeToggle: false,
+                    dialogTitle: t`Crop server banner`,
+                    // sharp on large screens, small enough to load fast
+                    maxWidth: 2560,
+                    outputType: "image/webp",
+                    outputQuality: 0.92,
+                  })}
+                />
+                <BannerHint>
+                  <span>
+                    <Trans>Upload your own picture</Trans>
+                  </span>
+                  <MediaHint>
+                    {t`1920 × 1080 px · up to ${humanFileSize(
+                      instance.limits().file_upload_size_limits["banners"],
+                    )}`}
+                  </MediaHint>
+                </BannerHint>
+              </BannerRow>
               <PresetLabel>
                 <Trans>Or pick one of ours</Trans>
               </PresetLabel>
@@ -298,14 +305,14 @@ export default function ServerOverview(
                       style={{ "background-color": preset.colour }}
                       onClick={() => void pickPreset(preset)}
                     >
-                      <img src={presetUrl(preset)} alt="" />
+                      <img src={preset.src} alt="" loading="lazy" />
                     </PresetButton>
                   )}
                 </For>
               </PresetGrid>
-            </BannerBlock>
-          </ProfileBox>
-        </SettingsSection>
+            </BannerBox>
+          </SettingsSection>
+        </Anchor>
 
         <SaveSlot
           show={editGroup.isDirty}
@@ -392,30 +399,30 @@ const PresetButton = styled("button", {
 
 const NameCell = styled("div", { base: { flex: 1, minWidth: 0 } });
 
-/** The banner on its own: a line above, its name and size on one row,
- * the picture at the full width */
-const BannerBlock = styled("div", {
+/** The banner box: the picture and its size, then the ready-made ones */
+const BannerBox = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "8px",
-    paddingTop: "20px",
-    borderTop: "1px solid var(--z-border-subtle)",
+    gap: "12px",
+    padding: "16px",
   },
 });
 
-const BannerHead = styled("div", {
+const BannerRow = styled("div", {
   base: {
     display: "flex",
-    alignItems: "baseline",
-    justifyContent: "space-between",
-    gap: "12px",
+    alignItems: "center",
+    gap: "16px",
+    flexWrap: "wrap",
   },
 });
 
-/** As a text field's label, so the four read as one form */
-const MediaLabel = styled("span", {
+const BannerHint = styled("div", {
   base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
     fontSize: "13px",
     fontWeight: 600,
     lineHeight: "20px",
@@ -430,5 +437,7 @@ const MediaHint = styled("span", {
     color: "var(--z-fg-muted)",
     whiteSpace: "nowrap",
     fontVariantNumeric: "tabular-nums",
+    // its own direction: "1920 × 1080" keeps its order in Arabic
+    unicodeBidi: "plaintext",
   },
 });

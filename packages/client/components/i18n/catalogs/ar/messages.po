@@ -50952,3 +50952,11 @@ msgstr "أو اختر واحدًا من عندنا"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Use banner {0}"
 msgstr "استخدم البانر {0}"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Shown at the top of your server's channel list."
+msgstr "يظهر أعلى قائمة قنوات سيرفرك."
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Upload your own picture"
+msgstr "ارفع صورتك الخاصة"

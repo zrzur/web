@@ -49110,3 +49110,11 @@ msgstr "或选择我们提供的横幅"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Use banner {0}"
 msgstr "使用横幅 {0}"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Shown at the top of your server's channel list."
+msgstr "显示在服务器频道列表的顶部。"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Upload your own picture"
+msgstr "上传你自己的图片"

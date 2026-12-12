@@ -50791,3 +50791,11 @@ msgstr "Oder nimm eines von uns"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Use banner {0}"
 msgstr "Banner {0} verwenden"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Shown at the top of your server's channel list."
+msgstr "Wird oben in der Kanalliste deines Servers angezeigt."
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Upload your own picture"
+msgstr "Eigenes Bild hochladen"

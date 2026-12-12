@@ -49110,3 +49110,11 @@ msgstr "Или выберите один из наших"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Use banner {0}"
 msgstr "Использовать баннер {0}"
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Shown at the top of your server's channel list."
+msgstr "Показывается вверху списка каналов вашего сервера."
+
+#: components/app/interface/settings/server/Overview.tsx
+msgid "Upload your own picture"
+msgstr "Загрузите своё изображение"
