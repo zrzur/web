@@ -1768,14 +1768,14 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/ServerTagSettings.dom.test.tsx",
-      "sha256": "2fe4c298da13eb540e03b2dcdba29850475e7e7b2d67bbae46a6b307c336b5d0",
-      "bytes": 9893,
+      "sha256": "8d3d944f32927cf54a1861c7d940599905cc4b4ad7d61fab7737b9df7d0950b1",
+      "bytes": 10592,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/ServerTagSettings.tsx",
-      "sha256": "41c6e4f2d2fbf67b6e08e0e55747e5c087ccca89bb7e97c9781c8ab625d41678",
-      "bytes": 25638,
+      "sha256": "9b2cf809e00f21ebadb16c54a2bb8de53b8a5f3cab16110908ffe23c8dbfc109",
+      "bytes": 26092,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1816,8 +1816,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/WingsSettings.tsx",
-      "sha256": "f976f7991bf2d41a4bee6607ea1374fb672bcaf56bc1bf4bb21b2ede7842edda",
-      "bytes": 13305,
+      "sha256": "8703fc37a24be258dcc2d53f5ddc004b456de010ce36c840e07de1b93aae695b",
+      "bytes": 13411,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2062,8 +2062,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/layout.tsx",
-      "sha256": "8102d8c217d27f3454e3a951f78ff92025b4c3ad3e78b9b2fce8cf355e53e6d0",
-      "bytes": 4662,
+      "sha256": "5d4e4c40051202859a0277704284b85542aefcdca6b7741f9f956e698d78a5b0",
+      "bytes": 5044,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4444,14 +4444,14 @@
     },
     {
       "path": "packages/client/components/client/serverTags.test.ts",
-      "sha256": "5e03569cad7d7fe80b66cdd85788ba4f3a1288647924141571ca9716b1123ecc",
+      "sha256": "abf5f89e47372b4ab89508d362278b26b8a5208e362e69b5f6cabde21e68e4d2",
       "bytes": 8536,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/client/serverTags.ts",
-      "sha256": "bda4ef049806f11798f8e6a64c702ae4bcd9144768ea202f84ae7fc43f8eacc0",
-      "bytes": 17377,
+      "sha256": "cb93224e51609ca322bd24afbf83ae6357c03b07d6ab134ecbd67b452aebc06b",
+      "bytes": 17449,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6838,8 +6838,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeServer.tsx",
-      "sha256": "a985a0ac6249e2751c051b563e02e077dfd0512d9b3d84b1d85dc2e2c0e72743",
-      "bytes": 75230,
+      "sha256": "92895cc81ab597758d518237e84be1b7caf997ca1bef6d9a4ba4b4aec8f39a13",
+      "bytes": 75453,
       "category": "product-source-or-build-manifest"
     },
     {
