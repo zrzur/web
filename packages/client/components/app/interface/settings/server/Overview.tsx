@@ -288,13 +288,9 @@ export default function ServerOverview(
   );
 }
 
-/** A picture's size line, its parts (split at " · ") one per line */
+/** A picture's size line, on one line */
 function PictureCaption(props: { text: string }) {
-  return (
-    <For each={props.text.split(" · ")}>
-      {(part) => <span style={{ display: "block" }}>{part}</span>}
-    </For>
-  );
+  return <span style={{ display: "block" }}>{props.text}</span>;
 }
 
 /**
@@ -305,23 +301,29 @@ function PictureCaption(props: { text: string }) {
 const ProfileGrid = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "136px minmax(0, 1fr)",
+    gridTemplateColumns: "164px minmax(0, 1fr)",
     // each picture lines up with its box, not with the label above it
     // (owner, 2026-12-12): a field's label and gap take 28px, the name box
     // is 44px high, the description box 84px
     alignItems: "start",
     columnGap: "24px",
-    rowGap: "20px",
+    rowGap: "28px",
     padding: "16px",
-    // the 96px picture centred on the name box: 28 + 22 - 48
-    "& > [data-testid='server-icon-cell']": { paddingTop: "2px" },
-    // the 72px banner centred on the description box: 28 + 42 - 36
+    // the 96px picture centred on the name box (28 + 22 - 48); its caption
+    // hangs into the gap below instead of making the name's row taller
+    // (2 + 96 + 8 + 16 = 122, the name field is 72; the caption is one
+    // line in the 164px column)
+    "& > [data-testid='server-icon-cell']": {
+      paddingTop: "2px",
+      marginBottom: "-50px",
+    },
+    // the 72px banner centred on the description box (28 + 42 - 36)
     "& > [data-testid='server-banner-cell']": { paddingTop: "34px" },
     "@media (max-width: 600px)": {
       gridTemplateColumns: "minmax(0, 1fr)",
       rowGap: "16px",
       "& > [data-testid='server-icon-cell'], & > [data-testid='server-banner-cell']":
-        { paddingTop: 0 },
+        { paddingTop: 0, marginBottom: 0 },
     },
   },
 });
@@ -341,6 +343,7 @@ const FieldCell = styled("div", { base: { minWidth: 0 } });
 const Caption = styled("div", {
   base: {
     textAlign: "center",
+    whiteSpace: "nowrap",
     fontSize: "12px",
     lineHeight: "16px",
     color: "var(--z-fg-muted)",
