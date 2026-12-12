@@ -82,10 +82,8 @@ export function ServerTagSettings(props: { server: Server }) {
   const perks = () => serverPerks(client(), props.server.id);
   const reloadPerks = () => loadPerks(client(), props.server.id, true);
 
-  // Wings not on sale (self-hosted, billing off): every perk is on, free
-  const storeClosed = () => !!billingPlans() && !billingPlans()!.available;
   const isActive = (perk: string) =>
-    storeClosed() || !!perks().active?.includes(perk);
+    !!perks().active?.includes(perk);
   const isChosen = (perk: string) => !!perks().chosen?.includes(perk);
   const tagOn = () => isActive("server_tag");
   const price = (perk: string) =>
@@ -473,7 +471,7 @@ export function ServerTagSettings(props: { server: Server }) {
               </Show>
             </Anchor>
 
-            <Show when={stored() || !storeClosed()}>
+            <Show when={stored() || isChosen("server_tag")}>
               <Anchor
                 id="server-tag-manage"
                 needs={missing(props.server, "ManageServer")}
@@ -503,7 +501,7 @@ export function ServerTagSettings(props: { server: Server }) {
                       </Button>
                     </ManageRow>
                   </Show>
-                  <Show when={!storeClosed()}>
+                  <Show when={isChosen("server_tag")}>
                     <ManageRow>
                       <div>
                         <strong>

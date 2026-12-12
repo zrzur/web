@@ -48561,12 +48561,12 @@ msgstr "Only the server's owner can be the team's captain."
 #. placeholder {0}: price("server_tag")
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "{0, plural, one {Costs # Wing} other {Costs # Wings}}"
-msgstr "{0, plural, one {Costs # Wing} other {Costs # Wings}}"
+msgstr "{0, plural, one {Costs # Feather} other {Costs # Feathers}}"
 
 #. placeholder {0}: free()
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "{0, plural, one {The server has # Wing free.} other {The server has # Wings free.}}"
-msgstr "{0, plural, one {The server has # Wing free.} other {The server has # Wings free.}}"
+msgstr "{0, plural, one {The server has # Feather free.} other {The server has # Feathers free.}}"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "A short tag members can wear after their name."
@@ -48756,7 +48756,7 @@ msgstr "This badge isn't unlocked."
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "This needs {0} Wings. The server has {1} free."
-msgstr "This needs {0} Wings. The server has {1} free."
+msgstr "This needs {0} Feathers. The server has {1} free."
 
 #: components/ui/components/features/profiles/ServerTagCard.tsx
 msgid "This server can't be seen."
@@ -48778,7 +48778,7 @@ msgstr "Turn on {0} first."
 
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "Turned on, but the server's Wings don't pay for it now. Give Wings to bring it back."
-msgstr "Turned on, but the server's Wings don't pay for it now. Give Wings to bring it back."
+msgstr "Turned on, but the server's Feathers don't pay for it now. Give Feathers to bring it back."
 
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "Unlock"
@@ -50384,7 +50384,7 @@ msgstr "Close"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/i18n/errors.tsx
 msgid "This needs 1 Wing. The server has {0} free."
-msgstr "This needs 1 Wing. The server has {0} free."
+msgstr "This needs 1 Feather. The server has {0} free."
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "What is the server tag, and how is it different from levels?"
@@ -50392,7 +50392,7 @@ msgstr "What is the server tag, and how is it different from levels?"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
-msgstr "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "The server's owner turns the tag on in the server's settings. It uses one Feather of its own and every badge comes with it, free; the level counts the other Feathers."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Next tab"
