@@ -50671,7 +50671,7 @@ msgstr "أقل"
 
 #: components/modal/modals/GiftLink.tsx
 msgid "For a server or a team"
-msgstr "لخادم أو فريق"
+msgstr "لسيرفر أو فريق"
 
 #: components/modal/modals/GiftLink.tsx
 msgid "For one person"
@@ -50843,7 +50843,7 @@ msgstr "ضع هذا الرمز في أحد هذه الأماكن، ثم اضغط
 
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you."
-msgstr "قُرئ مرة واحدة عند الربط. إلغاء الربط يحذفه فورًا ويسحب أي أدوار خوادم منحك إياها."
+msgstr "قُرئ مرة واحدة عند الربط. إلغاء الربط يحذفه فورًا ويسحب أي أدوار سيرفرات منحك إياها."
 
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "Spotify profile"

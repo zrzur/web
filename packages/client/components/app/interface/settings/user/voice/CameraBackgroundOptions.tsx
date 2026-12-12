@@ -353,6 +353,7 @@ const Remove = styled("button", {
 const AddTile = styled("button", {
   base: {
     all: "unset",
+    position: "relative",
     display: "flex",
     flexDirection: "column",
     gap: "6px",

@@ -404,6 +404,7 @@ const Upload = styled("div", {
 const PickedTile = styled("button", {
   base: {
     all: "unset",
+    position: "relative",
     boxSizing: "border-box",
     gridArea: "tile",
     // from the Name field's top (under its label line) down to the
