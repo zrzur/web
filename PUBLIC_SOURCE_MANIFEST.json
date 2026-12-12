@@ -280,8 +280,8 @@
     },
     {
       "path": "Dockerfile",
-      "sha256": "ea193555f7c20303be6102ef6be7fe7b21a12d879ac6309c6e3caeb3a19a00ef",
-      "bytes": 3620,
+      "sha256": "a164cc7119a12da76939a02df8dad5cfe6471a0e4145ddf15c1345c81c37de19",
+      "bytes": 3922,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4186,9 +4186,15 @@
     },
     {
       "path": "packages/client/components/client/billing.ts",
-      "sha256": "15a0309ef9851829e1014ad7e8772707b01ab6c36a5b78671927736dba525a97",
-      "bytes": 18598,
+      "sha256": "b1e9a92f4c782bd5e99959e2408d27be0e719d5015e10b65550cf3e77d4f832d",
+      "bytes": 19141,
       "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/client/billingGiftPrice.test.ts",
+      "sha256": "98729b0c0e89e5add55abf2a1da5f2dd29ef735cddc0e1e8a7896e1e790a1c5c",
+      "bytes": 1250,
+      "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/client/billingGrants.test.ts",
@@ -4210,8 +4216,8 @@
     },
     {
       "path": "packages/client/components/client/e2ee/E2ee.ts",
-      "sha256": "1913332b0b42c72238ad9bf63ad92a29a172531d9cefcc10ac1590f19cfadebe",
-      "bytes": 45773,
+      "sha256": "fa49ac5fb158e28bf9c3d0cfa7c28aac4c24bf8a932c6f149347e49ae31e1dc3",
+      "bytes": 45643,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4263,9 +4269,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/client/e2ee/resume.test.ts",
+      "sha256": "875df1e37874625f5653df6ac6c08c8ec8a6f1a0b04ab805c9e037470de4e2b4",
+      "bytes": 1717,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/client/e2ee/resume.ts",
-      "sha256": "f0d5962e8673ac4dc39ef24eb0d7929e9f4dad01738b8fc785ef9d4faa36a811",
-      "bytes": 4758,
+      "sha256": "5d61cbc598b6eb0b18e1d46e3c5158844bcdcaed261cf237f671cc7970c41c45",
+      "bytes": 5203,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6526,8 +6538,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/GiftPlus.tsx",
-      "sha256": "5d6b30e0d7135087fb201799971109ffa6a95f479b387aff3823e14cf6b25a01",
-      "bytes": 13301,
+      "sha256": "f63d05f1ae4b5494767a5f61badc020daee83f601d8d8b2f46a2e4cf4d4ab766",
+      "bytes": 13314,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42196,8 +42208,8 @@
     },
     {
       "path": "packages/client/vite.config.ts",
-      "sha256": "e83c0c109f6d97abebd1dddf9cb8f03ab6af1efabafb26bd33542b92c4808d7a",
-      "bytes": 10690,
+      "sha256": "3bf0853e506c01a36f69f3fc07fe9e90c3cf7662c53eea78da1e193ff0b1e4a8",
+      "bytes": 10827,
       "category": "product-source-or-build-manifest"
     },
     {
