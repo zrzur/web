@@ -33,6 +33,7 @@ import { encryptedChats, markEncryptedChat } from "./registry";
 import {
   RESUME_ID,
   clearResume,
+  forgetResumeKey,
   hasResume,
   loadResume,
   saveResume,
@@ -541,6 +542,7 @@ export class E2ee implements MessageCodec {
   lock() {
     // a lock (by hand, idle or sign-out) also ends staying unlocked on reload
     clearResume(this.#client.sessionId);
+    void forgetResumeKey();
     if (this.status() !== "unlocked" && !this.#worker) return;
     clearTimeout(this.#saveTimer);
     void this.#flushArchive();

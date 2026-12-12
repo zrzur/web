@@ -5,7 +5,9 @@
  * The bundle key and the MLS state live in WebAssembly memory here. The page
  * sends and gets back only locked bytes, ciphertext and the text a person
  * reads; ending the Worker (lock, sign-out, closing the tab) wipes them.
- * Nothing is written to IndexedDB, localStorage, caches or disk.
+ * The Worker writes nothing to IndexedDB, localStorage, caches or disk. (The
+ * page may keep one wrap of the bundle key for a reload of the same tab:
+ * `resume.ts`, under a device key deleted on lock and sign-out.)
  */
 import init, {
   Device,

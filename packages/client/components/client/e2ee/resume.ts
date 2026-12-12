@@ -9,7 +9,8 @@
  * A reload unwraps it again without a passkey or the words.
  *
  * Never sent to the server. Gone when the tab closes (sessionStorage), and
- * removed on lock, idle lock and sign-out.
+ * removed on lock, idle lock and sign-out, when the device key is deleted
+ * too, so no copy left anywhere opens again.
  */
 
 const DB = "zrzur-e2ee";
@@ -112,6 +113,31 @@ export function hasResume(session: string): boolean {
     return !!sessionStorage.getItem(PREFIX + session);
   } catch {
     return false;
+  }
+}
+
+/**
+ * Delete the device key the secrets are sealed under (lock, idle lock,
+ * sign-out): a wrap left in any tab, or in a browser's restored session on
+ * disk, then opens nothing. The next unlock makes a new key.
+ */
+export async function forgetResumeKey(): Promise<void> {
+  try {
+    const db = await openDb();
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const del = db
+          .transaction(STORE, "readwrite")
+          .objectStore(STORE)
+          .delete(KEY_ID);
+        del.onsuccess = () => resolve();
+        del.onerror = () => reject(del.error);
+      });
+    } finally {
+      db.close();
+    }
+  } catch {
+    // storage blocked: there is no key to forget
   }
 }
 
