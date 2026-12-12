@@ -191,6 +191,10 @@ export default defineConfig(({ command }) => {
       // manifest.ar.webmanifest: the app is named زرزور on an Arabic device
       localisedManifests({ base, scope: pwaScope }),
     ],
+    // every worker is made with { type: "module" }, and the sensitive media
+    // worker loads onnxruntime-web on demand (code splitting), which the
+    // default "iife" worker format refuses
+    worker: { format: "es" },
     build: {
       target: "esnext",
       cssTarget: "esnext",

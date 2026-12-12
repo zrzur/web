@@ -42232,8 +42232,8 @@
     },
     {
       "path": "packages/client/vite.config.ts",
-      "sha256": "3bf0853e506c01a36f69f3fc07fe9e90c3cf7662c53eea78da1e193ff0b1e4a8",
-      "bytes": 10827,
+      "sha256": "313d49dbf5a5e07f4879d1759754680ddc0426f3a89af25f32ef81e46abcec22",
+      "bytes": 11052,
       "category": "product-source-or-build-manifest"
     },
     {
