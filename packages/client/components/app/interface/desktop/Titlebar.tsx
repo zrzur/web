@@ -13,6 +13,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
+import { CONFIGURATION } from "@revolt/common";
 import { lazy } from "@revolt/common/lib/lazyPart";
 import { useModals } from "@revolt/modal";
 import { useLocation } from "@revolt/routing";
@@ -25,6 +26,7 @@ import { useTabs } from "./tabs/TabsContext";
 import titlebarMark from "./titlebar-mark.png?url";
 
 const isMacOS = navigator.platform.startsWith("Mac");
+
 const isNative = !!window.native;
 
 /**
@@ -218,6 +220,20 @@ export function Titlebar(props: { bare?: boolean }) {
       </Centre>
 
       <Side data-end>
+        <Show when={!props.bare && CONFIGURATION.SUPPORT_URL}>
+          {(url) => (
+            <Support
+              href={url()}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t`Zrzur has no ads and no investors: the people who use it keep it running`}
+              style={{ "-webkit-app-region": "no-drag" }}
+            >
+              <Icon name="heart" size={14} />
+              <span>{t`Support Zrzur`}</span>
+            </Support>
+          )}
+        </Show>
         <Show when={pendingUpdate()}>
           <UpdateSlot
             style={{ "-webkit-app-region": "no-drag" }}
@@ -428,6 +444,35 @@ const Status = styled("div", {
 });
 
 /** "Update" in the bar; phones have their own row above the tab bar */
+const Support = styled("a", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    height: "24px",
+    paddingInline: "10px",
+    marginInline: "6px",
+    borderRadius: "999px",
+    fontSize: "12px",
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    textDecoration: "none",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "var(--z-accent, #E0195F)",
+    background: "transparent",
+    transition: "background-color 0.1s ease, color 0.1s ease",
+    _hover: {
+      background: "var(--z-nav-hover)",
+      color: "var(--z-fg-primary)",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-accent, #E0195F)",
+      outlineOffset: "1px",
+    },
+    _phone: { display: "none" },
+  },
+});
+
 const UpdateSlot = styled("div", {
   base: {
     direction: "inherit",

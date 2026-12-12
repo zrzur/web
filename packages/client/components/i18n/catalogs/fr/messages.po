@@ -49206,3 +49206,11 @@ msgstr "Des images plus grandes dans le cadre vocal."
 #: components/app/interface/settings/user/Native.tsx
 msgid "Where the voice box starts. Open the overlay to drag it anywhere."
 msgstr "Où le cadre vocal apparaît d’abord. Ouvrez l’overlay pour le déplacer où vous voulez."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Support Zrzur"
+msgstr "Soutenir Zrzur"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur has no ads and no investors: the people who use it keep it running"
+msgstr "Zrzur n'a ni publicité ni investisseurs : ce sont ses utilisateurs qui le font vivre"

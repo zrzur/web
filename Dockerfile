@@ -51,6 +51,8 @@ ENV VITE_DESIGNS_HOST=__VITE_DESIGNS_HOST__
 ENV VITE_DOCS_URL=__VITE_DOCS_URL__
 # "beta" shows the Beta label by the logo; unset: a stable release
 ENV VITE_RELEASE_CHANNEL=__VITE_RELEASE_CHANNEL__
+# the "Support Zrzur" button and Home link (zrzur.com/support); unset: hidden
+ENV VITE_SUPPORT_URL=__VITE_SUPPORT_URL__
 
 # Source of this build, shown as the "Source code" link (AGPL section 13).
 # The image has no .git, so pass the commit (and the tag, if any) as build args:

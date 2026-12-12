@@ -49206,3 +49206,11 @@ msgstr "语音框中的头像更大。"
 #: components/app/interface/settings/user/Native.tsx
 msgid "Where the voice box starts. Open the overlay to drag it anywhere."
 msgstr "语音框最初的位置。打开浮层即可拖到任意位置。"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Support Zrzur"
+msgstr "支持 Zrzur"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur has no ads and no investors: the people who use it keep it running"
+msgstr "Zrzur 没有广告，也没有投资方：是用它的人让它持续运行"

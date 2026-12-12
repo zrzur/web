@@ -51048,3 +51048,11 @@ msgstr "صور أكبر في مربع الصوت."
 #: components/app/interface/settings/user/Native.tsx
 msgid "Where the voice box starts. Open the overlay to drag it anywhere."
 msgstr "مكان مربع الصوت في البداية. افتح الطبقة لتسحبه إلى أي مكان."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Support Zrzur"
+msgstr "ادعم زرزور"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur has no ads and no investors: the people who use it keep it running"
+msgstr "زرزور بلا إعلانات ولا مستثمرين: الذين يستخدمونه هم من يبقونه قائمًا"

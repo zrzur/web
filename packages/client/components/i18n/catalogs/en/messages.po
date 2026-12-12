@@ -50885,3 +50885,11 @@ msgstr "Bigger pictures in the voice box."
 #: components/app/interface/settings/user/Native.tsx
 msgid "Where the voice box starts. Open the overlay to drag it anywhere."
 msgstr "Where the voice box starts. Open the overlay to drag it anywhere."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Support Zrzur"
+msgstr "Support Zrzur"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur has no ads and no investors: the people who use it keep it running"
+msgstr "Zrzur has no ads and no investors: the people who use it keep it running"
