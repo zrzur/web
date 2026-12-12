@@ -601,7 +601,12 @@ export function Message(props: Props) {
             </Match>
           </Switch>
           <Show when={props.message.sticker}>
-            {(sticker) => <MessageStickerView sticker={sticker()} />}
+            {(sticker) => (
+              <MessageStickerView
+                sticker={sticker()}
+                messageId={props.message.id}
+              />
+            )}
           </Show>
           <For
             each={media().attachments?.filter(

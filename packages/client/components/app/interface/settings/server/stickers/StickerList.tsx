@@ -24,8 +24,13 @@ import {
   stickerNameFromFile,
 } from "@revolt/ui/components/features/messaging/stickers/stickerFile";
 import {
+  type StickerEntry,
+  type StickerLike,
+  createOwnSticker,
   createSticker,
+  deleteOwnSticker,
   deleteSticker,
+  ownStickers,
   stickerUrl,
   stickersOf,
 } from "@revolt/ui/components/features/messaging/stickers/stickerStore";
@@ -35,16 +40,21 @@ import { isOneEmoji } from "../soundboard/soundFile";
 
 /**
  * Sticker settings: upload a picture with a name, a description and an
- * emoji, see the server's stickers, remove one. Laid out like the soundboard
- * page next to it.
+ * emoji, see the stickers, remove one. Laid out like the soundboard page
+ * next to it. For a server's stickers, or with `own` for your own ones
+ * (owner, 2026-12-12), which you send in any chat.
  */
-export function StickerList(props: { server: Server }) {
+export function StickerList(props: { server: Server } | { own: true }) {
   const { t } = useLingui();
   const client = useClient();
   const instance = useInstance();
   const describeError = useError();
 
-  const entry = () => stickersOf(client(), props.server);
+  const server = () => ("server" in props ? props.server : undefined);
+  const entry = (): StickerEntry<StickerLike> =>
+    server()
+      ? (stickersOf(client(), server()!) as StickerEntry<StickerLike>)
+      : (ownStickers(client()) as StickerEntry<StickerLike>);
   const [loaded] = createResource(entry, (list) => list.load());
   const stickers = () => [...entry().stickers.values()];
   const limit = () => entry().limit();
@@ -116,11 +126,14 @@ export function StickerList(props: { server: Server }) {
         file()!,
         instance.mediaUrl,
       );
-      const sticker = await createSticker(client(), props.server, id, {
+      const data = {
         name: name().trim(),
         ...(description().trim() ? { description: description().trim() } : {}),
         ...(emoji().trim() ? { emoji: emoji().trim() } : {}),
-      });
+      };
+      const sticker: StickerLike = server()
+        ? await createSticker(client(), server()!, id, data)
+        : await createOwnSticker(client(), id, data);
       entry().stickers.set(sticker._id, sticker);
       setFile(undefined);
       showPreview(undefined);
@@ -141,7 +154,8 @@ export function StickerList(props: { server: Server }) {
     setConfirming(undefined);
     setError(undefined);
     try {
-      await deleteSticker(client(), props.server, id);
+      if (server()) await deleteSticker(client(), server()!, id);
+      else await deleteOwnSticker(client(), id);
       entry().stickers.delete(id);
     } catch (err) {
       setError(describeError(err));
@@ -156,9 +170,18 @@ export function StickerList(props: { server: Server }) {
           <Show
             when={limit()}
             fallback={
-              <Trans>
-                Pictures members send on their own, larger than emoji.
-              </Trans>
+              <Show
+                when={server()}
+                fallback={
+                  <Trans>
+                    Your own stickers: send them in any chat, larger than emoji.
+                  </Trans>
+                }
+              >
+                <Trans>
+                  Pictures members send on their own, larger than emoji.
+                </Trans>
+              </Show>
             }
           >
             <Trans>
@@ -251,10 +274,20 @@ export function StickerList(props: { server: Server }) {
                       </Show>
                     }
                   >
-                    <Trans>
-                      All sticker slots are used. Remove a sticker, or add Wings
-                      to the server for more.
-                    </Trans>
+                    <Show
+                      when={server()}
+                      fallback={
+                        <Trans>
+                          All your sticker places are used. Remove a sticker, or
+                          get Zrzur Plus for more.
+                        </Trans>
+                      }
+                    >
+                      <Trans>
+                        All sticker slots are used. Remove a sticker, or add
+                        Wings to the server for more.
+                      </Trans>
+                    </Show>
                   </Show>
                 }
               >

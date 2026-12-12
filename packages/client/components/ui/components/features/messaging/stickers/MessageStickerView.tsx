@@ -1,20 +1,54 @@
 import { Show, createSignal } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
+import { useClient } from "@revolt/client";
 import { saveData } from "@revolt/common/lib/saveData";
 import { useInstance } from "@revolt/instance";
+import { Icon } from "@revolt/ui/icons/Icon";
 import type { MessageSticker } from "@zrzur/sdk/solid";
-import { stickerUrl } from "@zrzur/sdk/solid/stickers";
+import { saveStickerFromMessage, stickerUrl } from "@zrzur/sdk/solid/stickers";
 import { styled } from "styled-system/jsx";
+
+import { ownStickers } from "./stickerStore";
 
 /**
  * A sticker in a message, at most 160 px. A moving sticker shows as a still
  * while motion is turned down or data is being saved (a click plays it); a
  * sticker the server removed shows its name instead.
  */
-export function MessageStickerView(props: { sticker: MessageSticker }) {
+export function MessageStickerView(props: {
+  sticker: MessageSticker;
+  /** The message, for keeping its sticker among your own */
+  messageId?: string;
+}) {
   const { t } = useLingui();
+  const client = useClient();
   const instance = useInstance();
+  // keep it among your own (owner, 2026-12-12): "idle", then "saved"
+  // (or "failed" with the reason) for a moment
+  const [saving, setSaving] = createSignal<
+    "idle" | "busy" | "saved" | "failed"
+  >("idle");
+  const [why, setWhy] = createSignal<string>();
+  async function save() {
+    if (!props.messageId || saving() === "busy") return;
+    setSaving("busy");
+    try {
+      const kept = await saveStickerFromMessage(client(), props.messageId);
+      const own = ownStickers(client());
+      own.stickers.set(kept._id, kept);
+      setSaving("saved");
+    } catch (error) {
+      const type = (error as { type?: string })?.type;
+      setWhy(
+        type === "TooManyStickers"
+          ? t`All your sticker places are used.`
+          : t`Couldn't save this sticker.`,
+      );
+      setSaving("failed");
+    }
+    setTimeout(() => setSaving("idle"), 2500);
+  }
   const [failed, setFailed] = createSignal(false);
   const [play, setPlay] = createSignal(false);
   const reduceMotion = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")
@@ -37,23 +71,81 @@ export function MessageStickerView(props: { sticker: MessageSticker }) {
         </Removed>
       }
     >
-      <Picture
-        src={src()}
-        alt={t`Sticker: ${props.sticker.name}`}
-        title={props.sticker.name}
-        width={160}
-        height={160}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        data-message-sticker={props.sticker._id}
-        data-still={still() || undefined}
-        onError={() => setFailed(true)}
-        onClick={() => still() && setPlay(true)}
-      />
+      <Frame>
+        <Picture
+          src={src()}
+          alt={t`Sticker: ${props.sticker.name}`}
+          title={props.sticker.name}
+          width={160}
+          height={160}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          data-message-sticker={props.sticker._id}
+          data-still={still() || undefined}
+          onError={() => setFailed(true)}
+          onClick={() => still() && setPlay(true)}
+        />
+        <Show when={props.messageId}>
+          <SaveButton
+            type="button"
+            data-sticker-save
+            data-state={saving()}
+            aria-label={t`Save sticker`}
+            title={
+              saving() === "saved"
+                ? t`Saved to your stickers`
+                : saving() === "failed"
+                  ? why()
+                  : t`Save sticker`
+            }
+            onClick={() => void save()}
+          >
+            <Icon
+              name={saving() === "saved" ? "check" : "bookmark-simple"}
+              size={16}
+            />
+          </SaveButton>
+        </Show>
+      </Frame>
     </Show>
   );
 }
+
+/** The sticker, with its save button showing on hover or focus */
+const Frame = styled("span", {
+  base: {
+    position: "relative",
+    display: "block",
+    width: "fit-content",
+    "&:hover > button, & > button:focus-visible, & > button[data-state='saved'], & > button[data-state='failed']":
+      { opacity: 1 },
+  },
+});
+
+const SaveButton = styled("button", {
+  base: {
+    position: "absolute",
+    top: "8px",
+    insetInlineEnd: "-36px",
+    display: "grid",
+    placeItems: "center",
+    width: "28px",
+    height: "28px",
+    padding: 0,
+    border: "1px solid var(--z-border-subtle)",
+    borderRadius: "6px",
+    background: "var(--z-bg-raised)",
+    color: "var(--z-fg-secondary)",
+    cursor: "pointer",
+    opacity: 0,
+    transition: "opacity 120ms ease",
+    _hover: { color: "var(--z-fg-primary)" },
+    "&[data-state='saved']": { color: "var(--z-success, #3ba55c)" },
+    "&[data-state='failed']": { color: "var(--z-danger, #e5484d)" },
+    "@media (hover: none)": { opacity: 1 },
+  },
+});
 
 const Picture = styled("img", {
   base: {

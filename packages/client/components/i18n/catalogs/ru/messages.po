@@ -49118,3 +49118,43 @@ msgstr "Показывается вверху списка каналов ваш
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Upload your own picture"
 msgstr "Загрузите своё изображение"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your own stickers: send them in any chat, larger than emoji."
+msgstr "Ваши собственные стикеры: отправляйте их в любом чате, они крупнее эмодзи."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used. Remove a sticker, or get Zrzur Plus for more."
+msgstr "Все места для ваших стикеров заняты. Удалите стикер или оформите Zrzur Plus, чтобы получить больше."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "My stickers"
+msgstr "Мои стикеры"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "No stickers yet"
+msgstr "Пока нет стикеров"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save a sticker you like from a chat, or add your own in Settings → Profile → My stickers."
+msgstr "Сохраните понравившийся стикер из чата или добавьте свои в Настройки → Профиль → Мои стикеры."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your stickers"
+msgstr "Ваши стикеры"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used."
+msgstr "Все места для ваших стикеров заняты."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Couldn't save this sticker."
+msgstr "Не удалось сохранить этот стикер."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save sticker"
+msgstr "Сохранить стикер"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Saved to your stickers"
+msgstr "Сохранено в ваших стикерах"

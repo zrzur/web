@@ -8,6 +8,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import {
   For,
   Match,
+  Show,
   Switch,
   createResource,
   createSignal,
@@ -15,8 +16,9 @@ import {
 } from "solid-js";
 
 import {
-  type Sticker,
+  type StickerLike,
   matchStickers,
+  ownStickers,
   stickerUrl,
   stickersOf,
 } from "../../stickers/stickerStore";
@@ -24,19 +26,29 @@ import {
 import { CompositionMediaPickerContext } from "./CompositionMediaPicker";
 
 /**
- * The stickers of the channel's server, searchable by name or emoji.
- * Choosing one sends it at once.
+ * Your own stickers (owner, 2026-12-12), then the stickers of the channel's
+ * server when there is one, searchable by name or emoji. Choosing one sends
+ * it at once.
  */
-export function StickerPicker(props: { server: Server }) {
+export function StickerPicker(props: { server?: Server }) {
   const { t } = useLingui();
   const client = useClient();
   const { isMobile } = useDevice();
   const { onSticker } = useContext(CompositionMediaPickerContext);
 
-  const entry = () => stickersOf(client(), props.server);
-  const [loaded] = createResource(entry, (list) => list.load());
+  const mine = () => ownStickers(client());
+  const theirs = () =>
+    props.server ? stickersOf(client(), props.server) : undefined;
+  const [loaded] = createResource(
+    () => [mine(), theirs()] as const,
+    ([own, server]) => Promise.all([own.load(), server?.load()]),
+  );
   const [filter, setFilter] = createSignal("");
-  const shown = () => matchStickers([...entry().stickers.values()], filter());
+  const shownMine = () =>
+    matchStickers([...mine().stickers.values()], filter());
+  const shownServer = () =>
+    matchStickers([...(theirs()?.stickers.values() ?? [])], filter());
+  const none = () => !mine().stickers.size && !(theirs()?.stickers.size ?? 0);
 
   return (
     <section class="z-sticker-picker" aria-label={t`Stickers`}>
@@ -72,22 +84,23 @@ export function StickerPicker(props: { server: Server }) {
               </strong>
             </div>
           </Match>
-          <Match when={!entry().stickers.size}>
+          <Match when={none()}>
             <div class="z-picker-state" role="status" data-stickers-none>
               <div class="z-picker-state-icon">
                 <Icon name="image" size={30} />
               </div>
               <strong>
-                <Trans>This server has no stickers yet</Trans>
+                <Trans>No stickers yet</Trans>
               </strong>
               <div class="z-picker-state-body">
                 <Trans>
-                  People who manage the server can add them in its settings.
+                  Save a sticker you like from a chat, or add your own in
+                  Settings → Profile → My stickers.
                 </Trans>
               </div>
             </div>
           </Match>
-          <Match when={!shown().length}>
+          <Match when={!shownMine().length && !shownServer().length}>
             <div class="z-picker-state" role="status">
               <div class="z-picker-state-icon">
                 <Icon name="magnifying-glass" size={30} />
@@ -97,17 +110,23 @@ export function StickerPicker(props: { server: Server }) {
               </strong>
             </div>
           </Match>
-          <Match when={shown().length}>
-            <div class="z-sticker-grid">
-              <For each={shown()}>
-                {(sticker) => (
-                  <StickerTile
-                    sticker={sticker}
-                    onSelect={() => onSticker?.(sticker._id)}
-                  />
-                )}
-              </For>
-            </div>
+          <Match when={true}>
+            <Show when={shownMine().length}>
+              <h3 class="z-sticker-section" data-stickers-own>
+                <Trans>Your stickers</Trans>
+              </h3>
+              <StickerGrid
+                stickers={shownMine()}
+                onSelect={(id) => onSticker?.(id)}
+              />
+            </Show>
+            <Show when={shownServer().length}>
+              <h3 class="z-sticker-section">{props.server?.name}</h3>
+              <StickerGrid
+                stickers={shownServer()}
+                onSelect={(id) => onSticker?.(id)}
+              />
+            </Show>
           </Match>
         </Switch>
       </div>
@@ -115,11 +134,29 @@ export function StickerPicker(props: { server: Server }) {
   );
 }
 
+function StickerGrid(props: {
+  stickers: StickerLike[];
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <div class="z-sticker-grid">
+      <For each={props.stickers}>
+        {(sticker) => (
+          <StickerTile
+            sticker={sticker}
+            onSelect={() => props.onSelect(sticker._id)}
+          />
+        )}
+      </For>
+    </div>
+  );
+}
+
 /**
  * The still preview shows at once; a moving sticker plays while hovered or
  * focused, unless motion is turned down or data is being saved
  */
-function StickerTile(props: { sticker: Sticker; onSelect: () => void }) {
+function StickerTile(props: { sticker: StickerLike; onSelect: () => void }) {
   const instance = useInstance();
   const [active, setActive] = createSignal(false);
   const reduceMotion = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")

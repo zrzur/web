@@ -49118,3 +49118,43 @@ msgstr "显示在服务器频道列表的顶部。"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Upload your own picture"
 msgstr "上传你自己的图片"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your own stickers: send them in any chat, larger than emoji."
+msgstr "你自己的贴纸：可在任何聊天中发送，比表情更大。"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used. Remove a sticker, or get Zrzur Plus for more."
+msgstr "你的贴纸位置已用完。删除一个贴纸，或开通 Zrzur Plus 获取更多。"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "My stickers"
+msgstr "我的贴纸"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "No stickers yet"
+msgstr "还没有贴纸"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save a sticker you like from a chat, or add your own in Settings → Profile → My stickers."
+msgstr "从聊天中保存你喜欢的贴纸，或在 设置 → 个人资料 → 我的贴纸 中添加你自己的贴纸。"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your stickers"
+msgstr "你的贴纸"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used."
+msgstr "你的贴纸位置已用完。"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Couldn't save this sticker."
+msgstr "无法保存这个贴纸。"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save sticker"
+msgstr "保存贴纸"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Saved to your stickers"
+msgstr "已保存到你的贴纸"

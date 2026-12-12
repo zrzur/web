@@ -50799,3 +50799,43 @@ msgstr "Wird oben in der Kanalliste deines Servers angezeigt."
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Upload your own picture"
 msgstr "Eigenes Bild hochladen"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your own stickers: send them in any chat, larger than emoji."
+msgstr "Deine eigenen Sticker: Schick sie in jedem Chat, größer als Emojis."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used. Remove a sticker, or get Zrzur Plus for more."
+msgstr "Alle deine Sticker-Plätze sind belegt. Entferne einen Sticker oder hol dir Zrzur Plus für mehr."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "My stickers"
+msgstr "Meine Sticker"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "No stickers yet"
+msgstr "Noch keine Sticker"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save a sticker you like from a chat, or add your own in Settings → Profile → My stickers."
+msgstr "Speichere einen Sticker, der dir gefällt, aus einem Chat, oder füge eigene unter Einstellungen → Profil → Meine Sticker hinzu."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your stickers"
+msgstr "Deine Sticker"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used."
+msgstr "Alle deine Sticker-Plätze sind belegt."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Couldn't save this sticker."
+msgstr "Dieser Sticker konnte nicht gespeichert werden."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save sticker"
+msgstr "Sticker speichern"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Saved to your stickers"
+msgstr "In deinen Stickern gespeichert"

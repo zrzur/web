@@ -1194,11 +1194,10 @@ export function MessageComposition(props: Props) {
                           </IconButton>
                         </MessageBox.InlineIcon>
                       </Show>
-                      {/* server stickers: on phones they are a tab of the
-                          emoji panel */}
-                      <Show
-                        when={draftEmpty() && !!props.channel.server && !phone}
-                      >
+                      {/* stickers (your own everywhere, a server's in its
+                          channels): on phones they are a tab of the emoji
+                          panel */}
+                      <Show when={draftEmpty() && !phone}>
                         <MessageBox.InlineIcon data-composer-extra>
                           <IconButton
                             aria-label={t`Open sticker picker`}

@@ -50960,3 +50960,43 @@ msgstr "يظهر أعلى قائمة قنوات سيرفرك."
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Upload your own picture"
 msgstr "ارفع صورتك الخاصة"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your own stickers: send them in any chat, larger than emoji."
+msgstr "ملصقاتك الخاصة: أرسلها في أي محادثة، وهي أكبر من الإيموجي."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used. Remove a sticker, or get Zrzur Plus for more."
+msgstr "امتلأت كل أماكن ملصقاتك. احذف ملصقًا، أو اشترك في زرزور بلس لتحصل على المزيد."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "My stickers"
+msgstr "ملصقاتي"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "No stickers yet"
+msgstr "لا توجد ملصقات بعد"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save a sticker you like from a chat, or add your own in Settings → Profile → My stickers."
+msgstr "احفظ ملصقًا يعجبك من أي محادثة، أو أضف ملصقاتك الخاصة من الإعدادات ← الملف الشخصي ← ملصقاتي."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Your stickers"
+msgstr "ملصقاتك"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "All your sticker places are used."
+msgstr "امتلأت كل أماكن ملصقاتك."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Couldn't save this sticker."
+msgstr "تعذّر حفظ هذا الملصق."
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Save sticker"
+msgstr "احفظ الملصق"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Saved to your stickers"
+msgstr "حُفظ في ملصقاتك"

@@ -804,6 +804,19 @@
 }
 
 /* stickers: square tiles, the picture whole inside */
+/* a heading over each group of stickers: yours, then the server's */
+.z-sticker-section {
+  margin: 4px 4px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--z-fg-muted);
+}
+
+.z-sticker-grid + .z-sticker-section {
+  margin-top: 14px;
+}
+
 .z-sticker-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));

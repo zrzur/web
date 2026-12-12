@@ -60,7 +60,7 @@ export type MediaPickerProps = {
    */
   onClickGif: (_: unknown, ref?: HTMLElement, placement?: Placement) => void;
   onClickEmoji: (_: unknown, ref?: HTMLElement) => void;
-  /** Open the server's stickers (a server channel with onSticker only) */
+  /** Open the stickers (a message box with onSticker only) */
   onClickSticker: (_: unknown, ref?: HTMLElement) => void;
   onClickAdd: (_: unknown, ref?: HTMLElement) => void;
 };
@@ -68,7 +68,7 @@ interface Props {
   children: (trigProps: MediaPickerProps) => JSX.Element;
   onMessage: (content: string) => void;
   onTextReplacement: (node: string) => void;
-  /** Send a sticker of the channel's server (message boxes only) */
+  /** Send a sticker: your own, or one of the channel's server (message boxes only) */
   onSticker?: (stickerId: string) => void;
   channel?: Channel;
   /** Close after one emoji (a field that holds one emoji, not a message) */
@@ -165,11 +165,14 @@ export function CompositionMediaPicker(props: Props) {
   );
 }
 
-/** Stickers can be sent here: a server channel of a message box */
+/**
+ * Stickers can be sent here: any chat of a message box (your own stickers
+ * go everywhere; a server's only in its channels)
+ */
 function stickersAllowed(picker: Pick<Props, "channel" | "onSticker">) {
   return (
     !!picker.onSticker &&
-    !!picker.channel?.server &&
+    !!picker.channel &&
     picker.channel.havePermission("SendMessage")
   );
 }
@@ -390,7 +393,7 @@ function Picker(
           </Match>
           <Match when={props.show() === "sticker" && allowStickers()}>
             <Suspense>
-              <StickerPicker server={props.channel!.server!} />
+              <StickerPicker server={props.channel!.server} />
             </Suspense>
           </Match>
           <Match when={props.show() === "add" && props.add}>

@@ -42,6 +42,7 @@ import {
 import pkg from "../../../../../../package.json";
 
 import { SettingsConfiguration } from ".";
+import { StickerList } from "./server/stickers/StickerList";
 import { SettingsTabs } from "./SettingsTabs";
 import { AccountCard, BackCard } from "./user/_AccountCard";
 import { AccessibilitySettings } from "./user/Accessibility";
@@ -162,6 +163,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
       case "profile":
       case "server-profiles":
       case "badges":
+      case "stickers":
         return (
           <SettingsTabs
             label={t`Profile`}
@@ -183,6 +185,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
                 id: "badges",
                 label: <Trans>Badges</Trans>,
                 render: () => <MyBadges />,
+              },
+              {
+                // stickers of your own, sent in any chat (owner, 2026-12-12)
+                id: "stickers",
+                label: <Trans>My stickers</Trans>,
+                render: () => <StickerList own />,
               },
             ]}
           />
@@ -498,7 +506,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             },
             {
               id: "profile",
-              pages: ["server-profiles", "badges"],
+              pages: ["server-profiles", "badges", "stickers"],
               icon: <Icon name="user-edit" size={20} />,
               title: <Trans>Profile</Trans>,
             },
@@ -523,6 +531,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
                 ["encryption", <Trans>My account</Trans>],
                 ["server-profiles", <Trans>Profile</Trans>],
                 ["badges", <Trans>Profile</Trans>],
+                ["stickers", <Trans>Profile</Trans>],
                 ["ignored", <Trans>Privacy & safety</Trans>],
                 ["blocked", <Trans>Privacy & safety</Trans>],
                 ["my-data", <Trans>Privacy & safety</Trans>],
