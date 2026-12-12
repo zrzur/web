@@ -4,8 +4,8 @@
   "files": [
     {
       "path": ".dockerignore",
-      "sha256": "f33e9f2333d4a9d400393ace2677a33994c80380a105d8cc3c4b5a3243eef147",
-      "bytes": 175,
+      "sha256": "391a5017e35df269845d20a85b711186e6127021a7ee804ce9b5667f9851ed75",
+      "bytes": 206,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -514,14 +514,14 @@
     },
     {
       "path": "docker/server.js",
-      "sha256": "14869304fcbfa15a123a15e71b150a311f5d4e8b7dcd79dc6834a7a3758712c5",
-      "bytes": 7005,
+      "sha256": "0676e4704dfb5b354c613fd938f3c9a6dfd34ed68a0292d5faf19554b1edd8ae",
+      "bytes": 7205,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "docker/server.test.js",
-      "sha256": "95b6e6dedb00e5b0d111e47a4ba39270340e1c94ee179db81c2bb8f30ce824b2",
-      "bytes": 3770,
+      "sha256": "947860ac147a9234a73970bcd6058185b6e1f95fdadab6e2bb49380a63ba147b",
+      "bytes": 5387,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -3940,8 +3940,8 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/FlowRevertEmail.tsx",
-      "sha256": "cfb2b163526d17196596af84f66dffa46cb3128edaaa0fb2a77f467195c0e9ef",
-      "bytes": 4312,
+      "sha256": "5a24bc6492a0b550139e5233ad52c6a7e0f16ccb3ce03e3b496612c6af4aa077",
+      "bytes": 4397,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4210,8 +4210,8 @@
     },
     {
       "path": "packages/client/components/client/e2ee/E2ee.ts",
-      "sha256": "820d4ce0ea7c6e3fc1a12b024a0946a3f4ba3a14a2e49a3ab628347240a7ba50",
-      "bytes": 45726,
+      "sha256": "1913332b0b42c72238ad9bf63ad92a29a172531d9cefcc10ac1590f19cfadebe",
+      "bytes": 45773,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4264,14 +4264,14 @@
     },
     {
       "path": "packages/client/components/client/e2ee/resume.ts",
-      "sha256": "4bf2968971dc582f96f3b42d7865477aa9cf090a26bd7ed6c74606ab0d7c685d",
-      "bytes": 3974,
+      "sha256": "f0d5962e8673ac4dc39ef24eb0d7929e9f4dad01738b8fc785ef9d4faa36a811",
+      "bytes": 4758,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/client/e2ee/worker.ts",
-      "sha256": "3b808e925bf710e6c28d41ada12dcb28d809d203da38df1597ab32c9011655a7",
-      "bytes": 5546,
+      "sha256": "db75c203d74b84655012b7cfbd85697c719f2502d684b855cfcba4b73c90f779",
+      "bytes": 5698,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4882,8 +4882,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "be9cbd217c22c522553e11491b33eb5c575f813d9a394e9f9e0c95ff69a447d8",
-      "bytes": 2089710,
+      "sha256": "fb919b42ae500b6f7312202ee7210b07532f4be9f5d609b7bb3b519a5191477d",
+      "bytes": 2089890,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5026,8 +5026,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "d823c53f6c37d2aedb07b3196eba9327f131e9e8e6792182463b9521485a96e1",
-      "bytes": 1913159,
+      "sha256": "11596997e09b659000de4a1acbb082e8ab35cf79776b2a6e6c2ad4a426897b3b",
+      "bytes": 1913314,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5062,8 +5062,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "018c6fdf4a0394b5c95c86fc4d0a63967cc665513438074ab87348c51c8559e9",
-      "bytes": 1841001,
+      "sha256": "8e314764efb49400d95b8d09b4fb28157ba2984e9a2e3673922824fbc3da4829",
+      "bytes": 1841143,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5086,8 +5086,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/es/messages.po",
-      "sha256": "f4f7d4a2eb2649c88ddf4712e0bb243e14fcc46c3828f17fb3a0d2211e6066ae",
-      "bytes": 1806149,
+      "sha256": "a872f383bb69200d3fcab067d24669e3f226e9f3db0427334ca7adc2380e05c1",
+      "bytes": 1806312,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5146,8 +5146,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/fr/messages.po",
-      "sha256": "825c8ee287f0fb5656747b4be338ac65babaaddb201f20d38d9b024cc4393855",
-      "bytes": 1834846,
+      "sha256": "9d5a0789f5b1b89f0c02948ead32c186d34c7985dd9120b138e2f307196ec7bd",
+      "bytes": 1835016,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5410,8 +5410,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ru/messages.po",
-      "sha256": "d8f84da64ea01a68783a08f6b4a102e2aa9401c114505b774e9f74ace571b7cb",
-      "bytes": 2095368,
+      "sha256": "18e5e53e25dafeb77c5c53bb915be1ea70aecac89c8880e4f877e1ea074ebde2",
+      "bytes": 2095590,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5578,8 +5578,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/zh-Hans/messages.po",
-      "sha256": "c70bc6182e94259c87d060bd1c6c342c49707f40d2ea22d5fd83996a50eea45d",
-      "bytes": 1749300,
+      "sha256": "12401ee31cce579447dac79a9091e04a3f160318dd400e9d9bbd98d144324e90",
+      "bytes": 1749431,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7834,8 +7834,8 @@
     },
     {
       "path": "packages/client/components/state/stores/Auth.ts",
-      "sha256": "072c2aa5d0b7594298ad7b5feeba730d078f9caaeb27e536be262a2c1b35ece1",
-      "bytes": 7136,
+      "sha256": "9d030b5b51a3b1adf9a981e02d894ba0351d8ac99d35bda592e81dfe22f0f50f",
+      "bytes": 7301,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41860,8 +41860,8 @@
     },
     {
       "path": "packages/client/src/sentry.ts",
-      "sha256": "45b276a80ef8619aceb11fa1089f62358c1b01e082e3d90f51f119ff188654f8",
-      "bytes": 766,
+      "sha256": "c50d280d1b03923d0e579cff594c2b8ce9fdec6b6aaba73870236bc2fe3ee9c6",
+      "bytes": 1103,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42532,8 +42532,8 @@
     },
     {
       "path": "packages/public-pages/src/server.mjs",
-      "sha256": "730459a5a4e3863f6840eec999555fad6d4c18916783ff259556269478a52d16",
-      "bytes": 20493,
+      "sha256": "1ad79075648403f63e06a6348d70abe05212ca2038d3ae344cc042d827904798",
+      "bytes": 20747,
       "category": "product-source-or-build-manifest"
     },
     {
