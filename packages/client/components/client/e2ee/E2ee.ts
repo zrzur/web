@@ -230,14 +230,11 @@ export class E2ee implements MessageCodec {
     }
     // once set up, the wraps change only with a confirmed identity
     const bundle = await this.#fetchBundle();
-    await this.#saveWraps(
-      [
-        ...bundle.filter((w) => w.kind === "passkey"),
-        wrap,
-        ...bundle.filter((w) => w.kind === "recovery"),
-      ],
-      true,
-    );
+    await this.#saveWraps([
+      ...bundle.filter((w) => w.kind === "passkey"),
+      wrap,
+      ...bundle.filter((w) => w.kind === "recovery"),
+    ]);
     return true;
   }
 
@@ -248,13 +245,10 @@ export class E2ee implements MessageCodec {
       throw new E2eeSendError("locked");
     const { words, recoveryWrap } = await worker.call("newRecoveryWrap");
     const bundle = await this.#fetchBundle();
-    await this.#saveWraps(
-      [
-        ...bundle.filter((w) => w.kind === "passkey"),
-        { kind: "recovery", data: toBase64(recoveryWrap) },
-      ],
-      true,
-    );
+    await this.#saveWraps([
+      ...bundle.filter((w) => w.kind === "passkey"),
+      { kind: "recovery", data: toBase64(recoveryWrap) },
+    ]);
     return words;
   }
 
@@ -263,7 +257,6 @@ export class E2ee implements MessageCodec {
     const bundle = await this.#fetchBundle();
     await this.#saveWraps(
       bundle.filter((w) => w.credential_id !== credentialId),
-      true,
     );
   }
 
@@ -288,13 +281,10 @@ export class E2ee implements MessageCodec {
       this.#setStatus("elsewhere");
       throw new E2eeSendError("not_ready");
     }
-    await this.#saveWraps(
-      [
-        ...setup.passkeys,
-        { kind: "recovery", data: toBase64(setup.recoveryWrap) },
-      ],
-      startOver,
-    );
+    await this.#saveWraps([
+      ...setup.passkeys,
+      { kind: "recovery", data: toBase64(setup.recoveryWrap) },
+    ]);
     this.#setup = undefined;
     // this session's device from before (state, KeyPackages, Welcomes under
     // the old keys) goes: it becomes a new device
@@ -320,16 +310,14 @@ export class E2ee implements MessageCodec {
   }
 
   /**
-   * Save the wraps; replacing ones that exist asks the person to confirm
-   * who they are (password or two-factor) first
+   * Save the wraps. Always after the person confirms who they are
+   * (password or two-factor), the first time too: a stolen session alone
+   * can't set the keys that unlock the account's messages.
    */
-  async #saveWraps(wraps: Wrap[], replace: boolean) {
-    let headers: Record<string, string> | undefined;
-    if (replace) {
-      const ticket = await this.confirmIdentity?.();
-      if (!ticket) throw new Error("cancelled");
-      headers = { "X-MFA-Ticket": ticket };
-    }
+  async #saveWraps(wraps: Wrap[]) {
+    const ticket = await this.confirmIdentity?.();
+    if (!ticket) throw new Error("cancelled");
+    const headers = { "X-MFA-Ticket": ticket };
     await this.#client.api.put(
       "/e2ee/bundle" as never,
       { wraps } as never,
