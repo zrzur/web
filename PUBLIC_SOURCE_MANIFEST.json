@@ -6838,8 +6838,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeServer.tsx",
-      "sha256": "47c93fbcbe4b5b34ed1a36bc072c2ae99a2bcf367dd336a0b3ab7ed6d1529823",
-      "bytes": 72043,
+      "sha256": "ef17ebf3bb0e16f92fc016898970512bd57d838c837c644a98bf7f430e49ce47",
+      "bytes": 72632,
       "category": "product-source-or-build-manifest"
     },
     {
