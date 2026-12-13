@@ -65,7 +65,12 @@ import { Icon } from "@revolt/ui/icons/Icon";
  *
  * @param props.compact Only the avatar, for when the channel list is hidden
  */
-export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
+export function AccountBar(props: {
+  compact?: boolean;
+  overPage?: boolean;
+  /** The room the card takes at the bottom (its height and the gap above it; 0 while hidden) */
+  onSpace?: (px: number) => void;
+}) {
   const user = useUser();
   const voice = useVoice();
   const { openModal } = useModals();
@@ -118,8 +123,27 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
     ),
   );
 
+  // tell the lists how much room to leave: the card's real height, whatever
+  // it shows (a call, a soundboard row, a phone's slim strip, nothing)
+  let bar: HTMLDivElement | undefined;
+  onMount(() => {
+    if (!bar || !props.onSpace) return;
+    const measure = () => {
+      const height = bar!.offsetHeight;
+      const gap =
+        parseFloat(getComputedStyle(bar!).getPropertyValue("--z-dock-gap")) ||
+        8;
+      props.onSpace!(height ? Math.ceil(height + gap) : 0);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    measure();
+    onCleanup(() => observer.disconnect());
+  });
+
   return (
     <Bar
+      ref={bar}
       data-account-panel
       data-compact={!!props.compact}
       data-over-page={props.overPage && !props.compact ? "" : undefined}

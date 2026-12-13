@@ -59,12 +59,21 @@ const MainBar = styled("div", {
     display: "flex",
     flexShrink: 0,
 
-    // keep the last servers / channels clear of the account panel
-    "& > *:not([data-account-panel]):not([data-phone-tabs]):not([data-phone-update])":
+    // keep the last servers / channels clear of the account panel, by its
+    // real height (--z-account-panel-space, measured in AccountBar): with a
+    // call, a soundboard row or a long status it grows, and a fixed guess
+    // left the last rooms under it. The main channel list sits in a
+    // display: contents wrapper (split view), whose own padding counts for
+    // nothing, so its child gets the room too.
+    "& > *:not([data-account-panel]):not([data-phone-tabs]):not([data-phone-update]):not([data-main-list])":
       {
         paddingBottom:
-          "calc(var(--z-dock-height, 56px) + 2 * var(--z-dock-gap, 8px) + var(--z-voice-panel-space, 0px))",
+          "calc(var(--z-account-panel-space, 64px) + var(--z-dock-gap, 8px))",
       },
+    "& > [data-main-list] > *": {
+      paddingBottom:
+        "calc(var(--z-account-panel-space, 64px) + var(--z-dock-gap, 8px))",
+    },
 
     _phone: {
       "--layout-width-channel-sidebar": "auto",
@@ -77,11 +86,16 @@ const MainBar = styled("div", {
       // for its call controls, just above the tabs (#root already stops
       // above the home bar, so no safe-area inset here)
       // (--z-update-row-space: the "new version" row, when it shows)
-      "& > *:not([data-account-panel]):not([data-phone-tabs]):not([data-phone-update])":
+      // (--z-account-panel-space is 0 when the card is hidden, out of a call)
+      "& > *:not([data-account-panel]):not([data-phone-tabs]):not([data-phone-update]):not([data-main-list])":
         {
           paddingBottom:
-            "calc(80px + var(--z-voice-panel-space, 0px) + var(--z-update-row-space, 0px))",
+            "calc(80px + var(--z-account-panel-space, 0px) + var(--z-update-row-space, 0px))",
         },
+      "& > [data-main-list] > *": {
+        paddingBottom:
+          "calc(80px + var(--z-account-panel-space, 0px) + var(--z-update-row-space, 0px))",
+      },
       "& > [data-account-panel]": {
         bottom: "80px",
       },
@@ -136,6 +150,8 @@ export const Sidebar = (props: {
   // nothing to sit over and shrinks to the avatar on the rail
   const query = window.matchMedia("(max-width: 899px)");
   const [narrow, setNarrow] = createSignal(query.matches);
+  // the room the floating account card takes (AccountBar measures it)
+  const [panelSpace, setPanelSpace] = createSignal(64);
   const onChange = () => setNarrow(query.matches);
   query.addEventListener("change", onChange);
   onCleanup(() => query.removeEventListener("change", onChange));
@@ -207,8 +223,8 @@ export const Sidebar = (props: {
     <MainBar
       class="main_bar"
       style={{
-        // room for the voice section the account card grows by in a call
-        "--z-voice-panel-space": voice.channel() && !compact() ? "96px" : "0px",
+        // the account card's own height and the gap above it, as measured
+        "--z-account-panel-space": `${panelSpace()}px`,
         "--z-update-row-space": updateRow() ? "48px" : "0px",
       }}
     >
@@ -240,7 +256,11 @@ export const Sidebar = (props: {
         </div>
       </Show>
       {/* floats across the rail and the channel list (see AccountBar) */}
-      <AccountBar compact={compact()} overPage={fullPage() && !narrow()} />
+      <AccountBar
+        compact={compact()}
+        overPage={fullPage() && !narrow()}
+        onSpace={setPanelSpace}
+      />
       <Show when={updateRow()}>
         <PhoneUpdateRow />
       </Show>
