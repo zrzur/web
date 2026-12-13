@@ -49400,3 +49400,135 @@ msgstr "Не когда Zrzur открыт на другом экране"
 #: components/app/interface/settings/user/Native.tsx
 msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
 msgstr "Если Zrzur открыт на втором экране рядом с игрой, сообщения показываются только там, а не ещё и поверх игры."
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} video"
+msgstr "Видео {0}"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch a video here"
+msgstr "Смотреть видео здесь"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link from YouTube, Twitch or Kick. It plays in this tab, and the chat stays beside it."
+msgstr "Вставьте ссылку с YouTube, Twitch или Kick. Видео играет в этой вкладке, а чат остаётся рядом."
+
+#: src/interface/video/VideoPage.tsx
+msgid "Video link"
+msgstr "Ссылка на видео"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch"
+msgstr "Смотреть"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is not a video link from YouTube, Twitch or Kick."
+msgstr "Это не ссылка на видео с YouTube, Twitch или Kick."
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch large"
+msgstr "Смотреть крупно"
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch in a new tab"
+msgstr "Смотреть в новой вкладке"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a part"
+msgstr "Открыть в части"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "A second tab in a part"
+msgstr "Вторая вкладка в части"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "One tab only"
+msgstr "Только одна вкладка"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a new window"
+msgstr "Открыть в новом окне"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A video…"
+msgstr "Видео…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open in a new tab"
+msgstr "Открыть в новой вкладке"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Your setups"
+msgstr "Ваши раскладки"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as they are now under a name, such as Stream or Moderation, and switch back with one click. Each part's menu lists them too."
+msgstr "Сохраните части в нынешнем виде под именем, например «Стрим» или «Модерация», и возвращайтесь к ним одним щелчком. Меню каждой части тоже их показывает."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Use"
+msgstr "Использовать"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Forget the setup {0}"
+msgstr "Удалить раскладку {0}"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name of the setup"
+msgstr "Имя раскладки"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name, such as Stream"
+msgstr "Имя, например «Стрим»"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as a setup"
+msgstr "Сохранить части как раскладку"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Six setups is the most. Forget one to save another, or save under the same name to replace it."
+msgstr "Не больше шести раскладок. Удалите одну, чтобы сохранить другую, или сохраните под тем же именем, чтобы заменить её."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode is on: private details are hidden"
+msgstr "Режим стримера включён: личные данные скрыты"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode: hide private details"
+msgstr "Режим стримера: скрыть личные данные"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Another video"
+msgstr "Другое видео"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link to a video, a live channel or a song. It plays here, and the chat stays beside it."
+msgstr "Вставьте ссылку на видео, трансляцию или песню. Она играет здесь, а чат остаётся рядом."
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} does not let other apps play its videos. Watch it on the site itself."
+msgstr "{0} не разрешает другим приложениям воспроизводить свои видео. Смотрите на самом сайте."
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is a short link. Open it once, then paste the full address."
+msgstr "Это короткая ссылка. Откройте её один раз и вставьте полный адрес."
+
+#: src/interface/video/VideoPage.tsx
+msgid "This link is not from a site that can play here."
+msgstr "Эта ссылка не с сайта, который можно воспроизвести здесь."
+
+#: src/interface/video/VideoPage.tsx
+msgid "Sites that play here"
+msgstr "Сайты, которые играют здесь"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Live and clips"
+msgstr "Трансляции и клипы"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Short videos"
+msgstr "Короткие видео"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Music and podcasts"
+msgstr "Музыка и подкасты"

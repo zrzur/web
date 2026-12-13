@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   type Part,
+  type ScreenLayoutState,
   cleanScreenLayout,
   defaultScreenLayout,
   layoutActive,
@@ -13,6 +14,12 @@ import {
   setKind,
   splitPart,
   TEXT_ZOOM,
+  MAX_SETUPS,
+  applySetup,
+  removeSetup,
+  saveSetup,
+  sidePartId,
+  withSidePart,
 } from "./screenLayoutLogic";
 
 const kinds = (parts: Part[]) => parts.map((part) => part.kind);
@@ -187,5 +194,94 @@ describe("streaming beside the game", () => {
     const call = setKind(parts, parts[2].id, "call");
     expect(kinds(call)).toEqual(["channels", "here", "call"]);
     expect(kinds(setKind(call, call[2].id, "members"))).toEqual(kinds(parts));
+  });
+});
+
+describe("withSidePart", () => {
+  it("keeps a layout that has a place part", () => {
+    const parts = preset("rooms", "/channel/x");
+    expect(withSidePart(parts, "/friends")).toBe(parts);
+    expect(sidePartId(parts)).toBe(parts[1].id);
+  });
+
+  it("splits the part where you are when there is room", () => {
+    const parts = preset("chat");
+    const next = withSidePart(parts, "/friends");
+    expect(next).toHaveLength(4);
+    const at = next.findIndex((part) => part.kind === "here");
+    expect(next[at + 1]).toMatchObject({ kind: "place", path: "/friends" });
+    expect(next[at].size + next[at + 1].size).toBe(parts[at].size);
+  });
+
+  it("uses the last other part when all four are there", () => {
+    const three = preset("chat");
+    const parts = splitPart(three, three[0].id, "call");
+    const four = cleanScreenLayout({ mode: "tall", parts }).parts;
+    expect(four).toHaveLength(4);
+    const next = withSidePart(four, "/friends");
+    expect(next).toHaveLength(4);
+    expect(next[3]).toMatchObject({ kind: "place", path: "/friends" });
+    expect(next.filter((part) => part.kind === "here")).toHaveLength(1);
+  });
+});
+
+describe("setups", () => {
+  const base = (): ScreenLayoutState => ({
+    mode: "tall",
+    parts: preset("stream"),
+    text: "large",
+  });
+
+  it("saves, replaces by name and applies a setup", () => {
+    let state = saveSetup(base(), "  Stream  ");
+    expect(state.setups).toHaveLength(1);
+    expect(state.setups![0]).toMatchObject({ name: "Stream", text: "large" });
+    state = { ...state, parts: preset("chat"), text: undefined };
+    state = saveSetup(state, "stream");
+    expect(state.setups).toHaveLength(1);
+    expect(state.setups![0].parts.map((p) => p.kind)).toEqual([
+      "channels",
+      "here",
+      "members",
+    ]);
+    const other = saveSetup(
+      { ...state, parts: preset("stream"), text: "larger" },
+      "Live",
+    );
+    const used = applySetup(other, other.setups![1].id);
+    expect(used.parts.map((p) => p.kind)).toEqual(["call", "here", "channels"]);
+    expect(used.text).toBe("larger");
+    // new ids, so the parts are drawn afresh
+    expect(used.parts[0].id).not.toBe(other.setups![1].parts[0].id);
+    const back = applySetup(used, used.setups![0].id);
+    expect(back.text).toBeUndefined();
+  });
+
+  it("keeps at most six, refuses an empty name, forgets one", () => {
+    let state = base();
+    for (let i = 0; i < 8; i++) state = saveSetup(state, `s${i}`);
+    expect(state.setups).toHaveLength(MAX_SETUPS);
+    expect(saveSetup(state, "   ")).toBe(state);
+    const less = removeSetup(state, state.setups![0].id);
+    expect(less.setups).toHaveLength(MAX_SETUPS - 1);
+  });
+
+  it("cleans saved setups that do not work", () => {
+    const clean = cleanScreenLayout({
+      mode: "off",
+      parts: preset("chat"),
+      setups: [
+        { id: "a", name: "ok", parts: preset("rooms") },
+        { id: "a", name: "same id", parts: preset("call") },
+        { id: "b", name: "", parts: preset("call") },
+        { id: "c", name: "no parts" },
+        null,
+        { id: "d", name: "x".repeat(80), parts: [{ kind: "bogus" }] },
+      ],
+    });
+    expect(clean.setups!.map((s) => s.name.length)).toEqual([2, 7, 32]);
+    expect(new Set(clean.setups!.map((s) => s.id)).size).toBe(3);
+    // a setup's parts are a working layout (one `here`, two or more)
+    expect(clean.setups![2].parts.some((p) => p.kind === "here")).toBe(true);
   });
 });

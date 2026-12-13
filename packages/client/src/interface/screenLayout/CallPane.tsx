@@ -16,6 +16,7 @@ import { styled } from "styled-system/jsx";
 
 import { lazy } from "@revolt/common/lib/lazyPart";
 import { useVoice } from "@revolt/rtc";
+import { useState } from "@revolt/state";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 const CallPeople = lazy(() => import("./CallPeople"));
@@ -27,6 +28,7 @@ export function CallPane() {
 
   const channel = () => voice.channel();
   const connected = () => voice.state() === "CONNECTED";
+  const state = useState();
   const goToCall = () => {
     const c = channel();
     if (!c) return;
@@ -102,6 +104,28 @@ export function CallPane() {
               >
                 <Icon
                   name={voice.deafen() ? "headphones-slash" : "headphones"}
+                  size={20}
+                />
+              </button>
+              {/* streamer mode at hand while live (proposal 0040): hides
+                  email, tag, invites and message previews */}
+              <button
+                type="button"
+                class={control}
+                data-on={state.settings.streamerMode}
+                aria-pressed={state.settings.streamerMode}
+                aria-label={t`Streamer mode`}
+                title={
+                  state.settings.streamerMode
+                    ? t`Streamer mode is on: private details are hidden`
+                    : t`Streamer mode: hide private details`
+                }
+                onClick={() =>
+                  (state.settings.streamerMode = !state.settings.streamerMode)
+                }
+              >
+                <Icon
+                  name={state.settings.streamerMode ? "eye-slash" : "eye"}
                   size={20}
                 />
               </button>
@@ -210,6 +234,10 @@ const control = css({
   _hover: { background: "var(--z-nav-hover, var(--z-hover))" },
   _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
   _disabled: { opacity: 0.5, cursor: "default" },
+  "&[data-on='true']": {
+    color: "var(--z-accent-text, var(--z-accent))",
+    background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+  },
   "&[data-off='true']": {
     color: "var(--z-danger, #f23f42)",
   },

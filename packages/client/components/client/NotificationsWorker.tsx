@@ -16,6 +16,7 @@ import { notificationPolicy } from "@revolt/plugins/registry";
 import { useNavigate, useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 
+import { isSideWindow } from "@revolt/common/lib/sideWindow";
 import { useClient, useNotifications, useSound } from ".";
 import { isIgnored } from "./ignored";
 import {
@@ -235,8 +236,10 @@ export function NotificationsWorker() {
       body = t`Sent ${message.attachments!.length} attachments`;
     }
 
-    // Don't continue if we don't have notification permissions
+    // Don't continue if we don't have notification permissions; a side
+    // window leaves pop-ups and their sound to the main window
     if (
+      isSideWindow ||
       typeof Notification === "undefined" ||
       Notification.permission !== "granted" ||
       state.settings.desktopNotificationsState !== "allowed"

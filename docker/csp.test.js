@@ -105,6 +105,34 @@ test("frames: the media players the app embeds and the captcha, nothing else", (
   assert.ok(p["frame-src"].includes("https://clips.twitch.tv"));
   assert.ok(p["frame-src"].includes("https://challenges.cloudflare.com"));
   assert.ok(!p["frame-src"].includes("*"));
+  // every player of the video page (client videoSites.test.ts lists them)
+  for (const host of [
+    "chzzk.naver.com",
+    "embed.nicovideo.jp",
+    "embed.ted.com",
+    "open.douyin.com",
+    "open.spotify.com",
+    "platform.twitter.com",
+    "player.bilibili.com",
+    "player.kick.com",
+    "player.twitch.tv",
+    "player.vimeo.com",
+    "player.youku.com",
+    "streamable.com",
+    "tv.naver.com",
+    "v.qq.com",
+    "vod.sooplive.co.kr",
+    "w.soundcloud.com",
+    "widget.deezer.com",
+    "www.dailymotion.com",
+    "www.facebook.com",
+    "www.instagram.com",
+    "www.loom.com",
+    "www.snapchat.com",
+    "www.tiktok.com",
+    "www.youtube-nocookie.com",
+  ])
+    assert.ok(p["frame-src"].includes(`https://${host}`), host);
   assert.ok(!p["frame-src"].includes("'self'"));
 });
 

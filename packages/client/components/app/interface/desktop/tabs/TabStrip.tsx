@@ -20,6 +20,7 @@ import {
   ContextMenuDivider,
 } from "@revolt/app/menus/ContextMenu";
 import { useClient } from "@revolt/client";
+import { openInWindow } from "@revolt/common/lib/sideWindow";
 import { activeKeymap } from "@revolt/keybinds/active";
 import type { ShortcutId } from "@revolt/keybinds/keymap";
 import { comboKeys } from "@revolt/keybinds/keymapRules";
@@ -30,6 +31,7 @@ import { Tab, tabPath } from "@revolt/state/stores/tabsLogic";
 import { Avatar } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { useScreenLayoutOn } from "../../screenLayoutActive";
 import { usePlaceLabel } from "../placeLabel";
 import { useTabs } from "./TabsContext";
 
@@ -121,6 +123,8 @@ export function TabStrip() {
   const client = useClient();
   const voice = useVoice();
   const placeLabel = usePlaceLabel();
+  // a tall window in parts: the second tab shows in a part (proposal 0040)
+  const partsOn = useScreenLayoutOn();
   // the page's direction: in Arabic the bar mirrors, as the server list
   // under it does (owner, 2026-12-11), starting at the right
   const pageDir = useDirection();
@@ -364,6 +368,12 @@ export function TabStrip() {
           <Trans>Duplicate tab</Trans>
         </ContextMenuButton>
       </Show>
+      <ContextMenuButton
+        icon={<Icon name="app-window" size={18} />}
+        onClick={() => openInWindow(tabPath(tab))}
+      >
+        <Trans>Open in a new window</Trans>
+      </ContextMenuButton>
       {/* the only tab: split view opens with Home beside it */}
       <Show when={(tabs.tabs()?.tabs.length ?? 0) === 1}>
         <ContextMenuButton
@@ -371,7 +381,9 @@ export function TabStrip() {
           onClick={() => tabs.split()}
           actionIcon={<MenuKeys keys={keysFor("tab_split")} />}
         >
-          <Trans>Open in split view</Trans>
+          <Show when={partsOn()} fallback={<Trans>Open in split view</Trans>}>
+            <Trans>Open in a part</Trans>
+          </Show>
         </ContextMenuButton>
         <ContextMenuButton
           icon={<Icon name="plus" size={18} />}
@@ -392,7 +404,12 @@ export function TabStrip() {
               icon={<Icon name="split-view" size={18} />}
               onClick={() => tabs.split(tab.id)}
             >
-              <Trans>Open in split view</Trans>
+              <Show
+                when={partsOn()}
+                fallback={<Trans>Open in split view</Trans>}
+              >
+                <Trans>Open in a part</Trans>
+              </Show>
             </ContextMenuButton>
           }
         >
@@ -406,7 +423,9 @@ export function TabStrip() {
             icon={<Icon name="split-view" size={18} />}
             onClick={() => tabs.closeSplit()}
           >
-            <Trans>Close split view</Trans>
+            <Show when={partsOn()} fallback={<Trans>Close split view</Trans>}>
+              <Trans>One tab only</Trans>
+            </Show>
           </ContextMenuButton>
         </Show>
         <ContextMenuDivider />
@@ -486,7 +505,9 @@ export function TabStrip() {
             onClick={() => tabs.split()}
             actionIcon={<MenuKeys keys={keysFor("tab_split")} />}
           >
-            <Trans>Split view</Trans>
+            <Show when={partsOn()} fallback={<Trans>Split view</Trans>}>
+              <Trans>A second tab in a part</Trans>
+            </Show>
           </ContextMenuButton>
         }
       >
@@ -502,7 +523,9 @@ export function TabStrip() {
           onClick={() => tabs.closeSplit()}
           actionIcon={<MenuKeys keys={keysFor("tab_split")} />}
         >
-          <Trans>Close split view</Trans>
+          <Show when={partsOn()} fallback={<Trans>Close split view</Trans>}>
+            <Trans>One tab only</Trans>
+          </Show>
         </ContextMenuButton>
       </Show>
     </ContextMenu>

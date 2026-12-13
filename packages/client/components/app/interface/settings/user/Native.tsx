@@ -122,6 +122,8 @@ declare global {
       setBadgeCount?(count: number): void;
       /** Bring the window back (hidden to the tray, minimised) and in front */
       focusWindow?(): void;
+      /** A place of the app in a window of its own (newer apps) */
+      openWindow?(path: string): void;
       /** The game overlay (Zrzur Desktop with an overlay, newer apps) */
       overlay?: {
         state(): Promise<unknown>;

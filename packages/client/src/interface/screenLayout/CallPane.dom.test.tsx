@@ -36,6 +36,19 @@ vi.mock("@revolt/rtc", () => ({
   }),
 }));
 vi.mock("@solidjs/router", () => ({ useNavigate: () => navigate }));
+const [streamer, setStreamer] = createSignal(false);
+vi.mock("@revolt/state", () => ({
+  useState: () => ({
+    settings: {
+      get streamerMode() {
+        return streamer();
+      },
+      set streamerMode(value: boolean) {
+        setStreamer(value);
+      },
+    },
+  }),
+}));
 vi.mock("@revolt/ui/icons/Icon", () => ({
   Icon: (props: { name: string }) => <i data-icon={props.name} />,
 }));
@@ -135,4 +148,21 @@ it("a direct call goes to its conversation", () => {
   mount();
   ($("[data-call-part] button[title='Go to the call']") as HTMLElement).click();
   expect(navigate).toHaveBeenCalledWith("/channel/d1");
+});
+
+it("streamer mode switches from the call part", () => {
+  setStreamer(false);
+  setChannel({ id: "c", name: "Voice", serverId: "s", server: { name: "S" } });
+  setState("CONNECTED");
+  mount();
+  const toggle = button("Streamer mode");
+  expect(toggle.getAttribute("aria-pressed")).toBe("false");
+  toggle.click();
+  expect(streamer()).toBe(true);
+  expect(toggle.getAttribute("aria-pressed")).toBe("true");
+  expect(toggle.querySelector("[data-icon]")?.getAttribute("data-icon")).toBe(
+    "eye-slash",
+  );
+  toggle.click();
+  expect(streamer()).toBe(false);
 });

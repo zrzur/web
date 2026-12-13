@@ -3,7 +3,7 @@
  * on; the window in parts on top of each other, each part showing what you
  * choose. Kept on this device only.
  */
-import { For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { css } from "styled-system/css";
@@ -17,6 +17,8 @@ import {
   type ScreenLayoutMode,
   type TextSize,
   MAX_PARTS,
+  MAX_SETUP_NAME,
+  MAX_SETUPS,
   MIN_PARTS,
   movePart,
   PART_KINDS,
@@ -38,6 +40,7 @@ export function ScreenLayoutSettings() {
   const state = useState();
   const { t } = useLingui();
   const parts = () => state.screenLayout.parts;
+  const [setupDraft, setSetupDraft] = createSignal("");
   const save = (next: Part[]) => state.screenLayout.setParts(next);
 
   const kindName = (kind: PartKind) =>
@@ -159,6 +162,83 @@ export function ScreenLayoutSettings() {
             )}
           </For>
         </Presets>
+      </SettingsSection>
+
+      <SettingsSection title={<Trans>Your setups</Trans>}>
+        <Note>
+          <Trans>
+            Save the parts as they are now under a name, such as Stream or
+            Moderation, and switch back with one click. Each part's menu lists
+            them too.
+          </Trans>
+        </Note>
+        <For each={state.screenLayout.setups}>
+          {(setup) => (
+            <PartRow>
+              <Icon name="squares-four" size={16} />
+              <strong dir="auto" class={setupName}>
+                {setup.name}
+              </strong>
+              <span style={{ flex: 1 }} />
+              <button
+                type="button"
+                class={addButton}
+                onClick={() => state.screenLayout.useSetup(setup.id)}
+              >
+                <Trans>Use</Trans>
+              </button>
+              <button
+                type="button"
+                class={iconButton}
+                aria-label={t`Forget the setup ${setup.name}`}
+                onClick={() => state.screenLayout.removeSetup(setup.id)}
+              >
+                <Icon name="trash" size={16} />
+              </button>
+            </PartRow>
+          )}
+        </For>
+        <form
+          class={setupForm}
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!setupDraft().trim()) return;
+            state.screenLayout.saveSetup(setupDraft());
+            setSetupDraft("");
+          }}
+        >
+          <input
+            dir="auto"
+            value={setupDraft()}
+            maxLength={MAX_SETUP_NAME}
+            aria-label={t`Name of the setup`}
+            placeholder={t`Name, such as Stream`}
+            onInput={(event) => setSetupDraft(event.currentTarget.value)}
+          />
+          <button
+            type="submit"
+            class={addButton}
+            disabled={
+              !setupDraft().trim() ||
+              (state.screenLayout.setups.length >= MAX_SETUPS &&
+                !state.screenLayout.setups.some(
+                  (setup) =>
+                    setup.name.toLowerCase() ===
+                    setupDraft().trim().toLowerCase(),
+                ))
+            }
+          >
+            <Trans>Save the parts as a setup</Trans>
+          </button>
+        </form>
+        <Show when={state.screenLayout.setups.length >= MAX_SETUPS}>
+          <Note>
+            <Trans>
+              Six setups is the most. Forget one to save another, or save under
+              the same name to replace it.
+            </Trans>
+          </Note>
+        </Show>
       </SettingsSection>
 
       <SettingsSection title={<Trans>Parts, top to bottom</Trans>}>
@@ -344,4 +424,30 @@ const addButton = css({
   fontSize: "14px",
   _hover: { textDecoration: "underline" },
   _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
+});
+
+const setupName = css({
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
+
+const setupForm = css({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: "12px",
+  "& input": {
+    flex: "1 1 200px",
+    minWidth: 0,
+    height: "36px",
+    padding: "0 10px",
+    borderRadius: "var(--z-radius-sm, 6px)",
+    border: "1px solid var(--z-border-subtle)",
+    background: "var(--z-bg-input, var(--z-bg-shell))",
+    color: "var(--z-fg-primary)",
+    font: "inherit",
+    _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
+  },
+  "& button:disabled": { opacity: 0.4, cursor: "default" },
 });

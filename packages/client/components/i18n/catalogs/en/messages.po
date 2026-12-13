@@ -51079,3 +51079,135 @@ msgstr "Not while Zrzur is on another screen"
 #: components/app/interface/settings/user/Native.tsx
 msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
 msgstr "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} video"
+msgstr "{0} video"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch a video here"
+msgstr "Watch a video here"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link from YouTube, Twitch or Kick. It plays in this tab, and the chat stays beside it."
+msgstr "Paste a link from YouTube, Twitch or Kick. It plays in this tab, and the chat stays beside it."
+
+#: src/interface/video/VideoPage.tsx
+msgid "Video link"
+msgstr "Video link"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch"
+msgstr "Watch"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is not a video link from YouTube, Twitch or Kick."
+msgstr "This is not a video link from YouTube, Twitch or Kick."
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch large"
+msgstr "Watch large"
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch in a new tab"
+msgstr "Watch in a new tab"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a part"
+msgstr "Open in a part"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "A second tab in a part"
+msgstr "A second tab in a part"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "One tab only"
+msgstr "One tab only"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a new window"
+msgstr "Open in a new window"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A video…"
+msgstr "A video…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open in a new tab"
+msgstr "Open in a new tab"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Your setups"
+msgstr "Your setups"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as they are now under a name, such as Stream or Moderation, and switch back with one click. Each part's menu lists them too."
+msgstr "Save the parts as they are now under a name, such as Stream or Moderation, and switch back with one click. Each part's menu lists them too."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Use"
+msgstr "Use"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Forget the setup {0}"
+msgstr "Forget the setup {0}"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name of the setup"
+msgstr "Name of the setup"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name, such as Stream"
+msgstr "Name, such as Stream"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as a setup"
+msgstr "Save the parts as a setup"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Six setups is the most. Forget one to save another, or save under the same name to replace it."
+msgstr "Six setups is the most. Forget one to save another, or save under the same name to replace it."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode is on: private details are hidden"
+msgstr "Streamer mode is on: private details are hidden"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode: hide private details"
+msgstr "Streamer mode: hide private details"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Another video"
+msgstr "Another video"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link to a video, a live channel or a song. It plays here, and the chat stays beside it."
+msgstr "Paste a link to a video, a live channel or a song. It plays here, and the chat stays beside it."
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} does not let other apps play its videos. Watch it on the site itself."
+msgstr "{0} does not let other apps play its videos. Watch it on the site itself."
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is a short link. Open it once, then paste the full address."
+msgstr "This is a short link. Open it once, then paste the full address."
+
+#: src/interface/video/VideoPage.tsx
+msgid "This link is not from a site that can play here."
+msgstr "This link is not from a site that can play here."
+
+#: src/interface/video/VideoPage.tsx
+msgid "Sites that play here"
+msgstr "Sites that play here"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Live and clips"
+msgstr "Live and clips"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Short videos"
+msgstr "Short videos"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Music and podcasts"
+msgstr "Music and podcasts"

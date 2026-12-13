@@ -8,6 +8,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // link is a real tap target next to "Load", not a word inside the sentence.
 
 vi.mock("@revolt/client", () => ({ useClient: () => () => undefined }));
+// "Watch in a new tab" / "Watch large" (proposal 0040)
+const tabs = vi.hoisted(() => ({
+  on: false,
+  openPath: vi.fn(() => true),
+}));
+const navigate = vi.hoisted(() => vi.fn());
+vi.mock("@revolt/app/interface/desktop/tabs/TabsContext", () => ({
+  useTabs: () => ({ enabled: () => tabs.on, openPath: tabs.openPath }),
+}));
+vi.mock("@revolt/routing", () => ({ useNavigate: () => navigate }));
+vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <i /> }));
 vi.mock("@revolt/ui/components/design", () => ({
   Button: (props: {
     children: unknown;
@@ -114,5 +125,31 @@ describe("SpecialEmbed players", () => {
     expect(new URL(frame.src).searchParams.get("autoplay")).toBe("1");
     expect(frame.getAttribute("allow")).toContain("autoplay");
     expect(frame.getAttribute("sandbox")).not.toContain("allow-forms");
+  });
+});
+
+describe("SpecialEmbed: a video opens large (proposal 0040)", () => {
+  const watch = () =>
+    [...document.querySelectorAll("button")].find((button) =>
+      /Watch/.test(button.textContent ?? ""),
+    );
+
+  it("opens a new tab while tabs are on", () => {
+    tabs.on = true;
+    tabs.openPath.mockClear();
+    setup("YouTube");
+    expect(watch()!.textContent).toContain("Watch in a new tab");
+    watch()!.click();
+    expect(tabs.openPath).toHaveBeenCalledWith("/video/youtube/jNQXAC9IVRw");
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it("goes to the video page without tabs", () => {
+    tabs.on = false;
+    navigate.mockClear();
+    setup("YouTube");
+    expect(watch()!.textContent).toContain("Watch large");
+    watch()!.click();
+    expect(navigate).toHaveBeenCalledWith("/video/youtube/jNQXAC9IVRw");
   });
 });

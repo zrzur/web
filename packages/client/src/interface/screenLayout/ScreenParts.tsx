@@ -35,7 +35,10 @@ import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
-import { SideViewContext } from "@revolt/app/interface/desktop/tabs/TabsContext";
+import {
+  SideViewContext,
+  useTabs,
+} from "@revolt/app/interface/desktop/tabs/TabsContext";
 import {
   ContextMenu,
   ContextMenuButton,
@@ -43,6 +46,7 @@ import {
 } from "@revolt/app/menus/ContextMenu";
 import { useClient } from "@revolt/client";
 import { NarrowLayout } from "@revolt/common";
+import { openInWindow } from "@revolt/common/lib/sideWindow";
 import { channelListed } from "@revolt/keybinds/quickSwitch";
 import { useModals } from "@revolt/modal";
 import { useSmartParams } from "@revolt/routing";
@@ -57,10 +61,14 @@ import {
   removePart,
   resizeAt,
   setKind,
+  sidePartId,
   splitPart,
   updatePart,
+  withSidePart,
 } from "@revolt/state/stores/screenLayoutLogic";
 import { tabbablePath } from "@revolt/state/stores/tabPlace";
+import { splitTab, tabPath } from "@revolt/state/stores/tabsLogic";
+import { videoFromPath, videoSiteName } from "@revolt/state/stores/videoPlace";
 import { Avatar } from "@revolt/ui";
 import { PageBoundary } from "@revolt/ui/components/utils/PageBoundary";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
@@ -89,6 +97,28 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
   const partOf = (id: string) => parts().find((part) => part.id === id);
   // a part choosing its place shows the picker instead of its page
   const [picking, setPicking] = createSignal<string>();
+
+  // tabs, split view (proposal 0040): on a tall window the side tab shows
+  // in the first part of its own place, kept in step with the tab
+  const tabs = useTabs();
+  const sidePath = createMemo(() => {
+    const value = tabs?.tabs();
+    const side = value ? splitTab(value) : undefined;
+    return side ? tabPath(side) : undefined;
+  });
+  const sideId = () => (sidePath() ? sidePartId(parts()) : undefined);
+  createEffect(
+    on(sidePath, (path) => {
+      if (!path) return;
+      // the part takes the tab's place, so its bar names it and it stays
+      // there when split view closes
+      const next = withSidePart(untrack(parts), path);
+      const id = sidePartId(next);
+      const part = next.find((entry) => entry.id === id);
+      save(id && part?.path !== path ? updatePart(next, id, { path }) : next);
+    }),
+  );
+  const sideFocused = () => !!tabs?.tabs()?.sideFocus;
 
   let column!: HTMLDivElement;
   const rows = () =>
@@ -147,6 +177,10 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
                 data-kind={part().kind}
                 data-folded={!!part().folded}
                 data-composer-scope
+                // the side tab of split view: clicks give it the focus, and
+                // the sidebar's places open in it then (TabsContext.tsx)
+                data-split-side={sideId() === id ? "" : undefined}
+                data-focused={sideId() === id ? sideFocused() : undefined}
               >
                 <PartBar
                   part={part()}
@@ -172,8 +206,7 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
                       <Match when={part().kind === "here"}>{page()}</Match>
                       <Match when={part().kind === "place"}>
                         <Show
-                          when={part().path}
-                          keyed
+                          when={sideId() === id ? sidePath() : part().path}
                           fallback={
                             <Empty>
                               <Trans>This part shows a place of its own.</Trans>
@@ -188,11 +221,14 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
                           }
                         >
                           {(path) => (
+                            // the same pane follows the address (drawn
+                            // again only for another part)
                             <PlacePane
-                              path={path}
-                              onMoved={(next) =>
-                                save(updatePart(parts(), id, { path: next }))
-                              }
+                              path={path()}
+                              onMoved={(next) => {
+                                if (sideId() === id) tabs?.sideNavigated(next);
+                                save(updatePart(parts(), id, { path: next }));
+                              }}
                             />
                           )}
                         </Show>
@@ -260,6 +296,10 @@ function usePartName() {
     }
     if (path.startsWith("/friends"))
       return { name: t`Friends`, icon: "users-three" };
+    if (/^\/video(\/|$)/.test(path)) {
+      const video = videoFromPath(path);
+      return { name: video ? videoSiteName(video) : t`Video`, icon: "play" };
+    }
     const serverId = /^\/server\/([^/]+)/.exec(path)?.[1];
     if (serverId)
       return {
@@ -300,6 +340,8 @@ function PartBar(props: {
   const { openModal } = useModals();
   const nameOf = usePartName();
   const name = () => nameOf(props.part);
+  const tabs = useTabs();
+  const state = useState();
   const show = (kind: PartKind) =>
     props.save(setKind(props.parts(), props.part.id, kind));
 
@@ -335,6 +377,33 @@ function PartBar(props: {
       >
         <Trans>The call</Trans>
       </ContextMenuButton>
+      <ContextMenuButton
+        icon={<Icon name="play" size={18} />}
+        onClick={() =>
+          props.save(setKind(props.parts(), props.part.id, "place", "/video"))
+        }
+      >
+        <Trans>A video…</Trans>
+      </ContextMenuButton>
+      {/* a place of its own as a tab, while tabs are on */}
+      <Show
+        when={tabs?.enabled() && props.part.kind === "place" && props.part.path}
+      >
+        <ContextMenuButton
+          icon={<Icon name="plus" size={18} />}
+          onClick={() => tabs?.openPath(props.part.path!)}
+        >
+          <Trans>Open in a new tab</Trans>
+        </ContextMenuButton>
+      </Show>
+      <Show when={props.part.kind === "place" && props.part.path}>
+        <ContextMenuButton
+          icon={<Icon name="app-window" size={18} />}
+          onClick={() => openInWindow(props.part.path!)}
+        >
+          <Trans>Open in a new window</Trans>
+        </ContextMenuButton>
+      </Show>
       <ContextMenuDivider />
       <Show when={props.count < MAX_PARTS}>
         <ContextMenuButton
@@ -370,6 +439,20 @@ function PartBar(props: {
         >
           <Trans>Remove this part</Trans>
         </ContextMenuButton>
+      </Show>
+      {/* the saved setups: switch with one click (proposal 0040) */}
+      <Show when={state.screenLayout.setups.length}>
+        <ContextMenuDivider />
+        <For each={state.screenLayout.setups}>
+          {(setup) => (
+            <ContextMenuButton
+              icon={<Icon name="squares-four" size={18} />}
+              onClick={() => state.screenLayout.useSetup(setup.id)}
+            >
+              {setup.name}
+            </ContextMenuButton>
+          )}
+        </For>
       </Show>
       <ContextMenuDivider />
       <ContextMenuButton

@@ -52,6 +52,9 @@ const ServerHome = lazy(() =>
 const ChannelPage = lazy(() =>
   import("./channels/ChannelPage").then((m) => ({ default: m.ChannelPage })),
 );
+const VideoPage = lazy(() =>
+  import("./video/VideoPage").then((m) => ({ default: m.VideoPage })),
+);
 const Friends = lazy(() =>
   import("./Friends").then((m) => ({ default: m.Friends })),
 );
@@ -101,6 +104,7 @@ export const sideRoutes = () => (
   <>
     <Route path="/discover/*" component={Discover} />
     <Route path="/designs/*" component={Designs} />
+    <Route path="/video/:site?/:id?" component={VideoPage} />
     <Route path="/friends" component={Friends} />
     <Route path="/events" component={MyEventsPage} />
     <Route path="/teams/:page?" component={TeamsHome} />

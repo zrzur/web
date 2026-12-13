@@ -7,9 +7,13 @@ import {
   type ScreenLayoutMode,
   type ScreenLayoutState,
   type TextSize,
+  type Setup,
   cleanScreenLayout,
   defaultScreenLayout,
   preset,
+  removeSetup,
+  saveSetup,
+  applySetup,
 } from "./screenLayoutLogic";
 
 /**
@@ -64,6 +68,33 @@ export class ScreenLayout extends AbstractStore<
 
   setText(text: TextSize) {
     this.set("text", text === "normal" ? undefined : text);
+  }
+
+  /** The setups the person saved */
+  get setups(): Setup[] {
+    return this.get().setups ?? [];
+  }
+
+  /** Save the parts and text size under a name (the same name replaces it) */
+  saveSetup(name: string) {
+    this.setAll(saveSetup(this.get(), name));
+  }
+
+  /** Switch to a saved setup */
+  useSetup(id: string) {
+    this.setAll(applySetup(this.get(), id));
+  }
+
+  /** Forget a saved setup */
+  removeSetup(id: string) {
+    this.setAll(removeSetup(this.get(), id));
+  }
+
+  private setAll(next: TypeScreenLayout) {
+    const clean = cleanScreenLayout(next);
+    this.set("parts", clean.parts);
+    this.set("text", clean.text);
+    this.set("setups", clean.setups);
   }
 
   /** Start again from a ready arrangement */

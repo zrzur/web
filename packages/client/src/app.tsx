@@ -32,6 +32,9 @@ const ChannelPage = lazy(() =>
 );
 
 // pages that are not the first screen load when opened
+const VideoPage = lazy(() =>
+  import("./interface/video/VideoPage").then((m) => ({ default: m.VideoPage })),
+);
 const Friends = lazy(() =>
   import("./interface/Friends").then((m) => ({ default: m.Friends })),
 );
@@ -168,6 +171,7 @@ const appRoutes = () => (
       <Route path="/gift/:code" component={GiftRedirect} />
       {/* the short form, for a server whose short-link origin is the app itself */}
       <Route path="/b/:code" component={BotRedirect} />
+      <Route path="/video/:site?/:id?" component={VideoPage} />
       <Route path="/friends" component={Friends} />
       <Route path="/events" component={MyEventsPage} />
       <Route path="/teams/:page?" component={TeamsHome} />

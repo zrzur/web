@@ -3,11 +3,15 @@
  * a name, a picture and the activity of its channel without drawing it.
  */
 
+import { type Video, videoFromPath } from "./videoPlace";
+
 export type TabPlace =
   | { kind: "channel"; channelId: string; serverId?: string }
   | { kind: "server"; serverId: string }
   | { kind: "friends" }
   | { kind: "home" }
+  /** the video page (proposal 0040) */
+  | { kind: "video"; video?: Video }
   | { kind: "other"; path: string };
 
 const ID = "([0-9A-HJKMNP-TV-Z]{26})";
@@ -25,6 +29,9 @@ export function tabPlace(path: string): TabPlace {
   if (m) return { kind: "server", serverId: m[1] };
   if (/^\/friends\/?$/.test(path)) return { kind: "friends" };
   if (path === "/" || /^\/app\/?$/.test(path)) return { kind: "home" };
+  if (/^\/video\/?$/.test(path)) return { kind: "video" };
+  const video = videoFromPath(path);
+  if (video) return { kind: "video", video };
   return { kind: "other", path };
 }
 

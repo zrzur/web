@@ -74,6 +74,8 @@ export type TabsController = {
   move(id: string, to: number): void;
   /** A new tab on Home (the + button) */
   openHome(): void;
+  /** A new tab in front on one of the app's places (false: all nine open) */
+  openPath(path: string): boolean;
   /** A tab was closed in this run, and there is room to bring it back */
   canReopen: Accessor<boolean>;
   /** The last closed tab back, with its history, where it was */
@@ -370,6 +372,12 @@ export function TabsWorker(props: {
     pin: (id) => update((s) => togglePin(s, id)),
     move: (id, to) => update((s) => moveTab(s, id, to)),
     openHome: () => update((s) => openTab(s, "/app")),
+    openPath: (path) => {
+      const current = tabs();
+      if (!current || current.tabs.length >= MAX_TABS) return false;
+      update((s) => openTab(s, path));
+      return true;
+    },
     canReopen: () => closed().length > 0 && !full(),
     reopen,
     duplicate: (id) => update((s) => duplicateTab(s, id)),

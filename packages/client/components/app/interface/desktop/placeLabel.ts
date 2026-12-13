@@ -5,6 +5,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { useClient } from "@revolt/client";
 import { paramsFromPathname } from "@revolt/routing";
+import { videoFromPath, videoSiteName } from "@revolt/state/stores/videoPlace";
 import type { IconName } from "@revolt/ui/icons/Icon";
 
 /** How a place is shown: in the title bar, and on a tab */
@@ -57,6 +58,9 @@ export function usePlaceLabel() {
 
     if (pathname.startsWith("/friends"))
       return { name: t`Friends`, icon: "users" };
+    const video = videoFromPath(pathname);
+    if (video) return { name: videoSiteName(video), icon: "play" };
+    if (/^\/video\/?$/.test(pathname)) return { name: t`Video`, icon: "play" };
     if (pathname.startsWith("/discover"))
       return { name: t`Discover`, icon: "compass" };
     if (pathname.startsWith("/events"))

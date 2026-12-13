@@ -52,6 +52,16 @@ const PLAYER_ORIGINS = [
   "https://coub.com",
   "https://store.steampowered.com",
   "https://www.facebook.com",
+  // the video page's sites (proposal 0040, client videoPlace.ts)
+  "https://platform.twitter.com",
+  "https://www.snapchat.com",
+  "https://open.douyin.com",
+  "https://player.youku.com",
+  "https://v.qq.com",
+  "https://embed.nicovideo.jp",
+  "https://tv.naver.com",
+  "https://chzzk.naver.com",
+  "https://vod.sooplive.co.kr",
 ];
 
 /** Cloudflare Turnstile hosts (sign-up, password reset, sign-in step-up) */

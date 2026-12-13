@@ -49400,3 +49400,135 @@ msgstr "Zrzur 在另一块屏幕上时不显示"
 #: components/app/interface/settings/user/Native.tsx
 msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
 msgstr "当 Zrzur 在游戏旁的第二块屏幕上打开时，消息只在那里显示，不会同时显示在游戏上方。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} video"
+msgstr "{0} 视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch a video here"
+msgstr "在这里看视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link from YouTube, Twitch or Kick. It plays in this tab, and the chat stays beside it."
+msgstr "粘贴 YouTube、Twitch 或 Kick 的链接。视频在此标签页中播放，聊天留在旁边。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Video link"
+msgstr "视频链接"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch"
+msgstr "观看"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is not a video link from YouTube, Twitch or Kick."
+msgstr "这不是 YouTube、Twitch 或 Kick 的视频链接。"
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch large"
+msgstr "放大观看"
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch in a new tab"
+msgstr "在新标签页中观看"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a part"
+msgstr "在一个部分中打开"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "A second tab in a part"
+msgstr "在一个部分中显示第二个标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "One tab only"
+msgstr "只显示一个标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a new window"
+msgstr "在新窗口中打开"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A video…"
+msgstr "一个视频…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open in a new tab"
+msgstr "在新标签页中打开"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Your setups"
+msgstr "你的布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as they are now under a name, such as Stream or Moderation, and switch back with one click. Each part's menu lists them too."
+msgstr "将当前的各部分以一个名称保存，例如“直播”或“管理”，一键切换回来。每个部分的菜单也会列出它们。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Use"
+msgstr "使用"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Forget the setup {0}"
+msgstr "删除布局 {0}"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name of the setup"
+msgstr "布局名称"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name, such as Stream"
+msgstr "名称，例如“直播”"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as a setup"
+msgstr "将各部分保存为布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Six setups is the most. Forget one to save another, or save under the same name to replace it."
+msgstr "最多六个布局。删除一个才能保存新的，或用相同名称保存以替换它。"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode is on: private details are hidden"
+msgstr "主播模式已开启：私人信息已隐藏"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode: hide private details"
+msgstr "主播模式：隐藏私人信息"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Another video"
+msgstr "换个视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link to a video, a live channel or a song. It plays here, and the chat stays beside it."
+msgstr "粘贴视频、直播或歌曲的链接。它会在这里播放，聊天留在旁边。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} does not let other apps play its videos. Watch it on the site itself."
+msgstr "{0} 不允许其他应用播放它的视频。请在该网站上观看。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is a short link. Open it once, then paste the full address."
+msgstr "这是短链接。先打开一次，再粘贴完整地址。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This link is not from a site that can play here."
+msgstr "此链接所属的网站无法在这里播放。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Sites that play here"
+msgstr "可在这里播放的网站"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Live and clips"
+msgstr "直播和片段"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Short videos"
+msgstr "短视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Music and podcasts"
+msgstr "音乐和播客"

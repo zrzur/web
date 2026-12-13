@@ -50,12 +50,26 @@ export type Part = {
   folded?: boolean;
 };
 
+/** A setup the person saved: parts and text size, under a name of theirs */
+export type Setup = {
+  id: string;
+  name: string;
+  parts: Part[];
+  text?: TextSize;
+};
+
 export type ScreenLayoutState = {
   mode: ScreenLayoutMode;
   parts: Part[];
   /** larger text in the parts, to read from further away (normal if unset) */
   text?: TextSize;
+  /** saved setups ("Stream", "Moderation"), proposal 0040 */
+  setups?: Setup[];
 };
+
+/** Most setups kept, and the longest name */
+export const MAX_SETUPS = 6;
+export const MAX_SETUP_NAME = 32;
 
 /** Fewest and most parts */
 export const MIN_PARTS = 2;
@@ -159,7 +173,96 @@ export function cleanScreenLayout(input: unknown): ScreenLayoutState {
   parts = parts.map((part) =>
     ids.has(part.id) ? { ...part, id: partId() } : (ids.add(part.id), part),
   );
-  return { mode, parts, ...(text ? { text } : {}) };
+  const setups = cleanSetups(raw.setups);
+  return {
+    mode,
+    parts,
+    ...(text ? { text } : {}),
+    ...(setups.length ? { setups } : {}),
+  };
+}
+
+/** Saved setups that work: a name, parts that work, at most six */
+function cleanSetups(input: unknown): Setup[] {
+  if (!Array.isArray(input)) return [];
+  const seen = new Set<string>();
+  const setups: Setup[] = [];
+  for (const raw of input as Partial<Setup>[]) {
+    if (!raw || typeof raw !== "object") continue;
+    const name =
+      typeof raw.name === "string"
+        ? raw.name.trim().slice(0, MAX_SETUP_NAME)
+        : "";
+    if (!name || !Array.isArray(raw.parts)) continue;
+    const id =
+      typeof raw.id === "string" && raw.id && !seen.has(raw.id)
+        ? raw.id
+        : partId();
+    seen.add(id);
+    const clean = cleanScreenLayout({ parts: raw.parts, text: raw.text });
+    setups.push({
+      id,
+      name,
+      parts: clean.parts,
+      ...(clean.text ? { text: clean.text } : {}),
+    });
+    if (setups.length >= MAX_SETUPS) break;
+  }
+  return setups;
+}
+
+/**
+ * Save the parts and text size as a setup. The same name (case ignored)
+ * replaces that setup; with six already, nothing is saved.
+ */
+export function saveSetup(
+  state: ScreenLayoutState,
+  name: string,
+): ScreenLayoutState {
+  const clean = name.trim().slice(0, MAX_SETUP_NAME);
+  if (!clean) return state;
+  const setups = state.setups ?? [];
+  const same = setups.find(
+    (setup) => setup.name.toLowerCase() === clean.toLowerCase(),
+  );
+  const setup: Setup = {
+    id: same?.id ?? partId(),
+    name: clean,
+    parts: state.parts.map((part) => ({ ...part })),
+    ...(state.text ? { text: state.text } : {}),
+  };
+  if (same)
+    return {
+      ...state,
+      setups: setups.map((entry) => (entry.id === same.id ? setup : entry)),
+    };
+  if (setups.length >= MAX_SETUPS) return state;
+  return { ...state, setups: [...setups, setup] };
+}
+
+/** Use a saved setup: its parts (new ids) and its text size */
+export function applySetup(
+  state: ScreenLayoutState,
+  id: string,
+): ScreenLayoutState {
+  const setup = state.setups?.find((entry) => entry.id === id);
+  if (!setup) return state;
+  const { text: _text, ...rest } = state;
+  return {
+    ...rest,
+    parts: setup.parts.map((part) => ({ ...part, id: partId() })),
+    ...(setup.text ? { text: setup.text } : {}),
+  };
+}
+
+/** Forget a saved setup */
+export function removeSetup(
+  state: ScreenLayoutState,
+  id: string,
+): ScreenLayoutState {
+  const setups = (state.setups ?? []).filter((entry) => entry.id !== id);
+  const { setups: _old, ...rest } = state;
+  return setups.length ? { ...rest, setups } : rest;
 }
 
 /** Whether the parts are drawn now */
@@ -278,3 +381,22 @@ export function resizeAt(parts: Part[], index: number, delta: number): Part[] {
   next[index + 1] = { ...parts[index + 1], size: a + b - nextA, folded: false };
   return next;
 }
+
+/**
+ * Split view on a tall window (proposal 0040): the side tab shows in the
+ * first `place` part. With none, the part where you are is split and the
+ * new half under it shows the side tab; with four parts already, the last
+ * part that is not where you are shows it instead.
+ */
+export function withSidePart(parts: Part[], path: string): Part[] {
+  if (parts.some((part) => part.kind === "place")) return parts;
+  const here = parts.find((part) => part.kind === "here");
+  if (parts.length < MAX_PARTS && here)
+    return splitPart(parts, here.id, "place", path);
+  const last = [...parts].reverse().find((part) => part.kind !== "here");
+  return last ? setKind(parts, last.id, "place", path) : parts;
+}
+
+/** The part that shows the split view's side tab: the first `place` part */
+export const sidePartId = (parts: Part[]) =>
+  parts.find((part) => part.kind === "place")?.id;
