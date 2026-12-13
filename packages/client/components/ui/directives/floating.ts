@@ -185,7 +185,27 @@ export function floating(element: HTMLElement, accessor: Accessor<Props>) {
     event.stopPropagation();
     event.stopImmediatePropagation();
 
+    // opened without a pointer (Enter or Space on a menu button, the menu
+    // key, Shift+F10): the menu hangs from the element, not from wherever
+    // the mouse was last (it opened in the middle of the page)
+    const fromKeys =
+      event instanceof KeyboardEvent ||
+      (event instanceof MouseEvent && event.detail === 0);
+    if (fromKeys) pointAtElement();
+
     trigger("contextMenu");
+  }
+
+  /** Tell the menus the element's corner, on the side text starts */
+  function pointAtElement() {
+    const rect = element.getBoundingClientRect();
+    const rtl = getComputedStyle(element).direction === "rtl";
+    document.dispatchEvent(
+      new PointerEvent("pointermove", {
+        clientX: rtl ? rect.right : rect.left,
+        clientY: rect.bottom,
+      }),
+    );
   }
 
   /**

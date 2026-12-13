@@ -513,7 +513,13 @@ function PartBar(props: {
         type="button"
         class={barButton}
         aria-label={t`Change what this part shows: ${name().name}`}
-        use:floating={{ contextMenu: menu, contextMenuHandler: "click" }}
+        // under its button (a menu button, not a right-click): from the
+        // keyboard it opened where the mouse last was, in a corner
+        use:floating={{
+          contextMenu: menu,
+          contextMenuHandler: "click",
+          contextMenuPlacement: "bottom-start",
+        }}
       >
         <Icon name={name().icon} size={15} />
         <span class={barName} dir="auto">
