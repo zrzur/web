@@ -532,3 +532,12 @@ input[type="number"]::-webkit-outer-spin-button {
 :where([data-message-text] [dir="auto"]:not(pre, code, pre *)) {
   text-align: start;
 }
+/* ...and each paragraph is only as wide as its words (owner, 2026-12-13:
+   the eye shouldn't jump from the name on one side to Arabic on the far
+   other side). A narrower block sits on the page's start side, by the
+   name, while its text still reads right to left inside it; a paragraph
+   that fills the line is full width as before. */
+:where([data-message-text] :is(p, h1, h2, h3, h4, h5, h6)[dir="auto"]) {
+  width: fit-content;
+  max-width: 100%;
+}
