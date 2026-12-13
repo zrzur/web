@@ -198,8 +198,6 @@ const Description = styled("div", {
     lineHeight: "20px",
     overflow: "hidden",
     wordWrap: "break-word",
-    // like message text: Arabic starts on the right, English on the left
-    '& [dir="auto"]:not(pre, code, pre *)': { textAlign: "start" },
     // folded: about twelve lines, fading out
     "&[data-folded]": {
       maxHeight: "240px",
@@ -220,7 +218,10 @@ function LongDescription(props: { text: string }) {
   const long = () => props.text.length > FOLD_AT;
   return (
     <div>
-      <Description data-folded={long() && !open() ? "" : undefined}>
+      <Description
+        data-message-text
+        data-folded={long() && !open() ? "" : undefined}
+      >
         <Markdown content={props.text} />
       </Description>
       <Show when={long()}>
@@ -404,7 +405,7 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                 {(field) => (
                   <Field>
                     <FieldName>{renderSimpleMarkdown(field.name)}</FieldName>
-                    <Description>
+                    <Description data-message-text>
                       <Markdown content={field.value} />
                     </Description>
                   </Field>

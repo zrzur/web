@@ -524,3 +524,11 @@ input[type="number"]::-webkit-outer-spin-button {
 :where(:root[dir="ltr"] [dir="auto"]:not(pre, code, pre *)) {
   text-align: left;
 }
+/* Messages are the exception (owner, 2026-12-13): each paragraph a person
+   wrote lines up with its own direction, so Arabic starts on the right and
+   English on the left in any interface language. Same zero specificity and
+   outside any layer like the rule above, so coming after it is what wins
+   (a Panda style would sit in a layer and always lose to it). */
+:where([data-message-text] [dir="auto"]:not(pre, code, pre *)) {
+  text-align: start;
+}
