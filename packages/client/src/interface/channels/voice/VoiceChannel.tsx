@@ -391,7 +391,7 @@ function Unavailable(props: ChannelPageProps) {
         <RoomIcon>
           <Icon name="speaker-high" size={34} />
         </RoomIcon>
-        <RoomName>{props.channel.name}</RoomName>
+        <RoomName dir="auto">{props.channel.name}</RoomName>
         <RoomHint>
           {count() === 0
             ? t`No one is here yet. Start the call and others can join.`

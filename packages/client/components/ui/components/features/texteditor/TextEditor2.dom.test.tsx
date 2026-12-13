@@ -274,3 +274,58 @@ describe("TextEditor2 pasting text", () => {
     expect(onPasteText).not.toHaveBeenCalled();
   });
 });
+
+/**
+ * Owner, 2026-12-13 (desktop app in German): the box read
+ * "schreiben آية-اليوم" and Arabic typed in an English or German app
+ * started on the left.
+ */
+/** "{0} schreiben" with the Arabic name isolated, as the translation makes it */
+const NAME_IN_GERMAN = "\u2068آية-اليوم\u2069 schreiben";
+
+describe("TextEditor2 text direction", () => {
+  afterEach(() => {
+    document.documentElement.dir = "";
+  });
+
+  const lines = (content: Element) =>
+    [...content.querySelectorAll(".cm-line")].map((line) =>
+      line.getAttribute("dir"),
+    );
+
+  it("gives each line the direction of its first letter", () => {
+    document.documentElement.dir = "ltr";
+    const content = mount(() => (
+      <TextEditor2
+        initialValue={["مرحبا يا شباب\nhello there\n/play name:\n\n> **آية**"]}
+        onChange={() => undefined}
+      />
+    ));
+    expect(content.getAttribute("dir")).toBeNull();
+    expect(lines(content)).toEqual(["rtl", "ltr", "ltr", null, "rtl"]);
+  });
+
+  it("follows the text as it changes", async () => {
+    const [initial, setInitial] = createSignal<readonly [string]>(["hello"]);
+    const content = mount(() => (
+      <TextEditor2 initialValue={initial()} onChange={() => undefined} />
+    ));
+    expect(lines(content)).toEqual(["ltr"]);
+    setInitial(["أهلاً"]);
+    await Promise.resolve();
+    expect(lines(content)).toEqual(["rtl"]);
+  });
+
+  it("keeps the placeholder in the interface's direction", () => {
+    document.documentElement.dir = "ltr";
+    const content = mount(() => (
+      <TextEditor2 placeholder={NAME_IN_GERMAN} onChange={() => undefined} />
+    ));
+    const shown = content.querySelector(".cm-placeholder")!;
+    expect(shown.textContent).toBe(NAME_IN_GERMAN);
+    // no direction of its own, nor the empty line's, nor the box's: all
+    // follow the page, also after a language switch
+    expect(shown.closest("[dir]")).toBe(document.documentElement);
+    expect(lines(content)).toEqual([null]);
+  });
+});

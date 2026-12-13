@@ -397,7 +397,7 @@ const List = styled("div", {
     overflow: "hidden",
     borderInlineEnd: "1px solid var(--z-border-subtle)",
     // no account card under this list: its room at the bottom is not kept
-    "--z-voice-panel-space": "0px",
+    "--z-account-panel-space": "0px",
     "--z-update-row-space": "0px",
     "& > *": { flex: 1, minHeight: 0, width: "100% !important" },
     // the main list's frame (a rounded corner and hairlines where it meets

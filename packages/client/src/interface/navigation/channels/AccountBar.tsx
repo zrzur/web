@@ -3,6 +3,7 @@ import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
 import {
   type JSX,
+  For,
   Show,
   createEffect,
   createMemo,
@@ -65,7 +66,12 @@ import { Icon } from "@revolt/ui/icons/Icon";
  *
  * @param props.compact Only the avatar, for when the channel list is hidden
  */
-export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
+export function AccountBar(props: {
+  compact?: boolean;
+  overPage?: boolean;
+  /** The room the card takes at the bottom (its height and the gap above it; 0 while hidden) */
+  onSpace?: (px: number) => void;
+}) {
   const user = useUser();
   const voice = useVoice();
   const { openModal } = useModals();
@@ -118,8 +124,27 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
     ),
   );
 
+  // tell the lists how much room to leave: the card's real height, whatever
+  // it shows (a call, a soundboard row, a phone's slim strip, nothing)
+  let bar: HTMLDivElement | undefined;
+  onMount(() => {
+    if (!bar || !props.onSpace) return;
+    const measure = () => {
+      const height = bar!.offsetHeight;
+      const gap =
+        parseFloat(getComputedStyle(bar!).getPropertyValue("--z-dock-gap")) ||
+        8;
+      props.onSpace!(height ? Math.ceil(height + gap) : 0);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    measure();
+    onCleanup(() => observer.disconnect());
+  });
+
   return (
     <Bar
+      ref={bar}
       data-account-panel
       data-compact={!!props.compact}
       data-over-page={props.overPage && !props.compact ? "" : undefined}
@@ -167,7 +192,7 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
               <Name>
                 {/* room for a styled name's glow inside the cut */}
                 <OverflowingText class={nameRoom} data-name-room="">
-                  <span style={nameStyle(user()?.style)}>
+                  <span dir="auto" style={nameStyle(user()?.style)}>
                     {user()?.displayName ?? user()?.username ?? ""}
                   </span>
                 </OverflowingText>
@@ -452,10 +477,12 @@ function VoiceSection() {
     }
   };
 
+  // each name reads in its own direction ("القرآن على مدار الساعة / Quran"
+  // kept its parts apart and in order in every interface language)
   const location = () =>
-    [conversationName(voice.channel()), voice.channel()?.server?.name]
-      .filter(Boolean)
-      .join(" / ");
+    [conversationName(voice.channel()), voice.channel()?.server?.name].filter(
+      (part): part is string => !!part,
+    );
 
   return (
     <VoicePanel ref={panel} data-voice-panel data-state={voice.state()}>
@@ -496,7 +523,16 @@ function VoiceSection() {
             }}
           >
             <VoiceLocation>
-              <OverflowingText>{location()}</OverflowingText>
+              <OverflowingText>
+                <For each={location()}>
+                  {(part, i) => (
+                    <>
+                      <Show when={i() > 0}>{" / "}</Show>
+                      <bdi>{part}</bdi>
+                    </>
+                  )}
+                </For>
+              </OverflowingText>
             </VoiceLocation>
           </button>
         </VoiceTexts>

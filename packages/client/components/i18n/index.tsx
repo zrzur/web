@@ -4,10 +4,14 @@ import { i18n } from "@lingui/core";
 import { I18nProvider as LinguiProvider } from "@lingui/solid";
 
 import { setInstallLanguage } from "../pwa/installLanguage";
+import { isolateTranslationValues } from "./bidi";
 import { browserPreferredLanguage, importCatalog } from "./catalog";
 import { initTime, loadTimeLocale } from "./dayjs";
 import { updateDurationLocale } from "./durations";
 import { type LocaleOptions, Language, Languages } from "./Languages";
+
+// a name put into a sentence keeps its own direction (bidi.ts)
+isolateTranslationValues(i18n);
 
 export function I18nProvider(props: { children: JSX.Element }) {
   const [ready, setReady] = createSignal(false);
@@ -52,6 +56,9 @@ export async function loadAndSwitchLocale(
       [key]: data,
     });
 
+    // direction first: text made on the switch (a placeholder with a name
+    // in it) is isolated for the new direction, not the old one
+    applyDocumentDirection(key, localeOptions);
     i18n.activate(key);
 
     loadTimeLocale(Languages[key], localeOptions);

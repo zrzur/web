@@ -51374,3 +51374,7 @@ msgstr "فيديوهات قصيرة"
 #: src/interface/video/VideoPage.tsx
 msgid "Music and podcasts"
 msgstr "موسيقى وبودكاست"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Set by the bot"
+msgstr "وضعه البوت"
