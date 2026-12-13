@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  type Part,
+  cleanScreenLayout,
+  defaultScreenLayout,
+  layoutActive,
+  MAX_PARTS,
+  movePart,
+  preset,
+  removePart,
+  resizeAt,
+  setKind,
+  splitPart,
+} from "./screenLayoutLogic";
+
+const kinds = (parts: Part[]) => parts.map((part) => part.kind);
+const heres = (parts: Part[]) =>
+  parts.filter((part) => part.kind === "here").length;
+
+describe("screen layout", () => {
+  it("is off until turned on", () => {
+    expect(defaultScreenLayout().mode).toBe("off");
+    expect(layoutActive("off", true)).toBe(false);
+    expect(layoutActive("auto", false)).toBe(false);
+    expect(layoutActive("auto", true)).toBe(true);
+    expect(layoutActive("tall", false)).toBe(true);
+  });
+
+  it("ready arrangements have one place you are", () => {
+    for (const id of ["chat", "rooms", "call"] as const) {
+      expect(heres(preset(id))).toBe(1);
+    }
+    expect(kinds(preset("call"))).toEqual(["members", "here", "place"]);
+    expect(preset("rooms", "/friends")[1].path).toBe("/friends");
+  });
+
+  it("cleans whatever was saved into a layout that works", () => {
+    expect(cleanScreenLayout(undefined).parts.length).toBeGreaterThanOrEqual(2);
+    expect(cleanScreenLayout({ mode: "nonsense" }).mode).toBe("off");
+    // two `here`: one kept; an unknown kind dropped
+    const two = cleanScreenLayout({
+      mode: "tall",
+      parts: [
+        { id: "a", kind: "here", size: 1 },
+        { id: "b", kind: "here", size: 1 },
+        { id: "c", kind: "bogus", size: 1 },
+        { id: "d", kind: "members", size: 1 },
+      ],
+    });
+    expect(two.mode).toBe("tall");
+    expect(kinds(two.parts)).toEqual(["here", "members"]);
+    // no `here`: one is added
+    expect(
+      heres(
+        cleanScreenLayout({
+          parts: [
+            { id: "a", kind: "members", size: 5 },
+            { id: "b", kind: "channels", size: 5 },
+          ],
+        }).parts,
+      ),
+    ).toBe(1);
+    // only places inside the app
+    const outside = cleanScreenLayout({
+      parts: [
+        { id: "a", kind: "here", size: 1 },
+        { id: "b", kind: "place", size: 1, path: "https://example.com" },
+        { id: "c", kind: "place", size: 1, path: "//example.com/x" },
+        { id: "d", kind: "place", size: 1, path: "/server/A/channel/B" },
+      ],
+    });
+    expect(outside.parts.map((part) => part.path)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      "/server/A/channel/B",
+    ]);
+    // never more than four, sizes positive, ids unique
+    const many = cleanScreenLayout({
+      parts: Array.from({ length: 9 }, (_, i) => ({
+        id: "same",
+        kind: i ? "members" : "here",
+        size: -3,
+      })),
+    });
+    expect(many.parts.length).toBe(MAX_PARTS);
+    expect(many.parts.every((part) => part.size > 0)).toBe(true);
+    expect(new Set(many.parts.map((part) => part.id)).size).toBe(MAX_PARTS);
+  });
+
+  it("the place you are never disappears", () => {
+    const parts = preset("chat");
+    const here = parts[1];
+    // showing something else in it moves it to another part
+    const moved = setKind(parts, here.id, "members");
+    expect(heres(moved)).toBe(1);
+    expect(moved.find((part) => part.id === here.id)!.kind).toBe("members");
+    // making another part `here` swaps them
+    const swapped = setKind(parts, parts[0].id, "here");
+    expect(heres(swapped)).toBe(1);
+    expect(swapped[0].kind).toBe("here");
+    expect(swapped[1].kind).toBe("channels");
+    // it cannot be removed
+    expect(removePart(parts, here.id)).toBe(parts);
+  });
+
+  it("a place keeps its address; other kinds drop it", () => {
+    const parts = preset("chat");
+    const placed = setKind(parts, parts[2].id, "place", "/server/S/channel/C");
+    expect(placed[2]).toMatchObject({
+      kind: "place",
+      path: "/server/S/channel/C",
+    });
+    expect(setKind(placed, parts[2].id, "members")[2].path).toBeUndefined();
+  });
+
+  it("splits up to four, removes down to two", () => {
+    let parts = preset("chat");
+    parts = splitPart(parts, parts[2].id, "place", "/friends");
+    expect(parts.length).toBe(4);
+    expect(parts[3]).toMatchObject({ kind: "place", path: "/friends" });
+    expect(parts[2].size).toBe(parts[3].size);
+    expect(splitPart(parts, parts[0].id)).toBe(parts);
+    parts = removePart(parts, parts[3].id);
+    parts = removePart(parts, parts[2].id);
+    expect(parts.length).toBe(2);
+    expect(removePart(parts, parts[0].id)).toBe(parts);
+  });
+
+  it("moves parts and keeps them inside", () => {
+    const parts = preset("chat");
+    expect(kinds(movePart(parts, parts[0].id, 1))).toEqual([
+      "here",
+      "channels",
+      "members",
+    ]);
+    expect(movePart(parts, parts[0].id, -1)).toBe(parts);
+  });
+
+  it("resizing keeps both parts at least their least size", () => {
+    const parts = preset("chat"); // 24 / 52 / 24
+    const grown = resizeAt(parts, 0, 10);
+    expect(grown[0].size).toBeCloseTo(34);
+    expect(grown[0].size + grown[1].size).toBeCloseTo(76);
+    const squeezed = resizeAt(parts, 0, -500);
+    expect(squeezed[0].size).toBeGreaterThan(0);
+    expect(squeezed[0].size + squeezed[1].size).toBeCloseTo(76);
+    expect(resizeAt(parts, 2, 5)).toBe(parts);
+  });
+});

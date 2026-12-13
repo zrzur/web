@@ -49214,3 +49214,137 @@ msgstr "支持 Zrzur"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Zrzur has no ads and no investors: the people who use it keep it running"
 msgstr "Zrzur 没有广告，也没有投资方：是用它的人让它持续运行"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Screen layout"
+msgstr "屏幕布局"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Resize the parts"
+msgstr "调整各部分大小"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place"
+msgstr "一个位置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Conversation"
+msgstr "对话"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where I am"
+msgstr "我所在的位置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list"
+msgstr "频道列表"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Change what this part shows: {0}"
+msgstr "更改此部分显示的内容：{0}"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Unfold this part"
+msgstr "展开此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Fold this part"
+msgstr "折叠此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Find a channel, a server or a conversation"
+msgstr "查找频道、服务器或对话"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "This part shows a place of its own."
+msgstr "此部分显示它自己的位置。"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Choose a place"
+msgstr "选择位置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place of its own…"
+msgstr "单独的位置…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Split this part"
+msgstr "拆分此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Remove this part"
+msgstr "移除此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Screen layout settings"
+msgstr "屏幕布局设置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open a channel to see who is in it."
+msgstr "打开一个频道即可看到其中的成员。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "A place of its own"
+msgstr "单独的位置"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list, where you are, members"
+msgstr "频道列表、你所在的位置、成员"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Two places"
+msgstr "两个位置"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where you are, a second place under it, members"
+msgstr "你所在的位置、其下方的第二个位置、成员"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Members, the call in the middle, a channel under it"
+msgstr "成员、中间的通话、其下方的频道"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "What part {0} shows"
+msgstr "第 {0} 部分显示的内容"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts on top of each other"
+msgstr "上下排列的部分"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen turned on its side or a tall window: the window in parts on top of each other, each showing what you choose. Saved on this device only."
+msgstr "适用于竖放的屏幕或较高的窗口：窗口分成上下排列的几个部分，每部分显示你选择的内容。仅保存在此设备上。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "When the screen is tall"
+msgstr "屏幕竖放时"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the parts appear at once. Turn it back and the usual layout returns."
+msgstr "把屏幕竖过来，或让窗口高于宽，各部分会立即出现。转回来，常规布局就会恢复。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Ready arrangements"
+msgstr "现成的布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts, top to bottom"
+msgstr "各部分（从上到下）"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Each part has a bar at its top: choose there what it shows (a channel of any server, a conversation, a voice room…), split it, move it or fold it. Drag the line between two parts to resize them."
+msgstr "每个部分顶部都有一条栏：在那里选择它显示的内容（任意服务器的频道、对话、语音房间…），拆分、移动或折叠它。拖动两部分之间的线可调整大小。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Add a part"
+msgstr "添加部分"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Parts on top of each other for a tall screen, each showing what you choose."
+msgstr "为竖放的屏幕提供上下排列的部分，每部分显示你选择的内容。"

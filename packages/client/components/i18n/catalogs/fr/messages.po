@@ -49214,3 +49214,137 @@ msgstr "Soutenir Zrzur"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Zrzur has no ads and no investors: the people who use it keep it running"
 msgstr "Zrzur n'a ni publicité ni investisseurs : ce sont ses utilisateurs qui le font vivre"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Screen layout"
+msgstr "Disposition de l’écran"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Resize the parts"
+msgstr "Redimensionner les parties"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place"
+msgstr "Un endroit"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Conversation"
+msgstr "Conversation"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where I am"
+msgstr "Là où je suis"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list"
+msgstr "Liste des salons"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Change what this part shows: {0}"
+msgstr "Changer ce que montre cette partie : {0}"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Unfold this part"
+msgstr "Déplier cette partie"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Fold this part"
+msgstr "Replier cette partie"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Find a channel, a server or a conversation"
+msgstr "Trouver un salon, un serveur ou une conversation"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "This part shows a place of its own."
+msgstr "Cette partie montre son propre endroit."
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Choose a place"
+msgstr "Choisir un endroit"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place of its own…"
+msgstr "Un endroit à elle…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Split this part"
+msgstr "Diviser cette partie"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Remove this part"
+msgstr "Retirer cette partie"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Screen layout settings"
+msgstr "Réglages de la disposition de l’écran"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open a channel to see who is in it."
+msgstr "Ouvrez un salon pour voir qui s’y trouve."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "A place of its own"
+msgstr "Un endroit à elle"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list, where you are, members"
+msgstr "Liste des salons, là où vous êtes, membres"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Two places"
+msgstr "Deux endroits"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where you are, a second place under it, members"
+msgstr "Là où vous êtes, un second endroit dessous, membres"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Members, the call in the middle, a channel under it"
+msgstr "Membres, l’appel au milieu, un salon dessous"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "What part {0} shows"
+msgstr "Ce que montre la partie {0}"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts on top of each other"
+msgstr "Parties superposées"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen turned on its side or a tall window: the window in parts on top of each other, each showing what you choose. Saved on this device only."
+msgstr "Pour un écran tourné à la verticale ou une fenêtre haute : la fenêtre en parties superposées, chacune montrant ce que vous choisissez. Enregistré sur cet appareil uniquement."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "When the screen is tall"
+msgstr "Quand l’écran est vertical"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the parts appear at once. Turn it back and the usual layout returns."
+msgstr "Tournez l’écran à la verticale, ou rendez la fenêtre plus haute que large, et les parties apparaissent aussitôt. Remettez-le, et la disposition habituelle revient."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Ready arrangements"
+msgstr "Dispositions prêtes"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts, top to bottom"
+msgstr "Parties, de haut en bas"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Each part has a bar at its top: choose there what it shows (a channel of any server, a conversation, a voice room…), split it, move it or fold it. Drag the line between two parts to resize them."
+msgstr "Chaque partie a une barre en haut : choisissez-y ce qu’elle montre (un salon de n’importe quel serveur, une conversation, un salon vocal…), divisez-la, déplacez-la ou repliez-la. Faites glisser la ligne entre deux parties pour les redimensionner."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Add a part"
+msgstr "Ajouter une partie"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Parts on top of each other for a tall screen, each showing what you choose."
+msgstr "Des parties superposées pour un écran vertical, chacune montrant ce que vous choisissez."

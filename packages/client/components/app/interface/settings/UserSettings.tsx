@@ -51,6 +51,7 @@ import { ActivitySettings } from "./user/activity/ActivitySettings";
 import { adminEntryShown } from "./user/adminEntry";
 import AdvancedSettings from "./user/Advanced";
 import { AppearanceMenu } from "./user/appearance";
+import { ScreenLayoutSettings } from "./user/appearance/ScreenLayoutSettings";
 import { BugReportForm } from "./user/badges/BugReportDialog";
 import { MyBadges } from "./user/badges/MyBadges";
 import { BlockedUsers } from "./user/BlockedUsers";
@@ -92,6 +93,9 @@ const Config: SettingsConfiguration<{ server: Server }> = {
   title(ctx, key) {
     // reached from Advanced, not listed in the sidebar
     if (key === "plugins") return (<Trans>Plugins</Trans>) as unknown as string;
+    // reached from Appearance, not listed in the sidebar
+    if (key === "screen-layout")
+      return (<Trans>Screen layout</Trans>) as unknown as string;
     // a page under Feedback & reports: its name in the path above it
     if (key === "feedback/report")
       return (<Trans>Report a bug</Trans>) as unknown as string;
@@ -149,6 +153,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         );
       case "appearance":
         return <AppearanceMenu />;
+      case "screen-layout":
+        return <ScreenLayoutSettings />;
       case "accessibility":
         return <AccessibilitySettings />;
       case "advanced":

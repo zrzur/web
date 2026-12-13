@@ -97,7 +97,7 @@ const LeaguesRoute = lazy(() =>
   })),
 );
 
-const sideRoutes = () => (
+export const sideRoutes = () => (
   <>
     <Route path="/discover/*" component={Discover} />
     <Route path="/designs/*" component={Designs} />
