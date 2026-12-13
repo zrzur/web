@@ -51443,3 +51443,20 @@ msgstr "العودة إلى شاشة واحدة"
 msgctxt "browser"
 msgid "Forward"
 msgstr "إلى الأمام"
+
+#: components/app/interface/settings/user/Advanced.tsx
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open links in Zrzur"
+msgstr "افتح الروابط داخل زرزور"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Links open inside Zrzur, in a tab beside the chat, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes."
+msgstr "تُفتح الروابط داخل زرزور، في تبويب بجانب الدردشة، ضمن صندوق مغلق: لا يصل إلى زرزور ولا إلى الكاميرا أو الميكروفون، وينسى كل شيء عند إغلاق التطبيق."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "That isn't a web address."
+msgstr "هذا ليس عنوان ويب."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Show here"
+msgstr "اعرض هنا"

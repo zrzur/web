@@ -28,7 +28,7 @@ import {
   browseFromPath,
   browsePath,
   pageHost,
-  watchPage,
+  webPage,
 } from "@revolt/state/stores/browsePlace";
 import { Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -170,7 +170,7 @@ export function BrowsePage() {
       if (state.url && state.url !== at) {
         at = state.url;
         setOutside("");
-        const watch = watchPage(state.url);
+        const watch = webPage(state.url);
         setAway(watch ? "" : state.url);
         // the tab keeps where the page went (no new history entry)
         if (watch && browseFromPath(location.pathname) !== watch)
@@ -224,9 +224,9 @@ export function BrowsePage() {
 
   const shown = (current: string) => away() || current;
 
-  /** A link typed or pasted in the bar: watch sites only */
+  /** A link typed or pasted in the bar: any web page */
   const submit = (value: string) => {
-    const watch = watchPage(value.trim());
+    const watch = webPage(value.trim(), window.location.origin);
     if (!watch) {
       setRefused(true);
       return;
@@ -374,7 +374,7 @@ export function BrowsePage() {
               <Note role="alert">
                 <Icon name="warning-circle" size={16} />
                 <Text>
-                  <Trans>Only links of video and live sites open here.</Trans>
+                  <Trans>That isn't a web address.</Trans>
                 </Text>
               </Note>
             </Show>
@@ -416,7 +416,7 @@ export function BrowsePage() {
                   <Show when={browserBuiltIn()}>
                     <Icon name="globe" size={28} />
                     <strong>
-                      <Trans>Watch links in Zrzur</Trans>
+                      <Trans>Open links in Zrzur</Trans>
                     </strong>
                   </Show>
                   <Choices>
@@ -446,7 +446,7 @@ export function BrowsePage() {
                 <Show when={!mine()}>
                   <Here type="button" onClick={() => claim()}>
                     <Icon name="play" size={20} />
-                    <Trans>Watch here</Trans>
+                    <Trans>Show here</Trans>
                   </Here>
                 </Show>
               </Stage>

@@ -49601,3 +49601,20 @@ msgstr "恢复为单屏"
 msgctxt "browser"
 msgid "Forward"
 msgstr "前进"
+
+#: components/app/interface/settings/user/Advanced.tsx
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open links in Zrzur"
+msgstr "在 Zrzur 中打开链接"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Links open inside Zrzur, in a tab beside the chat, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes."
+msgstr "链接会在 Zrzur 内、聊天旁的标签页中打开，处于封闭的环境里：它无法访问 Zrzur、你的摄像头或麦克风，并会在应用关闭时忘记一切。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "That isn't a web address."
+msgstr "这不是网址。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Show here"
+msgstr "在此显示"

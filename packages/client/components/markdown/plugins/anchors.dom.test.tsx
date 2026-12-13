@@ -249,7 +249,8 @@ describe("RenderAnchor with watch links (proposal 0041)", () => {
     expect(openModal).not.toHaveBeenCalled();
   });
 
-  it("leaves other sites and the off switch as they were", () => {
+  it("opens another site beside too, after the link warning", async () => {
+    const { browseFromPath } = await import("@revolt/state/stores/browsePlace");
     watch.on = true;
     const other = setup("https://example.com/shop");
     other
@@ -257,8 +258,21 @@ describe("RenderAnchor with watch links (proposal 0041)", () => {
       .dispatchEvent(
         new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }),
       );
+    // not opened yet: the warning first, and its Continue opens it beside
     expect(watch.open).not.toHaveBeenCalled();
-    dispose?.();
+    const warning = openModal.mock.calls.at(-1)![0] as {
+      type: string;
+      beside?: () => void;
+    };
+    expect(warning.type).toBe("link_warning");
+    warning.beside!();
+    expect(browseFromPath(watch.open.mock.calls[0][0] as string)).toBe(
+      "https://example.com/shop",
+    );
+  });
+
+  it("leaves links as they were while it is off", () => {
+    watch.on = false;
     watch.on = false;
     const off = setup("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
     off

@@ -124,8 +124,8 @@ export default function AdvancedSettings() {
           {settingRow(
             "advanced:browser",
             "globe",
-            t`Watch links in Zrzur`,
-            t`Video and live links (YouTube, Kick, Twitch and more) open inside Zrzur, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes. Other links open in your browser.`,
+            t`Open links in Zrzur`,
+            t`Links open inside Zrzur, in a tab beside the chat, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes.`,
           )}
         </Show>
       </SettingsSection>

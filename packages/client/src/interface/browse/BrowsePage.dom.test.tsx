@@ -187,7 +187,7 @@ describe("BrowsePage in the desktop app", () => {
     expect(calls.at(-1)).toBe("https://kick.com/xqc");
     expect(calls.length).toBeLessThanOrEqual(3);
     const here = [...document.querySelectorAll("button")].find(
-      (b) => b.textContent === "Watch here",
+      (b) => b.textContent === "Show here",
     );
     expect(here).toBeTruthy();
     here!.click();
@@ -223,7 +223,7 @@ describe("BrowsePage in the desktop app", () => {
     expect(app.close).toHaveBeenCalled();
   });
 
-  it("takes a pasted link of a watch site in the bar, and nothing else", async () => {
+  it("takes a pasted web address in the bar, and nothing else", async () => {
     const { app } = fakeApp();
     (window as { native?: unknown }).native = { browser: app };
     open(browsePath(PAGE));
@@ -234,14 +234,12 @@ describe("BrowsePage in the desktop app", () => {
     address.click();
     await wait();
     const input = document.querySelector<HTMLInputElement>("input")!;
-    input.value = "https://evil.example/login";
+    input.value = "javascript:alert(1)";
     input.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
     );
     await wait();
-    expect(document.body.textContent).toContain(
-      "Only links of video and live sites open here.",
-    );
+    expect(document.body.textContent).toContain("That isn't a web address.");
     expect(browseFromPath(history.get())).toBe(PAGE);
     input.value = "https://kick.com/xqc";
     input.dispatchEvent(
@@ -295,10 +293,10 @@ describe("BrowsePage while off, or on the web", () => {
     browser.on = true;
   });
 
-  it("refuses an address of another site", async () => {
+  it("refuses an address that is not a web page", async () => {
     const { app } = fakeApp();
     (window as { native?: unknown }).native = { browser: app };
-    open(browsePath("https://example.com/"));
+    open(browsePath("file:///C:/Windows/win.ini"));
     await wait();
     expect(app.show).not.toHaveBeenCalled();
   });

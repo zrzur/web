@@ -9,9 +9,10 @@
  */
 
 /**
- * The sites the browser opens (Maher, 2026-12-13: watch sites only): video,
- * live and music sites. Any other link opens in the person's own browser.
- * The desktop app holds the same list (browser.rs WATCH) and checks again.
+ * Video, live and music sites. The browser opens any web page (Maher,
+ * 2026-12-13, evening: "any link he clicks opens beside, in a tab"); a link
+ * of one of these sites skips the link warning there, as it did when the
+ * browser opened only these.
  */
 export const WATCH_HOSTS = [
   "youtube.com",
@@ -102,7 +103,7 @@ export function browseFromPath(path: string): string | undefined {
   const m = /^\/browse\/([A-Za-z0-9_-]+)\/?$/.exec(path);
   if (!m) return undefined;
   const page = fromBase64Url(m[1]);
-  return page ? watchPage(page) : undefined;
+  return page ? webPage(page) : undefined;
 }
 
 /** Whether an app address is the browser tab (start page or a page) */

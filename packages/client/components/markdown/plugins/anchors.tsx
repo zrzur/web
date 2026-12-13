@@ -16,7 +16,11 @@ import {
 } from "@revolt/modal/modals/ownLink";
 import { paramsFromPathname } from "@revolt/routing";
 import { useState } from "@revolt/state";
-import { browsePath, watchPage } from "@revolt/state/stores/browsePlace";
+import {
+  browsePath,
+  watchPage,
+  webPage,
+} from "@revolt/state/stores/browsePlace";
 import { Avatar, iconSize } from "@revolt/ui";
 import { BotInvite } from "@revolt/ui/components/features/messaging/elements/BotInvite";
 import { GiftLink } from "@revolt/ui/components/features/messaging/elements/GiftLink";
@@ -315,11 +319,17 @@ export function RenderAnchor(
     // All other links
     const state = useState();
     const { openModal } = useModals();
-    // a video or live link: inside Zrzur, beside the chat, when the person
-    // turned it on (desktop app, proposal 0041); else as any link
+    // a web link: inside Zrzur, beside the chat in a tab, when the person
+    // turned the browser on (desktop app, proposal 0041); else as any link
     const inApp = useInAppBrowser();
     const openBeside = useOpenBeside();
-    const watch = watchPage(url.href);
+    const page = webPage(url.href, location.origin);
+    // no warning first: a video or live site, the app's own domain, or a
+    // site the person said to trust
+    const trusted = () =>
+      !!watchPage(url.href) ||
+      isOwnDomain(url) ||
+      state.linkSafety.isTrusted(url);
     function onWatch(event: MouseEvent & { currentTarget: HTMLAnchorElement }) {
       if (
         event.button !== 0 ||
@@ -334,9 +344,10 @@ export function RenderAnchor(
       // text that names another site than the link goes to: the warning,
       // as for any link
       const text = event.currentTarget.textContent ?? "";
-      if (namesOtherSite(text, url))
-        return openModal({ type: "link_warning", url, display: text });
-      openBeside(browsePath(watch!));
+      const beside = () => openBeside(browsePath(page!));
+      if (namesOtherSite(text, url) || !trusted())
+        return openModal({ type: "link_warning", url, display: text, beside });
+      beside();
     }
 
     function onHandleWarning(
@@ -369,7 +380,7 @@ export function RenderAnchor(
         />
       );
 
-    if (watch && inApp())
+    if (page && inApp())
       return (
         <LinkComponent
           {...remoteProps}

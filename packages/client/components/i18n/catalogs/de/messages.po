@@ -51282,3 +51282,20 @@ msgstr "Zurück zu einem Bildschirm"
 msgctxt "browser"
 msgid "Forward"
 msgstr "Vorwärts"
+
+#: components/app/interface/settings/user/Advanced.tsx
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open links in Zrzur"
+msgstr "Links in Zrzur öffnen"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Links open inside Zrzur, in a tab beside the chat, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes."
+msgstr "Links öffnen sich in Zrzur, in einem Tab neben dem Chat, in einer abgeschlossenen Box: Sie erreicht weder Zrzur noch deine Kamera oder dein Mikrofon und vergisst alles, wenn die App geschlossen wird."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "That isn't a web address."
+msgstr "Das ist keine Webadresse."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Show here"
+msgstr "Hier anzeigen"

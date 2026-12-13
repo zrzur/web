@@ -456,6 +456,8 @@ export type Modals =
       type: "link_warning";
       url: URL;
       display: string;
+      /** Continue opens it here, beside the chat (the browser is on) */
+      beside?: () => void;
     }
   // | {
   //     type: "pending_friend_requests";

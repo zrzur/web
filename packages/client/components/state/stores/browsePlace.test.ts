@@ -29,7 +29,7 @@ describe("watch links in Zrzur (proposal 0041)", () => {
     expect(isBrowsePath("/browser-settings")).toBe(false);
   });
 
-  it("opens watch sites only", () => {
+  it("knows the video and live sites (no warning first)", () => {
     expect(isWatchHost("www.youtube.com")).toBe(true);
     expect(isWatchHost("m.youtube.com")).toBe(true);
     expect(isWatchHost("kick.com")).toBe(true);
@@ -40,8 +40,13 @@ describe("watch links in Zrzur (proposal 0041)", () => {
     expect(isWatchHost("qq.com")).toBe(false);
     expect(isWatchHost("example.com")).toBe(false);
     expect(watchPage("https://example.com/")).toBeUndefined();
-    expect(browseFromPath(sneak("https://evil.example/"))).toBeUndefined();
     expect(watchPage("https://youtu.be/x")).toBe("https://youtu.be/x");
+  });
+
+  it("opens any web page (Maher, 2026-12-13, evening)", () => {
+    expect(browseFromPath(sneak("https://github.com/zrzur"))).toBe(
+      "https://github.com/zrzur",
+    );
   });
 
   it("never carries another kind of address", () => {
