@@ -352,9 +352,16 @@ const Interface = (props: { children?: JSX.Element }) => {
                   fallback={
                     <>
                       <NarrowLayout when={() => !!useTabs()?.tabs()?.split}>
-                        <PageBoundary resetKey={() => location.pathname}>
-                          {props.children}
-                        </PageBoundary>
+                        {/* its own area beside the split view's side: keys,
+                            pastes and drops here go to this page's box */}
+                        <div
+                          data-composer-scope
+                          style={{ display: "contents" }}
+                        >
+                          <PageBoundary resetKey={() => location.pathname}>
+                            {props.children}
+                          </PageBoundary>
+                        </div>
                       </NarrowLayout>
                       {/* in-app tabs, split view: a second tab beside this one */}
                       <Show when={useTabs()?.tabs()?.split}>

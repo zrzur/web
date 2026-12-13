@@ -210,6 +210,7 @@ function Side(props: { id: string }) {
       role="region"
       aria-label={t`Split view`}
       data-split-side
+      data-composer-scope
       data-focused={focused()}
       data-list={listOpen()}
       style={{ "flex-basis": `${share() * 100}%` }}

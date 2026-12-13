@@ -49348,3 +49348,7 @@ msgstr "Añadir una parte"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Parts on top of each other for a tall screen, each showing what you choose."
 msgstr "Partes una sobre otra para una pantalla alta, cada una con lo que elijas."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "You are writing to this channel in the other view."
+msgstr "Estás escribiendo en este canal en la otra vista."

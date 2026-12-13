@@ -51029,3 +51029,7 @@ msgstr "Teil hinzufügen"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Parts on top of each other for a tall screen, each showing what you choose."
 msgstr "Teile übereinander für einen hohen Bildschirm, jeder zeigt, was du wählst."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "You are writing to this channel in the other view."
+msgstr "Du schreibst in diesen Kanal in der anderen Ansicht."

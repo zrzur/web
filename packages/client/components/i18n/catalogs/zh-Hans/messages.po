@@ -49348,3 +49348,7 @@ msgstr "添加部分"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Parts on top of each other for a tall screen, each showing what you choose."
 msgstr "为竖放的屏幕提供上下排列的部分，每部分显示你选择的内容。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "You are writing to this channel in the other view."
+msgstr "你正在另一个视图中向此频道输入。"

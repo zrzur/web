@@ -49348,3 +49348,7 @@ msgstr "Добавить часть"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Parts on top of each other for a tall screen, each showing what you choose."
 msgstr "Части друг над другом для высокого экрана, каждая показывает то, что вы выберете."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "You are writing to this channel in the other view."
+msgstr "Вы пишете в этот канал в другом окне."

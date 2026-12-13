@@ -8,6 +8,11 @@ interface Props {
    * @param files List of files
    */
   onFiles: (files: File[]) => void;
+  /**
+   * Whether this paste is for this collector (several message boxes on
+   * screen: only the one in use takes it)
+   */
+  accept?: (event: ClipboardEvent) => boolean;
 }
 
 /**
@@ -63,6 +68,9 @@ export function FilePasteCollector(props: Props) {
    * @param event Event
    */
   async function onPaste(event: ClipboardEvent) {
+    // (the editor marks every paste as handled, a picture too: that says
+    // nothing about files, so only `accept` decides)
+    if (props.accept && !props.accept(event)) return;
     const items = event.clipboardData?.items;
     let files: File[] = [];
     if (typeof items === "undefined" || items.length === 0) {

@@ -1,4 +1,5 @@
 import {
+  type Setter,
   createEffect,
   createMemo,
   createSignal,
@@ -11,7 +12,7 @@ import {
 } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
-import { useLingui } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import { Channel, ConnectionState } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
@@ -47,6 +48,14 @@ import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
+  activeComposer,
+  channelWriter,
+  eventIsFor,
+  noteComposerUse,
+  registerComposer,
+  setComposerRoot,
+} from "@revolt/app/interface/channels/text/activeComposer";
+import {
   applyBuiltin,
   CommandPicker,
   runActiveCommand,
@@ -57,13 +66,7 @@ import {
   markStarted,
 } from "@revolt/app/interface/channels/text/interactions/botLinks";
 import { pollsEnabled } from "@revolt/app/interface/channels/text/poll/pollModel";
-import {
-  composerForShortcut,
-  forgetComposer,
-  isCreatePollShortcut,
-  noteComposer,
-  noteComposerFocus,
-} from "@revolt/app/interface/channels/text/poll/pollShortcut";
+import { isCreatePollShortcut } from "@revolt/app/interface/channels/text/poll/pollShortcut";
 import { startAccess } from "@revolt/app/interface/channels/threadAccess";
 import { ContextMenu, ContextMenuButton } from "@revolt/app/menus/ContextMenu";
 import { desktopDetected } from "@revolt/client/ActivityWorker";
@@ -142,13 +145,25 @@ export function MessageComposition(props: Props) {
     () => props.channel.server?.member?.timeout,
   );
 
-  createKeybind(KeybindAction.CHAT_JUMP_END, () =>
-    setNodeReplacement(["_focus"]),
+  // one of several message boxes on screen (a thread beside, split view,
+  // Screen layout): keys, pastes, drops and replies go to the one in use,
+  // never to all of them (activeComposer.ts)
+  const composerKey = `${props.channel.id}:${Math.random().toString(36).slice(2)}`;
+  onCleanup(
+    registerComposer({ key: composerKey, channelId: () => props.channel.id }),
   );
+  /** This box is the one keys and pastes go to now */
+  const isActive = () => activeComposer() === composerKey;
+  /** This box writes (the channel open twice: only the one used last) */
+  const writesHere = () => channelWriter(props.channel.id) === composerKey;
 
-  createKeybind(KeybindAction.CHAT_FOCUS_COMPOSITION, () =>
-    setNodeReplacement(["_focus"]),
-  );
+  createKeybind(KeybindAction.CHAT_JUMP_END, () => {
+    if (isActive()) setNodeReplacement(["_focus"]);
+  });
+
+  createKeybind(KeybindAction.CHAT_FOCUS_COMPOSITION, () => {
+    if (isActive()) setNodeReplacement(["_focus"]);
+  });
 
   /**
    * Get the draft for the current channel
@@ -315,14 +330,31 @@ export function MessageComposition(props: Props) {
   const [nodeReplacement, setNodeReplacement] =
     createSignal<readonly [string | "_focus"]>();
 
-  // bind this composition instance to the global node replacement signal
-  state.draft._setNodeReplacement = setNodeReplacement;
-  onCleanup(() => (state.draft._setNodeReplacement = undefined));
+  // the draft store inserts text and focuses through the box in use
+  // (an emoji, a reply, a mention from a menu), not the box opened last
+  replacers.set(composerKey, setNodeReplacement);
+  state.draft._setNodeReplacement = routeReplacement;
+  onCleanup(() => {
+    replacers.delete(composerKey);
+    if (replacers.size === 0) state.draft._setNodeReplacement = undefined;
+  });
 
   createEffect(
     on(
       () => props.channel,
       () => setInitialValue([currentValue()]),
+      { defer: true },
+    ),
+  );
+
+  // this view takes over the writing (the channel was open twice): its
+  // editor starts from the draft as the other view left it
+  createEffect(
+    on(
+      writesHere,
+      (writes) => {
+        if (writes) setInitialValue([currentValue()]);
+      },
       { defer: true },
     ),
   );
@@ -615,8 +647,6 @@ export function MessageComposition(props: Props) {
   /** `aria-keyshortcuts` for a button, with the person's own keys */
   const keysFor = (id: ShortcutId) =>
     ariaKeys(state.keybinds.table().byId[id], deviceMac());
-  const composerKey = `${props.channel.id}:${Math.random().toString(36).slice(2)}`;
-
   // Shift+click on a person, role or channel mentions it here (Ctrl+/):
   // in the box used last, else the box of the channel on screen
   onCleanup(
@@ -635,20 +665,14 @@ export function MessageComposition(props: Props) {
   );
   listenForMentionClicks();
   const mac = isMac();
-  let composerRoot: HTMLDivElement | undefined;
   onMount(() => {
-    noteComposer(composerKey);
-    const onFocusIn = (event: FocusEvent) => {
-      if (composerRoot?.contains(event.target as Node))
-        noteComposerFocus(composerKey);
-    };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat) return;
       // Ctrl+Shift+U uploads a file, Ctrl+E opens the emoji picker
       // (Command on a Mac; changeable in Ctrl+/)
       const id = shortcutFor(event);
       if (id === "upload_file" || id === "open_emoji_picker") {
-        if (composerForShortcut() !== composerKey || isOpen()) return;
+        if (!isActive() || isOpen()) return;
         event.preventDefault();
         if (id === "upload_file") addFile();
         else
@@ -660,17 +684,12 @@ export function MessageComposition(props: Props) {
         return;
       }
       if (!isCreatePollShortcut(event, mac)) return;
-      if (composerForShortcut() !== composerKey || isOpen()) return;
+      if (!isActive() || isOpen()) return;
       event.preventDefault();
       createPoll();
     };
-    document.addEventListener("focusin", onFocusIn);
     window.addEventListener("keydown", onKeyDown);
-    onCleanup(() => {
-      forgetComposer(composerKey);
-      document.removeEventListener("focusin", onFocusIn);
-      window.removeEventListener("keydown", onKeyDown);
-    });
+    onCleanup(() => window.removeEventListener("keydown", onKeyDown));
   });
 
   function addFile(accept = "*", capture?: "environment") {
@@ -825,507 +844,592 @@ export function MessageComposition(props: Props) {
     void sendMessage();
   }
 
+  /** The second view of a channel takes over the writing */
+  function writeHere() {
+    noteComposerUse(composerKey);
+    // the box appears first, then takes the focus
+    requestAnimationFrame(() => setNodeReplacement(["_focus"]));
+  }
+
   return (
-    <>
-      <Show when={state.draft.hasAdditionalElements(props.channel.id)}>
-        <Keybind
-          keybind={KeybindAction.CHAT_REMOVE_COMPOSITION_ELEMENT}
-          onPressed={() => state.draft.popFromDraft(props.channel.id)}
+    <div
+      ref={(element) => setComposerRoot(composerKey, element)}
+      style={{ display: "contents" }}
+      data-composer-root={composerKey}
+    >
+      <Show
+        when={writesHere()}
+        fallback={
+          <ElsewhereBar data-composer-elsewhere>
+            <span>
+              <Trans>You are writing to this channel in the other view.</Trans>
+            </span>
+            <ElsewhereButton type="button" onClick={writeHere}>
+              <Trans>Write here</Trans>
+            </ElsewhereButton>
+          </ElsewhereBar>
+        }
+      >
+        <Show when={state.draft.hasAdditionalElements(props.channel.id)}>
+          <Keybind
+            keybind={KeybindAction.CHAT_REMOVE_COMPOSITION_ELEMENT}
+            onPressed={() => state.draft.popFromDraft(props.channel.id)}
+          />
+        </Show>
+        <Show when={draft().files?.length}>
+          <FileCarousel
+            files={draft().files ?? []}
+            getFile={state.draft.getFile}
+            addFile={addFile}
+            removeFile={removeFile}
+            isSpoiler={isSpoiler}
+            toggleSpoiler={toggleSpoiler}
+          />
+        </Show>
+        <For each={draft().replies ?? []}>
+          {(reply) => {
+            const message = client()!.messages.get(reply.id);
+
+            /**
+             * Toggle mention on reply
+             */
+            function toggle() {
+              state.draft.toggleReplyMention(props.channel.id, reply.id);
+            }
+
+            /**
+             * Dismiss a reply
+             */
+            function dismiss() {
+              state.draft.removeReply(props.channel.id, reply.id);
+            }
+
+            return (
+              <MessageReplyPreview
+                message={message}
+                mention={reply.mention}
+                toggle={toggle}
+                dismiss={dismiss}
+                self={message?.authorId === client()!.user!.id}
+              />
+            );
+          }}
+        </For>
+        <CommandPicker
+          channel={props.channel}
+          content={draft()?.content ?? ""}
+          setContent={(content) => {
+            state.draft.setDraft(props.channel.id, { content });
+            setInitialValue([content]);
+          }}
         />
-      </Show>
-      <Show when={draft().files?.length}>
-        <FileCarousel
-          files={draft().files ?? []}
-          getFile={state.draft.getFile}
-          addFile={addFile}
-          removeFile={removeFile}
-          isSpoiler={isSpoiler}
-          toggleSpoiler={toggleSpoiler}
-        />
-      </Show>
-      <For each={draft().replies ?? []}>
-        {(reply) => {
-          const message = client()!.messages.get(reply.id);
-
-          /**
-           * Toggle mention on reply
-           */
-          function toggle() {
-            state.draft.toggleReplyMention(props.channel.id, reply.id);
-          }
-
-          /**
-           * Dismiss a reply
-           */
-          function dismiss() {
-            state.draft.removeReply(props.channel.id, reply.id);
-          }
-
-          return (
-            <MessageReplyPreview
-              message={message}
-              mention={reply.mention}
-              toggle={toggle}
-              dismiss={dismiss}
-              self={message?.authorId === client()!.user!.id}
-            />
-          );
-        }}
-      </For>
-      <CommandPicker
-        channel={props.channel}
-        content={draft()?.content ?? ""}
-        setContent={(content) => {
-          state.draft.setDraft(props.channel.id, { content });
-          setInitialValue([content]);
-        }}
-      />
-      <Show when={props.channel.server?.mustAcceptRules}>
-        <RulesGate server={props.channel.server!} />
-      </Show>
-      <LiveRegion role="status" aria-live="polite" data-composer-too-long-live>
-        {tooLongSpoken()}
-      </LiveRegion>
-      <Show when={isTooLong()}>
-        <TooLong data-composer-too-long>
-          <Icon name="warning" size={18} />
-          <TooLongText>{tooLongText()}</TooLongText>
-          <Show when={canSendAsFile()}>
-            <TooLongAction
-              type="button"
-              onClick={() => sendAsFile()}
-              data-composer-send-as-file
-            >
-              {t`Send as a file`}
-            </TooLongAction>
-          </Show>
-        </TooLong>
-      </Show>
-      {/* a voice message is recorded in the message box's own place, not
+        <Show when={props.channel.server?.mustAcceptRules}>
+          <RulesGate server={props.channel.server!} />
+        </Show>
+        <LiveRegion
+          role="status"
+          aria-live="polite"
+          data-composer-too-long-live
+        >
+          {tooLongSpoken()}
+        </LiveRegion>
+        <Show when={isTooLong()}>
+          <TooLong data-composer-too-long>
+            <Icon name="warning" size={18} />
+            <TooLongText>{tooLongText()}</TooLongText>
+            <Show when={canSendAsFile()}>
+              <TooLongAction
+                type="button"
+                onClick={() => sendAsFile()}
+                data-composer-send-as-file
+              >
+                {t`Send as a file`}
+              </TooLongAction>
+            </Show>
+          </TooLong>
+        </Show>
+        {/* a voice message is recorded in the message box's own place, not
           in a second box above it; the box stays mounted (draft, focus,
           pickers) and comes back when the recording is sent or discarded */}
-      <Show when={recording()}>
-        <VoiceRecorder
-          docked
-          onSend={sendVoice}
-          onClose={() => setRecording(false)}
-        />
-      </Show>
-      <div style={{ display: recording() ? "none" : "contents" }}>
-        <MessageBox
-          initialValue={initialValue()}
-          nodeReplacement={nodeReplacement()}
-          onSendMessage={() => {
-            if (canSend()) flySend(sendArrow);
-            void sendMessage();
-          }}
-          onTyping={delayedStopTyping}
-          onEditLastMessage={() => state.draft.setEditingMessage(true)}
-          content={draft()?.content ?? ""}
-          setContent={setContent}
-          onPasteText={onPasteText}
-          actionsStart={
-            <Show
-              when={
-                props.channel.havePermission("UploadFiles") ||
-                (phone && canPoll()) ||
-                (!phone && compact() && (canPoll() || canGif()))
-              }
-              fallback={<MessageBox.InlineIcon size="short" />}
-            >
-              <MessageBox.InlineIcon>
-                {/* phones: the plus opens a sheet of things to add; wider
+        <Show when={recording()}>
+          <VoiceRecorder
+            docked
+            onSend={sendVoice}
+            onClose={() => setRecording(false)}
+          />
+        </Show>
+        <div style={{ display: recording() ? "none" : "contents" }}>
+          <MessageBox
+            initialValue={initialValue()}
+            nodeReplacement={nodeReplacement()}
+            onSendMessage={() => {
+              if (canSend()) flySend(sendArrow);
+              void sendMessage();
+            }}
+            onTyping={delayedStopTyping}
+            onEditLastMessage={() => state.draft.setEditingMessage(true)}
+            content={draft()?.content ?? ""}
+            setContent={setContent}
+            onPasteText={onPasteText}
+            actionsStart={
+              <Show
+                when={
+                  props.channel.havePermission("UploadFiles") ||
+                  (phone && canPoll()) ||
+                  (!phone && compact() && (canPoll() || canGif()))
+                }
+                fallback={<MessageBox.InlineIcon size="short" />}
+              >
+                <MessageBox.InlineIcon>
+                  {/* phones: the plus opens a sheet of things to add; wider
                     screens upload a file with one click, and a right-click
                     offers a file or a poll where polls can be posted. In a
                     narrow box (MessageBox COMPOSER_COMPACT_WIDTH) the poll
                     and GIF buttons are hidden and the plus opens a menu with
                     them on a click; voice stays beside the emoji */}
-                <div
-                  ref={addButton}
-                  // a box of its own (not display: contents): the "+" menu and
-                  // the GIF picker opened from it are placed against it
-                  style={{ display: "flex" }}
-                  use:floating={
-                    !phone
-                      ? {
-                          contextMenu: () => {
-                            onMount(() => setMenuOpen(true));
-                            onCleanup(() => setMenuOpen(false));
-                            return (
-                              <ContextMenu>
-                                {/* one order with the phone sheet: files, GIF,
+                  <div
+                    ref={addButton}
+                    // a box of its own (not display: contents): the "+" menu and
+                    // the GIF picker opened from it are placed against it
+                    style={{ display: "flex" }}
+                    use:floating={
+                      !phone
+                        ? {
+                            contextMenu: () => {
+                              onMount(() => setMenuOpen(true));
+                              onCleanup(() => setMenuOpen(false));
+                              return (
+                                <ContextMenu>
+                                  {/* one order with the phone sheet: files, GIF,
                                     poll (voice stays in the row) */}
-                                <Show when={canUploadFiles()}>
-                                  <ContextMenuButton
-                                    icon={<Icon name="file" size={20} />}
-                                    onClick={() => addFile()}
-                                  >
-                                    {t`Upload file`}
-                                  </ContextMenuButton>
-                                </Show>
-                                <Show
-                                  when={compact() && canGif() && draftEmpty()}
-                                >
-                                  <ContextMenuButton
-                                    icon={<Icon name="gif" size={20} />}
-                                    onClick={() => {
-                                      // the real "+" button is the anchor and
-                                      // the trigger: Escape gives focus back to it
-                                      const plus =
-                                        addButton?.querySelector("button") ??
-                                        undefined;
-                                      // start side: grows from the "+" over
-                                      // the text, in Arabic too (floating-ui
-                                      // reads start in the writing direction)
-                                      pickerTriggers?.onClickGif(
-                                        { currentTarget: plus },
-                                        plus,
-                                        "top-start",
-                                      );
-                                    }}
-                                  >
-                                    {t`GIF picker`}
-                                  </ContextMenuButton>
-                                </Show>
-                                <Show when={canPoll()}>
-                                  <ContextMenuButton
-                                    icon={<Icon name="poll" size={20} />}
-                                    onClick={createPoll}
-                                    data-testid="composer-create-poll"
-                                  >
-                                    {t`Create poll`}
-                                  </ContextMenuButton>
-                                </Show>
-                                {/* the next message: no notifications, or
-                                    sent later (P7-09) */}
-                                <Show when={canSchedule()}>
-                                  <ContextMenuButton
-                                    icon={
-                                      <Symbol size={20}>
-                                        {draft().silent
-                                          ? "notifications"
-                                          : "notifications_off"}
-                                      </Symbol>
-                                    }
-                                    onClick={toggleSilent}
-                                    data-testid="composer-silent"
-                                  >
-                                    {draft().silent
-                                      ? t`Send with notifications`
-                                      : t`Send silently`}
-                                  </ContextMenuButton>
-                                  <Show
-                                    when={
-                                      !draftEmpty() && !draft().files?.length
-                                    }
-                                  >
+                                  <Show when={canUploadFiles()}>
                                     <ContextMenuButton
-                                      icon={
-                                        <Symbol size={20}>schedule_send</Symbol>
-                                      }
-                                      onClick={openSchedule}
-                                      data-testid="composer-schedule"
+                                      icon={<Icon name="file" size={20} />}
+                                      onClick={() => addFile()}
                                     >
-                                      {t`Schedule message`}
+                                      {t`Upload file`}
                                     </ContextMenuButton>
                                   </Show>
-                                </Show>
-                              </ContextMenu>
-                            );
-                          },
-                          // narrow box: a click opens it above the "+", towards
-                          // the text (never over the account panel in Arabic)
-                          ...(compact()
-                            ? {
-                                contextMenuHandler: "click" as const,
-                                // floating-ui reads "start" in the writing
-                                // direction: the right edge in Arabic
-                                contextMenuPlacement: "top-start" as const,
-                              }
-                            : {}),
-                        }
-                      : {}
-                  }
-                >
-                  <IconButton
-                    aria-label={
-                      phone
-                        ? adding()
-                          ? t`Close`
-                          : t`Add`
-                        : compact()
-                          ? t`Add`
-                          : t`Upload file`
+                                  <Show
+                                    when={compact() && canGif() && draftEmpty()}
+                                  >
+                                    <ContextMenuButton
+                                      icon={<Icon name="gif" size={20} />}
+                                      onClick={() => {
+                                        // the real "+" button is the anchor and
+                                        // the trigger: Escape gives focus back to it
+                                        const plus =
+                                          addButton?.querySelector("button") ??
+                                          undefined;
+                                        // start side: grows from the "+" over
+                                        // the text, in Arabic too (floating-ui
+                                        // reads start in the writing direction)
+                                        pickerTriggers?.onClickGif(
+                                          { currentTarget: plus },
+                                          plus,
+                                          "top-start",
+                                        );
+                                      }}
+                                    >
+                                      {t`GIF picker`}
+                                    </ContextMenuButton>
+                                  </Show>
+                                  <Show when={canPoll()}>
+                                    <ContextMenuButton
+                                      icon={<Icon name="poll" size={20} />}
+                                      onClick={createPoll}
+                                      data-testid="composer-create-poll"
+                                    >
+                                      {t`Create poll`}
+                                    </ContextMenuButton>
+                                  </Show>
+                                  {/* the next message: no notifications, or
+                                    sent later (P7-09) */}
+                                  <Show when={canSchedule()}>
+                                    <ContextMenuButton
+                                      icon={
+                                        <Symbol size={20}>
+                                          {draft().silent
+                                            ? "notifications"
+                                            : "notifications_off"}
+                                        </Symbol>
+                                      }
+                                      onClick={toggleSilent}
+                                      data-testid="composer-silent"
+                                    >
+                                      {draft().silent
+                                        ? t`Send with notifications`
+                                        : t`Send silently`}
+                                    </ContextMenuButton>
+                                    <Show
+                                      when={
+                                        !draftEmpty() && !draft().files?.length
+                                      }
+                                    >
+                                      <ContextMenuButton
+                                        icon={
+                                          <Symbol size={20}>
+                                            schedule_send
+                                          </Symbol>
+                                        }
+                                        onClick={openSchedule}
+                                        data-testid="composer-schedule"
+                                      >
+                                        {t`Schedule message`}
+                                      </ContextMenuButton>
+                                    </Show>
+                                  </Show>
+                                </ContextMenu>
+                              );
+                            },
+                            // narrow box: a click opens it above the "+", towards
+                            // the text (never over the account panel in Arabic)
+                            ...(compact()
+                              ? {
+                                  contextMenuHandler: "click" as const,
+                                  // floating-ui reads "start" in the writing
+                                  // direction: the right edge in Arabic
+                                  contextMenuPlacement: "top-start" as const,
+                                }
+                              : {}),
+                          }
+                        : {}
                     }
-                    aria-haspopup={
-                      phone ? "dialog" : compact() ? "menu" : undefined
-                    }
-                    aria-expanded={
-                      phone ? adding() : compact() ? menuOpen() : undefined
-                    }
-                    data-testid="composer-add"
-                    aria-keyshortcuts={keysFor("upload_file")}
-                    onPress={(event) => {
-                      if (phone) pickerTriggers?.onClickAdd(event, addButton);
-                      // narrow box: a click opens the menu (use:floating on
-                      // the wrapper). Enter and Space press the button without
-                      // a native click, so give the wrapper one
-                      else if (compact()) {
-                        if (
-                          (event as { pointerType?: string }).pointerType ===
-                          "keyboard"
-                        )
-                          addButton?.dispatchEvent(
-                            new MouseEvent("click", { bubbles: true }),
-                          );
-                      } else if (canUploadFiles()) addFile();
-                    }}
                   >
-                    <span
-                      class="z-add-turn"
-                      data-open={adding() ? "" : undefined}
+                    <IconButton
+                      aria-label={
+                        phone
+                          ? adding()
+                            ? t`Close`
+                            : t`Add`
+                          : compact()
+                            ? t`Add`
+                            : t`Upload file`
+                      }
+                      aria-haspopup={
+                        phone ? "dialog" : compact() ? "menu" : undefined
+                      }
+                      aria-expanded={
+                        phone ? adding() : compact() ? menuOpen() : undefined
+                      }
+                      data-testid="composer-add"
+                      aria-keyshortcuts={keysFor("upload_file")}
+                      onPress={(event) => {
+                        if (phone) pickerTriggers?.onClickAdd(event, addButton);
+                        // narrow box: a click opens the menu (use:floating on
+                        // the wrapper). Enter and Space press the button without
+                        // a native click, so give the wrapper one
+                        else if (compact()) {
+                          if (
+                            (event as { pointerType?: string }).pointerType ===
+                            "keyboard"
+                          )
+                            addButton?.dispatchEvent(
+                              new MouseEvent("click", { bubbles: true }),
+                            );
+                        } else if (canUploadFiles()) addFile();
+                      }}
                     >
-                      <Symbol type="outlined" size={22}>
-                        add
-                      </Symbol>
-                    </span>
-                  </IconButton>
-                </div>
-              </MessageBox.InlineIcon>
-            </Show>
-          }
-          actionsEnd={
-            <MessageBox.ActionContainer column>
-              <Show when={isAlmostTooLong()}>
-                <MessageBox.FloatingAction
-                  size="normal"
-                  error={messageLength() > maxMessageLength()}
-                  data-composer-counter
-                >
-                  {wayTooLong() ? (
-                    t`Too long`
-                  ) : (
-                    // the sign stays on the left of the number in Arabic too
-                    <bdi dir="ltr">
-                      {String(maxMessageLength() - messageLength()).replace(
-                        "-",
-                        "−",
-                      )}
-                    </bdi>
-                  )}
-                </MessageBox.FloatingAction>
-              </Show>
-              <MessageBox.ActionContainer>
-                <ScheduledMark channel={props.channel} />
-                <SilentMark channel={props.channel} />
-                <CompositionMediaPicker
-                  onMessage={sendMessage}
-                  onSticker={sendSticker}
-                  onTextReplacement={(text) => setNodeReplacement([text])}
-                  channel={props.channel}
-                  add={
-                    phone
-                      ? (panel) => (
-                          <Suspense>
-                            <ComposerAddPanel choices={addChoices(panel)} />
-                          </Suspense>
-                        )
-                      : undefined
-                  }
-                  onShown={(shown) => setAdding(shown === "add")}
-                >
-                  {(triggerProps) => (
-                    <>
-                      {/* phones with the "+" sheet: GIF lives there, so the
-                          row keeps room for the message */}
-                      {void (pickerTriggers = triggerProps)}
-                      {/* polls: their own button where they can be posted
-                          (phones have it in the "+" sheet) */}
-                      <Show when={inviteGame() && draftEmpty() && !phone}>
-                        <MessageBox.InlineIcon data-composer-extra>
-                          <IconButton
-                            aria-label={t`Invite to ${inviteGame()!.game.name}`}
-                            data-testid="composer-game-invite"
-                            isDisabled={inviting()}
-                            use:floating={{
-                              tooltip: {
-                                placement: "top",
-                                content: t`Invite to ${inviteGame()!.game.name}`,
-                              },
-                            }}
-                            onPress={() => void inviteToGame()}
-                          >
-                            <Icon name="game-controller" size={22} />
-                          </IconButton>
-                        </MessageBox.InlineIcon>
-                      </Show>
-                      <Show when={canPoll() && draftEmpty() && !phone}>
-                        <MessageBox.InlineIcon data-composer-extra>
-                          <IconButton
-                            aria-label={t`Create poll`}
-                            data-testid="composer-create-poll"
-                            use:floating={{
-                              tooltip: {
-                                placement: "top",
-                                content: t`Create poll`,
-                              },
-                            }}
-                            onPress={createPoll}
-                          >
-                            <Icon name="poll" size={22} />
-                          </IconButton>
-                        </MessageBox.InlineIcon>
-                      </Show>
-                      <Show
-                        when={
-                          draftEmpty() &&
-                          props.channel.havePermission("SendEmbeds") &&
-                          !(phone && canUploadFiles())
-                        }
+                      <span
+                        class="z-add-turn"
+                        data-open={adding() ? "" : undefined}
                       >
-                        <MessageBox.InlineIcon
-                          data-composer-extra={phone ? undefined : ""}
+                        <Symbol type="outlined" size={22}>
+                          add
+                        </Symbol>
+                      </span>
+                    </IconButton>
+                  </div>
+                </MessageBox.InlineIcon>
+              </Show>
+            }
+            actionsEnd={
+              <MessageBox.ActionContainer column>
+                <Show when={isAlmostTooLong()}>
+                  <MessageBox.FloatingAction
+                    size="normal"
+                    error={messageLength() > maxMessageLength()}
+                    data-composer-counter
+                  >
+                    {wayTooLong() ? (
+                      t`Too long`
+                    ) : (
+                      // the sign stays on the left of the number in Arabic too
+                      <bdi dir="ltr">
+                        {String(maxMessageLength() - messageLength()).replace(
+                          "-",
+                          "−",
+                        )}
+                      </bdi>
+                    )}
+                  </MessageBox.FloatingAction>
+                </Show>
+                <MessageBox.ActionContainer>
+                  <ScheduledMark channel={props.channel} />
+                  <SilentMark channel={props.channel} />
+                  <CompositionMediaPicker
+                    onMessage={sendMessage}
+                    onSticker={sendSticker}
+                    onTextReplacement={(text) => setNodeReplacement([text])}
+                    channel={props.channel}
+                    add={
+                      phone
+                        ? (panel) => (
+                            <Suspense>
+                              <ComposerAddPanel choices={addChoices(panel)} />
+                            </Suspense>
+                          )
+                        : undefined
+                    }
+                    onShown={(shown) => setAdding(shown === "add")}
+                  >
+                    {(triggerProps) => (
+                      <>
+                        {/* phones with the "+" sheet: GIF lives there, so the
+                          row keeps room for the message */}
+                        {void (pickerTriggers = triggerProps)}
+                        {/* polls: their own button where they can be posted
+                          (phones have it in the "+" sheet) */}
+                        <Show when={inviteGame() && draftEmpty() && !phone}>
+                          <MessageBox.InlineIcon data-composer-extra>
+                            <IconButton
+                              aria-label={t`Invite to ${inviteGame()!.game.name}`}
+                              data-testid="composer-game-invite"
+                              isDisabled={inviting()}
+                              use:floating={{
+                                tooltip: {
+                                  placement: "top",
+                                  content: t`Invite to ${inviteGame()!.game.name}`,
+                                },
+                              }}
+                              onPress={() => void inviteToGame()}
+                            >
+                              <Icon name="game-controller" size={22} />
+                            </IconButton>
+                          </MessageBox.InlineIcon>
+                        </Show>
+                        <Show when={canPoll() && draftEmpty() && !phone}>
+                          <MessageBox.InlineIcon data-composer-extra>
+                            <IconButton
+                              aria-label={t`Create poll`}
+                              data-testid="composer-create-poll"
+                              use:floating={{
+                                tooltip: {
+                                  placement: "top",
+                                  content: t`Create poll`,
+                                },
+                              }}
+                              onPress={createPoll}
+                            >
+                              <Icon name="poll" size={22} />
+                            </IconButton>
+                          </MessageBox.InlineIcon>
+                        </Show>
+                        <Show
+                          when={
+                            draftEmpty() &&
+                            props.channel.havePermission("SendEmbeds") &&
+                            !(phone && canUploadFiles())
+                          }
                         >
-                          <IconButton
-                            aria-label={t`Open GIF picker`}
-                            onPress={triggerProps.onClickGif}
+                          <MessageBox.InlineIcon
+                            data-composer-extra={phone ? undefined : ""}
                           >
-                            <Icon name="gif" size={22} />
-                          </IconButton>
-                        </MessageBox.InlineIcon>
-                      </Show>
-                      {/* stickers (your own everywhere, a server's in its
+                            <IconButton
+                              aria-label={t`Open GIF picker`}
+                              onPress={triggerProps.onClickGif}
+                            >
+                              <Icon name="gif" size={22} />
+                            </IconButton>
+                          </MessageBox.InlineIcon>
+                        </Show>
+                        {/* stickers (your own everywhere, a server's in its
                           channels): on phones they are a tab of the emoji
                           panel. Not a data-composer-extra: the button stays
                           in a narrow box too (owner, 2026-12-12) */}
-                      <Show when={draftEmpty() && !phone}>
+                        <Show when={draftEmpty() && !phone}>
+                          <MessageBox.InlineIcon>
+                            <IconButton
+                              aria-label={t`Open sticker picker`}
+                              data-testid="composer-stickers"
+                              use:floating={{
+                                tooltip: {
+                                  placement: "top",
+                                  content: t`Stickers`,
+                                },
+                              }}
+                              onPress={triggerProps.onClickSticker}
+                            >
+                              <Icon name="sticker" size={22} />
+                            </IconButton>
+                          </MessageBox.InlineIcon>
+                        </Show>
+                        {/* a DM with a bot: its commands, one tap away */}
+                        <Show when={botDms() && dmBot(props.channel)}>
+                          <MessageBox.InlineIcon>
+                            <IconButton
+                              aria-label={t`Commands`}
+                              data-testid="composer-commands"
+                              use:floating={{
+                                tooltip: {
+                                  placement: "top",
+                                  content: t`Commands`,
+                                },
+                              }}
+                              onPress={openCommands}
+                            >
+                              <Icon name="terminal" size={22} />
+                            </IconButton>
+                          </MessageBox.InlineIcon>
+                        </Show>
                         <MessageBox.InlineIcon>
                           <IconButton
-                            aria-label={t`Open sticker picker`}
-                            data-testid="composer-stickers"
-                            use:floating={{
-                              tooltip: {
-                                placement: "top",
-                                content: t`Stickers`,
-                              },
-                            }}
-                            onPress={triggerProps.onClickSticker}
+                            aria-label={t`Open emoji picker`}
+                            aria-keyshortcuts={keysFor("open_emoji_picker")}
+                            data-shortcut-target="emoji"
+                            data-composer={composerKey}
+                            onPress={triggerProps.onClickEmoji}
                           >
-                            <Icon name="sticker" size={22} />
+                            <Symbol type="outlined" size={22}>
+                              mood
+                            </Symbol>
                           </IconButton>
                         </MessageBox.InlineIcon>
-                      </Show>
-                      {/* a DM with a bot: its commands, one tap away */}
-                      <Show when={botDms() && dmBot(props.channel)}>
-                        <MessageBox.InlineIcon>
-                          <IconButton
-                            aria-label={t`Commands`}
-                            data-testid="composer-commands"
-                            use:floating={{
-                              tooltip: {
-                                placement: "top",
-                                content: t`Commands`,
-                              },
-                            }}
-                            onPress={openCommands}
-                          >
-                            <Icon name="terminal" size={22} />
-                          </IconButton>
-                        </MessageBox.InlineIcon>
-                      </Show>
-                      <MessageBox.InlineIcon>
-                        <IconButton
-                          aria-label={t`Open emoji picker`}
-                          aria-keyshortcuts={keysFor("open_emoji_picker")}
-                          data-shortcut-target="emoji"
-                          data-composer={composerKey}
-                          onPress={triggerProps.onClickEmoji}
-                        >
-                          <Symbol type="outlined" size={22}>
-                            mood
-                          </Symbol>
-                        </IconButton>
-                      </MessageBox.InlineIcon>
-                      <div ref={triggerProps.ref} />
-                    </>
-                  )}
-                </CompositionMediaPicker>
-                <Show
-                  when={
-                    draftEmpty() && canUploadFiles() && !recording() && !phone
-                  }
-                >
-                  {/* always beside the emoji, also in a narrow box (owner,
+                        <div ref={triggerProps.ref} />
+                      </>
+                    )}
+                  </CompositionMediaPicker>
+                  <Show
+                    when={
+                      draftEmpty() && canUploadFiles() && !recording() && !phone
+                    }
+                  >
+                    {/* always beside the emoji, also in a narrow box (owner,
                       2026-12-09): not moved into the "+" menu */}
-                  <MessageBox.InlineIcon>
-                    <IconButton
-                      aria-label={t`Record a voice message`}
-                      onPress={() => setRecording(true)}
-                    >
-                      <Icon name="microphone" size={22} />
-                    </IconButton>
-                  </MessageBox.InlineIcon>
-                </Show>
+                    <MessageBox.InlineIcon>
+                      <IconButton
+                        aria-label={t`Record a voice message`}
+                        onPress={() => setRecording(true)}
+                      >
+                        <Icon name="microphone" size={22} />
+                      </IconButton>
+                    </MessageBox.InlineIcon>
+                  </Show>
+                </MessageBox.ActionContainer>
               </MessageBox.ActionContainer>
-            </MessageBox.ActionContainer>
-          }
-          placeholder={
-            props.channel.type === "SavedMessages"
-              ? t`Save to your notes`
-              : props.channel.type === "DirectMessage"
-                ? t`Message ${props.channel.recipient?.displayName ?? props.channel.recipient?.username}`
-                : t`Message ${props.channel.name}`
-          }
-          sendingAllowed={
-            props.channel.havePermission("SendMessage") &&
-            !isTimedOut() &&
-            !announcementOnly()
-          }
-          announcementOnly={announcementOnly()}
-          timeoutActive={isTimedOut()}
-          autoCompleteSearchSpace={searchSpace}
-          updateDraftSelection={(start, end) =>
-            state.draft.setSelection(props.channel.id, start, end)
-          }
-          hasActionsAppend={
-            state.settings.getValue("appearance:show_send_button") || false
-          }
-          onCompact={phone ? undefined : setCompact}
-          crowded={
-            (draft().files?.length ?? 0) > 0 ||
-            (draft().replies?.length ?? 0) > 0
-          }
-          actionsAppend={
-            <Show when={state.settings.getValue("appearance:show_send_button")}>
-              <MessageBox.InlineIcon ready={canSend()}>
-                <IconButton
-                  aria-label={t`Send message`}
-                  onPress={() => {
-                    if (!canSend()) return;
-                    flySend(sendArrow);
-                    sendMessage();
-                  }}
-                >
-                  {/* the arrow flies on a wrapper: the icon's own transform
+            }
+            placeholder={
+              props.channel.type === "SavedMessages"
+                ? t`Save to your notes`
+                : props.channel.type === "DirectMessage"
+                  ? t`Message ${props.channel.recipient?.displayName ?? props.channel.recipient?.username}`
+                  : t`Message ${props.channel.name}`
+            }
+            sendingAllowed={
+              props.channel.havePermission("SendMessage") &&
+              !isTimedOut() &&
+              !announcementOnly()
+            }
+            announcementOnly={announcementOnly()}
+            timeoutActive={isTimedOut()}
+            autoCompleteSearchSpace={searchSpace}
+            updateDraftSelection={(start, end) =>
+              state.draft.setSelection(props.channel.id, start, end)
+            }
+            hasActionsAppend={
+              state.settings.getValue("appearance:show_send_button") || false
+            }
+            onCompact={phone ? undefined : setCompact}
+            crowded={
+              (draft().files?.length ?? 0) > 0 ||
+              (draft().replies?.length ?? 0) > 0
+            }
+            actionsAppend={
+              <Show
+                when={state.settings.getValue("appearance:show_send_button")}
+              >
+                <MessageBox.InlineIcon ready={canSend()}>
+                  <IconButton
+                    aria-label={t`Send message`}
+                    onPress={() => {
+                      if (!canSend()) return;
+                      flySend(sendArrow);
+                      sendMessage();
+                    }}
+                  >
+                    {/* the arrow flies on a wrapper: the icon's own transform
                     mirrors it in Arabic */}
-                  <span ref={sendArrow} style={{ display: "inline-flex" }}>
-                    <Symbol type="outlined" size={22}>
-                      send
-                    </Symbol>
-                  </span>
-                </IconButton>
-              </MessageBox.InlineIcon>
-            </Show>
-          }
-        />
-      </div>
-      <Show when={canUploadFiles()}>
-        <FilePasteCollector onFiles={onFiles} />
-        <FileDropAnywhereCollector onFiles={onFiles} />
+                    <span ref={sendArrow} style={{ display: "inline-flex" }}>
+                      <Symbol type="outlined" size={22}>
+                        send
+                      </Symbol>
+                    </span>
+                  </IconButton>
+                </MessageBox.InlineIcon>
+              </Show>
+            }
+          />
+        </div>
+        <Show when={canUploadFiles()}>
+          {/* one box takes a pasted or dropped file: the one of the place
+            it happened in, else the one in use (never each box) */}
+          <FilePasteCollector
+            onFiles={onFiles}
+            accept={(event) => eventIsFor(composerKey, event.target)}
+          />
+          <FileDropAnywhereCollector
+            onFiles={onFiles}
+            accept={(event) => eventIsFor(composerKey, event.target)}
+          />
+        </Show>
       </Show>
-    </>
+    </div>
   );
 }
+
+/** Text insertion and focus from the draft store, for each box by key */
+const replacers = new Map<
+  string,
+  Setter<readonly [string | "_focus"] | undefined>
+>();
+/** Sends to the box in use (the store keeps one function for all boxes) */
+const routeReplacement = ((value: readonly [string | "_focus"]) => {
+  const key = activeComposer();
+  const set =
+    (key ? replacers.get(key) : undefined) ?? [...replacers.values()].at(-1);
+  return set?.(value);
+}) as Setter<readonly [string | "_focus"] | undefined>;
+
+const ElsewhereBar = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    flexWrap: "wrap",
+    margin: "8px 12px 12px",
+    padding: "10px 14px",
+    borderRadius: "var(--z-radius-md, 10px)",
+    border: "1px solid var(--z-border-subtle)",
+    color: "var(--z-fg-muted)",
+    fontSize: "13px",
+    "& > span": { flex: 1, minWidth: "160px" },
+  },
+});
+
+const ElsewhereButton = styled("button", {
+  base: {
+    all: "unset",
+    position: "relative",
+    cursor: "pointer",
+    padding: "6px 12px",
+    borderRadius: "var(--z-radius-sm, 6px)",
+    background: "var(--z-accent-fill, var(--z-accent))",
+    color: "var(--z-on-accent, white)",
+    fontWeight: 600,
+    fontSize: "13px",
+    _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
+  },
+});
 
 /**
  * The line above the message box while the text is over the length limit:

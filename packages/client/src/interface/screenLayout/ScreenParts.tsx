@@ -140,7 +140,11 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
           const part = () => partOf(id)!;
           return (
             <Show when={partOf(id)}>
-              <PartBox data-kind={part().kind} data-folded={!!part().folded}>
+              <PartBox
+                data-kind={part().kind}
+                data-folded={!!part().folded}
+                data-composer-scope
+              >
                 <PartBar
                   part={part()}
                   index={index()}

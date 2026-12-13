@@ -51027,3 +51027,7 @@ msgstr "Add a part"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Parts on top of each other for a tall screen, each showing what you choose."
 msgstr "Parts on top of each other for a tall screen, each showing what you choose."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "You are writing to this channel in the other view."
+msgstr "You are writing to this channel in the other view."

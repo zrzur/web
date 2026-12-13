@@ -26,32 +26,3 @@ export const CREATE_POLL_PLUGIN_KEYS = ["Ctrl+Shift+8"];
 export function isCreatePollShortcut(event: KeyLike, mac: boolean): boolean {
   return shortcutFor(event, mac) === "create_poll";
 }
-
-/** Message boxes on screen, in the order they appeared */
-const shown: string[] = [];
-let focused: string | undefined;
-
-/** A message box appeared (its channel id) */
-export function noteComposer(id: string) {
-  if (!shown.includes(id)) shown.push(id);
-}
-
-/** A message box went away */
-export function forgetComposer(id: string) {
-  const index = shown.indexOf(id);
-  if (index !== -1) shown.splice(index, 1);
-  if (focused === id) focused = undefined;
-}
-
-/** Someone typed or clicked into a message box */
-export function noteComposerFocus(id: string) {
-  focused = id;
-}
-
-/**
- * The message box the shortcut is for: the one focused last, or the first
- * one shown (a channel with a thread beside it has two)
- */
-export function composerForShortcut(): string | undefined {
-  return focused && shown.includes(focused) ? focused : shown[0];
-}

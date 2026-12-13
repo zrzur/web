@@ -263,9 +263,12 @@ export function pageMessages(event: KeyboardEvent): boolean {
   if (target && target !== document.body && !editor) return false;
   const own = editor?.querySelector<HTMLElement>(".cm-scroller");
   if (own && own.scrollHeight > own.clientHeight + 1) return false;
-  const scroller = document.querySelector<HTMLElement>(
-    "[data-message-scroller]",
-  );
+  // the conversation of this message box (with several on screen, not
+  // the first one on the page)
+  const scope = editor?.closest("[data-composer-scope]");
+  const scroller =
+    scope?.querySelector<HTMLElement>("[data-message-scroller]") ??
+    document.querySelector<HTMLElement>("[data-message-scroller]");
   if (!scroller) return false;
   const by = Math.max(40, scroller.clientHeight * 0.85);
   scroller.scrollBy({ top: event.code === "PageUp" ? -by : by });
