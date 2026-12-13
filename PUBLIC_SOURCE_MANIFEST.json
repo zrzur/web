@@ -39160,14 +39160,14 @@
     },
     {
       "path": "packages/client/src/interface/Sidebar.tsx",
-      "sha256": "08721881b3ca8e70e3386e25d2d7757271b06d3ddef6ce0c991a7c0e75e91b8e",
-      "bytes": 11924,
+      "sha256": "d0d0eacaea69e80d3b1bc19b943366e7b934b49e8693bf128dcb5f846fe08308",
+      "bytes": 12829,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/SplitSide.tsx",
-      "sha256": "fd4513f4dabb6d00c10b0f97bc5e6f13b165269c66dbd6947cee9996adb634c3",
-      "bytes": 12081,
+      "sha256": "991b64164893089fc4ee615dc2a73390ef71069a7b4cdcfca658fe89037312be",
+      "bytes": 12083,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41296,8 +41296,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/AccountBar.tsx",
-      "sha256": "9c35f2f7297a710a365b23f2ee44b7295e7c96e521e39b3d5528109dc12c955c",
-      "bytes": 38247,
+      "sha256": "73351ab867845db763e125a346bbc105f434484b40b2b31e02e3eadc749cbb2e",
+      "bytes": 39031,
       "category": "product-source-or-build-manifest"
     },
     {
