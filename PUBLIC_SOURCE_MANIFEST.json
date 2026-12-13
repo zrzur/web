@@ -12292,8 +12292,8 @@
     },
     {
       "path": "packages/client/components/ui/styles.css",
-      "sha256": "842fb6bc0bf2d14d30da63a745bfaefae53d264947b25281460fe7df7d548c18",
-      "bytes": 15912,
+      "sha256": "ef49d570824563a562f2e99a39f3d7627d9e334a0e7f82720f84f7a486380a7e",
+      "bytes": 16370,
       "category": "product-source-or-build-manifest"
     },
     {
