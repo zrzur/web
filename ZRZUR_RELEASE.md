@@ -1,6 +1,6 @@
-# Zrzur 26 — release 26.5.0
+# Zrzur 26 — release 26.5.1
 
-This repository is one component of Zrzur. The shared product version is **26.5.0**, the official release for everyone, on **main** (tag `v26.5.0`). The previous official release is 26.4.1 (tag `v26.4.1`). Original dependency, SDK and protocol versions remain compatibility identifiers.
+This repository is one component of Zrzur. The shared product version is **26.5.1**, the official release for everyone, on **main** (tag `v26.5.1`). The previous official release is 26.5.0 (tag `v26.5.0`). 26.5.1 is a web-only fix release: the other components stay at 26.5.0. Original dependency, SDK and protocol versions remain compatibility identifiers.
 
 | Component | Source |
 |---|---|
@@ -13,7 +13,7 @@ This repository is one component of Zrzur. The shared product version is **26.5.
 
 Upstream licences, copyright notices and attribution are retained (see NOTICE). Git history was not carried over: this repository starts with a single initial commit.
 
-## Known limits of 26.5.0
+## Known limits of 26.5.1
 
 - End-to-end encryption covers direct messages and groups, not server channels. Encrypted calls were tested in Chrome only. The safety code that two people can compare is computed but not shown yet. Files and stickers are not sent inside encrypted chats.
 - Several 26.5 features are switched on per server in `Revolt.toml`: end-to-end encryption, polls, forwarding, saved messages and reminders, events, webhooks, the sensitive-media filter and spam folders, and activity (needed by invites to play). zrzur.com switches them on with this release.

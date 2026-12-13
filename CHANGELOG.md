@@ -4,9 +4,21 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.5.1] - 2026-12-14
+
+Fixes after 26.5.0: on phones the last channels of a server can be reached again, and Arabic text lines up on its own side.
+
 ### Added
 
-- A bot's activity ("Listening to Quran") shows on its profile, marked "Set by the bot"; the member list already showed it.
+- A bot's activity ("Listening to Quran") shows on its profile, marked "Set by the bot"; the member list already showed it. (#156)
+
+### Fixed
+
+- Phones: the last channels of a long server list no longer hide under the tab bar. The list keeps exactly the room of the account card and the tab bar, measured, not guessed; it also holds with a call or a long status on the desktop. (#157)
+- Arabic and English text each read in their own direction everywhere: names, statuses, channel names and messages. (#158)
+- Messages: Arabic paragraphs start on the right in any interface language, and each paragraph is only as wide as its words. (#153, #154, #155)
+- Title bar: the support button is an icon only, and the support heart is gone. (#151, #152)
+- The production build gets 6 GB of memory, so it no longer runs out while building. (#150)
 
 ## [26.5.0] - 2026-12-12
 
