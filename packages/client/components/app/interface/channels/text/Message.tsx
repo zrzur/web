@@ -705,6 +705,12 @@ const BreakText = styled("div", {
   base: {
     wordBreak: "break-word",
 
+    // each paragraph a person wrote lines up with its own direction:
+    // Arabic starts on the right, English on the left, in any interface
+    // language (owner, 2026-12-13). Bios and names keep the page-side
+    // rule in styles.css
+    '& [dir="auto"]:not(pre, code, pre *)': { textAlign: "start" },
+
     "& .math": {
       overflowX: "auto",
       overflowY: "hidden",
