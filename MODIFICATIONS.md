@@ -30,3 +30,4 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.
 - 2026-12-11: local prices (P7-06): the Plus page names the price region, and the staff console has a Prices tab to move a country between tiers.
+- 2026-12-13: text direction of what people write: each message paragraph, line, list, quote and table in its own direction inside one box by the name; each line of the message box in its own direction; names put into translated sentences isolated; names in the voice panel, channel header, sidebars, member list, replies, search and notifications isolated.

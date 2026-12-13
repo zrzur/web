@@ -4,6 +4,11 @@ import { CustomEmoji, RE_ANY_EMOJI, UnicodeEmoji } from ".";
 
 /**
  * Convert any arbitrary text to rich text with emoji
+ *
+ * The text is a name, a status or a preview someone wrote: it reads in its
+ * own direction (`<bdi>`), so an Arabic channel name in the English app (or
+ * an English one in Arabic) cannot pull a separator, a count or a pin next
+ * to it onto the wrong side.
  */
 export function TextWithEmoji(props: { content?: string }) {
   /**
@@ -49,5 +54,5 @@ export function TextWithEmoji(props: { content?: string }) {
     return components;
   }
 
-  return <>{render(props.content)}</>;
+  return <bdi>{render(props.content)}</bdi>;
 }

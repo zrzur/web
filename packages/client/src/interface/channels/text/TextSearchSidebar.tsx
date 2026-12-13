@@ -359,7 +359,9 @@ export function TextSearchSidebar(props: {
                 <Show when={effectiveScope() === "server" && !pinsList()}>
                   <GroupTitle>
                     <Icon name="hash" size={14} />
-                    <span>{group.channel?.name ?? t`Unknown channel`}</span>
+                    <span dir="auto">
+                      {group.channel?.name ?? t`Unknown channel`}
+                    </span>
                   </GroupTitle>
                 </Show>
                 <For each={group.messages}>

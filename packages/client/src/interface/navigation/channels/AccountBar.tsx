@@ -3,6 +3,7 @@ import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
 import {
   type JSX,
+  For,
   Show,
   createEffect,
   createMemo,
@@ -191,7 +192,7 @@ export function AccountBar(props: {
               <Name>
                 {/* room for a styled name's glow inside the cut */}
                 <OverflowingText class={nameRoom} data-name-room="">
-                  <span style={nameStyle(user()?.style)}>
+                  <span dir="auto" style={nameStyle(user()?.style)}>
                     {user()?.displayName ?? user()?.username ?? ""}
                   </span>
                 </OverflowingText>
@@ -476,10 +477,12 @@ function VoiceSection() {
     }
   };
 
+  // each name reads in its own direction ("القرآن على مدار الساعة / Quran"
+  // kept its parts apart and in order in every interface language)
   const location = () =>
-    [conversationName(voice.channel()), voice.channel()?.server?.name]
-      .filter(Boolean)
-      .join(" / ");
+    [conversationName(voice.channel()), voice.channel()?.server?.name].filter(
+      (part): part is string => !!part,
+    );
 
   return (
     <VoicePanel ref={panel} data-voice-panel data-state={voice.state()}>
@@ -520,7 +523,16 @@ function VoiceSection() {
             }}
           >
             <VoiceLocation>
-              <OverflowingText>{location()}</OverflowingText>
+              <OverflowingText>
+                <For each={location()}>
+                  {(part, i) => (
+                    <>
+                      <Show when={i() > 0}>{" / "}</Show>
+                      <bdi>{part}</bdi>
+                    </>
+                  )}
+                </For>
+              </OverflowingText>
             </VoiceLocation>
           </button>
         </VoiceTexts>

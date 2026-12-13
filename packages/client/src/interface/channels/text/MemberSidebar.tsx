@@ -217,7 +217,7 @@ export function ServerMemberSidebar(props: Props) {
                     <Show when={item.item.icon}>
                       <RoleIcon src={item.item.icon!} alt="" />
                     </Show>
-                    <span>{(item.item as { name: string }).name}</span>
+                    <bdi>{(item.item as { name: string }).name}</bdi>
                     <span>
                       {" – "}
                       {(item.item as { count: number }).count}

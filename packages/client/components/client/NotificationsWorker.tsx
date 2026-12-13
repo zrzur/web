@@ -12,6 +12,7 @@ import {
   UserSystemMessage,
 } from "@zrzur/sdk/solid";
 
+import { FSI, PDI } from "@revolt/i18n/bidi";
 import { notificationPolicy } from "@revolt/plugins/registry";
 import { useNavigate, useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -102,23 +103,25 @@ export function NotificationsWorker() {
     )
       return;
 
-    // Generate the title
+    // Generate the title; each name reads in its own direction, so an
+    // Arabic channel name cannot swap places with the English one round it
+    const name = (text?: string) => `${FSI}${text ?? ""}${PDI}`;
     let title;
     switch (channel.type) {
       case "SavedMessages":
         return;
       case "DirectMessage":
-        title = `@${message.username}`;
+        title = `@${name(message.username)}`;
         break;
       case "Group":
         if (message.author?.id === "00000000000000000000000000") {
           title = message.channel?.name;
         } else {
-          title = `@${message.username} - ${message.channel?.name}`;
+          title = `@${name(message.username)} - ${name(message.channel?.name)}`;
         }
         break;
       case "TextChannel":
-        title = `@${message.username} (#${message.channel?.name}, ${message.channel?.server?.name})`;
+        title = `@${name(message.username)} (#${name(message.channel?.name)}, ${name(message.channel?.server?.name)})`;
         break;
     }
 
@@ -274,6 +277,8 @@ export function NotificationsWorker() {
         // image and renotify are not in every TypeScript DOM library: the
         // object says what it is instead of hiding errors per field
         options: {
+          // the message's own direction, not the interface's
+          dir: "auto",
           icon,
           image: hidePreview ? undefined : image,
           body: hidePreview ? t`New message` : body,
