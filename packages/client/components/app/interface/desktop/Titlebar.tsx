@@ -13,7 +13,6 @@ import { styled } from "styled-system/jsx";
 
 import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
-import { CONFIGURATION } from "@revolt/common";
 import { lazy } from "@revolt/common/lib/lazyPart";
 import { useModals } from "@revolt/modal";
 import { useLocation } from "@revolt/routing";
@@ -220,20 +219,6 @@ export function Titlebar(props: { bare?: boolean }) {
       </Centre>
 
       <Side data-end>
-        <Show when={!props.bare && CONFIGURATION.SUPPORT_URL}>
-          {(url) => (
-            <Support
-              href={url()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t`Support Zrzur`}
-              title={t`Support Zrzur`}
-              style={{ "-webkit-app-region": "no-drag" }}
-            >
-              <Icon name="heart" size={16} />
-            </Support>
-          )}
-        </Show>
         <Show when={pendingUpdate()}>
           <UpdateSlot
             style={{ "-webkit-app-region": "no-drag" }}
@@ -444,30 +429,6 @@ const Status = styled("div", {
 });
 
 /** "Update" in the bar; phones have their own row above the tab bar */
-const Support = styled("a", {
-  base: {
-    // an icon like the window buttons beside it; the heart takes the
-    // accent only under the pointer, so the bar stays quiet
-    display: "grid",
-    placeItems: "center",
-    height: "100%",
-    width: "40px",
-    color: "var(--z-fg-secondary)",
-    "--z-icon-color": "currentColor",
-    textDecoration: "none",
-    transition: "background-color 0.1s ease, color 0.1s ease",
-    _hover: {
-      background: "var(--z-nav-hover)",
-      color: "var(--z-accent, #E0195F)",
-    },
-    _focusVisible: {
-      outline: "2px solid var(--z-accent, #E0195F)",
-      outlineOffset: "-2px",
-    },
-    _phone: { display: "none" },
-  },
-});
-
 const UpdateSlot = styled("div", {
   base: {
     direction: "inherit",
