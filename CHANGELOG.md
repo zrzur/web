@@ -4,6 +4,10 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- A bot's activity ("Listening to Quran") shows on its profile, marked "Set by the bot"; the member list already showed it.
+
 ## [26.5.0] - 2026-12-12
 
 Security and safety, stickers, scheduled messages, leagues, server tags, in-app tabs and more. Direct messages and groups can now be end-to-end encrypted, and accounts can use passkeys. New tools against spam and unwanted pictures. Also new: stickers, scheduled and silent messages, pinned chats, camera backgrounds, leagues, connections and linked roles, invites to play, server tags, public server pages, gift links and tabs. Several features need the server to switch them on; the backend changelog names the settings.
