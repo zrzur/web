@@ -30,6 +30,15 @@ describe("which activities show", () => {
     expect(shown.map((a) => a.source)).toEqual(["Rpc", "Desktop", "Steam"]);
   });
 
+  it("shows a bot's own activity", () => {
+    const shown = shownActivities([
+      game({ source: "Bot", type: "Listening", name: "القرآن الكريم" }),
+    ]);
+    expect(shown.map((a) => [a.source, a.type])).toEqual([
+      ["Bot", "Listening"],
+    ]);
+  });
+
   it("shows a game once when it reports itself and is also seen running", () => {
     const shown = shownActivities([
       game({ source: "Desktop", name: "star kebab" }),

@@ -54,7 +54,7 @@ function useNow() {
   return now;
 }
 
-const SOURCES: ActivitySource[] = ["Rpc", "Desktop", "Steam"];
+const SOURCES: ActivitySource[] = ["Rpc", "Desktop", "Steam", "Bot"];
 
 /**
  * What the person is doing right now, on the profile card and the full
@@ -132,7 +132,9 @@ function ActivityPanel(props: { activity: Activity; user: User }) {
       ? t`From Steam`
       : props.activity.source === "Desktop"
         ? t`Seen by the Zrzur desktop app`
-        : t`Reported by the app`;
+        : props.activity.source === "Bot"
+          ? t`Set by the bot`
+          : t`Reported by the app`;
   const open = (url: URL) =>
     openModal({ type: "link_warning", url, display: url.toString() });
 

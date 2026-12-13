@@ -11,7 +11,8 @@ export type ActivityKind =
   | "Competing"
   | "Using";
 
-export type ActivitySource = "Rpc" | "Desktop" | "Steam";
+/** `Bot`: a bot set its own activity (only bots have it, and only that one) */
+export type ActivitySource = "Rpc" | "Desktop" | "Steam" | "Bot";
 
 /** One activity as the API sends it */
 export type Activity = {
@@ -34,7 +35,7 @@ export type Activity = {
   buttons?: { label: string; url: string }[];
 };
 
-const ORDER: ActivitySource[] = ["Rpc", "Desktop", "Steam"];
+const ORDER: ActivitySource[] = ["Rpc", "Desktop", "Steam", "Bot"];
 
 /**
  * What to show: the main activity first (an app's own report, then what the

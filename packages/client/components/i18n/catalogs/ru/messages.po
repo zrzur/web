@@ -49214,3 +49214,7 @@ msgstr "Поддержать Zrzur"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Zrzur has no ads and no investors: the people who use it keep it running"
 msgstr "В Zrzur нет рекламы и инвесторов: его поддерживают те, кто им пользуется"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Set by the bot"
+msgstr "Установлено ботом"

@@ -51056,3 +51056,7 @@ msgstr "ادعم زرزور"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Zrzur has no ads and no investors: the people who use it keep it running"
 msgstr "زرزور بلا إعلانات ولا مستثمرين: الذين يستخدمونه هم من يبقونه قائمًا"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Set by the bot"
+msgstr "وضعه البوت"
