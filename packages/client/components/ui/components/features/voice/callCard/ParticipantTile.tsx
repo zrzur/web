@@ -294,7 +294,7 @@ export function ParticipantTile(props: TileProps) {
         </Show>
         <Overlay showOnHover={isScreenShare()}>
           <OverlayInner>
-            <OverflowingText>
+            <OverflowingText dir="auto">
               {member()?.displayName ?? user().username}
             </OverflowingText>
             <Row gap="md">

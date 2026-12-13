@@ -13,6 +13,7 @@ import { injectEmojiSize } from "./emoji/util";
 import { needsRichMarkdown } from "./needsRich";
 import { RenderCodeblock } from "./plugins/Codeblock";
 import { RenderAnchor } from "./plugins/anchors";
+import { rehypeBlockDirection } from "./plugins/blockDirection";
 import { remarkChannels } from "./plugins/channels";
 import {
   RenderCommandMention,
@@ -276,7 +277,8 @@ const htmlPipeline = HTML_UNIFIED_PLUGINS.reduce<typeof unifiedPipeline>(
       spoiler: spoilerHandler,
     },
   })
-  .use(remarkInsertBreaks);
+  .use(remarkInsertBreaks)
+  .use(rehypeBlockDirection);
 
 /** The same with maths and code highlighting, once they have loaded */
 let richPipeline: typeof htmlPipeline | undefined;
@@ -352,7 +354,8 @@ const replyPipeline = unified()
       spoiler: spoilerHandler,
     },
   })
-  .use(remarkInsertBreaks);
+  .use(remarkInsertBreaks)
+  .use(rehypeBlockDirection);
 
 export interface MarkdownProps {
   /**

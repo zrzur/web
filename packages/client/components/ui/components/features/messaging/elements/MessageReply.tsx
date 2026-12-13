@@ -156,7 +156,9 @@ export function MessageReply(props: Props) {
               }
             >
               {(text) => (
-                <ReplyContent>{renderReplyContent(text())}</ReplyContent>
+                <ReplyContent dir="auto">
+                  {renderReplyContent(text())}
+                </ReplyContent>
               )}
             </Show>
           </Link>
