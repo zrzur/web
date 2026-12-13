@@ -32,7 +32,8 @@ describe("screen layout", () => {
     expect(layoutActive("off", true)).toBe(false);
     expect(layoutActive("auto", false)).toBe(false);
     expect(layoutActive("auto", true)).toBe(true);
-    expect(layoutActive("tall", false)).toBe(true);
+    // the old "Always" follows the window too
+    expect(cleanScreenLayout({ mode: "tall" }).mode).toBe("auto");
   });
 
   it("ready arrangements have one place you are", () => {
@@ -48,7 +49,7 @@ describe("screen layout", () => {
     expect(cleanScreenLayout({ mode: "nonsense" }).mode).toBe("off");
     // two `here`: one kept; an unknown kind dropped
     const two = cleanScreenLayout({
-      mode: "tall",
+      mode: "auto",
       parts: [
         { id: "a", kind: "here", size: 1 },
         { id: "b", kind: "here", size: 1 },
@@ -56,7 +57,7 @@ describe("screen layout", () => {
         { id: "d", kind: "members", size: 1 },
       ],
     });
-    expect(two.mode).toBe("tall");
+    expect(two.mode).toBe("auto");
     expect(kinds(two.parts)).toEqual(["here", "members"]);
     // no `here`: one is added
     expect(
@@ -216,7 +217,7 @@ describe("withSidePart", () => {
   it("uses the last other part when all four are there", () => {
     const three = preset("chat");
     const parts = splitPart(three, three[0].id, "call");
-    const four = cleanScreenLayout({ mode: "tall", parts }).parts;
+    const four = cleanScreenLayout({ mode: "auto", parts }).parts;
     expect(four).toHaveLength(4);
     const next = withSidePart(four, "/friends");
     expect(next).toHaveLength(4);
@@ -227,7 +228,7 @@ describe("withSidePart", () => {
 
 describe("setups", () => {
   const base = (): ScreenLayoutState => ({
-    mode: "tall",
+    mode: "auto",
     parts: preset("stream"),
     text: "large",
   });

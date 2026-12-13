@@ -13,6 +13,7 @@ import { Column, SettingsRow, SettingsSection, Toggle } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 import type { IconName } from "@revolt/ui/icons/registry";
 
+import { browserBuiltIn } from "../../features";
 import { useSettingsNavigation } from "../Settings";
 
 /**
@@ -39,7 +40,10 @@ export default function AdvancedSettings() {
       | "appearance:profile_effects"
       | "appearance:name_styles"
       | "advanced:copy_id"
-      | "advanced:tabs",
+      | "advanced:tabs"
+      | "advanced:video_tab"
+      | "advanced:own_window"
+      | "advanced:browser",
     icon: IconName,
     title: string,
     description: string,
@@ -102,6 +106,28 @@ export default function AdvancedSettings() {
             ? t`Keep several channels, conversations and servers open in tabs at the top. ${mod}+click opens a place in a new tab, ${mod}+T a new tab, Ctrl+Tab the next one and ${mod}+1 to 9 a tab by its position. Saved on this device only.`
             : t`Keep several channels, conversations and servers open in tabs at the top. ${mod}+click opens a place in a new tab; right-click a tab for more. Saved on this device only.`,
         )}
+      </SettingsSection>
+      <SettingsSection title={<Trans>New features</Trans>}>
+        {settingRow(
+          "advanced:video_tab",
+          "play",
+          t`Video tab`,
+          t`Watch a video or a live stream from YouTube, Kick, Twitch and 25 sites large, beside the chat. Adds “Watch large” under videos in messages.`,
+        )}
+        {settingRow(
+          "advanced:own_window",
+          "app-window",
+          t`Open in a new window`,
+          t`Open a channel or a tab in a window of its own, for a second screen beside a game.`,
+        )}
+        <Show when={browserBuiltIn()}>
+          {settingRow(
+            "advanced:browser",
+            "globe",
+            t`Watch links in Zrzur`,
+            t`Video and live links (YouTube, Kick, Twitch and more) open inside Zrzur, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes. Other links open in your browser.`,
+          )}
+        </Show>
       </SettingsSection>
       <SettingsSection title={<Trans>Developer tools</Trans>}>
         {settingRow(

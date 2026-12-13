@@ -51380,52 +51380,8 @@ msgid "Reload"
 msgstr "إعادة التحميل"
 
 #: src/interface/browse/BrowsePage.tsx
-msgid "Secure connection"
-msgstr "اتصال آمن"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Not secure"
-msgstr "غير آمن"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Address or search"
-msgstr "عنوان أو بحث"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Search with DuckDuckGo or type an address"
-msgstr "ابحث في DuckDuckGo أو اكتب عنوانًا"
-
-#: src/interface/browse/BrowsePage.tsx
 msgid "Open in your browser"
 msgstr "افتح في متصفحك"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Saved in Downloads: {0}"
-msgstr "حُفظ في التنزيلات: {0}"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Browse beside the chat"
-msgstr "تصفّح بجانب الدردشة"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
-msgstr "على الويب، تُفتح الصفحات في علامة تبويب جديدة في المتصفح، وتُعرض الفيديوهات هنا. في تطبيق زرزور لسطح المكتب، يُفتح كل موقع هنا مباشرة."
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
-msgstr "اكتب عنوانًا أو ابحث في الأعلى. يُفتح كل موقع هنا في نافذة خاصة به: لا يصل إلى زرزور ولا إلى الكاميرا ولا الميكروفون، ويُنسى عند إغلاق التطبيق."
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
-msgstr "لا يمكن عرض المواقع داخل صفحة ويب. افتحه في علامة تبويب جديدة في المتصفح، أو استخدم تطبيق زرزور لسطح المكتب لتتصفح هنا مباشرة."
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Open in a new browser tab"
-msgstr "افتح في علامة تبويب جديدة في المتصفح"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Watch here"
-msgstr "شاهد هنا"
 
 #: components/app/interface/desktop/placeLabel.ts
 msgid "Web page"
@@ -51437,3 +51393,53 @@ msgstr "صفحة ويب…"
 #: components/ui/components/features/activity/ProfileActivity.tsx
 msgid "Set by the bot"
 msgstr "وضعه البوت"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "New features"
+msgstr "ميزات جديدة"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video tab"
+msgstr "علامة تبويب الفيديو"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch a video or a live stream from YouTube, Kick, Twitch and 25 sites large, beside the chat. Adds “Watch large” under videos in messages."
+msgstr "شاهد فيديو أو بثًا مباشرًا من YouTube وKick وTwitch و25 موقعًا بحجم كبير بجانب الدردشة. يضيف «مشاهدة بحجم كبير» تحت الفيديوهات في الرسائل."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Open a channel or a tab in a window of its own, for a second screen beside a game."
+msgstr "افتح قناة أو علامة تبويب في نافذة خاصة بها، لشاشة ثانية بجانب لعبة."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch links in Zrzur"
+msgstr "شاهد الروابط داخل زرزور"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video and live links (YouTube, Kick, Twitch and more) open inside Zrzur, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes. Other links open in your browser."
+msgstr "تُفتح روابط الفيديو والبث المباشر (YouTube وKick وTwitch وغيرها) داخل زرزور في صندوق معزول: لا يصل إلى زرزور ولا إلى الكاميرا ولا الميكروفون، وينسى كل شيء عند إغلاق التطبيق. الروابط الأخرى تُفتح في متصفحك."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "<0>{0}</0> opens in your browser."
+msgstr "يُفتح <0>{0}</0> في متصفحك."
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "link"
+msgid "Open"
+msgstr "افتح"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "شاهد هنا"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Only links of video and live sites open here."
+msgstr "لا تُفتح هنا إلا روابط مواقع الفيديو والبث المباشر."
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Back to one screen"
+msgstr "العودة إلى شاشة واحدة"
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "browser"
+msgid "Forward"
+msgstr "إلى الأمام"

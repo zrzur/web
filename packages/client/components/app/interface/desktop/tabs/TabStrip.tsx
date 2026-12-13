@@ -14,6 +14,7 @@ import { createDateNow } from "@solid-primitives/date";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
+import { useFeature } from "@revolt/app/interface/features";
 import {
   ContextMenu,
   ContextMenuButton,
@@ -209,27 +210,74 @@ export function TabStrip() {
   };
 
   /**
-   * Moves a tab in the row, the others sliding to their new places (the
-   * way channels move in the channel list)
+   * A change of the row (a tab moved or closed), the other tabs sliding to
+   * their new places instead of jumping (the way channels move in the
+   * channel list)
    */
-  const moveSmoothly = (id: string, to: number) => {
+  const slide = (change: () => void, skip?: string) => {
     const items = [...strip.querySelectorAll<HTMLElement>("[data-tab-id]")];
     const before = new Map(
       items.map((el) => [el, el.getBoundingClientRect().left]),
     );
-    tabs.move(id, to);
+    change();
+    if (reducedMotion()) return;
     for (const el of items) {
-      if (el.dataset.tabId === id) continue;
+      if (el.dataset.tabId === skip || !el.isConnected) continue;
       const delta = before.get(el)! - el.getBoundingClientRect().left;
       if (!delta) continue;
       el.animate(
         [{ transform: `translateX(${delta}px)` }, { transform: "none" }],
-        {
-          duration: reducedMotion() ? 0 : 160,
-          easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
-        },
+        { duration: 180, easing: EASE_OUT },
       );
     }
+  };
+  const moveSmoothly = (id: string, to: number) =>
+    slide(() => tabs.move(id, to), id);
+  /** Closed with the pointer: the tabs after it slide into its place */
+  const closeSmoothly = (id: string) => slide(() => tabs.close(id), id);
+
+  /**
+   * Switching with the pointer: the front tab's tile glides from the tab
+   * that was in front to the new one (where the page went). Picked up
+   * from where it is when switched again mid-way. With the keyboard
+   * (Ctrl+Tab, Ctrl+1…9) the switch stays instant.
+   */
+  let ghost!: HTMLSpanElement;
+  let gliding: { animation: Animation; to: HTMLElement } | undefined;
+  const glide = (from: string | undefined, to: string) => {
+    if (!from || from === to || reducedMotion()) return;
+    const old = itemOf(from);
+    const next = itemOf(to);
+    if (!old || !next) return;
+    const start = (gliding ? ghost : old).getBoundingClientRect();
+    if (gliding) {
+      gliding.animation.cancel();
+      delete gliding.to.dataset.arriving;
+    }
+    ghost.style.left = `${next.offsetLeft}px`;
+    ghost.style.top = `${next.offsetTop}px`;
+    ghost.style.width = `${next.offsetWidth}px`;
+    ghost.style.height = `${next.offsetHeight}px`;
+    ghost.dataset.on = "true";
+    next.dataset.arriving = "true";
+    const end = next.getBoundingClientRect();
+    const animation = ghost.animate(
+      [
+        {
+          transform: `translateX(${start.left - end.left}px) scaleX(${start.width / Math.max(end.width, 1)})`,
+        },
+        { transform: "none" },
+      ],
+      { duration: 200, easing: EASE_IN_OUT },
+    );
+    const run = { animation, to: next };
+    gliding = run;
+    animation.onfinish = () => {
+      if (gliding !== run) return;
+      gliding = undefined;
+      delete next.dataset.arriving;
+      delete ghost.dataset.on;
+    };
   };
 
   const onPointerDown = (event: PointerEvent, tab: Tab) => {
@@ -246,6 +294,7 @@ export function TabStrip() {
     };
     // a tab switches on press, as in a browser: no wait for the release
     tabs.activate(tab.id);
+    glide(front, tab.id);
   };
 
   /** The half of the page a tab pulled down would take (inline end) */
@@ -348,6 +397,7 @@ export function TabStrip() {
     );
   };
 
+  const ownWindow = useFeature("advanced:own_window");
   const menu = (tab: Tab) => (
     <ContextMenu style={{ "white-space": "nowrap" }}>
       <ContextMenuButton
@@ -368,12 +418,14 @@ export function TabStrip() {
           <Trans>Duplicate tab</Trans>
         </ContextMenuButton>
       </Show>
-      <ContextMenuButton
-        icon={<Icon name="app-window" size={18} />}
-        onClick={() => openInWindow(tabPath(tab))}
-      >
-        <Trans>Open in a new window</Trans>
-      </ContextMenuButton>
+      <Show when={ownWindow()}>
+        <ContextMenuButton
+          icon={<Icon name="app-window" size={18} />}
+          onClick={() => openInWindow(tabPath(tab))}
+        >
+          <Trans>Open in a new window</Trans>
+        </ContextMenuButton>
+      </Show>
       {/* the only tab: split view opens with Home beside it */}
       <Show when={(tabs.tabs()?.tabs.length ?? 0) === 1}>
         <ContextMenuButton
@@ -654,7 +706,7 @@ export function TabStrip() {
                   // middle click closes
                   if (event.button === 1) {
                     event.preventDefault();
-                    tabs.close(id);
+                    closeSmoothly(id);
                   }
                 }}
                 onMouseDown={(event: MouseEvent) => {
@@ -755,7 +807,7 @@ export function TabStrip() {
                     class={closeClass}
                     type="button"
                     aria-label={t`Close tab`}
-                    onClick={() => tabs.close(id)}
+                    onClick={() => closeSmoothly(id)}
                     use:floating={{
                       tooltip: tip(t`Close tab`, keysFor("tab_close")),
                     }}
@@ -767,6 +819,7 @@ export function TabStrip() {
             );
           }}
         </For>
+        <span ref={ghost} class={ghostClass} aria-hidden="true" />
         <button
           class={addClass}
           type="button"
@@ -880,8 +933,26 @@ const iconButton = {
 
 const navClass = css({ ...iconButton, width: "28px", height: "28px" });
 
+/** Strong curves (animate skill): on screen moves, and arrivals */
+const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
+const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
+
+/** The front tab's tile while it glides to the new front tab */
+const ghostClass = css({
+  position: "absolute",
+  display: "none",
+  zIndex: 0,
+  borderRadius: "9px",
+  pointerEvents: "none",
+  transformOrigin: "left center",
+  background: "var(--z-bg-sidebar, var(--z-bg-raised))",
+  boxShadow: "inset 0 0 0 1px var(--z-border-subtle, rgb(255 255 255 / 0.06))",
+  "&[data-on='true']": { display: "block" },
+});
+
 const Strip = styled("div", {
   base: {
+    position: "relative",
     flex: 1,
     display: "flex",
     alignItems: "center",
@@ -914,9 +985,12 @@ const itemClass = css({
   height: "32px",
   borderRadius: "9px",
   color: "var(--z-fg-muted)",
+  zIndex: 1,
   transition: "background-color 0.12s ease, color 0.12s ease",
-  animation: "zTabIn 0.16s ease-out",
-  "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+  animation: "zTabIn 0.18s cubic-bezier(0.23, 1, 0.32, 1)",
+  "@media (prefers-reduced-motion: reduce)": {
+    animation: "zFadeIn 0.18s ease",
+  },
 
   _hover: {
     background: "var(--z-nav-hover)",
@@ -946,6 +1020,12 @@ const itemClass = css({
   "&[data-call='true']": {
     color: "var(--z-status-success)",
     "--z-icon-color": "var(--z-status-success)",
+  },
+  // the tile is still gliding here: drawn by the glide, not the tab
+  "&[data-arriving='true']": {
+    background: "transparent",
+    boxShadow: "none",
+    transition: "color 0.12s ease",
   },
   // picked up: lifted over the others, under the pointer
   "&[data-dragged='true']": {

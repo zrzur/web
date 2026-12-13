@@ -1,6 +1,7 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/solid";
 import { MemoryRouter, Route, createMemoryHistory } from "@solidjs/router";
+import { Show, createSignal } from "solid-js";
 import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,10 +9,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // the stage; this page says where the stage is, follows where the page goes
 // and steps the view aside under the app's own menus.
 
-const tabs = vi.hoisted(() => ({ on: true, openPath: vi.fn(() => true) }));
-vi.mock("@revolt/app/interface/desktop/tabs/TabsContext", () => ({
-  useTabs: () => ({ enabled: () => tabs.on, openPath: tabs.openPath }),
+const browser = vi.hoisted(() => ({ on: true }));
+vi.mock("@revolt/app/interface/features", () => ({
+  useInAppBrowser: () => () => browser.on,
+  browserBuiltIn: () =>
+    !!(window as { native?: { browser?: unknown } }).native?.browser,
 }));
+const settings = vi.hoisted(() => ({ setValue: (() => {}) as never }));
+vi.mock("@revolt/state", () => ({ useState: () => ({ settings }) }));
 vi.mock("@revolt/ui", () => ({
   Header: (props: { children: unknown }) => (
     <header>{props.children as never}</header>
@@ -23,7 +28,12 @@ import { browseFromPath, browsePath } from "@revolt/state/stores/browsePlace";
 
 import { BrowsePage } from "./BrowsePage";
 
-type State = { id: number; url?: string; popup?: string; loading?: boolean };
+type State = {
+  id: number;
+  url?: string;
+  outside?: string;
+  loading?: boolean;
+};
 
 function fakeApp() {
   let listener: ((state: State) => void) | undefined;
@@ -61,7 +71,7 @@ function open(path: string) {
 }
 
 const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
-const PAGE = "https://example.com/start";
+const PAGE = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
 beforeEach(() => {
   i18n.loadAndActivate({ locale: "en", messages: {} });
@@ -101,45 +111,100 @@ describe("BrowsePage in the desktop app", () => {
     });
   });
 
-  it("keeps the tab's address where the page went, and opens pop-ups as tabs", async () => {
+  it("keeps the tab's address where the page went, and offers other sites", async () => {
     const { app, tell } = fakeApp();
     (window as { native?: unknown }).native = { browser: app };
     open(browsePath(PAGE));
     await wait();
     const id = app.show.mock.calls[0][0] as number;
-    tell({ id, url: "https://example.com/next", loading: false });
+    tell({ id, url: "https://www.youtube.com/@zrzur", loading: false });
     await wait();
-    expect(browseFromPath(history.get())).toBe("https://example.com/next");
+    expect(browseFromPath(history.get())).toBe(
+      "https://www.youtube.com/@zrzur",
+    );
     // its own move does not load the page again
     expect(app.go).not.toHaveBeenCalled();
     // another view's news is not ours
-    tell({ id: id + 99, url: "https://evil.example/" });
+    tell({ id: id + 99, url: "https://www.youtube.com/other" });
     await wait();
-    expect(browseFromPath(history.get())).toBe("https://example.com/next");
-    tell({ id, popup: "https://example.com/popup" });
-    expect(tabs.openPath).toHaveBeenCalledWith(
-      browsePath("https://example.com/popup"),
+    expect(browseFromPath(history.get())).toBe(
+      "https://www.youtube.com/@zrzur",
     );
+    // a link of another site is offered, never opened by itself
+    const opened = vi.spyOn(window, "open");
+    tell({ id, outside: "https://example.com/shop" });
+    await wait();
+    const link = document.querySelector<HTMLAnchorElement>(
+      'a[href="https://example.com/shop"]',
+    );
+    expect(link?.target).toBe("_blank");
+    expect(document.body.textContent).toContain("example.com");
+    expect(opened).not.toHaveBeenCalled();
   });
 
-  it("opens a typed address in the view, and searches words", async () => {
+  it("shows no hidden marks that could turn the address around", async () => {
+    const { app, tell } = fakeApp();
+    (window as { native?: unknown }).native = { browser: app };
+    open(browsePath(PAGE));
+    await wait();
+    const id = app.show.mock.calls[0][0] as number;
+    tell({ id, url: "https://www.youtube.com/@a%E2%80%AEgpj.exe" });
+    await wait();
+    expect(document.body.textContent).toContain("/@agpj.exe");
+    expect(document.body.textContent).not.toContain("\u202e");
+  });
+
+  it("two parts on a page: the newest has the view, the other waits for a click", async () => {
+    const { app } = fakeApp();
+    (window as { native?: unknown }).native = { browser: app };
+    const part = (path: string) => {
+      const h = createMemoryHistory();
+      h.set({ value: path });
+      return (
+        <MemoryRouter history={h}>
+          <Route path="/browse/:page?" component={BrowsePage} />
+        </MemoryRouter>
+      );
+    };
+    document.body.innerHTML = '<div id="root"></div>';
+    const [second, setSecond] = createSignal(false);
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          {part(browsePath(PAGE))}
+          <Show when={second()}>
+            {part(browsePath("https://kick.com/xqc"))}
+          </Show>
+        </I18nProvider>
+      ),
+      document.getElementById("root")!,
+    );
+    await wait();
+    setSecond(true);
+    await wait(1000);
+    // the newest part took it once; no passing it back and forth
+    const calls = app.show.mock.calls.map((c) => c[1]);
+    expect(calls.at(-1)).toBe("https://kick.com/xqc");
+    expect(calls.length).toBeLessThanOrEqual(3);
+    const here = [...document.querySelectorAll("button")].find(
+      (b) => b.textContent === "Watch here",
+    );
+    expect(here).toBeTruthy();
+    here!.click();
+    await wait();
+    expect(app.show.mock.calls.at(-1)![1]).toBe(PAGE);
+  });
+
+  it("has nothing to type: not a browser to wander the web in", async () => {
     const { app } = fakeApp();
     (window as { native?: unknown }).native = { browser: app };
     open(browsePath(PAGE));
     await wait();
-    const input = document.querySelector("input")!;
-    input.value = "zrzur.com";
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.form!.requestSubmit();
-    await wait();
-    expect(app.go).toHaveBeenCalledWith(
-      expect.any(Number),
-      "open",
-      "https://zrzur.com/",
-    );
+    expect(document.querySelector("input")).toBeNull();
+    expect(document.body.textContent).toContain("youtube.com");
   });
 
-  it("steps aside under a menu of the app, and when the page closes", async () => {
+  it("steps aside under a menu of the app, and closes (sound too) with the page", async () => {
     const { app } = fakeApp();
     (window as { native?: unknown }).native = { browser: app };
     open(browsePath(PAGE));
@@ -153,31 +218,88 @@ describe("BrowsePage in the desktop app", () => {
     app.show.mockClear();
     await vi.advanceTimersByTimeAsync(250);
     expect(app.show).toHaveBeenCalled();
-    app.hide.mockClear();
     dispose?.();
     dispose = undefined;
-    expect(app.hide).toHaveBeenCalled();
+    expect(app.close).toHaveBeenCalled();
+  });
+
+  it("takes a pasted link of a watch site in the bar, and nothing else", async () => {
+    const { app } = fakeApp();
+    (window as { native?: unknown }).native = { browser: app };
+    open(browsePath(PAGE));
+    await wait();
+    const address = document.querySelector<HTMLButtonElement>(
+      'button[aria-label="Address"]',
+    )!;
+    address.click();
+    await wait();
+    const input = document.querySelector<HTMLInputElement>("input")!;
+    input.value = "https://evil.example/login";
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    await wait();
+    expect(document.body.textContent).toContain(
+      "Only links of video and live sites open here.",
+    );
+    expect(browseFromPath(history.get())).toBe(PAGE);
+    input.value = "https://kick.com/xqc";
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    await wait(300);
+    expect(browseFromPath(history.get())).toBe("https://kick.com/xqc");
+    expect(app.show.mock.calls.at(-1)![1]).toBe("https://kick.com/xqc");
+  });
+
+  it("shows a mute button while the site plays sound", async () => {
+    const { app, tell } = fakeApp();
+    (window as { native?: unknown }).native = { browser: app };
+    open(browsePath(PAGE));
+    await wait();
+    expect(document.querySelector('button[aria-label="Mute"]')).toBeNull();
+    tell({ id: 1, audio: true, muted: false } as never);
+    await wait();
+    document
+      .querySelector<HTMLButtonElement>('button[aria-label="Mute"]')!
+      .click();
+    expect(app.go).toHaveBeenCalledWith(1, "mute");
+    tell({ id: 1, audio: true, muted: true } as never);
+    await wait();
+    expect(
+      document.querySelector('button[aria-label="Unmute"]'),
+    ).not.toBeNull();
   });
 });
 
-describe("BrowsePage on the web", () => {
-  it("opens a page in a new browser tab, and plays a video here", async () => {
-    const opened = vi.spyOn(window, "open").mockReturnValue(null);
-    open("/browse");
+describe("BrowsePage while off, or on the web", () => {
+  it("draws no view and only offers the link", async () => {
+    const { app } = fakeApp();
+    (window as { native?: unknown }).native = { browser: app };
+    browser.on = false;
+    open(browsePath(PAGE));
     await wait();
-    const input = document.querySelector("input")!;
-    input.value = "https://example.com/";
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.form!.requestSubmit();
-    expect(opened).toHaveBeenCalledWith(
-      "https://example.com/",
-      "_blank",
-      "noopener,noreferrer",
+    expect(app.show).not.toHaveBeenCalled();
+    expect(
+      document.querySelector(`a[href="${PAGE}"]`)?.getAttribute("target"),
+    ).toBe("_blank");
+    // in the desktop app the person can turn it on from here, and only so
+    const set = vi.fn();
+    settings.setValue = set as never;
+    const turnOn = [...document.querySelectorAll("button")].find(
+      (button) => button.textContent === "Turn on",
     );
-    input.value = "https://youtu.be/dQw4w9WgXcQ";
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.form!.requestSubmit();
+    expect(set).not.toHaveBeenCalled();
+    turnOn!.click();
+    expect(set).toHaveBeenCalledWith("advanced:browser", true);
+    browser.on = true;
+  });
+
+  it("refuses an address of another site", async () => {
+    const { app } = fakeApp();
+    (window as { native?: unknown }).native = { browser: app };
+    open(browsePath("https://example.com/"));
     await wait();
-    expect(history.get()).toBe("/video/youtube/dQw4w9WgXcQ");
+    expect(app.show).not.toHaveBeenCalled();
   });
 });

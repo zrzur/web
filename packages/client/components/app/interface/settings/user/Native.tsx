@@ -140,8 +140,11 @@ declare global {
             url?: string;
             title?: string;
             loading?: boolean;
-            popup?: string;
-            downloaded?: string;
+            /** a link of another site the page wanted: the person decides */
+            outside?: string;
+            /** the site plays sound; muted by the person */
+            audio?: boolean;
+            muted?: boolean;
           }) => void,
         ): () => void;
       };

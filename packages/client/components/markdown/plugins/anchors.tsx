@@ -4,6 +4,8 @@ import { Trans } from "@lingui/solid/macro";
 import { cva } from "styled-system/css";
 
 import { MessageContextMenu, useMessage } from "@revolt/app";
+import { useInAppBrowser } from "@revolt/app/interface/features";
+import { useOpenBeside } from "@revolt/app/interface/openBeside";
 import { useClient } from "@revolt/client";
 import { DefaultHost, useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
@@ -14,6 +16,7 @@ import {
 } from "@revolt/modal/modals/ownLink";
 import { paramsFromPathname } from "@revolt/routing";
 import { useState } from "@revolt/state";
+import { browsePath, watchPage } from "@revolt/state/stores/browsePlace";
 import { Avatar, iconSize } from "@revolt/ui";
 import { BotInvite } from "@revolt/ui/components/features/messaging/elements/BotInvite";
 import { GiftLink } from "@revolt/ui/components/features/messaging/elements/GiftLink";
@@ -72,6 +75,29 @@ const internalLink = cva({
     },
   },
 });
+
+/**
+ * The text of a link names a site (`example.com`, `https://example.com/…`)
+ * other than the one it goes to
+ */
+export function namesOtherSite(text: string, url: URL): boolean {
+  const shown = text.trim();
+  if (!shown || /\s/.test(shown) || !shown.includes(".")) return false;
+  let host: string;
+  try {
+    host = new URL(
+      /^[a-z][a-z0-9+.-]*:\/\//i.test(shown) ? shown : `https://${shown}`,
+    ).hostname;
+  } catch {
+    return false;
+  }
+  const bare = (h: string) =>
+    h
+      .toLowerCase()
+      .replace(/^www\./, "")
+      .replace(/\.$/, "");
+  return bare(host) !== bare(url.hostname);
+}
 
 function inAppScope(link: URL, root: string): boolean {
   return (
@@ -289,6 +315,29 @@ export function RenderAnchor(
     // All other links
     const state = useState();
     const { openModal } = useModals();
+    // a video or live link: inside Zrzur, beside the chat, when the person
+    // turned it on (desktop app, proposal 0041); else as any link
+    const inApp = useInAppBrowser();
+    const openBeside = useOpenBeside();
+    const watch = watchPage(url.href);
+    function onWatch(event: MouseEvent & { currentTarget: HTMLAnchorElement }) {
+      if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      // text that names another site than the link goes to: the warning,
+      // as for any link
+      const text = event.currentTarget.textContent ?? "";
+      if (namesOtherSite(text, url))
+        return openModal({ type: "link_warning", url, display: text });
+      openBeside(browsePath(watch!));
+    }
 
     function onHandleWarning(
       event: MouseEvent & { currentTarget: HTMLAnchorElement },
@@ -317,6 +366,20 @@ export function RenderAnchor(
           disabled={localProps.disabled}
           dest={localProps.href}
           href={new URL(appPath, location.origin).toString()}
+        />
+      );
+
+    if (watch && inApp())
+      return (
+        <LinkComponent
+          {...remoteProps}
+          class={link()}
+          disabled={localProps.disabled}
+          dest={localProps.href}
+          href={localProps.href}
+          target={"_blank"}
+          rel="noreferrer"
+          onClick={onWatch}
         />
       );
 

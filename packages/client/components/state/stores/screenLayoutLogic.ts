@@ -6,7 +6,12 @@
  */
 
 /** When the parts are used: never, always, or while the window is tall */
-export type ScreenLayoutMode = "off" | "tall" | "auto";
+/**
+ * Off, or on: the parts follow the window by themselves, drawn while it is
+ * tall (a screen on its side) and gone while it is wide (Maher, 2026-12-13:
+ * "Always" kept a wide window in parts with no clear way out)
+ */
+export type ScreenLayoutMode = "off" | "auto";
 
 /**
  * What one part shows:
@@ -136,7 +141,8 @@ const cleanPath = (path: unknown) =>
 export function cleanScreenLayout(input: unknown): ScreenLayoutState {
   const raw = (input ?? {}) as Partial<ScreenLayoutState>;
   const mode: ScreenLayoutMode =
-    raw.mode === "tall" || raw.mode === "auto" ? raw.mode : "off";
+    // "tall" (the old "Always") is on and follows the window now
+    (raw.mode as string) === "tall" || raw.mode === "auto" ? "auto" : "off";
   const kinds = PART_KINDS;
   const text: TextSize | undefined =
     raw.text === "large" || raw.text === "larger" ? raw.text : undefined;
@@ -267,7 +273,7 @@ export function removeSetup(
 
 /** Whether the parts are drawn now */
 export const layoutActive = (mode: ScreenLayoutMode, tallWindow: boolean) =>
-  mode === "tall" || (mode === "auto" && tallWindow);
+  mode === "auto" && tallWindow;
 
 /** Change one part (its kind, place, size or fold) */
 export function updatePart(

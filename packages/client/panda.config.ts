@@ -49,10 +49,15 @@ export default defineConfig({
             transform: "rotate(var(--stamp-turn)) scale(var(--stamp-size, 1))",
           },
         },
-        // in-app tabs: a new tab opens out from nothing
+        // in-app tabs: a new tab rises into place
         zTabIn: {
-          "0%": { opacity: 0, transform: "scaleX(0.6)" },
-          "100%": { opacity: 1, transform: "scaleX(1)" },
+          "0%": { opacity: 0, transform: "translateY(4px) scale(0.97)" },
+          "100%": { opacity: 1, transform: "none" },
+        },
+        // the browser (0041): a page loading, a short bar running across
+        zLoading: {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(260%)" },
         },
         // split view: the side view opens out of the page's edge
         zSplitIn: {

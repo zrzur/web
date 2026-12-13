@@ -8,6 +8,7 @@ import type { WebsiteEmbed } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useTabs } from "@revolt/app/interface/desktop/tabs/TabsContext";
+import { useFeature } from "@revolt/app/interface/features";
 import { useNavigate } from "@revolt/routing";
 import {
   startVideo,
@@ -190,7 +191,9 @@ export function SpecialEmbed(props: {
 function WatchLarge(props: { embed: WebsiteEmbed }) {
   const tabs = useTabs();
   const navigate = useNavigate();
+  const on = useFeature("advanced:video_tab");
   const video = () =>
+    on() &&
     videoFromEmbed(
       (props.embed.specialContent ?? { type: "None" }) as {
         type: string;

@@ -39,6 +39,7 @@ import {
   SideViewContext,
   useTabs,
 } from "@revolt/app/interface/desktop/tabs/TabsContext";
+import { useFeature } from "@revolt/app/interface/features";
 import {
   ContextMenu,
   ContextMenuButton,
@@ -102,6 +103,20 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
   const partOf = (id: string) => parts().find((part) => part.id === id);
   // a part choosing its place shows the picker instead of its page
   const [picking, setPicking] = createSignal<string>();
+  // something else gave the part its place meanwhile (a video link opened
+  // beside the chat): the picker gives way to it
+  createEffect(
+    on(
+      () => {
+        const id = picking();
+        return id ? partOf(id)?.path : undefined;
+      },
+      (path, before) => {
+        if (picking() && before !== undefined && path !== before)
+          setPicking(undefined);
+      },
+    ),
+  );
 
   // tabs, split view (proposal 0040): on a tall window the side tab shows
   // in the first part of its own place, kept in step with the tab
@@ -351,6 +366,8 @@ function PartBar(props: {
   const name = () => nameOf(props.part);
   const tabs = useTabs();
   const state = useState();
+  const videoTab = useFeature("advanced:video_tab");
+  const ownWindow = useFeature("advanced:own_window");
   const show = (kind: PartKind) =>
     props.save(setKind(props.parts(), props.part.id, kind));
 
@@ -386,22 +403,16 @@ function PartBar(props: {
       >
         <Trans>The call</Trans>
       </ContextMenuButton>
-      <ContextMenuButton
-        icon={<Icon name="play" size={18} />}
-        onClick={() =>
-          props.save(setKind(props.parts(), props.part.id, "place", "/video"))
-        }
-      >
-        <Trans>A video…</Trans>
-      </ContextMenuButton>
-      <ContextMenuButton
-        icon={<Icon name="globe" size={18} />}
-        onClick={() =>
-          props.save(setKind(props.parts(), props.part.id, "place", "/browse"))
-        }
-      >
-        <Trans>A web page…</Trans>
-      </ContextMenuButton>
+      <Show when={videoTab()}>
+        <ContextMenuButton
+          icon={<Icon name="play" size={18} />}
+          onClick={() =>
+            props.save(setKind(props.parts(), props.part.id, "place", "/video"))
+          }
+        >
+          <Trans>A video…</Trans>
+        </ContextMenuButton>
+      </Show>
       {/* a place of its own as a tab, while tabs are on */}
       <Show
         when={tabs?.enabled() && props.part.kind === "place" && props.part.path}
@@ -413,7 +424,9 @@ function PartBar(props: {
           <Trans>Open in a new tab</Trans>
         </ContextMenuButton>
       </Show>
-      <Show when={props.part.kind === "place" && props.part.path}>
+      <Show
+        when={ownWindow() && props.part.kind === "place" && props.part.path}
+      >
         <ContextMenuButton
           icon={<Icon name="app-window" size={18} />}
           onClick={() => openInWindow(props.part.path!)}
@@ -472,6 +485,13 @@ function PartBar(props: {
         </For>
       </Show>
       <ContextMenuDivider />
+      {/* one click back to the app as it always was (the parts stay saved) */}
+      <ContextMenuButton
+        icon={<Icon name="square" size={18} />}
+        onClick={() => state.screenLayout.setMode("off")}
+      >
+        <Trans>Back to one screen</Trans>
+      </ContextMenuButton>
       <ContextMenuButton
         icon={<Icon name="sliders-horizontal" size={18} />}
         onClick={() =>

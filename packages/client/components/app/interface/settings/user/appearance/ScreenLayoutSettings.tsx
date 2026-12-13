@@ -100,7 +100,6 @@ export function ScreenLayoutSettings() {
                   value: "auto",
                   label: <Trans>When the screen is tall</Trans>,
                 },
-                { value: "tall", label: <Trans>Always</Trans> },
               ]}
             />
           )}

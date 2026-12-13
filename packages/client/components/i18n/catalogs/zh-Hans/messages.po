@@ -49538,52 +49538,8 @@ msgid "Reload"
 msgstr "重新加载"
 
 #: src/interface/browse/BrowsePage.tsx
-msgid "Secure connection"
-msgstr "安全连接"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Not secure"
-msgstr "不安全"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Address or search"
-msgstr "地址或搜索"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Search with DuckDuckGo or type an address"
-msgstr "使用 DuckDuckGo 搜索或输入地址"
-
-#: src/interface/browse/BrowsePage.tsx
 msgid "Open in your browser"
 msgstr "在你的浏览器中打开"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Saved in Downloads: {0}"
-msgstr "已保存到“下载”：{0}"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Browse beside the chat"
-msgstr "在聊天旁边浏览"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
-msgstr "在网页版中，页面会在新的浏览器标签页中打开，视频在这里播放。在 Zrzur 桌面应用中，每个网站都直接在这里打开。"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
-msgstr "在上方输入地址或搜索。每个网站都在这里以独立的隐私窗口打开：它无法访问 Zrzur、你的摄像头或麦克风，并会在应用关闭时被清除。"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
-msgstr "网站无法显示在网页中。请在新的浏览器标签页中打开，或使用 Zrzur 桌面应用直接在这里浏览。"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Open in a new browser tab"
-msgstr "在新的浏览器标签页中打开"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Watch here"
-msgstr "在这里观看"
 
 #: components/app/interface/desktop/placeLabel.ts
 msgid "Web page"
@@ -49595,3 +49551,53 @@ msgstr "一个网页…"
 #: components/ui/components/features/activity/ProfileActivity.tsx
 msgid "Set by the bot"
 msgstr "由机器人设置"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "New features"
+msgstr "新功能"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video tab"
+msgstr "视频标签页"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch a video or a live stream from YouTube, Kick, Twitch and 25 sites large, beside the chat. Adds “Watch large” under videos in messages."
+msgstr "在聊天旁边大屏观看来自 YouTube、Kick、Twitch 等 25 个网站的视频或直播。会在消息中的视频下方添加“大屏观看”。"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Open a channel or a tab in a window of its own, for a second screen beside a game."
+msgstr "在单独的窗口中打开频道或标签页，用作游戏旁的第二屏幕。"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch links in Zrzur"
+msgstr "在 Zrzur 中观看链接"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video and live links (YouTube, Kick, Twitch and more) open inside Zrzur, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes. Other links open in your browser."
+msgstr "视频和直播链接（YouTube、Kick、Twitch 等）会在 Zrzur 内的隔离框中打开：它无法访问 Zrzur、你的摄像头或麦克风，并会在应用关闭时清除所有内容。其他链接在你的浏览器中打开。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "<0>{0}</0> opens in your browser."
+msgstr "<0>{0}</0> 将在你的浏览器中打开。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "link"
+msgid "Open"
+msgstr "打开"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "在这里观看"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Only links of video and live sites open here."
+msgstr "这里只能打开视频和直播网站的链接。"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Back to one screen"
+msgstr "恢复为单屏"
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "browser"
+msgid "Forward"
+msgstr "前进"

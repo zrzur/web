@@ -33,6 +33,9 @@ import {
 import { Button, Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { useInAppBrowser } from "@revolt/app/interface/features";
+import { browsePath, watchPage } from "@revolt/state/stores/browsePlace";
+
 import { HeaderIcon } from "../common/CommonHeader";
 
 export function VideoPage() {
@@ -44,6 +47,8 @@ export function VideoPage() {
         {(current) => {
           const { t } = useLingui();
           const navigate = useNavigate();
+          // the site itself inside Zrzur, when the person turned it on
+          const inApp = useInAppBrowser();
           const src = () =>
             videoPlayer(
               current(),
@@ -72,6 +77,12 @@ export function VideoPage() {
                   href={videoOnSite(current())}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(event) => {
+                    const page = watchPage(videoOnSite(current()));
+                    if (!inApp() || !page) return;
+                    event.preventDefault();
+                    navigate(browsePath(page));
+                  }}
                   aria-label={t`Open on ${videoSiteName(current())}`}
                 >
                   <Icon name="arrow-square-out" size={18} />

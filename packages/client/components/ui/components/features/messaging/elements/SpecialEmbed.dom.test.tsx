@@ -18,6 +18,10 @@ vi.mock("@revolt/app/interface/desktop/tabs/TabsContext", () => ({
   useTabs: () => ({ enabled: () => tabs.on, openPath: tabs.openPath }),
 }));
 vi.mock("@revolt/routing", () => ({ useNavigate: () => navigate }));
+// the video tab, turned on in Advanced (off by default)
+vi.mock("@revolt/app/interface/features", () => ({
+  useFeature: () => () => true,
+}));
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <i /> }));
 vi.mock("@revolt/ui/components/design", () => ({
   Button: (props: {

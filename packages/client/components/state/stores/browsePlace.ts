@@ -1,6 +1,6 @@
 /**
- * The browser tab (proposal 0041): its app address is `/browse` (the start
- * page) or `/browse/<page>`, where <page> is the web address in base64url,
+ * The browser tab (proposal 0041): its app address is
+ * `/browse/<page>`, where <page> is the web address in base64url,
  * so any address (slashes, query, #) fits in one part of the path and the
  * tab bar, split view and the parts keep it like any place.
  *
@@ -8,8 +8,55 @@
  * opens in the app). The desktop app checks the same again (browser.rs).
  */
 
-/** Typed words are searched here (Maher, 2026-12-13: DuckDuckGo) */
-export const SEARCH = "https://duckduckgo.com/?q=";
+/**
+ * The sites the browser opens (Maher, 2026-12-13: watch sites only): video,
+ * live and music sites. Any other link opens in the person's own browser.
+ * The desktop app holds the same list (browser.rs WATCH) and checks again.
+ */
+export const WATCH_HOSTS = [
+  "youtube.com",
+  "youtu.be",
+  "youtube-nocookie.com",
+  "kick.com",
+  "twitch.tv",
+  "tiktok.com",
+  "instagram.com",
+  "facebook.com",
+  "fb.watch",
+  "x.com",
+  "twitter.com",
+  "snapchat.com",
+  "douyin.com",
+  "vimeo.com",
+  "dailymotion.com",
+  "dai.ly",
+  "streamable.com",
+  "bilibili.com",
+  "b23.tv",
+  "youku.com",
+  "v.qq.com",
+  "nicovideo.jp",
+  "tv.naver.com",
+  "chzzk.naver.com",
+  "sooplive.co.kr",
+  "ted.com",
+  "loom.com",
+  "spotify.com",
+  "soundcloud.com",
+  "deezer.com",
+] as const;
+
+/** A host of one of the watch sites, or a subdomain of one */
+export function isWatchHost(host: string) {
+  const name = host.toLowerCase().replace(/\.$/, "");
+  return WATCH_HOSTS.some((site) => name === site || name.endsWith(`.${site}`));
+}
+
+/** A web page of a watch site, as a clean address, or nothing */
+export function watchPage(text: string, appOrigin?: string) {
+  const page = webPage(text, appOrigin);
+  return page && isWatchHost(new URL(page).hostname) ? page : undefined;
+}
 
 function toBase64Url(text: string) {
   const bytes = new TextEncoder().encode(text);
@@ -55,33 +102,11 @@ export function browseFromPath(path: string): string | undefined {
   const m = /^\/browse\/([A-Za-z0-9_-]+)\/?$/.exec(path);
   if (!m) return undefined;
   const page = fromBase64Url(m[1]);
-  return page ? webPage(page) : undefined;
+  return page ? watchPage(page) : undefined;
 }
 
 /** Whether an app address is the browser tab (start page or a page) */
 export const isBrowsePath = (path: string) => /^\/browse(\/|$)/.test(path);
-
-/**
- * What was typed in the address bar: an address (`zrzur.com`,
- * `https://…`, `localhost:3000`) is opened, anything else is searched
- */
-export function readAddress(text: string, appOrigin?: string): string {
-  const typed = text.trim();
-  if (!typed) return "";
-  const full = webPage(typed, appOrigin);
-  if (full) return full;
-  const looksLikeAddress =
-    !/\s/.test(typed) &&
-    !/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(typed) &&
-    (/^[^/?#]+\.[a-z]{2,}([/:?#]|$)/i.test(typed) ||
-      /^localhost(:\d+)?([/?#]|$)/i.test(typed) ||
-      /^\d{1,3}(\.\d{1,3}){3}(:\d+)?([/?#]|$)/.test(typed));
-  if (looksLikeAddress) {
-    const page = webPage(`https://${typed}`, appOrigin);
-    if (page) return page;
-  }
-  return SEARCH + encodeURIComponent(typed);
-}
 
 /** The site's own name for the tab and the bar: `www.` left out */
 export function pageHost(page: string) {

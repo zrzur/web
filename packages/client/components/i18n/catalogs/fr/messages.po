@@ -49538,52 +49538,8 @@ msgid "Reload"
 msgstr "Actualiser"
 
 #: src/interface/browse/BrowsePage.tsx
-msgid "Secure connection"
-msgstr "Connexion sécurisée"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Not secure"
-msgstr "Non sécurisé"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Address or search"
-msgstr "Adresse ou recherche"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Search with DuckDuckGo or type an address"
-msgstr "Rechercher avec DuckDuckGo ou saisir une adresse"
-
-#: src/interface/browse/BrowsePage.tsx
 msgid "Open in your browser"
 msgstr "Ouvrir dans votre navigateur"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Saved in Downloads: {0}"
-msgstr "Enregistré dans Téléchargements : {0}"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Browse beside the chat"
-msgstr "Naviguez à côté du chat"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
-msgstr "Sur le web, les pages s’ouvrent dans un nouvel onglet du navigateur et les vidéos se lisent ici. Dans l’appli de bureau Zrzur, chaque site s’ouvre ici même."
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
-msgstr "Saisissez une adresse ou une recherche ci-dessus. Chaque site s’ouvre ici, dans sa propre fenêtre privée : il n’a accès ni à Zrzur, ni à votre caméra, ni à votre micro, et il est oublié à la fermeture de l’appli."
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
-msgstr "Les sites ne peuvent pas s’afficher dans une page web. Ouvrez-le dans un nouvel onglet, ou utilisez l’appli de bureau Zrzur pour naviguer ici même."
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Open in a new browser tab"
-msgstr "Ouvrir dans un nouvel onglet du navigateur"
-
-#: src/interface/browse/BrowsePage.tsx
-msgid "Watch here"
-msgstr "Regarder ici"
 
 #: components/app/interface/desktop/placeLabel.ts
 msgid "Web page"
@@ -49595,3 +49551,53 @@ msgstr "Une page web…"
 #: components/ui/components/features/activity/ProfileActivity.tsx
 msgid "Set by the bot"
 msgstr "Défini par le bot"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "New features"
+msgstr "Nouvelles fonctionnalités"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video tab"
+msgstr "Onglet vidéo"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch a video or a live stream from YouTube, Kick, Twitch and 25 sites large, beside the chat. Adds “Watch large” under videos in messages."
+msgstr "Regardez une vidéo ou un direct de YouTube, Kick, Twitch et 25 sites en grand, à côté du chat. Ajoute « Regarder en grand » sous les vidéos des messages."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Open a channel or a tab in a window of its own, for a second screen beside a game."
+msgstr "Ouvrez un salon ou un onglet dans sa propre fenêtre, pour un second écran à côté d’un jeu."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch links in Zrzur"
+msgstr "Regarder les liens dans Zrzur"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video and live links (YouTube, Kick, Twitch and more) open inside Zrzur, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes. Other links open in your browser."
+msgstr "Les liens vidéo et de direct (YouTube, Kick, Twitch et d’autres) s’ouvrent dans Zrzur, dans une boîte isolée : elle n’a accès ni à Zrzur, ni à votre caméra, ni à votre micro, et oublie tout à la fermeture de l’appli. Les autres liens s’ouvrent dans votre navigateur."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "<0>{0}</0> opens in your browser."
+msgstr "<0>{0}</0> s’ouvre dans votre navigateur."
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "link"
+msgid "Open"
+msgstr "Ouvrir"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "Regarder ici"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Only links of video and live sites open here."
+msgstr "Seuls les liens de sites de vidéo et de direct s’ouvrent ici."
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Back to one screen"
+msgstr "Revenir à un seul écran"
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "browser"
+msgid "Forward"
+msgstr "Suivant"

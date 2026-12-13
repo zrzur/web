@@ -176,7 +176,11 @@ export function ChannelContextMenu(props: { channel: Channel }) {
       <ContextMenuDivider />
 
       {/* a channel on the side screen (proposal 0040); not on phones */}
-      <Show when={layout() !== "phone"}>
+      <Show
+        when={
+          layout() !== "phone" && state.settings.getValue("advanced:own_window")
+        }
+      >
         <ContextMenuButton
           icon={MdOpenInNew}
           onClick={() =>
