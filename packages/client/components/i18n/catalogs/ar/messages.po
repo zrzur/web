@@ -51374,3 +51374,63 @@ msgstr "فيديوهات قصيرة"
 #: src/interface/video/VideoPage.tsx
 msgid "Music and podcasts"
 msgstr "موسيقى وبودكاست"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Reload"
+msgstr "إعادة التحميل"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Secure connection"
+msgstr "اتصال آمن"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Not secure"
+msgstr "غير آمن"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Address or search"
+msgstr "عنوان أو بحث"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Search with DuckDuckGo or type an address"
+msgstr "ابحث في DuckDuckGo أو اكتب عنوانًا"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in your browser"
+msgstr "افتح في متصفحك"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Saved in Downloads: {0}"
+msgstr "حُفظ في التنزيلات: {0}"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Browse beside the chat"
+msgstr "تصفّح بجانب الدردشة"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
+msgstr "على الويب، تُفتح الصفحات في علامة تبويب جديدة في المتصفح، وتُعرض الفيديوهات هنا. في تطبيق زرزور لسطح المكتب، يُفتح كل موقع هنا مباشرة."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
+msgstr "اكتب عنوانًا أو ابحث في الأعلى. يُفتح كل موقع هنا في نافذة خاصة به: لا يصل إلى زرزور ولا إلى الكاميرا ولا الميكروفون، ويُنسى عند إغلاق التطبيق."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
+msgstr "لا يمكن عرض المواقع داخل صفحة ويب. افتحه في علامة تبويب جديدة في المتصفح، أو استخدم تطبيق زرزور لسطح المكتب لتتصفح هنا مباشرة."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in a new browser tab"
+msgstr "افتح في علامة تبويب جديدة في المتصفح"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "شاهد هنا"
+
+#: components/app/interface/desktop/placeLabel.ts
+msgid "Web page"
+msgstr "صفحة ويب"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A web page…"
+msgstr "صفحة ويب…"

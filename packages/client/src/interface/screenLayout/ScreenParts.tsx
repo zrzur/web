@@ -52,6 +52,11 @@ import { useModals } from "@revolt/modal";
 import { useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import {
+  browseFromPath,
+  isBrowsePath,
+  pageHost,
+} from "@revolt/state/stores/browsePlace";
+import {
   type Part,
   type PartKind,
   MAX_PARTS,
@@ -300,6 +305,10 @@ function usePartName() {
       const video = videoFromPath(path);
       return { name: video ? videoSiteName(video) : t`Video`, icon: "play" };
     }
+    if (isBrowsePath(path)) {
+      const page = browseFromPath(path);
+      return { name: page ? pageHost(page) : t`Web page`, icon: "globe" };
+    }
     const serverId = /^\/server\/([^/]+)/.exec(path)?.[1];
     if (serverId)
       return {
@@ -384,6 +393,14 @@ function PartBar(props: {
         }
       >
         <Trans>A video…</Trans>
+      </ContextMenuButton>
+      <ContextMenuButton
+        icon={<Icon name="globe" size={18} />}
+        onClick={() =>
+          props.save(setKind(props.parts(), props.part.id, "place", "/browse"))
+        }
+      >
+        <Trans>A web page…</Trans>
       </ContextMenuButton>
       {/* a place of its own as a tab, while tabs are on */}
       <Show

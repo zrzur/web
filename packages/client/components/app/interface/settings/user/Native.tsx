@@ -124,6 +124,27 @@ declare global {
       focusWindow?(): void;
       /** A place of the app in a window of its own (newer apps) */
       openWindow?(path: string): void;
+      /** The browser inside the app (proposal 0041, newer apps) */
+      browser?: {
+        show(
+          id: number,
+          url: string,
+          rect: { x: number; y: number; width: number; height: number },
+        ): Promise<unknown>;
+        hide(id: number): void;
+        close(id: number): void;
+        go(id: number, action: string, url?: string): Promise<unknown>;
+        onState(
+          callback: (state: {
+            id: number;
+            url?: string;
+            title?: string;
+            loading?: boolean;
+            popup?: string;
+            downloaded?: string;
+          }) => void,
+        ): () => void;
+      };
       /** The game overlay (Zrzur Desktop with an overlay, newer apps) */
       overlay?: {
         state(): Promise<unknown>;

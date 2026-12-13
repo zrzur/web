@@ -49532,3 +49532,63 @@ msgstr "Vidéos courtes"
 #: src/interface/video/VideoPage.tsx
 msgid "Music and podcasts"
 msgstr "Musique et podcasts"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Reload"
+msgstr "Actualiser"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Secure connection"
+msgstr "Connexion sécurisée"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Not secure"
+msgstr "Non sécurisé"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Address or search"
+msgstr "Adresse ou recherche"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Search with DuckDuckGo or type an address"
+msgstr "Rechercher avec DuckDuckGo ou saisir une adresse"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in your browser"
+msgstr "Ouvrir dans votre navigateur"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Saved in Downloads: {0}"
+msgstr "Enregistré dans Téléchargements : {0}"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Browse beside the chat"
+msgstr "Naviguez à côté du chat"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
+msgstr "Sur le web, les pages s’ouvrent dans un nouvel onglet du navigateur et les vidéos se lisent ici. Dans l’appli de bureau Zrzur, chaque site s’ouvre ici même."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
+msgstr "Saisissez une adresse ou une recherche ci-dessus. Chaque site s’ouvre ici, dans sa propre fenêtre privée : il n’a accès ni à Zrzur, ni à votre caméra, ni à votre micro, et il est oublié à la fermeture de l’appli."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
+msgstr "Les sites ne peuvent pas s’afficher dans une page web. Ouvrez-le dans un nouvel onglet, ou utilisez l’appli de bureau Zrzur pour naviguer ici même."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in a new browser tab"
+msgstr "Ouvrir dans un nouvel onglet du navigateur"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "Regarder ici"
+
+#: components/app/interface/desktop/placeLabel.ts
+msgid "Web page"
+msgstr "Page web"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A web page…"
+msgstr "Une page web…"

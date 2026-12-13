@@ -51211,3 +51211,63 @@ msgstr "Short videos"
 #: src/interface/video/VideoPage.tsx
 msgid "Music and podcasts"
 msgstr "Music and podcasts"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Reload"
+msgstr "Reload"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Secure connection"
+msgstr "Secure connection"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Not secure"
+msgstr "Not secure"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Address or search"
+msgstr "Address or search"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Search with DuckDuckGo or type an address"
+msgstr "Search with DuckDuckGo or type an address"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in your browser"
+msgstr "Open in your browser"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Saved in Downloads: {0}"
+msgstr "Saved in Downloads: {0}"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Browse beside the chat"
+msgstr "Browse beside the chat"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
+msgstr "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
+msgstr "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
+msgstr "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in a new browser tab"
+msgstr "Open in a new browser tab"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "Watch here"
+
+#: components/app/interface/desktop/placeLabel.ts
+msgid "Web page"
+msgstr "Web page"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A web page…"
+msgstr "A web page…"

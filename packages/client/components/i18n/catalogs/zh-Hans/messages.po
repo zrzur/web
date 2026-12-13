@@ -49532,3 +49532,63 @@ msgstr "短视频"
 #: src/interface/video/VideoPage.tsx
 msgid "Music and podcasts"
 msgstr "音乐和播客"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Reload"
+msgstr "重新加载"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Secure connection"
+msgstr "安全连接"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Not secure"
+msgstr "不安全"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Address or search"
+msgstr "地址或搜索"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Search with DuckDuckGo or type an address"
+msgstr "使用 DuckDuckGo 搜索或输入地址"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in your browser"
+msgstr "在你的浏览器中打开"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Saved in Downloads: {0}"
+msgstr "已保存到“下载”：{0}"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Browse beside the chat"
+msgstr "在聊天旁边浏览"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
+msgstr "在网页版中，页面会在新的浏览器标签页中打开，视频在这里播放。在 Zrzur 桌面应用中，每个网站都直接在这里打开。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
+msgstr "在上方输入地址或搜索。每个网站都在这里以独立的隐私窗口打开：它无法访问 Zrzur、你的摄像头或麦克风，并会在应用关闭时被清除。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
+msgstr "网站无法显示在网页中。请在新的浏览器标签页中打开，或使用 Zrzur 桌面应用直接在这里浏览。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in a new browser tab"
+msgstr "在新的浏览器标签页中打开"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "在这里观看"
+
+#: components/app/interface/desktop/placeLabel.ts
+msgid "Web page"
+msgstr "网页"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A web page…"
+msgstr "一个网页…"

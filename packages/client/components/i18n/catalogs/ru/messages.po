@@ -49532,3 +49532,63 @@ msgstr "Короткие видео"
 #: src/interface/video/VideoPage.tsx
 msgid "Music and podcasts"
 msgstr "Музыка и подкасты"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Reload"
+msgstr "Обновить"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Secure connection"
+msgstr "Безопасное соединение"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Not secure"
+msgstr "Не защищено"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Address or search"
+msgstr "Адрес или поиск"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Search with DuckDuckGo or type an address"
+msgstr "Ищите в DuckDuckGo или введите адрес"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in your browser"
+msgstr "Открыть в вашем браузере"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Saved in Downloads: {0}"
+msgstr "Сохранено в «Загрузки»: {0}"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Browse beside the chat"
+msgstr "Просматривайте сайты рядом с чатом"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "On the web, pages open in a new browser tab and videos play here. In the Zrzur desktop app, every site opens right here."
+msgstr "В веб-версии страницы открываются в новой вкладке браузера, а видео играет здесь. В приложении Zrzur для компьютера любой сайт открывается прямо здесь."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Type an address or search above. Every site opens here, in a private window of its own: it cannot reach Zrzur, your camera or your microphone, and it is forgotten when the app closes."
+msgstr "Введите адрес или запрос выше. Каждый сайт открывается здесь, в отдельном приватном окне: у него нет доступа к Zrzur, камере и микрофону, и он забывается при закрытии приложения."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Sites cannot be shown inside a web page. Open it in a new browser tab, or use the Zrzur desktop app to browse right here."
+msgstr "Сайты нельзя показать внутри веб-страницы. Откройте его в новой вкладке браузера или используйте приложение Zrzur для компьютера, чтобы просматривать прямо здесь."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in a new browser tab"
+msgstr "Открыть в новой вкладке браузера"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "Смотреть здесь"
+
+#: components/app/interface/desktop/placeLabel.ts
+msgid "Web page"
+msgstr "Веб-страница"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A web page…"
+msgstr "Веб-страница…"
