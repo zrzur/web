@@ -652,8 +652,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/DraftMessage.tsx",
-      "sha256": "913070d3ab86db387d4d865b36c7c885648971cfa6ceb031ee9f810e4a1bc9a3",
-      "bytes": 9661,
+      "sha256": "b4b38f57090fd93aaf948356b10c829885e774f1777d55798c43ce5b38353448",
+      "bytes": 9370,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -694,8 +694,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Message.tsx",
-      "sha256": "8bec5ac3d865af3bcd7dd1b65ca5f1ae87210ccfe66cabab350252081be38973",
-      "bytes": 24060,
+      "sha256": "93aa2a9941183137fc8001e4e9d56fd4d24426bd4ecc0a8125fda1096c36711d",
+      "bytes": 23769,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9022,8 +9022,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/TextEmbed.tsx",
-      "sha256": "7087db6ce3e7211c0371864efd36eb7c9b8bd6391c3cf2737c86b137cb44d783",
-      "bytes": 16807,
+      "sha256": "6e054d932f9b89ce754658f4c5811a338019559a34285a12de5cd4b10fec63fb",
+      "bytes": 16724,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -12292,8 +12292,8 @@
     },
     {
       "path": "packages/client/components/ui/styles.css",
-      "sha256": "8a89a32dfaafeb0d1c9e5a220a1ffdce3e906c86b46059f85543a6f996703912",
-      "bytes": 15457,
+      "sha256": "842fb6bc0bf2d14d30da63a745bfaefae53d264947b25281460fe7df7d548c18",
+      "bytes": 15912,
       "category": "product-source-or-build-manifest"
     },
     {
