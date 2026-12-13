@@ -532,12 +532,30 @@ input[type="number"]::-webkit-outer-spin-button {
 :where([data-message-text] [dir="auto"]:not(pre, code, pre *)) {
   text-align: start;
 }
-/* ...and each paragraph is only as wide as its words (owner, 2026-12-13:
+/* ...and the text is only as wide as its longest line (owner, 2026-12-13:
    the eye shouldn't jump from the name on one side to Arabic on the far
-   other side). A narrower block sits on the page's start side, by the
-   name, while its text still reads right to left inside it; a paragraph
-   that fills the line is full width as before. */
-:where([data-message-text] :is(p, h1, h2, h3, h4, h5, h6)[dir="auto"]) {
+   other side). The whole message text is one box on the page's start side,
+   by the name, and its paragraphs share that box, so every Arabic paragraph
+   of a message ends on the same right edge. Sizing each paragraph on its
+   own put a short Arabic line (a bot's last line after a blank one) on the
+   left in an English or German app, under long ones on the right. */
+:where([data-message-text]) {
   width: fit-content;
   max-width: 100%;
+}
+/* A single line break keeps lines in one paragraph; each line still takes
+   its own direction and side (an Arabic line under an English one). */
+:where(
+  [data-message-text] :is(p, li, h1, h2, h3, h4, h5, h6, td, th)[dir="auto"]
+) {
+  unicode-bidi: plaintext;
+}
+/* A list takes the direction of its first item; an item in the other
+   script (English under Arabic) keeps its bullet beside its own text,
+   where the list has no room for it. */
+:where(
+  [data-message-text] ul:dir(rtl) > li:dir(ltr),
+  [data-message-text] ul:dir(ltr) > li:dir(rtl)
+) {
+  list-style-position: inside;
 }

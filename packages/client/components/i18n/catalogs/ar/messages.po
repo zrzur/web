@@ -51434,3 +51434,6 @@ msgstr "صفحة ويب"
 #: src/interface/screenLayout/ScreenParts.tsx
 msgid "A web page…"
 msgstr "صفحة ويب…"
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Set by the bot"
+msgstr "وضعه البوت"

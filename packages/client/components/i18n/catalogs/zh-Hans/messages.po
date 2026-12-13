@@ -49592,3 +49592,6 @@ msgstr "网页"
 #: src/interface/screenLayout/ScreenParts.tsx
 msgid "A web page…"
 msgstr "一个网页…"
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Set by the bot"
+msgstr "由机器人设置"

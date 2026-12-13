@@ -49592,3 +49592,6 @@ msgstr "Page web"
 #: src/interface/screenLayout/ScreenParts.tsx
 msgid "A web page…"
 msgstr "Une page web…"
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Set by the bot"
+msgstr "Défini par le bot"

@@ -135,7 +135,7 @@ export function HomeSidebarPhone(props: Props) {
                     holepunch="bottom-right"
                     overlay={<UserStatus.Graphic status={user.presence} />}
                   />
-                  <span>{user.displayName}</span>
+                  <span dir="auto">{user.displayName}</span>
                 </OnlineCard>
               )}
             </For>
@@ -296,7 +296,10 @@ function Entry(props: { channel: Channel; active: boolean }) {
               when={!group()}
               fallback={<TextWithEmoji content={props.channel.name!} />}
             >
-              <span style={nameStyle(props.channel.recipient?.style)}>
+              <span
+                dir="auto"
+                style={nameStyle(props.channel.recipient?.style)}
+              >
                 {props.channel.recipient?.displayName}
               </span>
               <Show when={isOfficialChannel(props.channel)}>

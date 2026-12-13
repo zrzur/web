@@ -102,7 +102,7 @@ export function ProfileIdentity(props: {
             },
           }}
         >
-          {props.user.username}
+          <bdi>{props.user.username}</bdi>
           <Tag>{userTag(props.user)}</Tag>
         </button>
         <Show when={pronouns()}>

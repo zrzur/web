@@ -49592,3 +49592,6 @@ msgstr "Веб-страница"
 #: src/interface/screenLayout/ScreenParts.tsx
 msgid "A web page…"
 msgstr "Веб-страница…"
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Set by the bot"
+msgstr "Установлено ботом"

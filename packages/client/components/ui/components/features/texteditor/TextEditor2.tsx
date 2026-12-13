@@ -3,7 +3,7 @@ import { Accessor, createEffect, on, onCleanup, onMount } from "solid-js";
 import { defaultKeymap, history } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { Compartment, EditorState } from "@codemirror/state";
-import { EditorView, keymap, placeholder } from "@codemirror/view";
+import { EditorView, keymap } from "@codemirror/view";
 import { css } from "styled-system/css";
 
 import { scrollableStyles } from "../../../directives/scrollable";
@@ -15,6 +15,7 @@ import { MENTION_TOKEN, needsLeadingSpace } from "@revolt/keybinds/mention";
 import { codeMirrorAutoComplete } from "./codeMirrorAutoComplete";
 import { commandPlugins } from "./codeMirrorCommand";
 import { isInFencedCodeBlock } from "./codeMirrorCommon";
+import { directedPlaceholder, lineDirections } from "./codeMirrorDirection";
 import { smartLineWrapping } from "./codeMirrorLineWrap";
 import { markPlugins } from "./codeMirrorMarks";
 import { markdownTheme } from "./codeMirrorTheme";
@@ -162,10 +163,10 @@ export function TextEditor2(props: Props) {
           autocapitalize: "true",
         }),
 
-        /* Each line reads in the direction of its first letter, so
-           `/command name:` stays left to right in the Arabic interface */
-        EditorView.perLineTextDirection.of(true),
-        EditorView.contentAttributes.of({ dir: "auto" }),
+        /* Each line reads and sits in the direction of its first letter,
+           so Arabic typed in the English app starts on the right and
+           `/command name:` stays left to right in the Arabic one */
+        lineDirections,
 
         /* Mount keymaps */
         enterKeymap,
@@ -188,7 +189,7 @@ export function TextEditor2(props: Props) {
         /* Placeholder */
         placeholderCompartment.of(
           // eslint-disable-next-line solid/reactivity
-          props.placeholder ? placeholder(props.placeholder) : [],
+          props.placeholder ? directedPlaceholder(props.placeholder) : [],
         ),
 
         /* Accessible name */
@@ -286,7 +287,7 @@ export function TextEditor2(props: Props) {
             ...(text !== previous[0]
               ? [
                   placeholderCompartment.reconfigure(
-                    text ? placeholder(text) : [],
+                    text ? directedPlaceholder(text) : [],
                   ),
                 ]
               : []),

@@ -9,6 +9,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { Channel } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import { interfaceDirection, isolate } from "@revolt/i18n/bidi";
 import { useUsers } from "@revolt/markdown/users";
 import { useVoice } from "@revolt/rtc";
 import { voiceOccupancy } from "@revolt/rtc/moderation";
@@ -32,7 +33,9 @@ export function VoiceCallCardPreview(props: { channel: Channel }) {
   function subtext() {
     const names = users()
       .map((user) => user?.username)
-      .filter((x) => x);
+      .filter((x): x is string => !!x)
+      // each name apart, so a Latin and an Arabic one keep their order
+      .map((name) => isolate(name, interfaceDirection()));
 
     if (names.length > 3) {
       return t`with ${names.length} others`;

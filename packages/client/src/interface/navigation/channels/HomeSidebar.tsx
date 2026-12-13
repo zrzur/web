@@ -609,7 +609,10 @@ function Entry(
           </Match>
           <Match when={local.channel.type === "DirectMessage"}>
             <OverflowingText class={nameRoom} data-name-room="">
-              <span style={nameStyle(local.channel?.recipient?.style)}>
+              <span
+                dir="auto"
+                style={nameStyle(local.channel?.recipient?.style)}
+              >
                 {local.channel?.recipient?.displayName}
               </span>
               <Show when={isOfficialChannel(local.channel)}>

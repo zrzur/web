@@ -197,7 +197,7 @@ export function CommonUser(props: {
     >
       <Ripple />
       <Avatar size={24} src={user().avatar} fallback={user().username} />{" "}
-      <PreviewUsername>
+      <PreviewUsername dir="auto">
         {member()?.displayName ?? user().username}
       </PreviewUsername>
       <Row gap="sm">
