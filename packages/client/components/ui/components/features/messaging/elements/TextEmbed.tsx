@@ -198,6 +198,8 @@ const Description = styled("div", {
     lineHeight: "20px",
     overflow: "hidden",
     wordWrap: "break-word",
+    // like message text: Arabic starts on the right, English on the left
+    '& [dir="auto"]:not(pre, code, pre *)': { textAlign: "start" },
     // folded: about twelve lines, fading out
     "&[data-folded]": {
       maxHeight: "240px",
