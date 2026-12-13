@@ -49352,3 +49352,51 @@ msgstr "Partes una sobre otra para una pantalla alta, cada una con lo que elijas
 #: src/interface/channels/text/Composition.tsx
 msgid "You are writing to this channel in the other view."
 msgstr "Estás escribiendo en este canal en la otra vista."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "You are not in a call"
+msgstr "No estás en una llamada"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Join a voice channel and who is in it shows here: who speaks, who is muted, and your own controls."
+msgstr "Únete a un canal de voz y aquí verás quién está: quién habla, quién está silenciado y tus propios controles."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Go to the call"
+msgstr "Ir a la llamada"
+
+#: src/interface/screenLayout/CallPeople.tsx
+msgid "Does not hear"
+msgstr "No oye"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "The call"
+msgstr "La llamada"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen beside the game: who speaks, the chat, the channel list"
+msgstr "Para una pantalla junto al juego: quién habla, el chat, la lista de canales"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Text size in the parts"
+msgstr "Tamaño del texto en las partes"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger text and pictures, to read the screen from further away."
+msgstr "Texto e imágenes más grandes, para leer la pantalla desde más lejos."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Large"
+msgstr "Grande"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger"
+msgstr "Más grande"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Not while Zrzur is on another screen"
+msgstr "No mientras Zrzur esté en otra pantalla"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
+msgstr "Con Zrzur abierto en una segunda pantalla junto al juego, los mensajes se muestran solo allí, no también sobre el juego."

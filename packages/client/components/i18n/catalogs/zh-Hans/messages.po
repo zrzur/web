@@ -49352,3 +49352,51 @@ msgstr "为竖放的屏幕提供上下排列的部分，每部分显示你选择
 #: src/interface/channels/text/Composition.tsx
 msgid "You are writing to this channel in the other view."
 msgstr "你正在另一个视图中向此频道输入。"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "You are not in a call"
+msgstr "你不在通话中"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Join a voice channel and who is in it shows here: who speaks, who is muted, and your own controls."
+msgstr "加入语音频道后，这里会显示其中的人：谁在说话、谁已静音，以及你自己的控制按钮。"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Go to the call"
+msgstr "前往通话"
+
+#: src/interface/screenLayout/CallPeople.tsx
+msgid "Does not hear"
+msgstr "听不到"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "The call"
+msgstr "通话"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen beside the game: who speaks, the chat, the channel list"
+msgstr "适合游戏旁边的屏幕：谁在说话、聊天、频道列表"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Text size in the parts"
+msgstr "各部分的文字大小"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger text and pictures, to read the screen from further away."
+msgstr "更大的文字和图片，便于从更远处阅读屏幕。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Large"
+msgstr "大"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger"
+msgstr "更大"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Not while Zrzur is on another screen"
+msgstr "Zrzur 在另一块屏幕上时不显示"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
+msgstr "当 Zrzur 在游戏旁的第二块屏幕上打开时，消息只在那里显示，不会同时显示在游戏上方。"

@@ -15,8 +15,29 @@ export type ScreenLayoutMode = "off" | "tall" | "auto";
  *   conversation, a voice room, Friends…); links inside it stay inside it
  * - `channels`: the channel list of the server you are in
  * - `members`: who is in the channel you are in
+ * - `call`: the call you are in: who speaks, who is muted, your own controls
+ *   (the overlay's voice widget, for a screen beside the game)
  */
-export type PartKind = "here" | "place" | "channels" | "members";
+export type PartKind = "here" | "place" | "channels" | "members" | "call";
+
+/** Every kind, in the order the menu offers them */
+export const PART_KINDS: PartKind[] = [
+  "here",
+  "place",
+  "channels",
+  "members",
+  "call",
+];
+
+/** How large the parts draw their text and pictures */
+export type TextSize = "normal" | "large" | "larger";
+
+/** The zoom of each text size */
+export const TEXT_ZOOM: Record<TextSize, number> = {
+  normal: 1,
+  large: 1.12,
+  larger: 1.25,
+};
 
 export type Part = {
   id: string;
@@ -32,6 +53,8 @@ export type Part = {
 export type ScreenLayoutState = {
   mode: ScreenLayoutMode;
   parts: Part[];
+  /** larger text in the parts, to read from further away (normal if unset) */
+  text?: TextSize;
 };
 
 /** Fewest and most parts */
@@ -44,7 +67,7 @@ export const MIN_SIZE = 6;
 export const TALL_QUERY = "(min-height: 900px) and (max-aspect-ratio: 5/6)";
 
 /** The ready arrangements */
-export type PresetId = "chat" | "rooms" | "call";
+export type PresetId = "chat" | "rooms" | "call" | "stream";
 
 let counter = 0;
 /** A new id for a part (unique enough on one device) */
@@ -61,7 +84,9 @@ const make = (kind: PartKind, size: number, path?: string): Part => ({
 /**
  * The ready arrangements: the channel list over where you are and who is
  * there; where you are with a second place under it; a call in the middle
- * with its people above and the server's chat below
+ * with its people above and the server's chat below; for streaming beside
+ * the game, the call on top (who speaks), the chat under it and the channel
+ * list at the bottom
  */
 export function preset(id: PresetId, second?: string): Part[] {
   switch (id) {
@@ -69,6 +94,8 @@ export function preset(id: PresetId, second?: string): Part[] {
       return [make("here", 46), make("place", 38, second), make("members", 16)];
     case "call":
       return [make("members", 18), make("here", 50), make("place", 32, second)];
+    case "stream":
+      return [make("call", 22), make("here", 56), make("channels", 22)];
     case "chat":
     default:
       return [make("channels", 24), make("here", 52), make("members", 24)];
@@ -96,7 +123,9 @@ export function cleanScreenLayout(input: unknown): ScreenLayoutState {
   const raw = (input ?? {}) as Partial<ScreenLayoutState>;
   const mode: ScreenLayoutMode =
     raw.mode === "tall" || raw.mode === "auto" ? raw.mode : "off";
-  const kinds: PartKind[] = ["here", "place", "channels", "members"];
+  const kinds = PART_KINDS;
+  const text: TextSize | undefined =
+    raw.text === "large" || raw.text === "larger" ? raw.text : undefined;
   let parts: Part[] = (Array.isArray(raw.parts) ? raw.parts : [])
     .filter(
       (part): part is Part =>
@@ -123,13 +152,14 @@ export function cleanScreenLayout(input: unknown): ScreenLayoutState {
   if (!seen) parts.unshift(make("here", 50));
   parts = parts.slice(0, MAX_PARTS);
   if (!parts.some((part) => part.kind === "here")) parts[0] = make("here", 50);
-  if (parts.length < MIN_PARTS) return { mode, parts: preset("chat") };
+  if (parts.length < MIN_PARTS)
+    return { mode, parts: preset("chat"), ...(text ? { text } : {}) };
   // ids unique
   const ids = new Set<string>();
   parts = parts.map((part) =>
     ids.has(part.id) ? { ...part, id: partId() } : (ids.add(part.id), part),
   );
-  return { mode, parts };
+  return { mode, parts, ...(text ? { text } : {}) };
 }
 
 /** Whether the parts are drawn now */

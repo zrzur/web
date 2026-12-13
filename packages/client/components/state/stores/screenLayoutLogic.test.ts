@@ -12,6 +12,7 @@ import {
   resizeAt,
   setKind,
   splitPart,
+  TEXT_ZOOM,
 } from "./screenLayoutLogic";
 
 const kinds = (parts: Part[]) => parts.map((part) => part.kind);
@@ -147,5 +148,44 @@ describe("screen layout", () => {
     expect(squeezed[0].size).toBeGreaterThan(0);
     expect(squeezed[0].size + squeezed[1].size).toBeCloseTo(76);
     expect(resizeAt(parts, 2, 5)).toBe(parts);
+  });
+});
+
+describe("streaming beside the game", () => {
+  it("has the call on top, the chat under it, the list at the bottom", () => {
+    const parts = preset("stream");
+    expect(kinds(parts)).toEqual(["call", "here", "channels"]);
+    expect(heres(parts)).toBe(1);
+  });
+
+  it("keeps a call part and the text size when saved and read back", () => {
+    const saved = cleanScreenLayout({
+      mode: "auto",
+      text: "larger",
+      parts: [
+        { id: "a", kind: "call", size: 20 },
+        { id: "b", kind: "here", size: 60 },
+      ],
+    });
+    expect(kinds(saved.parts)).toEqual(["call", "here"]);
+    expect(saved.text).toBe("larger");
+  });
+
+  it("forgets a text size it does not know", () => {
+    const saved = cleanScreenLayout({
+      mode: "auto",
+      text: "huge",
+      parts: preset("stream"),
+    });
+    expect(saved.text).toBeUndefined();
+    expect(TEXT_ZOOM.normal).toBe(1);
+    expect(TEXT_ZOOM.larger).toBeGreaterThan(TEXT_ZOOM.large);
+  });
+
+  it("turns a part into the call and back", () => {
+    const parts = preset("chat");
+    const call = setKind(parts, parts[2].id, "call");
+    expect(kinds(call)).toEqual(["channels", "here", "call"]);
+    expect(kinds(setKind(call, call[2].id, "members"))).toEqual(kinds(parts));
   });
 });

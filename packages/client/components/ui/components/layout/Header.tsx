@@ -40,6 +40,11 @@ export const Header = styled("div", {
     },
   },
   variants: {
+    // a narrow view (split view, a part of the Screen layout, a tablet):
+    // the buttons sit closer, so none is cut off at the edge
+    compact: {
+      true: { gap: "4px", paddingInline: "10px !important" },
+    },
     placement: {
       primary: {
         margin: 0,

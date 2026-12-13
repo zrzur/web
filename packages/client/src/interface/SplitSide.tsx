@@ -332,7 +332,7 @@ const SideBox = styled("div", {
     display: "flex",
     flexDirection: "column",
     minHeight: 0,
-    borderInlineStart: "1px solid var(--z-border-subtle)",
+    // the line between the views is the handle's (below)
     background: "var(--z-bg-shell, var(--z-bg-chat))",
     // the view opens out of the page's edge
     animation: "zSplitIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)",
@@ -344,19 +344,33 @@ const SideBox = styled("div", {
   },
 });
 
-/** The line between the views: drag to resize, double click for half */
+/**
+ * The line between the views: one straight line in the accent, from the
+ * tabs to the bottom (owner, 2026-12-13). Drag to resize, double click for
+ * half. The grip is wider than the line it draws.
+ */
 const handleClass = css({
   position: "absolute",
-  insetInlineStart: "-4px",
+  insetInlineStart: 0,
   top: 0,
   bottom: 0,
   width: "8px",
   zIndex: 5,
   cursor: "col-resize",
   touchAction: "none",
-  _hover: {
-    background:
-      "linear-gradient(to right, transparent 3px, var(--z-accent) 3px, var(--z-accent) 5px, transparent 5px)",
+  "&::before": {
+    content: '""',
+    position: "absolute",
+    insetInlineStart: 0,
+    top: 0,
+    bottom: 0,
+    width: "2px",
+    background: "color-mix(in srgb, var(--z-accent) 55%, transparent)",
+    transition: "background 0.12s ease",
+  },
+  "&:hover::before, &:active::before": { background: "var(--z-accent)" },
+  "@media (prefers-reduced-motion: reduce)": {
+    "&::before": { transition: "none" },
   },
 });
 
@@ -382,6 +396,13 @@ const List = styled("div", {
     "--z-voice-panel-space": "0px",
     "--z-update-row-space": "0px",
     "& > *": { flex: 1, minHeight: 0, width: "100% !important" },
+    // the main list's frame (a rounded corner and hairlines where it meets
+    // the rail) does not belong here: the edge stays one straight line
+    "& > *, & > * > *": {
+      borderRadius: "0 !important",
+      borderTop: "none !important",
+      borderInlineStart: "none !important",
+    },
   },
 });
 

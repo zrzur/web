@@ -6,6 +6,7 @@ import {
   type PresetId,
   type ScreenLayoutMode,
   type ScreenLayoutState,
+  type TextSize,
   cleanScreenLayout,
   defaultScreenLayout,
   preset,
@@ -54,6 +55,15 @@ export class ScreenLayout extends AbstractStore<
   /** Save the parts (cleaned, so a slip never breaks the window) */
   setParts(parts: Part[]) {
     this.set("parts", cleanScreenLayout({ mode: "off", parts }).parts);
+  }
+
+  /** How large the parts draw text (normal, large, larger) */
+  get text(): TextSize {
+    return this.get().text ?? "normal";
+  }
+
+  setText(text: TextSize) {
+    this.set("text", text === "normal" ? undefined : text);
   }
 
   /** Start again from a ready arrangement */

@@ -19,6 +19,7 @@ import { styled } from "styled-system/jsx";
 
 import { validTagEmoji } from "@revolt/app/interface/settings/channel/tagEmoji";
 import { useClient } from "@revolt/client";
+import { useDevice } from "@revolt/common";
 import { useTime } from "@revolt/i18n";
 import { Emoji } from "@revolt/markdown/emoji";
 import { useModals } from "@revolt/modal";
@@ -98,10 +99,11 @@ export function ForumChannel(props: ChannelPageProps) {
 
   const newPost = () =>
     openModal({ type: "create_thread", channel: props.channel });
+  const { layout } = useDevice();
 
   return (
     <>
-      <Header placement="primary">
+      <Header placement="primary" compact={layout() === "tablet"}>
         <ChannelHeader channel={props.channel} />
       </Header>
       <Page>

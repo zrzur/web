@@ -49352,3 +49352,51 @@ msgstr "Des parties superposées pour un écran vertical, chacune montrant ce qu
 #: src/interface/channels/text/Composition.tsx
 msgid "You are writing to this channel in the other view."
 msgstr "Vous écrivez dans ce salon dans l’autre vue."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "You are not in a call"
+msgstr "Vous n’êtes pas en appel"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Join a voice channel and who is in it shows here: who speaks, who is muted, and your own controls."
+msgstr "Rejoignez un salon vocal et ses membres s’affichent ici : qui parle, qui est muet, et vos propres commandes."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Go to the call"
+msgstr "Aller à l’appel"
+
+#: src/interface/screenLayout/CallPeople.tsx
+msgid "Does not hear"
+msgstr "N’entend pas"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "The call"
+msgstr "L’appel"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen beside the game: who speaks, the chat, the channel list"
+msgstr "Pour un écran à côté du jeu : qui parle, le chat, la liste des salons"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Text size in the parts"
+msgstr "Taille du texte dans les parties"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger text and pictures, to read the screen from further away."
+msgstr "Texte et images plus grands, pour lire l’écran de plus loin."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Large"
+msgstr "Grand"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger"
+msgstr "Plus grand"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Not while Zrzur is on another screen"
+msgstr "Pas quand Zrzur est sur un autre écran"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
+msgstr "Quand Zrzur est ouvert sur un second écran à côté du jeu, les messages s’affichent seulement là, pas aussi par-dessus le jeu."

@@ -3,8 +3,8 @@
  *
  * Each part shows what its owner chose: the place you are (the page the
  * sidebar and links lead to), a place of its own (any channel of any server,
- * a conversation, a voice room…), the channel list of your server, or who is
- * in your channel. The lines between parts drag; a part folds to its bar.
+ * a conversation, a voice room…), the channel list of your server, who is
+ * in your channel, or the call you are in (CallPane.tsx). The lines between parts drag; a part folds to its bar.
  * Everything is kept on this device (state/stores/ScreenLayout.ts).
  */
 import {
@@ -52,6 +52,7 @@ import {
   type PartKind,
   MAX_PARTS,
   MIN_PARTS,
+  TEXT_ZOOM,
   movePart,
   removePart,
   resizeAt,
@@ -65,8 +66,10 @@ import { PageBoundary } from "@revolt/ui/components/utils/PageBoundary";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberSidebar } from "../channels/text/MemberSidebar";
+
 import { ChannelList } from "../Sidebar";
 import { sideRoutes } from "../SplitSide";
+import { CallPane } from "./CallPane";
 
 /** Height of a part's bar (px) */
 const BAR = 30;
@@ -155,7 +158,7 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
                   parts={parts}
                 />
                 <Show when={!part().folded}>
-                  <Body>
+                  <Body style={{ zoom: TEXT_ZOOM[state.screenLayout.text] }}>
                     <Switch>
                       <Match when={picking() === id}>
                         <PlacePicker
@@ -196,6 +199,9 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
                       </Match>
                       <Match when={part().kind === "channels"}>
                         <ChannelsPane />
+                      </Match>
+                      <Match when={part().kind === "call"}>
+                        <CallPane />
                       </Match>
                       <Match when={part().kind === "members"}>
                         <MembersPane />
@@ -272,6 +278,8 @@ function usePartName() {
         return { name: t`Channel list`, icon: "list" };
       case "members":
         return { name: t`Members`, icon: "users-three" };
+      case "call":
+        return { name: t`The call`, icon: "waveform" };
       case "place":
         return placeName(part.path);
     }
@@ -320,6 +328,12 @@ function PartBar(props: {
         onClick={() => show("members")}
       >
         <Trans>Members</Trans>
+      </ContextMenuButton>
+      <ContextMenuButton
+        icon={<Icon name="waveform" size={18} />}
+        onClick={() => show("call")}
+      >
+        <Trans>The call</Trans>
       </ContextMenuButton>
       <ContextMenuDivider />
       <Show when={props.count < MAX_PARTS}>

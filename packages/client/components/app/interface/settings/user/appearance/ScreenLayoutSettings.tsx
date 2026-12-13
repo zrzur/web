@@ -15,9 +15,11 @@ import {
   type PartKind,
   type PresetId,
   type ScreenLayoutMode,
+  type TextSize,
   MAX_PARTS,
   MIN_PARTS,
   movePart,
+  PART_KINDS,
   preset,
   removePart,
   setKind,
@@ -44,6 +46,7 @@ export function ScreenLayoutSettings() {
       place: t`A place of its own`,
       channels: t`Channel list`,
       members: t`Members`,
+      call: t`The call`,
     })[kind];
 
   const presets: { id: PresetId; name: string; about: string }[] = [
@@ -61,6 +64,11 @@ export function ScreenLayoutSettings() {
       id: "call",
       name: t`Call`,
       about: t`Members, the call in the middle, a channel under it`,
+    },
+    {
+      id: "stream",
+      name: t`Streaming`,
+      about: t`For a screen beside the game: who speaks, the chat, the channel list`,
     },
   ];
   const presetShape = (id: PresetId) => preset(id).map((part) => part.size);
@@ -103,6 +111,27 @@ export function ScreenLayoutSettings() {
             </Trans>
           </Note>
         </Show>
+        <SettingsRow
+          icon={<Icon name="text-aa" size={20} />}
+          title={<Trans>Text size in the parts</Trans>}
+          description={
+            <Trans>
+              Larger text and pictures, to read the screen from further away.
+            </Trans>
+          }
+          control={(ids) => (
+            <Segmented<TextSize>
+              aria-labelledby={ids.labelId}
+              value={state.screenLayout.text}
+              onChange={(text) => state.screenLayout.setText(text)}
+              options={[
+                { value: "normal", label: <Trans>Normal</Trans> },
+                { value: "large", label: <Trans>Large</Trans> },
+                { value: "larger", label: <Trans>Larger</Trans> },
+              ]}
+            />
+          )}
+        />
       </SettingsSection>
 
       <SettingsSection title={<Trans>Ready arrangements</Trans>}>
@@ -158,11 +187,7 @@ export function ScreenLayoutSettings() {
                     )
                   }
                 >
-                  <For
-                    each={
-                      ["here", "place", "channels", "members"] as PartKind[]
-                    }
-                  >
+                  <For each={PART_KINDS}>
                     {(kind) => (
                       <MenuItem value={kind}>{kindName(kind)}</MenuItem>
                     )}
