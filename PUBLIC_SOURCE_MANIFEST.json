@@ -10708,8 +10708,8 @@
     },
     {
       "path": "packages/client/components/ui/components/utils/OverflowingText.tsx",
-      "sha256": "d618450347857ad51b6dd804d8d60c10958195c545196a30aaf4a209f7e209ef",
-      "bytes": 710,
+      "sha256": "687c32d7af2574710443010442f0a7d420dc42beac1d8bebdf67d445a7100c76",
+      "bytes": 1112,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10918,8 +10918,8 @@
     },
     {
       "path": "packages/client/components/ui/directives/floating.ts",
-      "sha256": "44e39c691d2d06ee39516fde746b835be7bcf590e5b322e231791de3b0bbe63e",
-      "bytes": 11545,
+      "sha256": "3ebd25eb6285fe8d69cd9b7a1357898abbdc111ce331e21cf498fc257307dd48",
+      "bytes": 12296,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41674,8 +41674,8 @@
     },
     {
       "path": "packages/client/src/interface/screenLayout/ScreenParts.tsx",
-      "sha256": "f68e343932980db3986648628cb504916f14c43b590a0ff34efc10cd5beedd58",
-      "bytes": 33661,
+      "sha256": "063e51ecd71134c768a77210ff47672f067827e884b480a5abb5261a83287303",
+      "bytes": 33879,
       "category": "product-source-or-build-manifest"
     },
     {
