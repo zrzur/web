@@ -1174,14 +1174,14 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabStrip.tsx",
-      "sha256": "55e7e99f9fd6ebf738c340319078335bcedebc4c3b957441f08cb55b8ad60a5e",
-      "bytes": 39822,
+      "sha256": "db3fa9f5e0b398a4c8255c54b4b88eeae1635ea263fd79577b63121ab85c0d82",
+      "bytes": 40031,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabsContext.tsx",
-      "sha256": "0293537de6f1673fb1044ad3e354df7e3ad3cdff8af8e5ff909c3ed53dba7d1b",
-      "bytes": 13965,
+      "sha256": "21d13ca1aec4a771da6faab7ebc0181e215ffdaf094df53d38f7f6e744b9a67c",
+      "bytes": 14785,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8218,26 +8218,26 @@
     },
     {
       "path": "packages/client/components/state/stores/tabsLogic.test.ts",
-      "sha256": "8728ac9aac34c0d0ac8dc9817840b15e547ad955846731bc83f72f486515aef6",
-      "bytes": 14668,
+      "sha256": "5edcc3740beeed7ebc4d694ee145ea304e716a695a27d477ec73f7f3ea995217",
+      "bytes": 17507,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/state/stores/tabsLogic.ts",
-      "sha256": "c6b561b5527a79903681f8ac95965828495e63f12efdbda0b473a3eab53d58c5",
-      "bytes": 14887,
+      "sha256": "565744cc920aba4c32814c31d0edc57c07d75a768778bad5e66ad983f4eeda0f",
+      "bytes": 16559,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/state/stores/videoPlace.test.ts",
-      "sha256": "f0b4ef2f40f88fbb8887ddc1548f3a0bc446907189b3df0874b3fc5a3baa47d6",
-      "bytes": 4180,
+      "sha256": "12610c5e4b52c4ca782892f5b24af2cb3d9b52ec5440941c563ddfc2c4cee573",
+      "bytes": 4526,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/state/stores/videoPlace.ts",
-      "sha256": "7ceb030c35a40fc3d22d745c4826d704643d43970c9167b7e6ad98f31af49c2b",
-      "bytes": 24520,
+      "sha256": "7b7634d6bed85e0b0a02cbd0f506274a3728b91b4ecaf4098fc01229a771ea1f",
+      "bytes": 24666,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41974,8 +41974,8 @@
     },
     {
       "path": "packages/client/src/interface/video/VideoPage.tsx",
-      "sha256": "bdc59583991a007918b9e8847b253e9a671617d7ac89c5b01b0acb4653addb1f",
-      "bytes": 11447,
+      "sha256": "57636806a392e248e4fdd7d4faaf9808bea27cbdd88a978f584054d5f16fef52",
+      "bytes": 13532,
       "category": "product-source-or-build-manifest"
     },
     {
