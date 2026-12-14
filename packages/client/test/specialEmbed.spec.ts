@@ -12,6 +12,24 @@ import {
   setAlwaysLoadMediaPlayers,
 } from "../components/ui/components/features/messaging/elements/embedSettings";
 
+// the "watch in a tab" button (a feature that is off here) reaches the app's
+// tabs, routing and icons, and through them @solid-aria, whose Solid source
+// Node cannot load outside the app build: these tests are about the player
+vi.mock("@revolt/app/interface/desktop/tabs/TabsContext", () => ({
+  useTabs: () => undefined,
+}));
+vi.mock("@revolt/app/interface/features", () => ({
+  useFeature: () => () => false,
+}));
+vi.mock("@revolt/routing", () => ({ useNavigate: () => () => {} }));
+vi.mock("@revolt/state/stores/videoPlace", () => ({
+  startVideo: () => {},
+  videoFromEmbed: () => undefined,
+  videoPath: () => "",
+}));
+vi.mock("@revolt/ui/icons/Icon", () => ({
+  Icon: () => document.createElement("span"),
+}));
 vi.mock("@revolt/client", () => ({
   useClient: () => () => ({
     configuration: {
