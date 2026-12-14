@@ -323,9 +323,9 @@ const Stage = styled("div", {
     justifyContent: "center",
     alignItems: "center",
     overflow: "auto",
-    // the page's own colour around the player: black bands above and below
-    // a wide video in a tall pane read as a broken player
-    background: "var(--z-bg-chat)",
+    // black around the player, as in a cinema (Maher, 2026-12-14): the
+    // video fits edge to edge, 16:9, and the rest of the stage is black
+    background: "#000",
     // the stage is the measure of the player
     containerType: "size",
     "& iframe": {
@@ -334,7 +334,6 @@ const Stage = styled("div", {
       border: "none",
       background: "#000",
     },
-    '&[data-shape="wide"], &[data-shape="tall"]': { padding: "12px" },
     // as large as fits, always 16:9: the player's controls stay under
     // the picture in a narrow view too
     '&[data-shape="wide"] iframe': {
