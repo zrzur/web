@@ -9118,8 +9118,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/SpecialEmbed.tsx",
-      "sha256": "0433b907745da82c1af9b39d179b6acd8cfe59207e8eef4d4be16586c4c890fe",
-      "bytes": 7770,
+      "sha256": "a927879d770e953e580f70be555589cd9f03d1ba55fce9f5a014f0da363b169b",
+      "bytes": 8153,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41974,8 +41974,8 @@
     },
     {
       "path": "packages/client/src/interface/video/VideoPage.tsx",
-      "sha256": "778dc825c1bff7d3a938e3a6e2014f53f4e808485a101ade75c3830e41308907",
-      "bytes": 13331,
+      "sha256": "3516e408c3b8da9226790eff773c0186e8d96a7d09c9802b8cfbff89863d2b67",
+      "bytes": 13723,
       "category": "product-source-or-build-manifest"
     },
     {
