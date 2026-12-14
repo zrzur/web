@@ -127,10 +127,12 @@ export function SpecialEmbed(props: {
     isMediaPlayerAllowed(playerKey(props.embed.specialContent));
 
   return (
-    <>
+    // the button sits under the player, never beside it: in a row the
+    // embed around it gave it the player's side and wrapped its words
+    <PlayerColumn>
       <Player />
       <WatchLarge embed={props.embed} />
-    </>
+    </PlayerColumn>
   );
 
   function Player() {
@@ -228,8 +230,9 @@ const WatchButton = styled("button", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
-    marginTop: "6px",
-    padding: "4px 8px",
+    padding: "4px 10px",
+    height: "28px",
+    whiteSpace: "nowrap",
     border: "1px solid var(--z-border-subtle)",
     borderRadius: "6px",
     background: "transparent",
@@ -240,6 +243,17 @@ const WatchButton = styled("button", {
     width: "fit-content",
     "&:hover": { color: "var(--z-fg-primary)", background: "var(--z-hover)" },
     _focusVisible: { outline: "2px solid var(--z-focus)" },
+  },
+});
+
+const PlayerColumn = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "6px",
+    maxWidth: "100%",
+    minWidth: 0,
   },
 });
 

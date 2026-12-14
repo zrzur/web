@@ -323,10 +323,18 @@ const Stage = styled("div", {
     justifyContent: "center",
     alignItems: "center",
     overflow: "auto",
-    background: "#000",
+    // the page's own colour around the player: black bands above and below
+    // a wide video in a tall pane read as a broken player
+    background: "var(--z-bg-chat)",
     // the stage is the measure of the player
     containerType: "size",
-    "& iframe": { width: "100%", height: "100%", border: "none" },
+    "& iframe": {
+      width: "100%",
+      height: "100%",
+      border: "none",
+      background: "#000",
+    },
+    '&[data-shape="wide"], &[data-shape="tall"]': { padding: "12px" },
     // as large as fits, always 16:9: the player's controls stay under
     // the picture in a narrow view too
     '&[data-shape="wide"] iframe': {
@@ -408,6 +416,8 @@ const Field = styled("div", {
       _focusVisible: { outline: "2px solid var(--z-focus)", outlineOffset: 0 },
       '&[aria-invalid="true"]': { borderColor: "var(--z-danger, #e5484d)" },
     },
+    // as tall as the field, with the same corners
+    "& > button": { height: "40px", borderRadius: "8px", flexShrink: 0 },
   },
 });
 
