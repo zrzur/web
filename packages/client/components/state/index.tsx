@@ -34,6 +34,7 @@ import { NotificationOptions } from "./stores/NotificationOptions";
 import { Ordering } from "./stores/Ordering";
 import { Pins } from "./stores/Pins";
 import { ReleaseNotes } from "./stores/ReleaseNotes";
+import { ScreenLayout } from "./stores/ScreenLayout";
 import { ServerFolders } from "./stores/ServerFolders";
 import { Settings } from "./stores/Settings";
 import { Sounds } from "./stores/Sounds";
@@ -101,6 +102,7 @@ export class State {
   pins = new Pins(this);
   "server-folders" = new ServerFolders(this);
   "release-notes" = new ReleaseNotes(this);
+  screenLayout = new ScreenLayout(this);
   settings = new Settings(this);
   sync = new Sync(this);
   tabs = new Tabs(this);

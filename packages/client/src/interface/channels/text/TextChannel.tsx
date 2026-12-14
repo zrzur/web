@@ -421,7 +421,7 @@ export function TextChannel(props: ChannelPageProps) {
             !callCoversHeader()
           }
         >
-          <Header placement="primary">
+          <Header placement="primary" compact={layout() === "tablet"}>
             <ChannelHeader
               channel={props.channel}
               sidebarState={sidebarState}

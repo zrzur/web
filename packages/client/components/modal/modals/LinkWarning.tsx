@@ -57,7 +57,8 @@ export function LinkWarningModal(
           text: <Trans>Continue</Trans>,
           onClick: () => {
             if (!isOpenableUrl(props.url)) return;
-            window.open(props.url, "_blank", "noopener,noreferrer");
+            if (props.beside) props.beside();
+            else window.open(props.url, "_blank", "noopener,noreferrer");
 
             // never remember risky sites
             if (value() && scrutiny() === 0 && !risky()) {

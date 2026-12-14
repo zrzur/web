@@ -30,6 +30,12 @@ interface Props {
    * Whether to allow dropping files while in a modal
    */
   allowInModal?: boolean;
+
+  /**
+   * Whether a drag over this place is for this collector (several message
+   * boxes on screen: only the one of the place it is dropped on takes it)
+   */
+  accept?: (event: DragEvent) => boolean;
 }
 
 /**
@@ -99,6 +105,11 @@ export function FileDropAnywhereCollector(props: Props) {
    */
   function onDragOver(event: DragEvent) {
     if (isOpen()) return;
+    if (props.accept && !props.accept(event)) {
+      // dragged on to another box's place: this one lets go
+      if (showIndicator()) onDragLeave();
+      return;
+    }
 
     event.preventDefault();
     clearTimeout(deferredHide);
@@ -139,6 +150,11 @@ export function FileDropAnywhereCollector(props: Props) {
    * @param event Drag event
    */
   function onDrop(event: DragEvent) {
+    if (props.accept && !props.accept(event)) {
+      setShowIndicator(false);
+      setItems([]);
+      return;
+    }
     event.preventDefault();
 
     const files = event.dataTransfer?.files;

@@ -164,7 +164,12 @@ export function keybindFilter(
     if (
       target instanceof HTMLInputElement ||
       target instanceof HTMLTextAreaElement ||
-      target?.nodeName === "MDUI-TEXT-FIELD"
+      target?.nodeName === "MDUI-TEXT-FIELD" ||
+      // the message box itself (CodeMirror) and any other editable text:
+      // typing there stays there (with two boxes on screen, a key in one
+      // used to move the focus to the other)
+      target?.isContentEditable ||
+      !!target?.closest?.("[contenteditable]:not([contenteditable='false'])")
     )
       return false;
 

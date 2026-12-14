@@ -131,6 +131,7 @@ export function VoiceChannel(props: ChannelPageProps) {
           fallback={
             <Header
               placement="primary"
+              compact={device.layout() === "tablet"}
               data-voice-header=""
               // on the element itself: the rule on Column below did not win
               // in the production build, and the line came back (owner,

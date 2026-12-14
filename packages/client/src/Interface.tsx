@@ -59,6 +59,10 @@ import { FirstScreen } from "./interface/home/FirstScreen";
 import { goingHome } from "./interface/home/goingHome";
 import { NEXT_SCREENS, preloadWhenIdle } from "./interface/idlePreload";
 import { PhoneTabs } from "./interface/navigation/PhoneTabs";
+import {
+  useChannelListInParts,
+  useScreenLayoutOn,
+} from "./interface/screenLayout/active";
 import { warmPhoneScreens } from "./interface/warmScreens";
 import { dialogAddress, openDialogAt } from "./redirects";
 
@@ -96,6 +100,8 @@ const InstallOffer = lazy(() =>
 
 // split view (in-app tabs): loaded the first time someone splits the view
 const SplitSide = lazy(() => import("./interface/SplitSide"));
+// Screen layout (0038): loaded the first time someone turns it on
+const ScreenParts = lazy(() => import("./interface/screenLayout/ScreenParts"));
 
 const Interface = (props: { children?: JSX.Element }) => {
   const state = useState();
@@ -247,6 +253,14 @@ const Interface = (props: { children?: JSX.Element }) => {
 
   // switching servers animates the channel list and the page, switching
   // channels only the page
+  // Screen layout (0038): on, for a tall window if Automatic; full pages
+  // (Discover, Designs, the Developer Portal, admin) keep their own layout
+  const screenOn = useScreenLayoutOn();
+  const listInParts = useChannelListInParts();
+  const partsOn = () =>
+    screenOn() &&
+    !/^\/(discover|designs|developers|admin)(\/|$)/.test(location.pathname);
+
   const motion = useMotion();
   const place = (path: string) => {
     const [, server, channel] =
@@ -325,20 +339,48 @@ const Interface = (props: { children?: JSX.Element }) => {
                   // the Developer Portal and the admin panel are full pages
                   // beside the server rail, each with its own menu
                   !location.pathname.startsWith("/developers") &&
-                  !location.pathname.startsWith("/admin")
+                  !location.pathname.startsWith("/admin") &&
+                  // Screen layout: a part shows the channel list instead
+                  !listInParts()
                 }
               >
                 {/* a page that could not be downloaded says so, with Try again */}
                 {/* split view: this page is half the window, laid out as on
                     a tablet (no change at all without split view) */}
-                <NarrowLayout when={() => !!useTabs()?.tabs()?.split}>
-                  <PageBoundary resetKey={() => location.pathname}>
-                    {props.children}
-                  </PageBoundary>
-                </NarrowLayout>
-                {/* in-app tabs, split view: a second tab beside this one */}
-                <Show when={useTabs()?.tabs()?.split}>
-                  <SplitSide />
+                <Show
+                  when={partsOn()}
+                  fallback={
+                    <>
+                      <NarrowLayout when={() => !!useTabs()?.tabs()?.split}>
+                        {/* its own area beside the split view's side: keys,
+                            pastes and drops here go to this page's box */}
+                        <div
+                          data-composer-scope
+                          style={{ display: "contents" }}
+                        >
+                          <PageBoundary resetKey={() => location.pathname}>
+                            {props.children}
+                          </PageBoundary>
+                        </div>
+                      </NarrowLayout>
+                      {/* in-app tabs, split view: a second tab beside this one */}
+                      <Show when={useTabs()?.tabs()?.split}>
+                        <SplitSide />
+                      </Show>
+                    </>
+                  }
+                >
+                  {/* Screen layout (0038): the window in parts on top of
+                      each other, the page you are on in one of them */}
+                  <Suspense>
+                    <ScreenParts>
+                      <NarrowLayout when={() => true}>
+                        <PageBoundary resetKey={() => location.pathname}>
+                          {props.children}
+                        </PageBoundary>
+                      </NarrowLayout>
+                    </ScreenParts>
+                  </Suspense>
                 </Show>
                 {/* phones: a tab's own page keeps the tab bar under it */}
                 <Show when={tabPage()}>

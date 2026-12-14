@@ -18,6 +18,7 @@ import { TypeNotificationOptions } from "./NotificationOptions";
 import { TypeOrdering } from "./Ordering";
 import { TypePins } from "./Pins";
 import { TypeReleaseNotes } from "./ReleaseNotes";
+import { TypeScreenLayout } from "./ScreenLayout";
 import { TypeServerFolders } from "./ServerFolders";
 import { TypeSettings } from "./Settings";
 import { TypeSounds } from "./Sounds";
@@ -36,6 +37,7 @@ export type UnsyncedStore = {
   linkSafety: TypeLinkSafety;
   locale: TypeLocale;
   motion: TypeMotion;
+  screenLayout: TypeScreenLayout;
   settings: TypeSettings;
   sounds: TypeSounds;
   sync: TypeSynchronisation;

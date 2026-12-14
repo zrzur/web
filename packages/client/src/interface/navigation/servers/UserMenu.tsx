@@ -343,6 +343,22 @@ export function UserMenu(props: Props) {
             </ActionIcon>
             <ActionText>{t`Edit profile`}</ActionText>
           </Action>
+          {/* all settings from the profile card: also when the card is
+              only the avatar (Screen layout, hidden channel list) */}
+          <Action
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              close();
+              openModal({ type: "settings", config: "user" });
+            }}
+            data-testid="menu-settings"
+          >
+            <ActionIcon>
+              <Icon name="gear-six" size={16} />
+            </ActionIcon>
+            <ActionText>{t`User settings`}</ActionText>
+          </Action>
           <Divider />
           {/* other accounts on this device */}
           <Action

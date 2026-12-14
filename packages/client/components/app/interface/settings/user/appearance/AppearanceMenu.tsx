@@ -31,6 +31,7 @@ import {
   MONOSPACE_FONTS,
   MonospaceFonts,
 } from "@revolt/ui/themes/fonts";
+import { useSettingsNavigation } from "../../Settings";
 import { AnimationSettings } from "./AnimationSettings";
 
 /**
@@ -59,6 +60,7 @@ const ACCENTS = [
 export function AppearanceMenu() {
   const state = useState();
   const { t } = useLingui();
+  const { navigate } = useSettingsNavigation();
 
   const presets = [...APPEARANCE_PRESETS, ...LISTED_THEME_PRESETS].filter(
     (p) => p.id !== "custom",
@@ -248,6 +250,19 @@ export function AppearanceMenu() {
       </SettingsSection>
 
       <SettingsSection title={<Trans>Layout and text</Trans>}>
+        {/* the window in parts, for a screen turned on its side (0038) */}
+        <SettingsRow
+          icon={<Icon name="split-view" size={20} />}
+          title={<Trans>Screen layout</Trans>}
+          description={
+            <Trans>
+              Parts on top of each other for a tall screen, each showing what
+              you choose.
+            </Trans>
+          }
+          onClick={() => navigate("screen-layout")}
+          navigational
+        />
         <SettingsRow
           icon={<Icon name="list" size={20} />}
           title={<Trans>Density</Trans>}

@@ -3,11 +3,18 @@
  * a name, a picture and the activity of its channel without drawing it.
  */
 
+import { browseFromPath, isBrowsePath } from "./browsePlace";
+import { type Video, videoFromPath } from "./videoPlace";
+
 export type TabPlace =
   | { kind: "channel"; channelId: string; serverId?: string }
   | { kind: "server"; serverId: string }
   | { kind: "friends" }
   | { kind: "home" }
+  /** the video page (proposal 0040) */
+  | { kind: "video"; video?: Video }
+  /** the browser tab (proposal 0041): a web page, or the start page */
+  | { kind: "browse"; page?: string }
   | { kind: "other"; path: string };
 
 const ID = "([0-9A-HJKMNP-TV-Z]{26})";
@@ -25,6 +32,10 @@ export function tabPlace(path: string): TabPlace {
   if (m) return { kind: "server", serverId: m[1] };
   if (/^\/friends\/?$/.test(path)) return { kind: "friends" };
   if (path === "/" || /^\/app\/?$/.test(path)) return { kind: "home" };
+  if (/^\/video\/?$/.test(path)) return { kind: "video" };
+  const video = videoFromPath(path);
+  if (video) return { kind: "video", video };
+  if (isBrowsePath(path)) return { kind: "browse", page: browseFromPath(path) };
   return { kind: "other", path };
 }
 

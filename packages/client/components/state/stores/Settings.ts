@@ -98,6 +98,15 @@ interface SettingsDefinition {
   "advanced:tabs": boolean;
 
   /**
+   * New features, off until the person turns them on (this device only):
+   * the video tab and "Watch large" (0040), a place in a window of its own
+   * (0040), the browser for video and live links (0041, desktop app)
+   */
+  "advanced:video_tab": boolean;
+  "advanced:own_window": boolean;
+  "advanced:browser": boolean;
+
+  /**
    * Streamer mode: hide personal details on screen (this device only)
    */
   "privacy:streamer_mode": boolean;
@@ -142,6 +151,9 @@ const EXPECTED_TYPES: { [K in keyof SettingsDefinition]: ValueType<K> } = {
   "advanced:copy_id": "boolean",
   "advanced:admin_panel": "boolean",
   "advanced:tabs": "boolean",
+  "advanced:video_tab": "boolean",
+  "advanced:own_window": "boolean",
+  "advanced:browser": "boolean",
   "privacy:streamer_mode": "boolean",
   "privacy:streamer_on_share": "boolean",
   "privacy:streamer_by_share": "boolean",
@@ -192,6 +204,9 @@ export class Settings extends AbstractStore<"settings", TypeSettings> {
       "advanced:copy_id": false,
       "advanced:admin_panel": false,
       "advanced:tabs": false,
+      "advanced:video_tab": false,
+      "advanced:own_window": false,
+      "advanced:browser": false,
     };
   }
 

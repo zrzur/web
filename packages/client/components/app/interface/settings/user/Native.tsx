@@ -40,6 +40,8 @@ declare type DesktopConfig = {
   overlayKey?: string;
   /** new messages over the game */
   overlayNotifications?: boolean;
+  /** ...but none while Zrzur is open on another screen */
+  overlayQuietBeside?: boolean;
   /** large pictures in the voice box */
   overlayBigAvatars?: boolean;
   /** names: 0 always, 1 while speaking, 2 never */
@@ -68,6 +70,7 @@ type OverlayState = {
   key?: string;
   keyLabel?: string;
   notifications?: boolean;
+  quietBeside?: boolean;
   bigAvatars?: boolean;
   names?: number;
   widgets?: Record<string, Record<string, unknown>>;
@@ -119,6 +122,32 @@ declare global {
       setBadgeCount?(count: number): void;
       /** Bring the window back (hidden to the tray, minimised) and in front */
       focusWindow?(): void;
+      /** A place of the app in a window of its own (newer apps) */
+      openWindow?(path: string): void;
+      /** The browser inside the app (proposal 0041, newer apps) */
+      browser?: {
+        show(
+          id: number,
+          url: string,
+          rect: { x: number; y: number; width: number; height: number },
+        ): Promise<unknown>;
+        hide(id: number): void;
+        close(id: number): void;
+        go(id: number, action: string, url?: string): Promise<unknown>;
+        onState(
+          callback: (state: {
+            id: number;
+            url?: string;
+            title?: string;
+            loading?: boolean;
+            /** a link of another site the page wanted: the person decides */
+            outside?: string;
+            /** the site plays sound; muted by the person */
+            audio?: boolean;
+            muted?: boolean;
+          }) => void,
+        ): () => void;
+      };
       /** The game overlay (Zrzur Desktop with an overlay, newer apps) */
       overlay?: {
         state(): Promise<unknown>;
@@ -171,6 +200,7 @@ export default function Native() {
         overlayCorner: state.corner ?? 0,
         overlayKey: state.key ?? "Shift+Backquote",
         overlayNotifications: state.notifications !== false,
+        overlayQuietBeside: state.quietBeside !== false,
         overlayBigAvatars: state.bigAvatars === true,
         overlayNames: state.names ?? 0,
         overlayWidgets: state.widgets ?? {},
@@ -208,7 +238,9 @@ export default function Native() {
   // the app's defaults: the overlay off until the person turns it on, and
   // then only who is speaking unless they choose otherwise
   const isOn = (key: Switchable) =>
-    key === "overlaySpeakingOnly" || key === "overlayNotifications"
+    key === "overlaySpeakingOnly" ||
+    key === "overlayNotifications" ||
+    key === "overlayQuietBeside"
       ? config()[key] !== false
       : !!config()[key];
   const toggle = (key: Switchable) => () => set({ [key]: !isOn(key) });
@@ -350,6 +382,14 @@ export default function Native() {
               title={t`New messages over the game`}
               description={t`Direct messages and mentions show for a few seconds. Open the overlay and click one to answer.`}
             />
+            <Show when={isOn("overlayNotifications")}>
+              <SwitchRow
+                key="overlayQuietBeside"
+                icon="monitor"
+                title={t`Not while Zrzur is on another screen`}
+                description={t`With Zrzur open on a second screen beside the game, messages show there only, not over the game as well.`}
+              />
+            </Show>
             <SwitchRow
               key="overlayAlways"
               icon="app-window"

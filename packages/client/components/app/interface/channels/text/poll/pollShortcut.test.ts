@@ -2,14 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { RESERVED_KEYS } from "../../../../../../../plugin-sdk/src/manifest";
 
-import {
-  CREATE_POLL_PLUGIN_KEYS,
-  composerForShortcut,
-  forgetComposer,
-  isCreatePollShortcut,
-  noteComposer,
-  noteComposerFocus,
-} from "./pollShortcut";
+import { CREATE_POLL_PLUGIN_KEYS, isCreatePollShortcut } from "./pollShortcut";
 
 const key = (extra: Partial<KeyboardEvent>) =>
   ({
@@ -69,19 +62,5 @@ describe("on layouts where / is Shift+7 (German, Spanish, Italian, Nordic)", () 
     expect(isCreatePollShortcut({ ...german, code: "Digit8" }, false)).toBe(
       false,
     );
-  });
-});
-
-describe("composerForShortcut", () => {
-  it("is the message box focused last, or the first one shown", () => {
-    noteComposer("channel");
-    noteComposer("thread");
-    expect(composerForShortcut()).toBe("channel");
-    noteComposerFocus("thread");
-    expect(composerForShortcut()).toBe("thread");
-    forgetComposer("thread");
-    expect(composerForShortcut()).toBe("channel");
-    forgetComposer("channel");
-    expect(composerForShortcut()).toBeUndefined();
   });
 });

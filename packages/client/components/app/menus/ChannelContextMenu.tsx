@@ -4,6 +4,8 @@ import { Trans } from "@lingui/solid/macro";
 import { Channel } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
+import { useDevice } from "@revolt/common";
+import { openInWindow } from "@revolt/common/lib/sideWindow";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
@@ -16,6 +18,7 @@ import {
   link as MdLink,
   logout as MdLogout,
   mark_chat_read as MdMarkChatRead,
+  open_in_new as MdOpenInNew,
   report as MdReport,
   settings as MdSettings,
 } from "@revolt/ui/icons/legacy";
@@ -145,6 +148,8 @@ export function ChannelContextMenu(props: { channel: Channel }) {
     });
   }
 
+  const { layout } = useDevice();
+
   function copyId() {
     navigator.clipboard.writeText(props.channel.id);
   }
@@ -169,6 +174,27 @@ export function ChannelContextMenu(props: { channel: Channel }) {
       <NotificationContextMenu channel={props.channel} />
 
       <ContextMenuDivider />
+
+      {/* a channel on the side screen (proposal 0040); not on phones */}
+      <Show
+        when={
+          layout() !== "phone" && state.settings.getValue("advanced:own_window")
+        }
+      >
+        <ContextMenuButton
+          icon={MdOpenInNew}
+          onClick={() =>
+            openInWindow(
+              props.channel.serverId
+                ? `/server/${props.channel.serverId}/channel/${props.channel.id}`
+                : `/channel/${props.channel.id}`,
+            )
+          }
+        >
+          <Trans>Open in a new window</Trans>
+        </ContextMenuButton>
+        <ContextMenuDivider />
+      </Show>
 
       <Show when={props.channel.server?.havePermission("ManageChannel")}>
         <ContextMenuButton icon={MdLibraryAdd} onClick={createChannel}>

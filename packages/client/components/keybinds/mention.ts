@@ -6,6 +6,7 @@
  *
  * Phones keep their long press: a tap never carries Shift.
  */
+import { activeComposer } from "../app/interface/channels/text/activeComposer";
 
 export type MentionKind = "user" | "role" | "channel";
 
@@ -73,7 +74,7 @@ function shownChannel() {
  */
 export function mentionTarget(
   list: readonly Target[] = targets,
-  focused = focusedKey,
+  focused = activeComposer() ?? focusedKey,
   channel = shownChannel(),
 ): Target | undefined {
   return (

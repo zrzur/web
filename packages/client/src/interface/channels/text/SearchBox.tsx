@@ -1,3 +1,4 @@
+import { inActiveArea } from "@revolt/app/interface/channels/text/activeComposer";
 import {
   For,
   Show,
@@ -110,6 +111,8 @@ export function SearchBox(props: {
     if (event.defaultPrevented || event.repeat) return;
     if (shortcutFor(event) !== "search_channel") return;
     if (!input?.isConnected || !input.getClientRects().length) return;
+    // several conversations on screen: the one you are working in
+    if (!inActiveArea(input)) return;
     if (document.querySelector("[role=dialog][aria-modal=true]")) return;
     event.preventDefault();
     input.focus();

@@ -13,9 +13,19 @@ export const OverflowingText = styled("div", {
     overflow: "hidden",
     whiteSpace: "nowrap",
     textOverflow: "ellipsis",
-
     "&[dir=auto]": { textAlign: "left" },
-    "[dir=rtl] &": { "&[dir=auto]": { textAlign: "right" } },
+    "[dir=rtl] &": {
+      "&[dir=auto]": { textAlign: "right" },
+      "&:has(> [dir=auto]:only-child)": { textAlign: "right" },
+    },
+
+    // the same for a box that holds only a name in its own direction (a
+    // span with `dir="auto"`): cut at the name's own end, on the page's
+    // side. In Arabic "maher_test" showed "...her_test" (Maher, 2026-12-13)
+    "&:has(> [dir=auto]:only-child)": {
+      unicodeBidi: "plaintext",
+      textAlign: "left",
+    },
 
     "& *": {
       overflow: "hidden",

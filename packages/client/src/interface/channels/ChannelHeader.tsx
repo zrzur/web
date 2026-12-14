@@ -9,6 +9,7 @@ import {
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { inActiveArea } from "@revolt/app/interface/channels/text/activeComposer";
 import { Channel } from "@zrzur/sdk/solid";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
@@ -220,11 +221,14 @@ export function ChannelHeader(props: Props) {
     if (layout() === "desktop" || props.sidebarState!().state === "search")
       return;
     if (document.querySelector("[role=dialog][aria-modal=true]")) return;
+    // several conversations on screen: the one you are working in
+    if (!inActiveArea(anchor)) return;
     event.preventDefault();
     props.setSidebarState({ state: "search", query: "" });
   };
   document.addEventListener("keydown", onFind);
   onCleanup(() => document.removeEventListener("keydown", onFind));
+  let anchor: HTMLSpanElement | undefined;
 
   // phones: search takes the whole header, as a search screen with a way
   // back; the keyboard opens on it right away
@@ -272,6 +276,8 @@ export function ChannelHeader(props: Props) {
   return (
     <Show when={!phoneSearch()} fallback={phoneSearchBar()}>
       <>
+        {/* where this header is (which part or side), for Ctrl+F */}
+        <span ref={anchor} hidden />
         <Switch>
           <Match
             when={

@@ -51057,6 +51057,406 @@ msgstr "ادعم زرزور"
 msgid "Zrzur has no ads and no investors: the people who use it keep it running"
 msgstr "زرزور بلا إعلانات ولا مستثمرين: الذين يستخدمونه هم من يبقونه قائمًا"
 
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Screen layout"
+msgstr "تخطيط الشاشة"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Resize the parts"
+msgstr "غيّر حجم الأقسام"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place"
+msgstr "مكان"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Conversation"
+msgstr "محادثة"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where I am"
+msgstr "حيث أنا"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list"
+msgstr "قائمة القنوات"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Change what this part shows: {0}"
+msgstr "غيّر ما يعرضه هذا القسم: {0}"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Unfold this part"
+msgstr "افتح هذا القسم"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Fold this part"
+msgstr "اطوِ هذا القسم"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Find a channel, a server or a conversation"
+msgstr "ابحث عن قناة أو سيرفر أو محادثة"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "This part shows a place of its own."
+msgstr "يعرض هذا القسم مكانًا خاصًا به."
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Choose a place"
+msgstr "اختر مكانًا"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place of its own…"
+msgstr "مكان خاص به…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Split this part"
+msgstr "قسّم هذا القسم"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Remove this part"
+msgstr "أزل هذا القسم"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Screen layout settings"
+msgstr "إعدادات تخطيط الشاشة"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open a channel to see who is in it."
+msgstr "افتح قناة لترى من فيها."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "A place of its own"
+msgstr "مكان خاص به"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list, where you are, members"
+msgstr "قائمة القنوات، حيث أنت، الأعضاء"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Two places"
+msgstr "مكانان"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where you are, a second place under it, members"
+msgstr "حيث أنت، ومكان ثانٍ تحته، والأعضاء"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Members, the call in the middle, a channel under it"
+msgstr "الأعضاء، والمكالمة في الوسط، وقناة تحتها"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "What part {0} shows"
+msgstr "ما يعرضه القسم {0}"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts on top of each other"
+msgstr "أقسام فوق بعضها"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen turned on its side or a tall window: the window in parts on top of each other, each showing what you choose. Saved on this device only."
+msgstr "لشاشة مقلوبة على جانبها أو نافذة طويلة: تُقسم النافذة إلى أقسام فوق بعضها، يعرض كل منها ما تختاره. يُحفظ على هذا الجهاز فقط."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "When the screen is tall"
+msgstr "عندما تكون الشاشة طويلة"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the parts appear at once. Turn it back and the usual layout returns."
+msgstr "اقلب الشاشة على جانبها، أو اجعل النافذة أطول من عرضها، فتظهر الأقسام فورًا. أعدها كما كانت فيعود التخطيط المعتاد."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Ready arrangements"
+msgstr "ترتيبات جاهزة"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts, top to bottom"
+msgstr "الأقسام، من الأعلى إلى الأسفل"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Each part has a bar at its top: choose there what it shows (a channel of any server, a conversation, a voice room…), split it, move it or fold it. Drag the line between two parts to resize them."
+msgstr "لكل قسم شريط في أعلاه: اختر منه ما يعرضه (قناة من أي سيرفر، أو محادثة، أو غرفة صوتية…)، أو قسّمه، أو انقله، أو اطوه. اسحب الخط بين قسمين لتغيير حجمهما."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Add a part"
+msgstr "أضف قسمًا"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Parts on top of each other for a tall screen, each showing what you choose."
+msgstr "أقسام فوق بعضها لشاشة طويلة، يعرض كل منها ما تختاره."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "You are writing to this channel in the other view."
+msgstr "أنت تكتب في هذه القناة في العرض الآخر."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "You are not in a call"
+msgstr "لست في مكالمة"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Join a voice channel and who is in it shows here: who speaks, who is muted, and your own controls."
+msgstr "انضم إلى قناة صوتية وسيظهر هنا من فيها: من يتحدث، ومن كتم صوته، وأزرار التحكم الخاصة بك."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Go to the call"
+msgstr "الذهاب إلى المكالمة"
+
+#: src/interface/screenLayout/CallPeople.tsx
+msgid "Does not hear"
+msgstr "لا يسمع"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "The call"
+msgstr "المكالمة"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen beside the game: who speaks, the chat, the channel list"
+msgstr "لشاشة بجانب اللعبة: من يتحدث، والدردشة، وقائمة القنوات"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Text size in the parts"
+msgstr "حجم النص في الأقسام"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger text and pictures, to read the screen from further away."
+msgstr "نص وصور أكبر، لقراءة الشاشة من مسافة أبعد."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Large"
+msgstr "كبير"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger"
+msgstr "أكبر"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Not while Zrzur is on another screen"
+msgstr "ليس أثناء فتح زرزور على شاشة أخرى"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
+msgstr "عندما يكون زرزور مفتوحًا على شاشة ثانية بجانب اللعبة، تظهر الرسائل هناك فقط، لا فوق اللعبة أيضًا."
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} video"
+msgstr "فيديو {0}"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch a video here"
+msgstr "شاهد فيديو هنا"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link from YouTube, Twitch or Kick. It plays in this tab, and the chat stays beside it."
+msgstr "الصق رابطًا من YouTube أو Twitch أو Kick. يُعرض في علامة التبويب هذه، وتبقى الدردشة بجانبه."
+
+#: src/interface/video/VideoPage.tsx
+msgid "Video link"
+msgstr "رابط الفيديو"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch"
+msgstr "شاهد"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is not a video link from YouTube, Twitch or Kick."
+msgstr "هذا ليس رابط فيديو من YouTube أو Twitch أو Kick."
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch large"
+msgstr "شاهد بحجم كبير"
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch in a new tab"
+msgstr "شاهد في علامة تبويب جديدة"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a part"
+msgstr "افتح في قسم"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "A second tab in a part"
+msgstr "علامة تبويب ثانية في قسم"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "One tab only"
+msgstr "علامة تبويب واحدة فقط"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a new window"
+msgstr "افتح في نافذة جديدة"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A video…"
+msgstr "فيديو…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open in a new tab"
+msgstr "افتح في علامة تبويب جديدة"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Your setups"
+msgstr "ترتيباتك"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as they are now under a name, such as Stream or Moderation, and switch back with one click. Each part's menu lists them too."
+msgstr "احفظ الأقسام كما هي الآن باسم، مثل بث أو إشراف، وارجع إليها بنقرة واحدة. قائمة كل قسم تعرضها أيضًا."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Use"
+msgstr "استخدم"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Forget the setup {0}"
+msgstr "احذف الترتيب {0}"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name of the setup"
+msgstr "اسم الترتيب"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name, such as Stream"
+msgstr "الاسم، مثل بث"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as a setup"
+msgstr "احفظ الأقسام كترتيب"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Six setups is the most. Forget one to save another, or save under the same name to replace it."
+msgstr "ستة ترتيبات هي الحد الأقصى. احذف واحدًا لتحفظ غيره، أو احفظ بالاسم نفسه لتستبدله."
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode is on: private details are hidden"
+msgstr "وضع البث مفعّل: التفاصيل الخاصة مخفية"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode: hide private details"
+msgstr "وضع البث: إخفاء التفاصيل الخاصة"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Another video"
+msgstr "فيديو آخر"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link to a video, a live channel or a song. It plays here, and the chat stays beside it."
+msgstr "الصق رابط فيديو أو بث مباشر أو أغنية. يُعرض هنا، وتبقى الدردشة بجانبه."
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} does not let other apps play its videos. Watch it on the site itself."
+msgstr "لا يسمح {0} للتطبيقات الأخرى بتشغيل فيديوهاته. شاهده على الموقع نفسه."
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is a short link. Open it once, then paste the full address."
+msgstr "هذا رابط مختصر. افتحه مرة، ثم الصق العنوان الكامل."
+
+#: src/interface/video/VideoPage.tsx
+msgid "This link is not from a site that can play here."
+msgstr "هذا الرابط ليس من موقع يمكن تشغيله هنا."
+
+#: src/interface/video/VideoPage.tsx
+msgid "Sites that play here"
+msgstr "مواقع تعمل هنا"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Live and clips"
+msgstr "بث مباشر ومقاطع"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Short videos"
+msgstr "فيديوهات قصيرة"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Music and podcasts"
+msgstr "موسيقى وبودكاست"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Reload"
+msgstr "إعادة التحميل"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in your browser"
+msgstr "افتح في متصفحك"
+
+#: components/app/interface/desktop/placeLabel.ts
+msgid "Web page"
+msgstr "صفحة ويب"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A web page…"
+msgstr "صفحة ويب…"
 #: components/ui/components/features/activity/ProfileActivity.tsx
 msgid "Set by the bot"
 msgstr "وضعه البوت"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "New features"
+msgstr "ميزات جديدة"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video tab"
+msgstr "علامة تبويب الفيديو"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch a video or a live stream from YouTube, Kick, Twitch and 25 sites large, beside the chat. Adds “Watch large” under videos in messages."
+msgstr "شاهد فيديو أو بثًا مباشرًا من YouTube وKick وTwitch و25 موقعًا بحجم كبير بجانب الدردشة. يضيف «مشاهدة بحجم كبير» تحت الفيديوهات في الرسائل."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Open a channel or a tab in a window of its own, for a second screen beside a game."
+msgstr "افتح قناة أو علامة تبويب في نافذة خاصة بها، لشاشة ثانية بجانب لعبة."
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch links in Zrzur"
+msgstr "شاهد الروابط داخل زرزور"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video and live links (YouTube, Kick, Twitch and more) open inside Zrzur, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes. Other links open in your browser."
+msgstr "تُفتح روابط الفيديو والبث المباشر (YouTube وKick وTwitch وغيرها) داخل زرزور في صندوق معزول: لا يصل إلى زرزور ولا إلى الكاميرا ولا الميكروفون، وينسى كل شيء عند إغلاق التطبيق. الروابط الأخرى تُفتح في متصفحك."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "<0>{0}</0> opens in your browser."
+msgstr "يُفتح <0>{0}</0> في متصفحك."
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "link"
+msgid "Open"
+msgstr "افتح"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "شاهد هنا"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Only links of video and live sites open here."
+msgstr "لا تُفتح هنا إلا روابط مواقع الفيديو والبث المباشر."
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Back to one screen"
+msgstr "العودة إلى شاشة واحدة"
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "browser"
+msgid "Forward"
+msgstr "إلى الأمام"
+
+#: components/app/interface/settings/user/Advanced.tsx
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open links in Zrzur"
+msgstr "افتح الروابط داخل زرزور"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Links open inside Zrzur, in a tab beside the chat, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes."
+msgstr "تُفتح الروابط داخل زرزور، في تبويب بجانب الدردشة، ضمن صندوق مغلق: لا يصل إلى زرزور ولا إلى الكاميرا أو الميكروفون، وينسى كل شيء عند إغلاق التطبيق."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "That isn't a web address."
+msgstr "هذا ليس عنوان ويب."
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Show here"
+msgstr "اعرض هنا"

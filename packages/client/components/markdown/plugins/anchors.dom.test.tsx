@@ -63,6 +63,15 @@ vi.mock("../../../src/interface/events/EventLinkCard", () => ({
   ),
 }));
 
+// watch links in Zrzur (proposal 0041): off unless a test turns it on
+const watch = vi.hoisted(() => ({ on: false, open: vi.fn() }));
+vi.mock("@revolt/app/interface/features", () => ({
+  useInAppBrowser: () => () => watch.on,
+}));
+vi.mock("@revolt/app/interface/openBeside", () => ({
+  useOpenBeside: () => watch.open,
+}));
+
 import { RenderAnchor } from "./anchors";
 
 // the `use:floating` directive of the app
@@ -215,5 +224,94 @@ describe("RenderAnchor with our own links", () => {
     expect(openModal).toHaveBeenCalledWith(
       expect.objectContaining({ type: "link_warning" }),
     );
+  });
+});
+
+describe("RenderAnchor with watch links (proposal 0041)", () => {
+  afterEach(() => {
+    watch.on = false;
+    watch.open.mockClear();
+  });
+
+  it("opens a YouTube link beside the chat once it is turned on", async () => {
+    const { browseFromPath } = await import("@revolt/state/stores/browsePlace");
+    watch.on = true;
+    const root = setup("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+    root
+      .querySelector("a")!
+      .dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }),
+      );
+    expect(watch.open).toHaveBeenCalledTimes(1);
+    expect(browseFromPath(watch.open.mock.calls[0][0] as string)).toBe(
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    );
+    expect(openModal).not.toHaveBeenCalled();
+  });
+
+  it("opens another site beside too, after the link warning", async () => {
+    const { browseFromPath } = await import("@revolt/state/stores/browsePlace");
+    watch.on = true;
+    const other = setup("https://example.com/shop");
+    other
+      .querySelector("a")!
+      .dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }),
+      );
+    // not opened yet: the warning first, and its Continue opens it beside
+    expect(watch.open).not.toHaveBeenCalled();
+    const warning = openModal.mock.calls.at(-1)![0] as {
+      type: string;
+      beside?: () => void;
+    };
+    expect(warning.type).toBe("link_warning");
+    warning.beside!();
+    expect(browseFromPath(watch.open.mock.calls[0][0] as string)).toBe(
+      "https://example.com/shop",
+    );
+  });
+
+  it("leaves links as they were while it is off", () => {
+    watch.on = false;
+    watch.on = false;
+    const off = setup("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+    off
+      .querySelector("a")!
+      .dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }),
+      );
+    expect(watch.open).not.toHaveBeenCalled();
+  });
+
+  it("warns when the text names another site than the link goes to", () => {
+    watch.on = true;
+    const root = setup(
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "bank.example/login",
+      false,
+      "  see bank.example/login\n",
+    );
+    root
+      .querySelector("a")!
+      .dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }),
+      );
+    expect(watch.open).not.toHaveBeenCalled();
+    expect(openModal).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "link_warning" }),
+    );
+  });
+});
+
+describe("namesOtherSite", () => {
+  it("tells a masked link from plain text and the same site", async () => {
+    const { namesOtherSite } = await import("./anchors");
+    const yt = new URL("https://www.youtube.com/watch?v=x");
+    expect(namesOtherSite("bank.example", yt)).toBe(true);
+    expect(namesOtherSite("https://evil.example/watch", yt)).toBe(true);
+    expect(namesOtherSite("youtube.com/watch?v=x", yt)).toBe(false);
+    expect(namesOtherSite("https://WWW.YouTube.com/", yt)).toBe(false);
+    expect(namesOtherSite("watch this", yt)).toBe(false);
+    expect(namesOtherSite("Rick", yt)).toBe(false);
   });
 });

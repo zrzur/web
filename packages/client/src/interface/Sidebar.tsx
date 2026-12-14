@@ -44,6 +44,7 @@ import { MentionsHost } from "./navigation/MentionsPanel";
 import { PhoneTabs, PhoneUpdateRow } from "./navigation/PhoneTabs";
 import { YouSheetHost } from "./navigation/YouSheet";
 import { AccountBar } from "./navigation/channels/AccountBar";
+import { useChannelListInParts } from "./screenLayout/active";
 
 // team invites as they arrive: kept out of the first download
 const TeamInviteNotices = lazy(() =>
@@ -140,6 +141,7 @@ export const Sidebar = (props: {
 
   // full pages (Discover, Designs, Developer Portal) bring their own
   // section sidebar
+  const listInParts = useChannelListInParts();
   const fullPage = () =>
     location.pathname.startsWith("/discover") ||
     location.pathname.startsWith("/designs") ||
@@ -161,6 +163,8 @@ export const Sidebar = (props: {
   const compact = () =>
     !state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true) ||
     (fullPage() && narrow()) ||
+    // Screen layout: no channel list beside the rail to sit over
+    listInParts() ||
     location.pathname.startsWith("/developers") ||
     location.pathname.startsWith("/admin") ||
     location.pathname.startsWith("/designs") ||
@@ -248,7 +252,9 @@ export const Sidebar = (props: {
       <Show
         when={
           state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true) &&
-          !fullPage()
+          !fullPage() &&
+          // Screen layout: a part shows the channel list instead
+          !listInParts()
         }
       >
         <div data-main-list style={{ display: "contents" }}>

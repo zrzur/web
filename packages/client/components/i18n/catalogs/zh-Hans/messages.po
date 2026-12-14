@@ -49215,6 +49215,406 @@ msgstr "支持 Zrzur"
 msgid "Zrzur has no ads and no investors: the people who use it keep it running"
 msgstr "Zrzur 没有广告，也没有投资方：是用它的人让它持续运行"
 
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Screen layout"
+msgstr "屏幕布局"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Resize the parts"
+msgstr "调整各部分大小"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place"
+msgstr "一个位置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Conversation"
+msgstr "对话"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where I am"
+msgstr "我所在的位置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list"
+msgstr "频道列表"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Change what this part shows: {0}"
+msgstr "更改此部分显示的内容：{0}"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Unfold this part"
+msgstr "展开此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Fold this part"
+msgstr "折叠此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Find a channel, a server or a conversation"
+msgstr "查找频道、服务器或对话"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "This part shows a place of its own."
+msgstr "此部分显示它自己的位置。"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Choose a place"
+msgstr "选择位置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A place of its own…"
+msgstr "单独的位置…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Split this part"
+msgstr "拆分此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Remove this part"
+msgstr "移除此部分"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Screen layout settings"
+msgstr "屏幕布局设置"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open a channel to see who is in it."
+msgstr "打开一个频道即可看到其中的成员。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "A place of its own"
+msgstr "单独的位置"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Channel list, where you are, members"
+msgstr "频道列表、你所在的位置、成员"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Two places"
+msgstr "两个位置"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Where you are, a second place under it, members"
+msgstr "你所在的位置、其下方的第二个位置、成员"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Members, the call in the middle, a channel under it"
+msgstr "成员、中间的通话、其下方的频道"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "What part {0} shows"
+msgstr "第 {0} 部分显示的内容"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts on top of each other"
+msgstr "上下排列的部分"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen turned on its side or a tall window: the window in parts on top of each other, each showing what you choose. Saved on this device only."
+msgstr "适用于竖放的屏幕或较高的窗口：窗口分成上下排列的几个部分，每部分显示你选择的内容。仅保存在此设备上。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "When the screen is tall"
+msgstr "屏幕竖放时"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the parts appear at once. Turn it back and the usual layout returns."
+msgstr "把屏幕竖过来，或让窗口高于宽，各部分会立即出现。转回来，常规布局就会恢复。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Ready arrangements"
+msgstr "现成的布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Parts, top to bottom"
+msgstr "各部分（从上到下）"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Each part has a bar at its top: choose there what it shows (a channel of any server, a conversation, a voice room…), split it, move it or fold it. Drag the line between two parts to resize them."
+msgstr "每个部分顶部都有一条栏：在那里选择它显示的内容（任意服务器的频道、对话、语音房间…），拆分、移动或折叠它。拖动两部分之间的线可调整大小。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Add a part"
+msgstr "添加部分"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Parts on top of each other for a tall screen, each showing what you choose."
+msgstr "为竖放的屏幕提供上下排列的部分，每部分显示你选择的内容。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "You are writing to this channel in the other view."
+msgstr "你正在另一个视图中向此频道输入。"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "You are not in a call"
+msgstr "你不在通话中"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Join a voice channel and who is in it shows here: who speaks, who is muted, and your own controls."
+msgstr "加入语音频道后，这里会显示其中的人：谁在说话、谁已静音，以及你自己的控制按钮。"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Go to the call"
+msgstr "前往通话"
+
+#: src/interface/screenLayout/CallPeople.tsx
+msgid "Does not hear"
+msgstr "听不到"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "The call"
+msgstr "通话"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a screen beside the game: who speaks, the chat, the channel list"
+msgstr "适合游戏旁边的屏幕：谁在说话、聊天、频道列表"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Text size in the parts"
+msgstr "各部分的文字大小"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger text and pictures, to read the screen from further away."
+msgstr "更大的文字和图片，便于从更远处阅读屏幕。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Large"
+msgstr "大"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Larger"
+msgstr "更大"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Not while Zrzur is on another screen"
+msgstr "Zrzur 在另一块屏幕上时不显示"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "With Zrzur open on a second screen beside the game, messages show there only, not over the game as well."
+msgstr "当 Zrzur 在游戏旁的第二块屏幕上打开时，消息只在那里显示，不会同时显示在游戏上方。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} video"
+msgstr "{0} 视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch a video here"
+msgstr "在这里看视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link from YouTube, Twitch or Kick. It plays in this tab, and the chat stays beside it."
+msgstr "粘贴 YouTube、Twitch 或 Kick 的链接。视频在此标签页中播放，聊天留在旁边。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Video link"
+msgstr "视频链接"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Watch"
+msgstr "观看"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is not a video link from YouTube, Twitch or Kick."
+msgstr "这不是 YouTube、Twitch 或 Kick 的视频链接。"
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch large"
+msgstr "放大观看"
+
+#: components/ui/components/features/messaging/elements/SpecialEmbed.tsx
+msgid "Watch in a new tab"
+msgstr "在新标签页中观看"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a part"
+msgstr "在一个部分中打开"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "A second tab in a part"
+msgstr "在一个部分中显示第二个标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "One tab only"
+msgstr "只显示一个标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in a new window"
+msgstr "在新窗口中打开"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A video…"
+msgstr "一个视频…"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Open in a new tab"
+msgstr "在新标签页中打开"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Your setups"
+msgstr "你的布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as they are now under a name, such as Stream or Moderation, and switch back with one click. Each part's menu lists them too."
+msgstr "将当前的各部分以一个名称保存，例如“直播”或“管理”，一键切换回来。每个部分的菜单也会列出它们。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Use"
+msgstr "使用"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Forget the setup {0}"
+msgstr "删除布局 {0}"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name of the setup"
+msgstr "布局名称"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Name, such as Stream"
+msgstr "名称，例如“直播”"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Save the parts as a setup"
+msgstr "将各部分保存为布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Six setups is the most. Forget one to save another, or save under the same name to replace it."
+msgstr "最多六个布局。删除一个才能保存新的，或用相同名称保存以替换它。"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode is on: private details are hidden"
+msgstr "主播模式已开启：私人信息已隐藏"
+
+#: src/interface/screenLayout/CallPane.tsx
+msgid "Streamer mode: hide private details"
+msgstr "主播模式：隐藏私人信息"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Another video"
+msgstr "换个视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Paste a link to a video, a live channel or a song. It plays here, and the chat stays beside it."
+msgstr "粘贴视频、直播或歌曲的链接。它会在这里播放，聊天留在旁边。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "{0} does not let other apps play its videos. Watch it on the site itself."
+msgstr "{0} 不允许其他应用播放它的视频。请在该网站上观看。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This is a short link. Open it once, then paste the full address."
+msgstr "这是短链接。先打开一次，再粘贴完整地址。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "This link is not from a site that can play here."
+msgstr "此链接所属的网站无法在这里播放。"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Sites that play here"
+msgstr "可在这里播放的网站"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Live and clips"
+msgstr "直播和片段"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Short videos"
+msgstr "短视频"
+
+#: src/interface/video/VideoPage.tsx
+msgid "Music and podcasts"
+msgstr "音乐和播客"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Reload"
+msgstr "重新加载"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open in your browser"
+msgstr "在你的浏览器中打开"
+
+#: components/app/interface/desktop/placeLabel.ts
+msgid "Web page"
+msgstr "网页"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "A web page…"
+msgstr "一个网页…"
 #: components/ui/components/features/activity/ProfileActivity.tsx
 msgid "Set by the bot"
 msgstr "由机器人设置"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "New features"
+msgstr "新功能"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video tab"
+msgstr "视频标签页"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch a video or a live stream from YouTube, Kick, Twitch and 25 sites large, beside the chat. Adds “Watch large” under videos in messages."
+msgstr "在聊天旁边大屏观看来自 YouTube、Kick、Twitch 等 25 个网站的视频或直播。会在消息中的视频下方添加“大屏观看”。"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Open a channel or a tab in a window of its own, for a second screen beside a game."
+msgstr "在单独的窗口中打开频道或标签页，用作游戏旁的第二屏幕。"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Watch links in Zrzur"
+msgstr "在 Zrzur 中观看链接"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Video and live links (YouTube, Kick, Twitch and more) open inside Zrzur, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes. Other links open in your browser."
+msgstr "视频和直播链接（YouTube、Kick、Twitch 等）会在 Zrzur 内的隔离框中打开：它无法访问 Zrzur、你的摄像头或麦克风，并会在应用关闭时清除所有内容。其他链接在你的浏览器中打开。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "<0>{0}</0> opens in your browser."
+msgstr "<0>{0}</0> 将在你的浏览器中打开。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "link"
+msgid "Open"
+msgstr "打开"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Watch here"
+msgstr "在这里观看"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Only links of video and live sites open here."
+msgstr "这里只能打开视频和直播网站的链接。"
+
+#: src/interface/screenLayout/ScreenParts.tsx
+msgid "Back to one screen"
+msgstr "恢复为单屏"
+
+#: src/interface/browse/BrowsePage.tsx
+msgctxt "browser"
+msgid "Forward"
+msgstr "前进"
+
+#: components/app/interface/settings/user/Advanced.tsx
+#: src/interface/browse/BrowsePage.tsx
+msgid "Open links in Zrzur"
+msgstr "在 Zrzur 中打开链接"
+
+#: components/app/interface/settings/user/Advanced.tsx
+msgid "Links open inside Zrzur, in a tab beside the chat, in a sealed box: it cannot reach Zrzur, your camera or your microphone, and it forgets everything when the app closes."
+msgstr "链接会在 Zrzur 内、聊天旁的标签页中打开，处于封闭的环境里：它无法访问 Zrzur、你的摄像头或麦克风，并会在应用关闭时忘记一切。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "That isn't a web address."
+msgstr "这不是网址。"
+
+#: src/interface/browse/BrowsePage.tsx
+msgid "Show here"
+msgstr "在此显示"

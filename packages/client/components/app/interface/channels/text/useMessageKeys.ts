@@ -31,6 +31,9 @@ export function useMessageKeys() {
   const mac = deviceMac();
 
   const onKeyDown = (event: KeyboardEvent) => {
+    // each open conversation listens (a split view, Screen layout parts):
+    // the first one that handles a key is the only one
+    if (event.defaultPrevented) return;
     if (moveMessageFocus(event)) {
       event.preventDefault();
       return;
