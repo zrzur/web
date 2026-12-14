@@ -23,9 +23,11 @@ import {
   moveTab,
   navigated,
   navigatedSide,
+  oneVideoTab,
   openSplit,
   openTab,
   reopenTab,
+  showInTab,
   splitPair,
   splitTab,
   swapSplit,
@@ -288,6 +290,78 @@ describe("tabs: places", () => {
     );
     expect(tabbablePath("/settings/account", origin)).toBeUndefined();
     expect(tabbablePath("/invite-dialog/abc", origin)).toBeUndefined();
+  });
+});
+
+describe("tabs: one video tab", () => {
+  it("a second video goes to the tab already on one, in front", () => {
+    let state = make(3);
+    state = showInTab(state, "c", "/video/kick/x");
+    state = activateTab(state, "a");
+    // another video: the same tab, one step further, in front again
+    state = showInTab(state, "c", "/video/youtube/y");
+    expect(ids(state)).toEqual(["a", "b", "c"]);
+    expect(state.active).toBe("c");
+    expect(paths(state)[2]).toBe("/video/youtube/y");
+    expect(tabPath({ ...state.tabs[2], index: state.tabs[2].index - 1 })).toBe(
+      "/video/kick/x",
+    );
+    expect(showInTab(state, "z", "/video/kick/x")).toBe(state);
+  });
+
+  it("in split view the video side takes it and gets the focus", () => {
+    let state = openSplit(make(3), "c");
+    state = showInTab(state, "c", "/video/kick/x");
+    state = focusSide(state, false);
+    state = showInTab(state, "c", "/video/youtube/y");
+    expect([state.active, state.split, state.sideFocus]).toEqual([
+      "a",
+      "c",
+      true,
+    ]);
+    expect(tabPath(splitTab(state)!)).toBe("/video/youtube/y");
+  });
+});
+
+describe("tabs: never two video tabs", () => {
+  const isVideo = (path: string) => /^\/video(\/|$)/.test(path);
+  const withVideo = () => showInTab(make(3), "c", "/video/kick/x");
+
+  it("a video opened in another tab goes to the video tab", () => {
+    const before = activateTab(withVideo(), "a");
+    const moved = navigated(before, "/video/youtube/y");
+    const state = oneVideoTab(before, moved, isVideo);
+    expect(paths(state)).toEqual(["/a", "/b", "/video/youtube/y"]);
+    expect(state.active).toBe("c");
+  });
+
+  it("a copy of the video tab does not stay", () => {
+    const before = withVideo();
+    const state = oneVideoTab(before, duplicateTab(before, "c"), isVideo);
+    expect(ids(state)).toEqual(["a", "b", "c"]);
+    expect(state.active).toBe("c");
+  });
+
+  it("a new tab on a video goes away, its video plays in the video tab", () => {
+    const before = activateTab(withVideo(), "a");
+    const opened = openTab(before, "/video/youtube/y", { id: "n" });
+    const state = oneVideoTab(before, opened, isVideo);
+    expect(ids(state)).toEqual(["a", "b", "c"]);
+    expect(tabPath(state.tabs[2])).toBe("/video/youtube/y");
+    expect(state.active).toBe("c");
+  });
+
+  it("tabs saved with two video tabs come back with one", () => {
+    let saved = withVideo();
+    saved = showInTab(saved, "b", "/video/youtube/y");
+    const state = oneVideoTab(null, saved, isVideo);
+    expect(state.tabs.filter((tab) => isVideo(tabPath(tab)))).toHaveLength(1);
+  });
+
+  it("one video tab, or none, changes nothing", () => {
+    const state = withVideo();
+    expect(oneVideoTab(make(3), state, isVideo)).toBe(state);
+    expect(oneVideoTab(null, make(3), isVideo)).toEqual(make(3));
   });
 });
 

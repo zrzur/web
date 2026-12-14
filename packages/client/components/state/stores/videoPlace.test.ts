@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   cleanVideo,
+  isVideoAddress,
   videoFromEmbed,
   videoFromLink,
   videoFromPath,
@@ -116,5 +117,14 @@ describe("videoFromEmbed", () => {
     expect(
       videoFromEmbed({ type: "None" }, "https://vimeo.com/76979871"),
     ).toEqual({ site: "vimeo", id: "76979871" });
+  });
+});
+
+describe("isVideoAddress", () => {
+  it("knows the video page, with or without a video", () => {
+    expect(isVideoAddress("/video")).toBe(true);
+    expect(isVideoAddress("/video/kick/maherco")).toBe(true);
+    expect(isVideoAddress("/videos")).toBe(false);
+    expect(isVideoAddress("/channel/video")).toBe(false);
   });
 });

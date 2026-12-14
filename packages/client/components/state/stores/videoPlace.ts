@@ -750,3 +750,6 @@ export function startVideo(path: string) {
 
 /** Whether the video at this address was asked for in this run */
 export const videoStarted = (path: string) => started.has(path);
+
+/** The video page's address, with or without a video (`/video`) */
+export const isVideoAddress = (path: string) => /^\/video(\/|$)/.test(path);

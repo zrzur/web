@@ -34,7 +34,7 @@
     },
     {
       "path": ".github/workflows/source-check.yml",
-      "sha256": "ee0bc9c4644269cf758218a33e2b0129783a9e50a2be9155822821a7be6240f5",
+      "sha256": "48c794bc0f6b89a2a1abe7464dd30411cede2b43287025df3ca6f054cf7cafe4",
       "bytes": 952,
       "category": "reviewed-build-and-ci"
     },
@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "dc6282c2a720af866b096635fd3afa1ac97b7afb15cf23d1243ace143b8e215f",
-      "bytes": 300309,
+      "sha256": "604bb9038ee8d080a73fa601f3a79122905cd4cb91ae205a5cbd1e6d76d4a1a3",
+      "bytes": 301254,
       "category": "public-documentation"
     },
     {
@@ -322,7 +322,7 @@
     },
     {
       "path": "RELEASE.json",
-      "sha256": "ef57868f27d7347f9a1a01dbd8a648096184acb7371b16e186fc1d4a232ce526",
+      "sha256": "44caec632b5c8385f9450258892c98c02a4c4d9c88f0acb46a930bcbeedac3e3",
       "bytes": 281,
       "category": "product-source-or-build-manifest"
     },
@@ -340,8 +340,8 @@
     },
     {
       "path": "ZRZUR_RELEASE.md",
-      "sha256": "c986a5fe74a5f821565064ef069f66e7816ec4e3890adf28fdc8f805c201a7b3",
-      "bytes": 2028,
+      "sha256": "4f057fbe37a1221eaf6f43cf8465bc3f181f48d1447a5bb29b3f86514f88f550",
+      "bytes": 2039,
       "category": "public-documentation"
     },
     {
@@ -580,7 +580,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "9d1d66b88f222a6c5e217963bbb162f0efdcb616b299302f25e6da297a9a30a6",
+      "sha256": "e3210cba95e43f3e1261dcf3b5b86f1c0abdbb16e438dba092485eaa83de8e20",
       "bytes": 728,
       "category": "product-source-or-build-manifest"
     },
@@ -760,14 +760,14 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/activeComposer.dom.test.tsx",
-      "sha256": "ee3607a0c1b8b9813adb8d9e428dab3d8237b1d07e8607a233feb4cb0baeaad1",
-      "bytes": 6251,
+      "sha256": "e4d818522eb4ded84492381085e8f52835e917f0d03b7be06c29fbcc3d6fec38",
+      "bytes": 6344,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/channels/text/activeComposer.ts",
-      "sha256": "b976c7b5b71376e03b012bb504fc08f1ecf9005413202c42a146e83624cc324a",
-      "bytes": 6126,
+      "sha256": "f390d3874e6be81c343852173f07d03506b5a02e335779813174a43039f24980",
+      "bytes": 6286,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1174,14 +1174,14 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabStrip.tsx",
-      "sha256": "55e7e99f9fd6ebf738c340319078335bcedebc4c3b957441f08cb55b8ad60a5e",
-      "bytes": 39822,
+      "sha256": "db3fa9f5e0b398a4c8255c54b4b88eeae1635ea263fd79577b63121ab85c0d82",
+      "bytes": 40031,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabsContext.tsx",
-      "sha256": "0293537de6f1673fb1044ad3e354df7e3ad3cdff8af8e5ff909c3ed53dba7d1b",
-      "bytes": 13965,
+      "sha256": "21d13ca1aec4a771da6faab7ebc0181e215ffdaf094df53d38f7f6e744b9a67c",
+      "bytes": 14785,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8218,26 +8218,26 @@
     },
     {
       "path": "packages/client/components/state/stores/tabsLogic.test.ts",
-      "sha256": "8728ac9aac34c0d0ac8dc9817840b15e547ad955846731bc83f72f486515aef6",
-      "bytes": 14668,
+      "sha256": "5edcc3740beeed7ebc4d694ee145ea304e716a695a27d477ec73f7f3ea995217",
+      "bytes": 17507,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/state/stores/tabsLogic.ts",
-      "sha256": "c6b561b5527a79903681f8ac95965828495e63f12efdbda0b473a3eab53d58c5",
-      "bytes": 14887,
+      "sha256": "565744cc920aba4c32814c31d0edc57c07d75a768778bad5e66ad983f4eeda0f",
+      "bytes": 16559,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/state/stores/videoPlace.test.ts",
-      "sha256": "f0b4ef2f40f88fbb8887ddc1548f3a0bc446907189b3df0874b3fc5a3baa47d6",
-      "bytes": 4180,
+      "sha256": "12610c5e4b52c4ca782892f5b24af2cb3d9b52ec5440941c563ddfc2c4cee573",
+      "bytes": 4526,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/state/stores/videoPlace.ts",
-      "sha256": "7ceb030c35a40fc3d22d745c4826d704643d43970c9167b7e6ad98f31af49c2b",
-      "bytes": 24520,
+      "sha256": "7b7634d6bed85e0b0a02cbd0f506274a3728b91b4ecaf4098fc01229a771ea1f",
+      "bytes": 24666,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9118,8 +9118,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/SpecialEmbed.tsx",
-      "sha256": "0433b907745da82c1af9b39d179b6acd8cfe59207e8eef4d4be16586c4c890fe",
-      "bytes": 7770,
+      "sha256": "a927879d770e953e580f70be555589cd9f03d1ba55fce9f5a014f0da363b169b",
+      "bytes": 8153,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39796,8 +39796,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/text/Composition.tsx",
-      "sha256": "5e6032d01cf10d04fef456f853ec6e8fcb9733896c6063a1e1210c10235de9dc",
-      "bytes": 53437,
+      "sha256": "a1da2dead74a65958c4ac3d1ee331e9cf325578ad5306c8dcfddbc3fb672b7ca",
+      "bytes": 51139,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41974,8 +41974,8 @@
     },
     {
       "path": "packages/client/src/interface/video/VideoPage.tsx",
-      "sha256": "778dc825c1bff7d3a938e3a6e2014f53f4e808485a101ade75c3830e41308907",
-      "bytes": 13331,
+      "sha256": "57636806a392e248e4fdd7d4faaf9808bea27cbdd88a978f584054d5f16fef52",
+      "bytes": 13532,
       "category": "product-source-or-build-manifest"
     },
     {

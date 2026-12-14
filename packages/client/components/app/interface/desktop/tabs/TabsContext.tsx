@@ -37,15 +37,18 @@ import {
   moveTab,
   navigated,
   navigatedSide,
+  oneVideoTab,
   openSplit,
   openTab,
   reopenTab,
+  showInTab,
   splitPair,
   splitTab,
   swapSplit,
   tabPath,
   togglePin,
 } from "@revolt/state/stores/tabsLogic";
+import { isVideoAddress } from "@revolt/state/stores/videoPlace";
 
 /**
  * In-app tabs (P7-19). Off unless the user turns them on (Settings →
@@ -165,11 +168,21 @@ export function TabsWorker(props: {
   const [tabs, setTabs] = createSignal<TabsState | null>(null);
   let restored = false;
 
+  /**
+   * New tabs, kept to one video tab (oneVideoTab). A change the rule had to
+   * undo moves the router too, as one that shows a tab does.
+   */
+  function put(wanted: TabsState, follow = false) {
+    const next = oneVideoTab(untrack(tabs), wanted, isVideoAddress);
+    setTabs(next);
+    if (!follow && next === wanted) return;
+    const path = tabPath(activeTab(next));
+    if (path !== untrack(() => location.pathname)) navigate(path);
+  }
+
   /** Show the tab in front: the router goes to its address */
   function show(next: TabsState) {
-    setTabs(next);
-    const path = tabPath(activeTab(next));
-    if (path !== location.pathname) navigate(path);
+    put(next, true);
   }
 
   // turned on: the saved tabs come back once per page (or one tab on the
@@ -184,14 +197,14 @@ export function TabsWorker(props: {
       const here = untrack(() => location.pathname);
       const saved = restored ? null : untrack(() => state.tabs.saved);
       restored = true;
-      if (!saved) return setTabs(createTabs(here));
+      if (!saved) return put(createTabs(here));
 
       // the app opened on its start page: back to the tab in front. Opened
       // on a place (a link): that tab, or the place in the tab in front
       const same = saved.tabs.find((tab) => tabPath(tab) === here);
-      if (same) setTabs(activateTab(saved, same.id));
+      if (same) put(activateTab(saved, same.id));
       else if (here === "/" || here === "/app") show(saved);
-      else setTabs(navigated(saved, here));
+      else put(navigated(saved, here));
     }),
   );
 
@@ -207,7 +220,7 @@ export function TabsWorker(props: {
         // goes with it
         const next = navigated(current, path);
         if (next === current) return;
-        setTabs(next.split && next.sideFocus ? focusSide(next, false) : next);
+        put(next.split && next.sideFocus ? focusSide(next, false) : next);
       },
       { defer: true },
     ),
@@ -272,14 +285,14 @@ export function TabsWorker(props: {
         !link!.closest("[data-split-side]")
       ) {
         event.preventDefault();
-        setTabs(navigatedSide(current, path));
+        put(navigatedSide(current, path));
       }
       return;
     }
     event.preventDefault();
     event.stopPropagation();
     // all nine open: nothing opens (the + button says so)
-    setTabs(openTab(current, path, { background: true }));
+    put(openTab(current, path, { background: true }));
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -374,7 +387,17 @@ export function TabsWorker(props: {
     openHome: () => update((s) => openTab(s, "/app")),
     openPath: (path) => {
       const current = tabs();
-      if (!current || current.tabs.length >= MAX_TABS) return false;
+      if (!current) return false;
+      // one video at a time (Maher, 2026-12-14): another video goes to the
+      // tab that already shows one, never to a second tab beside it
+      const video = isVideoAddress(path)
+        ? current.tabs.find((tab) => isVideoAddress(tabPath(tab)))
+        : undefined;
+      if (video) {
+        update((s) => showInTab(s, video.id, path));
+        return true;
+      }
+      if (current.tabs.length >= MAX_TABS) return false;
       update((s) => openTab(s, path));
       return true;
     },
@@ -396,7 +419,7 @@ export function TabsWorker(props: {
     focus: (side) => update((s) => focusSide(s, side)),
     sideNavigated: (path) => {
       const current = tabs();
-      if (current && splitTab(current)) setTabs(navigatedSide(current, path));
+      if (current && splitTab(current)) put(navigatedSide(current, path));
     },
   };
 

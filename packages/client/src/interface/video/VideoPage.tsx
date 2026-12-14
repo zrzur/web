@@ -11,7 +11,17 @@
  * Memory: one frame, made only when the page is shown; a hidden tab keeps
  * its address only, so its player is gone until the tab comes back.
  */
-import { For, Match, Show, Switch, createMemo, createSignal } from "solid-js";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { useLocation, useNavigate } from "@solidjs/router";
@@ -22,7 +32,6 @@ import {
   readVideoLink,
   startVideo,
   videoFromPath,
-  videoOnSite,
   videoPath,
   videoPlayer,
   videoShape,
@@ -33,10 +42,17 @@ import {
 import { Button, Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { useInAppBrowser } from "@revolt/app/interface/features";
-import { browsePath, watchPage } from "@revolt/state/stores/browsePlace";
-
 import { HeaderIcon } from "../common/CommonHeader";
+
+/**
+ * One video plays at a time in the whole app (Maher, 2026-12-14): two video
+ * pages side by side (split view, parts) never play together. The page
+ * that opened or got a video last has the player; the other one shows a
+ * button to play its video there instead (as the in-app browser's one view,
+ * BrowsePage.tsx). A page that goes away frees the player only while it
+ * still has it.
+ */
+const [playing, setPlaying] = createSignal<symbol>();
 
 export function VideoPage() {
   const location = useLocation();
@@ -46,9 +62,15 @@ export function VideoPage() {
       <Show when={video()} fallback={<VideoAsk />}>
         {(current) => {
           const { t } = useLingui();
-          const navigate = useNavigate();
-          // the site itself inside Zrzur, when the person turned it on
-          const inApp = useInAppBrowser();
+          const me = Symbol("video page");
+          const mine = () => playing() === me;
+          const claim = () => setPlaying(me);
+          // a video opened here (or another one in its place): this page
+          // takes the one player
+          createEffect(on(() => videoPath(current()), claim));
+          onCleanup(() => {
+            if (mine()) setPlaying(undefined);
+          });
           const src = () =>
             videoPlayer(
               current(),
@@ -62,46 +84,35 @@ export function VideoPage() {
                   <Icon name="play" size={22} />
                 </HeaderIcon>
                 <Title dir="auto">{videoSiteName(current())}</Title>
-                <span style={{ flex: 1 }} />
-                <HeaderAction
-                  type="button"
-                  onClick={() => navigate("/video")}
-                  aria-label={t`Another video`}
-                >
-                  <Icon name="link" size={18} />
-                  <span>
-                    <Trans>Another video</Trans>
-                  </span>
-                </HeaderAction>
-                <HeaderLink
-                  href={videoOnSite(current())}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(event) => {
-                    const page = watchPage(videoOnSite(current()));
-                    if (!inApp() || !page) return;
-                    event.preventDefault();
-                    navigate(browsePath(page));
-                  }}
-                  aria-label={t`Open on ${videoSiteName(current())}`}
-                >
-                  <Icon name="arrow-square-out" size={18} />
-                  <span>
-                    <Trans>Open on {videoSiteName(current())}</Trans>
-                  </span>
-                </HeaderLink>
               </Header>
               <Stage data-shape={videoShape(current())}>
-                <iframe
-                  title={t`${videoSiteName(current())} video`}
-                  src={src()}
-                  allowfullscreen
-                  frameborder={0}
-                  // as a player in a message (SpecialEmbed.tsx): fenced in
-                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
-                  allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                />
+                <Show
+                  when={mine()}
+                  fallback={
+                    <Here
+                      type="button"
+                      onClick={() => {
+                        // a press here: it plays at once
+                        startVideo(videoPath(current()));
+                        claim();
+                      }}
+                    >
+                      <Icon name="play" size={20} />
+                      <Trans>Show here</Trans>
+                    </Here>
+                  }
+                >
+                  <iframe
+                    title={t`${videoSiteName(current())} video`}
+                    src={src()}
+                    allowfullscreen
+                    frameborder={0}
+                    // as a player in a message (SpecialEmbed.tsx): fenced in
+                    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  />
+                </Show>
               </Stage>
             </>
           );
@@ -284,37 +295,33 @@ const Title = styled("span", {
   },
 });
 
-const action = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "6px",
-  padding: "6px 10px",
-  border: "none",
-  borderRadius: "6px",
-  background: "transparent",
-  color: "var(--z-fg-muted)",
-  font: "inherit",
-  fontSize: "13px",
-  fontWeight: 500,
-  textDecoration: "none",
-  whiteSpace: "nowrap",
-  cursor: "pointer",
-  flexShrink: 0,
-  "&:hover": { color: "var(--z-fg-primary)", background: "var(--z-hover)" },
-  _focusVisible: { outline: "2px solid var(--z-focus)" },
-  // a narrow view (split view, a part): the icon alone, the name stays
-  "@container video-page (max-width: 640px)": {
-    "& span": { display: "none" },
-  },
-};
-
-const HeaderAction = styled("button", { base: action });
-const HeaderLink = styled("a", { base: action });
-
 /**
  * The player, laid out for what it shows: a wide video fills the page, a
  * short (9:16) takes the page's height, a song is a strip, a post a column
  */
+/** The other video page's player: play this one here instead */
+const Here = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "8px 14px",
+    borderRadius: "999px",
+    border: "none",
+    cursor: "pointer",
+    font: "inherit",
+    fontWeight: 600,
+    color: "var(--z-fg-primary)",
+    background: "var(--z-bg-input, var(--z-bg-chat))",
+    transition: "transform 0.12s ease-out",
+    _active: { transform: "scale(0.97)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+  },
+});
+
 const Stage = styled("div", {
   base: {
     flex: 1,
@@ -323,10 +330,17 @@ const Stage = styled("div", {
     justifyContent: "center",
     alignItems: "center",
     overflow: "auto",
+    // black around the player, as in a cinema (Maher, 2026-12-14): the
+    // video fits edge to edge, 16:9, and the rest of the stage is black
     background: "#000",
     // the stage is the measure of the player
     containerType: "size",
-    "& iframe": { width: "100%", height: "100%", border: "none" },
+    "& iframe": {
+      width: "100%",
+      height: "100%",
+      border: "none",
+      background: "#000",
+    },
     // as large as fits, always 16:9: the player's controls stay under
     // the picture in a narrow view too
     '&[data-shape="wide"] iframe': {
@@ -408,6 +422,8 @@ const Field = styled("div", {
       _focusVisible: { outline: "2px solid var(--z-focus)", outlineOffset: 0 },
       '&[aria-invalid="true"]': { borderColor: "var(--z-danger, #e5484d)" },
     },
+    // as tall as the field, with the same corners
+    "& > button": { height: "40px", borderRadius: "8px", flexShrink: 0 },
   },
 });
 
