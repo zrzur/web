@@ -42220,8 +42220,8 @@
     },
     {
       "path": "packages/client/test/specialEmbed.spec.ts",
-      "sha256": "0fe845ed16efaa0d3809173f67e11417dbb1cc3b91907762ababda4c8d45e7f5",
-      "bytes": 6132,
+      "sha256": "65a1056f69af3b96ce588bb13c25516c1efde319244334529f0dea037249b166",
+      "bytes": 6853,
       "category": "synthetic-test-source-or-fixture"
     },
     {
