@@ -41974,8 +41974,8 @@
     },
     {
       "path": "packages/client/src/interface/video/VideoPage.tsx",
-      "sha256": "3516e408c3b8da9226790eff773c0186e8d96a7d09c9802b8cfbff89863d2b67",
-      "bytes": 13723,
+      "sha256": "9cba04ce6384b3d6d29942f05d214be79271e9c56751d4a89b52678979b68876",
+      "bytes": 13650,
       "category": "product-source-or-build-manifest"
     },
     {
