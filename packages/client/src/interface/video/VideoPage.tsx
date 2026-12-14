@@ -22,7 +22,6 @@ import {
   readVideoLink,
   startVideo,
   videoFromPath,
-  videoOnSite,
   videoPath,
   videoPlayer,
   videoShape,
@@ -32,9 +31,6 @@ import {
 } from "@revolt/state/stores/videoPlace";
 import { Button, Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
-
-import { useInAppBrowser } from "@revolt/app/interface/features";
-import { browsePath, watchPage } from "@revolt/state/stores/browsePlace";
 
 import { HeaderIcon } from "../common/CommonHeader";
 
@@ -46,9 +42,6 @@ export function VideoPage() {
       <Show when={video()} fallback={<VideoAsk />}>
         {(current) => {
           const { t } = useLingui();
-          const navigate = useNavigate();
-          // the site itself inside Zrzur, when the person turned it on
-          const inApp = useInAppBrowser();
           const src = () =>
             videoPlayer(
               current(),
@@ -62,34 +55,6 @@ export function VideoPage() {
                   <Icon name="play" size={22} />
                 </HeaderIcon>
                 <Title dir="auto">{videoSiteName(current())}</Title>
-                <span style={{ flex: 1 }} />
-                <HeaderAction
-                  type="button"
-                  onClick={() => navigate("/video")}
-                  aria-label={t`Another video`}
-                >
-                  <Icon name="link" size={18} />
-                  <span>
-                    <Trans>Another video</Trans>
-                  </span>
-                </HeaderAction>
-                <HeaderLink
-                  href={videoOnSite(current())}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(event) => {
-                    const page = watchPage(videoOnSite(current()));
-                    if (!inApp() || !page) return;
-                    event.preventDefault();
-                    navigate(browsePath(page));
-                  }}
-                  aria-label={t`Open on ${videoSiteName(current())}`}
-                >
-                  <Icon name="arrow-square-out" size={18} />
-                  <span>
-                    <Trans>Open on {videoSiteName(current())}</Trans>
-                  </span>
-                </HeaderLink>
               </Header>
               <Stage data-shape={videoShape(current())}>
                 <iframe
@@ -283,33 +248,6 @@ const Title = styled("span", {
     whiteSpace: "nowrap",
   },
 });
-
-const action = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "6px",
-  padding: "6px 10px",
-  border: "none",
-  borderRadius: "6px",
-  background: "transparent",
-  color: "var(--z-fg-muted)",
-  font: "inherit",
-  fontSize: "13px",
-  fontWeight: 500,
-  textDecoration: "none",
-  whiteSpace: "nowrap",
-  cursor: "pointer",
-  flexShrink: 0,
-  "&:hover": { color: "var(--z-fg-primary)", background: "var(--z-hover)" },
-  _focusVisible: { outline: "2px solid var(--z-focus)" },
-  // a narrow view (split view, a part): the icon alone, the name stays
-  "@container video-page (max-width: 640px)": {
-    "& span": { display: "none" },
-  },
-};
-
-const HeaderAction = styled("button", { base: action });
-const HeaderLink = styled("a", { base: action });
 
 /**
  * The player, laid out for what it shows: a wide video fills the page, a
