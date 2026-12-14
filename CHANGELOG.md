@@ -4,6 +4,18 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.5.2] - 2026-12-14
+
+Fixes after 26.5.1 for the video player and for writing in two views.
+
+### Fixed
+
+- Videos: there is only ever one video tab. A video opened from a message goes to the tab that already shows one; a copy of it, a second one or tabs saved with two come back as one. The video tab's menu has no Duplicate or new window.
+- Videos: only one player plays in the whole app. Two video pages on screen at once never play together; the other shows "Show here".
+- The video page: black around the video, always 16:9 and as large as fits; only the back arrow and the site's name in its header.
+- "Watch in a new tab" under a video in a message sits under the player, on one line. On the video page, "Watch" is as tall as the link field.
+- Message box: no more "Write here" bar after changing rooms. Every message box can be written in at once; the same channel open in two views shares one draft, and each view follows the other.
+
 ## [26.5.1] - 2026-12-14
 
 Fixes after 26.5.0: on phones the last channels of a server can be reached again, and Arabic text lines up on its own side.
