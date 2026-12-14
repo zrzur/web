@@ -149,6 +149,55 @@ export function openTab(
 }
 
 /**
+ * Show an address in a tab that is already open: it moves there (a new
+ * step in its history) and comes to the front, in the view it is in.
+ */
+export function showInTab(
+  state: TabsState,
+  id: string,
+  path: string,
+): TabsState {
+  const tab = state.tabs.find((other) => other.id === id);
+  if (!tab) return state;
+  return activateTab(replace(state, push(tab, path)), id);
+}
+
+/**
+ * One tab for videos (Maher, 2026-12-14): never two tabs on the video page.
+ * When a change would leave two (a video opened in another tab, a copy of
+ * the video tab, tabs saved before this rule), the video goes to the tab
+ * that already had one and the other tab is undone: a new tab goes away, a
+ * tab that moved there goes back to where it was.
+ */
+export function oneVideoTab(
+  before: TabsState | null | undefined,
+  state: TabsState,
+  isVideo: (path: string) => boolean,
+): TabsState {
+  const videos = state.tabs.filter((tab) => isVideo(tabPath(tab)));
+  if (videos.length < 2) return state;
+  const old = new Map((before?.tabs ?? []).map((tab) => [tab.id, tab]));
+  const hadVideo = (tab: Tab) => {
+    const was = old.get(tab.id);
+    return !!was && isVideo(tabPath(was));
+  };
+  const keep = videos.find(hadVideo) ?? videos[0];
+  let next = state;
+  for (const extra of videos) {
+    if (extra.id === keep.id) continue;
+    const path = tabPath(extra);
+    const was = old.get(extra.id);
+    next =
+      was && !isVideo(tabPath(was))
+        ? replace(next, was)
+        : closeTab(next, extra.id);
+    // a video asked for just now plays in the one video tab
+    if (!was || tabPath(was) !== path) next = showInTab(next, keep.id, path);
+  }
+  return next;
+}
+
+/**
  * Close one tab. The tab in front moves to the right neighbour (or the
  * left one at the end). The last tab is never closed.
  */

@@ -29,6 +29,7 @@ import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { tabPlace } from "@revolt/state/stores/tabPlace";
 import { Tab, tabPath } from "@revolt/state/stores/tabsLogic";
+import { isVideoAddress } from "@revolt/state/stores/videoPlace";
 import { Avatar } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -409,7 +410,8 @@ export function TabStrip() {
           <Trans>Unpin tab</Trans>
         </Show>
       </ContextMenuButton>
-      <Show when={!tabs.full()}>
+      {/* one tab for videos (oneVideoTab): no copy of it, no own window */}
+      <Show when={!tabs.full() && !isVideoAddress(tabPath(tab))}>
         <ContextMenuButton
           icon={<Icon name="copy" size={18} />}
           onClick={() => tabs.duplicate(tab.id)}
@@ -418,7 +420,7 @@ export function TabStrip() {
           <Trans>Duplicate tab</Trans>
         </ContextMenuButton>
       </Show>
-      <Show when={ownWindow()}>
+      <Show when={ownWindow() && !isVideoAddress(tabPath(tab))}>
         <ContextMenuButton
           icon={<Icon name="app-window" size={18} />}
           onClick={() => openInWindow(tabPath(tab))}
