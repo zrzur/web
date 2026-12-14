@@ -74,11 +74,12 @@ describe("the message box in use", () => {
     expect(eventIsFor("bottom", document.body)).toBe(false);
   });
 
-  it("the same channel twice writes in one view only", () => {
+  it("the same channel twice: both views can write, the one used last edits", () => {
     twoAreas("A", "A");
     expect(channelWriter("A")).toBe("top");
-    // the second view is not where a paste in it goes
-    expect(composerAt(el("bottom-list"))).toBeUndefined();
+    // the second view takes a paste in it at once, no step first
+    expect(composerAt(el("bottom-list"))).toBe("bottom");
+    expect(composerAt(el("bottom-editor"))).toBe("bottom");
     noteComposerUse("bottom");
     expect(channelWriter("A")).toBe("bottom");
     expect(activeComposer()).toBe("bottom");

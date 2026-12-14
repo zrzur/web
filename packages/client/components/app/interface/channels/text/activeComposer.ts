@@ -8,9 +8,11 @@
  * you used last (clicked, focused, typed in), or the box of the part or
  * view you are working in (`data-composer-scope`).
  *
- * The same channel open twice (two parts, two tabs) shares one draft, so it
- * has one box that writes: the one used last of that channel. The other view
- * shows a quiet bar instead ({@link channelWriter}).
+ * The same channel open twice (two parts, two tabs) shares one draft. Every
+ * box of it can be written in, at once, with no step first (Maher,
+ * 2026-12-14: a "Write here" bar after each change of room was in the way):
+ * the box used last of that channel ({@link channelWriter}) is the one that
+ * edits the draft, and the others follow it.
  */
 import { createSignal } from "solid-js";
 
@@ -103,15 +105,15 @@ export function activeComposer(): string | undefined {
 export function composerAt(node: Node | null | undefined): string | undefined {
   if (!node) return;
   const list = boxes();
+  // in a box: that box (a press in it makes it the one that writes)
   const own = list.find((b) => b.root?.contains(node));
-  if (own) return writes(own) ? own.key : undefined;
+  if (own) return own.key;
   const element = node instanceof Element ? node : node.parentElement;
   const scope = element?.closest(`[${COMPOSER_SCOPE}]`);
   if (!scope) return;
   // the innermost scope wins: a box in a nested scope is not this one's
   const inScope = list.filter(
-    (b) =>
-      writes(b) && b.root && b.root.closest(`[${COMPOSER_SCOPE}]`) === scope,
+    (b) => b.root && b.root.closest(`[${COMPOSER_SCOPE}]`) === scope,
   );
   const used = usedKey();
   return (inScope.find((b) => b.key === used) ?? inScope[0])?.key;
