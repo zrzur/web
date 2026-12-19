@@ -49618,3 +49618,13 @@ msgstr "这不是网址。"
 #: src/interface/browse/BrowsePage.tsx
 msgid "Show here"
 msgstr "在此显示"
+
+#: components/ui/components/features/messaging/elements/EmbedProgressBar.tsx
+msgctxt "progress bar"
+msgid "{elapsed} of {total}"
+msgstr "{elapsed} / {total}"
+
+#: components/ui/components/features/messaging/elements/EmbedProgressBar.tsx
+msgctxt "progress bar"
+msgid "{elapsed} of {total}, paused"
+msgstr "{elapsed} / {total}，已暂停"

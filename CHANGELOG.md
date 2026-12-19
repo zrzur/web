@@ -4,6 +4,10 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Bot cards draw a real progress bar (proposal 0050, design C: 14 rounded segments in the card's colour, the times on either side). A bot can send the timing once in the embed's `progress` and the bar moves by itself, once a second while it is on screen; paused bars are dimmed. Text bars bots already write (`▬▬▬🔘▬▬▬ 0:44 / 3:39`) are drawn the same way, and hidden when the card has a live bar. In Arabic the bar starts on the right. The bot docs describe the field.
+
 ## [26.5.2] - 2026-12-14
 
 Fixes after 26.5.1 for the video player and for writing in two views.

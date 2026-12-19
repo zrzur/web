@@ -51299,3 +51299,13 @@ msgstr "Das ist keine Webadresse."
 #: src/interface/browse/BrowsePage.tsx
 msgid "Show here"
 msgstr "Hier anzeigen"
+
+#: components/ui/components/features/messaging/elements/EmbedProgressBar.tsx
+msgctxt "progress bar"
+msgid "{elapsed} of {total}"
+msgstr "{elapsed} von {total}"
+
+#: components/ui/components/features/messaging/elements/EmbedProgressBar.tsx
+msgctxt "progress bar"
+msgid "{elapsed} of {total}, paused"
+msgstr "{elapsed} von {total}, pausiert"

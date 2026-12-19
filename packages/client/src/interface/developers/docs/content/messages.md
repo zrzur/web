@@ -56,8 +56,22 @@ An embed is a card under the message. Sending one needs Send Embeds.
 | `fields`        | Up to 25, each with `name`, `value`, `inline` |
 | `footer`        | `text`, `icon_url`                            |
 | `timestamp`     | A date, shown at the bottom                   |
+| `progress`      | A live progress bar, see below                |
 
 The exact fields and limits are in the [reference below](/developers/docs/messages#post-channels-target-messages).
+
+### Live progress bar {#progress}
+
+A bot that plays music (or anything with a length) sends the timing once, in `progress`, and every Zrzur app draws the bar and moves it by itself once a second. The bot no longer edits the message every few seconds.
+
+```json
+"progress": { "started_at": "2026-12-18T20:00:00Z", "duration_ms": 219000, "paused_at": null }
+```
+
+- `started_at`: when the bar was at zero, ISO 8601 or Unix milliseconds. `duration_ms`: the whole length, from 1 to 86400000 (one day). `paused_at`: set while paused.
+- Seek: edit with a new `started_at`. Pause: set `paused_at`. Resume: `paused_at` back to `null` and `started_at` moved on by the pause. Stop: send the embed without `progress`.
+- One embed with `progress` per message, and it does not count toward the text limit of embeds. Apps that do not know it yet ignore it; apps that draw the live bar hide a text bar in the `description`.
+- The SDK builds it for you: `Progress.start(219000)`, then `.pause()`, `.resume()` and `.seek(60000)`.
 
 ## Attachments {#attachments}
 
