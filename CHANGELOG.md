@@ -4,9 +4,29 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [27.0.0] - 2026-12-19
+
 ### Added
 
 - Bot cards draw a real progress bar (proposal 0050, design C: 14 rounded segments in the card's colour, the times on either side). A bot can send the timing once in the embed's `progress` and the bar moves by itself, once a second while it is on screen; paused bars are dimmed. Text bars bots already write (`▬▬▬🔘▬▬▬ 0:44 / 3:39`) are drawn the same way, and hidden when the card has a live bar. In Arabic the bar starts on the right. The bot docs describe the field.
+- Connections started from the desktop app (K46): when Steam, Twitch or Battle.net send a person back with a sign-in the desktop app started, this page hands it on to the app (`zrzur://app/connections/<service>/return`) and shows a "Back to the Zrzur app" card, instead of finishing the link in the browser. The one-use code is removed from the address at once.
+- Role name styles (proposal 0052): a role can carry a name style (Server settings › Roles › the role › Name style: font, colours, effect, with light and dark previews). In that server the highest role with a style replaces the member's own name style in messages and the member list; a role style without colours keeps the role colour. A "Role name styles" switch on the Roles page (Manage Server) turns them off, so everyone shows their own style. Seven languages.
+- Discover listing requirements (K34): the Discovery page of a server and the Discover tab of a bot show what a listing needs (picture, banner, description), each marked Added or Missing; the request stays off until all three are there.
+- The move to the new desktop app: inside the 26.x desktop app, which cannot update itself, a short message says "A new Zrzur desktop app is here, faster and lighter." with a Download button that opens https://zrzur.com/download in the system browser. Downloading or closing it hides it for a week. It never shows in a browser or in the new app. Seven languages.
+
+### Changed
+
+- Built on `@zrzur/sdk` 2.5.0 (bot activity, gift codes sent in the request body, role name styles).
+- Verified Server by identity, not size (K36): members and age are shown for the reviewer and no longer block. Ownership can also be proven by a verified or partnered Discord server (a one-time Zrzur code in its description, the mark comes at once) or by a verified account of the same brand elsewhere.
+- A new team's crest starts with the shield, and symbols drawn with a cross are left out of the crest picker for new choices (a team that already has one keeps it).
+
+### Fixed
+
+- Linking an account: the errors for an account that is already linked, a failed sign-in and a service that does not answer name the right service (Twitch, GitHub, Battle.net, Spotify, Xbox, PlayStation, Steam, Bluesky) instead of always saying Steam.
+
+### Security
+
+- Gift links: looking at and redeeming a gift link send the code in the request body (`POST /billing/gifts/lookup`, `POST /billing/gifts/redeem`), never in the path, so proxy and access logs never hold a code that can still be redeemed. Needs a backend with these routes (deploy the backend first).
 
 ## [26.5.2] - 2026-12-14
 
@@ -1892,7 +1912,12 @@ The entries below come from the upstream Stoat project (formerly Revolt) before 
 * sliders in appearance not rendering ([#518](https://github.com/stoatchat/for-web/issues/518)) ([f6a0377](https://github.com/stoatchat/for-web/commit/f6a0377227519428ef560e82a45e3d69265d4db1))
 * truncate UserMenu status text ([#517](https://github.com/stoatchat/for-web/issues/517)) ([1332562](https://github.com/stoatchat/for-web/commit/133256223ccf6c8826ef63b6b234a1d7319a4fa3))
 
-[Unreleased]: https://github.com/zrzur/web/compare/v26.4.0...HEAD
+[Unreleased]: https://github.com/zrzur/web/compare/v27.0.0...HEAD
+[27.0.0]: https://github.com/zrzur/web/releases/tag/v27.0.0
+[26.5.2]: https://github.com/zrzur/web/releases/tag/v26.5.2
+[26.5.1]: https://github.com/zrzur/web/releases/tag/v26.5.1
+[26.5.0]: https://github.com/zrzur/web/releases/tag/v26.5.0
+[26.4.1]: https://github.com/zrzur/web/releases/tag/v26.4.1
 [26.4.0]: https://github.com/zrzur/web/releases/tag/v26.4.0
 [26.3.6]: https://github.com/zrzur/web/releases/tag/v26.3.6
 [26.3.5]: https://github.com/zrzur/web/releases/tag/v26.3.5

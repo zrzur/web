@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   PROGRAM_BADGE,
   failureCode,
+  informationOnly,
   programOf,
   programsApi,
 } from "./programsApi";
@@ -67,6 +68,12 @@ describe("badge programs", () => {
       authorized: true,
     });
     await programsApi.challenge(client, "A1", "dns", "example.org");
+    await programsApi.challenge(
+      client,
+      "A1",
+      "discord",
+      "https://discord.gg/studio",
+    );
     await programsApi.appeal(client, "A1", "Our site links to the server now.");
     expect(calls).toEqual([
       [
@@ -86,10 +93,59 @@ describe("badge programs", () => {
       ],
       [
         "POST",
+        "/badges/applications/A1/ownership",
+        { method: "discord", domain: "https://discord.gg/studio" },
+      ],
+      [
+        "POST",
         "/badges/applications/A1/appeal",
         { text: "Our site links to the server now." },
       ],
     ]);
+  });
+
+  it("Verified Server's members and age are information only (K36)", () => {
+    expect(informationOnly("verified_server", { code: "members" })).toBe(true);
+    expect(informationOnly("verified_server", { code: "age" })).toBe(true);
+    expect(informationOnly("verified_server", { code: "owner" })).toBe(false);
+    expect(informationOnly("partner", { code: "members" })).toBe(false);
+  });
+
+  it("Verified Server's verified-elsewhere texts are in seven languages (K36)", () => {
+    const texts = [
+      "Show that it is officially yours",
+      "Verified elsewhere: a Discord server",
+      "Verified elsewhere: an account on another platform",
+      "Discord invite link",
+      "Link to the verified account",
+      "Discord shows your code on {0}, a server Discord has verified.",
+      "Discord does not mark this server as verified or partnered. Use the official domain or a verified account instead.",
+      "information for the reviewer, not a condition",
+      "Genuine human members: {value}",
+      "Verified. The mark is on your server now.",
+    ];
+    for (const locale of ["en", "ar", "de", "fr", "es", "ru", "zh-Hans"]) {
+      const po = readFileSync(
+        new URL(
+          `../../../../../i18n/catalogs/${locale}/messages.po`,
+          import.meta.url,
+        ),
+        "utf-8",
+      );
+      for (const text of texts) {
+        const at = po.indexOf(`msgid ${JSON.stringify(text)}`);
+        expect(at, `${locale}: ${text}`).toBeGreaterThan(-1);
+        const translated = JSON.parse(
+          /msgstr (".*")/.exec(po.slice(at))![1],
+        ) as string;
+        expect(translated.length, `${locale}: ${text}`).toBeGreaterThan(0);
+        if (locale === "ar") expect(translated).toMatch(/[؀-ۿ]/);
+        // the same placeholders in every language
+        expect(translated.match(/\{\w+\}/g) ?? []).toEqual(
+          text.match(/\{\w+\}/g) ?? [],
+        );
+      }
+    }
   });
 
   it("every program text is translated in ar and de", () => {

@@ -30,6 +30,7 @@ import {
   TEAM_LIMITS,
   TOP_TEAM_LIMITS,
   normaliseTag,
+  pickableCrestSymbols,
   teamApi,
   teamBadgeOf,
   teamDraftProblems,
@@ -100,7 +101,8 @@ const EMPTY: Draft = {
   games: [],
   region: "All",
   languages: [],
-  crest: { shape: "blade", symbol: "crossed-swords", colour: "raspberry" },
+  // the shield, as the desktop app: no cross shapes (design rules)
+  crest: { shape: "blade", symbol: "shield", colour: "raspberry" },
   server: "",
   tagColour: "",
   tagBadge: "",
@@ -223,14 +225,18 @@ export function TeamForm(props: { teamId?: string }) {
       if (before && !now) setCrestSet(setOf(draft().crest.symbol));
     }),
   );
+  /** No cross shapes for a new choice; a team keeps the one it saved */
   const setSymbols = (): readonly string[] =>
-    ({
-      arena: TEAM_CREST_ARENA,
-      sky: TEAM_CREST_SKY,
-      levant: TEAM_CREST_LEVANT,
-      beasts: TEAM_CREST_BEASTS,
-      classic: TEAM_BADGES,
-    })[crestSet()];
+    pickableCrestSymbols(
+      {
+        arena: TEAM_CREST_ARENA,
+        sky: TEAM_CREST_SKY,
+        levant: TEAM_CREST_LEVANT,
+        beasts: TEAM_CREST_BEASTS,
+        classic: TEAM_BADGES,
+      }[crestSet()],
+      original()?.crest?.symbol,
+    );
 
   async function upload(kind: "logo" | "banner", file?: File) {
     if (!file) return;

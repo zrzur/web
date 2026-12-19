@@ -8,7 +8,7 @@ import {
   steamReturnFields,
 } from "@revolt/app/interface/settings/user/connections/connectionsApi";
 import { useClient } from "@revolt/client";
-import { TranslatedError } from "@revolt/i18n/errors";
+import { TranslatedError, useLinkedServiceError } from "@revolt/i18n/errors";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -26,6 +26,7 @@ export function SteamReturn() {
   const navigate = useNavigate();
   const { openModal } = useModals();
   const [error, setError] = createSignal<unknown>();
+  const linkedServiceError = useLinkedServiceError();
 
   const openConnections = () => {
     navigate(state.layout.getLastActivePath(), { replace: true });
@@ -41,7 +42,7 @@ export function SteamReturn() {
       await connectionsApi.finish(client(), linkState, params);
       openConnections();
     } catch (err) {
-      setError(err);
+      setError(linkedServiceError(err, "Steam"));
     }
   });
 

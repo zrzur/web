@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { TranslatedError } from "@revolt/i18n/errors";
+import { TranslatedError, useLinkedServiceError } from "@revolt/i18n/errors";
 import {
   Button,
   Checkbox,
@@ -75,6 +75,7 @@ function BlueskyConnect(props: {
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
   const [copied, setCopied] = createSignal(false);
+  const linkedServiceError = useLinkedServiceError();
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -82,7 +83,7 @@ function BlueskyConnect(props: {
     try {
       await action();
     } catch (err) {
-      setError(err);
+      setError(linkedServiceError(err, "Bluesky"));
     } finally {
       setBusy(false);
     }

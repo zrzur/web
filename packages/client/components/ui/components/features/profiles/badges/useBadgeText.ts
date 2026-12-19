@@ -217,7 +217,7 @@ export function useBadgeText(): (id: string) => BadgeText {
       server_verified: {
         name: t`Verified server`,
         description: t`The Zrzur team confirmed who runs this server.`,
-        earn: t`By application, reviewed by the Zrzur team: at least 10,000 genuine human members, 180 days, and proven ownership of the official website (DNS or website check).`,
+        earn: t`By application, for real studios, companies, creators and projects of any size: proven ownership of the official website, or a Discord server or account verified elsewhere showing a Zrzur code. A server Discord has verified gets it right away; the Zrzur team reviews the others.`,
         how: "application",
       },
       bot_verified: {

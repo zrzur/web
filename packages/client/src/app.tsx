@@ -5,7 +5,10 @@
 import { lazy } from "@revolt/common/lib/lazyPart";
 
 import { Route } from "@solidjs/router";
+import { Component, Show } from "solid-js";
+import { Dynamic } from "solid-js/web";
 
+import { desktopReturnTarget } from "./interface/desktopReturnLink";
 import { MountContext, loginRoutes, renderRoutes } from "./mount";
 import {
   BotRedirect,
@@ -124,6 +127,11 @@ const DevelopmentPage = lazy(() =>
 const Discover = lazy(() =>
   import("./interface/Discover").then((m) => ({ default: m.Discover })),
 );
+const DesktopReturn = lazy(() =>
+  import("./interface/DesktopReturn").then((m) => ({
+    default: m.DesktopReturn,
+  })),
+);
 const SteamReturn = lazy(() =>
   import("./interface/SteamReturn").then((m) => ({ default: m.SteamReturn })),
 );
@@ -144,6 +152,30 @@ const OAuthPages = lazy(() =>
   import("./interface/OAuth").then((m) => ({ default: m.OAuthPages })),
 );
 
+/**
+ * A connection's return page: handed on to the desktop app when the app
+ * started the sign-in (no sign-in needed here), else finished in the web
+ * app as before
+ */
+function ConnectionReturn(props: { page: Component }) {
+  const target = desktopReturnTarget(
+    window.location.pathname,
+    window.location.search,
+  );
+  return (
+    <Show
+      when={target}
+      fallback={
+        <Interface>
+          <Dynamic component={props.page} />
+        </Interface>
+      }
+    >
+      {(link) => <DesktopReturn target={link()} />}
+    </Show>
+  );
+}
+
 const appRoutes = () => (
   <Route component={MountContext}>
     {loginRoutes()}
@@ -155,6 +187,16 @@ const appRoutes = () => (
     <Route path="/e/:path" component={EventLinkPage} />
     {/* a public tournament's bracket, read-only, signed in or not */}
     <Route path="/t/:id" component={PublicTournamentPage} />
+    {/* a service sends people back here after they signed in there; a
+        sign-in the desktop app started goes on to the app, signed in or not */}
+    <Route
+      path="/connections/steam/return"
+      component={() => <ConnectionReturn page={SteamReturn} />}
+    />
+    <Route
+      path="/connections/:service/return"
+      component={() => <ConnectionReturn page={ServiceReturn} />}
+    />
     {/* the docs never wait for the gateway, signed in or not */}
     <Route path="/developers/docs/*" component={DevelopersDocs} />
     <Route path="/" component={Interface}>
@@ -166,8 +208,6 @@ const appRoutes = () => (
       <Route path="/admin/*" component={Admin} />
       <Route path="/oauth2/*" component={OAuthPages} />
       <Route path="/voice-sign-in" component={VoiceSignIn} />
-      <Route path="/connections/steam/return" component={SteamReturn} />
-      <Route path="/connections/:service/return" component={ServiceReturn} />
       <Route path="/designs/*" component={Designs} />
       <Route path="/settings" component={SettingsRedirect} />
       <Route path="/settings/:page" component={SettingsRedirect} />

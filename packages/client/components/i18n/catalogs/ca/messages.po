@@ -25608,3 +25608,15 @@ msgstr ""
 #: src/interface/tournaments/MatchView.tsx
 msgid "The reports differed"
 msgstr ""
+
+#: src/interface/DesktopReturn.tsx
+msgid "Back to the Zrzur app"
+msgstr ""
+
+#: src/interface/DesktopReturn.tsx
+msgid "Zrzur opens to finish linking your account. You can close this page afterwards."
+msgstr ""
+
+#: components/app/interface/support/NewDesktopOffer.tsx
+msgid "A new Zrzur desktop app is here, faster and lighter."
+msgstr ""

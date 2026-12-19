@@ -19,11 +19,15 @@ import {
   CardRoom,
   DiscoverRequest,
   LANGUAGES,
+  LISTING_REQUIREMENTS,
   Listing,
   ListingCard,
+  ListingRequirement,
   MAX_TAGS,
   PrimaryButton,
   discoverApi,
+  listingChecklist,
+  listingRefusal,
   paletteTokens,
   statusKind,
   statusReason,
@@ -149,7 +153,16 @@ export function Discoverable(props: {
         await refetch();
       }
     } catch (e) {
-      setError(err(e));
+      // K34: the server named what the listing still needs
+      setError(
+        listingRefusal(e)
+          ? t({
+              message:
+                "Discover lists only servers and bots with a picture, a banner and a description. Add what's missing, then try again.",
+              context: "discover listing",
+            })
+          : err(e),
+      );
     } finally {
       setBusy(false);
     }
@@ -224,6 +237,30 @@ export function Discoverable(props: {
 
   const notPublic = () => isBot() && !(props.discoverable as Bot).public;
 
+  /** K34: a picture, a banner and a description before Discover lists it */
+  const checklist = () => {
+    const card = preview();
+    return listingChecklist({
+      picture: card.icon,
+      banner: card.banner,
+      description: card.description,
+    });
+  };
+  const complete = () =>
+    LISTING_REQUIREMENTS.every((requirement) => checklist()[requirement]);
+  const requirementLabel = (requirement: ListingRequirement) => {
+    switch (requirement) {
+      case "picture":
+        return isBot()
+          ? t({ message: "Bot avatar", context: "discover listing" })
+          : t({ message: "Server icon", context: "discover listing" });
+      case "banner":
+        return t({ message: "Banner", context: "discover listing" });
+      case "description":
+        return t({ message: "Description", context: "discover listing" });
+    }
+  };
+
   return (
     <Base>
       <Show when={!props.fullPage}>
@@ -274,6 +311,45 @@ export function Discoverable(props: {
           <Show when={state() !== "removed"}>
             <Columns>
               <Form>
+                <Field data-discover-requirements>
+                  <Label as="span" id="discover-requirements-label">
+                    {t({
+                      message: "Needed to be listed",
+                      context: "discover listing",
+                    })}
+                  </Label>
+                  <Checklist aria-labelledby="discover-requirements-label">
+                    <For each={LISTING_REQUIREMENTS}>
+                      {(requirement) => (
+                        <li data-ok={checklist()[requirement]}>
+                          <Dot aria-hidden="true" />
+                          <span>{requirementLabel(requirement)}</span>
+                          <State>
+                            {checklist()[requirement]
+                              ? t({
+                                  message: "Added",
+                                  context: "discover listing",
+                                })
+                              : t({
+                                  message: "Missing",
+                                  context: "discover listing",
+                                })}
+                          </State>
+                        </li>
+                      )}
+                    </For>
+                  </Checklist>
+                  <Show when={state() === "approved" && !complete()}>
+                    <ErrorText>
+                      {t({
+                        message:
+                          "Not shown on Discover until all three are added.",
+                        context: "discover listing",
+                      })}
+                    </ErrorText>
+                  </Show>
+                </Field>
+
                 <Field>
                   <Label>
                     <Trans>Category</Trans>
@@ -454,7 +530,10 @@ export function Discoverable(props: {
                       <PrimaryButton
                         type="button"
                         data-size="large"
-                        disabled={busy() || notPublic()}
+                        disabled={busy() || notPublic() || !complete()}
+                        aria-describedby={
+                          complete() ? undefined : "discover-submit-reason"
+                        }
                         onClick={submit}
                       >
                         <Icon name="paper-plane-tilt" size={16} />
@@ -465,6 +544,15 @@ export function Discoverable(props: {
                           <Trans>Submit again</Trans>
                         </Show>
                       </PrimaryButton>
+                      <Show when={!complete()}>
+                        <Hint id="discover-submit-reason">
+                          {t({
+                            message:
+                              "Add a picture, a banner and a description to submit.",
+                            context: "discover listing",
+                          })}
+                        </Hint>
+                      </Show>
                     </Match>
                     <Match when={true}>
                       <Show when={!inPageBar}>
@@ -989,6 +1077,48 @@ const Note = styled("div", {
     lineHeight: "19px",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "var(--z-icon-muted)",
+  },
+});
+
+/** K34 requirements: one row each, a coloured dot before the label */
+const Checklist = styled("ul", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    "& > li": {
+      display: "flex",
+      alignItems: "center",
+      gap: "10px",
+      fontSize: "14px",
+      color: "var(--z-fg-primary)",
+      "--dot": "var(--z-danger, #F27488)",
+    },
+    "& > li[data-ok='true']": {
+      "--dot": "var(--z-presence-online, #55DCC8)",
+    },
+  },
+});
+
+const Dot = styled("span", {
+  base: {
+    flexShrink: 0,
+    width: "8px",
+    height: "8px",
+    borderRadius: "50%",
+    background: "var(--dot)",
+  },
+});
+
+/** "Added" / "Missing" in words too, not only by colour */
+const State = styled("span", {
+  base: {
+    marginInlineStart: "auto",
+    fontSize: "13px",
+    color: "var(--z-fg-muted)",
   },
 });
 

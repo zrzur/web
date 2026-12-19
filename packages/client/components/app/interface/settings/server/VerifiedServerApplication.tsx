@@ -20,9 +20,12 @@ const CLOSED = new Set(["Withdrawn", "Refused", "Ended"]);
 /**
  * Server settings → Verified Server (owner only, while applications are
  * open): what the Verified Server mark takes (the one line every badge
- * text comes from), the checklist the server measured for this server,
- * applying with the domain check (a DNS TXT record or a file on the
- * website), and where the application stands: continue, withdraw, appeal.
+ * text comes from), the checklist the server measured for this server
+ * (members and age are information for the reviewer, K36), applying with
+ * the domain check (a DNS TXT record or a file on the website) or as
+ * verified elsewhere (a Discord server Discord verified, given at once; or a
+ * verified account, first in the queue), and where the application stands:
+ * continue, withdraw, appeal.
  * Replaces applying from the cancelled Verified Server Owner badge in My
  * Badges (owner, 2026-11-24).
  */

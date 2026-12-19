@@ -88,9 +88,7 @@ describe("badge texts: one source", () => {
       const words = text(badge.id);
       expect(words.earn, badge.id).not.toMatch(/\bapply\b/i);
       if (words.how === "application")
-        expect(words.earn, badge.id).toMatch(
-          /^By application, reviewed by the Zrzur team/,
-        );
+        expect(words.earn, badge.id).toMatch(/^By application, /);
     }
   });
 
@@ -122,9 +120,12 @@ describe("badge texts: one source", () => {
 
   it("says the approved rules for Verified Server and Verified Bot Developer", () => {
     const owner = text("server_verified" as AnyBadgeId).earn;
-    expect(owner).toContain("10,000");
-    expect(owner).toContain("180 days");
-    expect(owner).toContain("DNS");
+    // identity, not size (K36, 2026-12-15): members and age never block
+    expect(owner).not.toContain("10,000");
+    expect(owner).not.toContain("180 days");
+    expect(owner).toContain("any size");
+    expect(owner).toContain("official website");
+    expect(owner).toContain("Discord");
     const developer = text("verified_bot_developer" as AnyBadgeId).earn;
     // any bot may ask (owner, 2026-11-27): no number keeps one out
     expect(developer).not.toContain("25");

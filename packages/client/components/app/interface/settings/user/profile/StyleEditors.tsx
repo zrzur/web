@@ -117,6 +117,8 @@ export function NameStyleForm(props: {
   onChange: (
     style: Pick<UserStyle, "name_font" | "name_colour" | "name_effect">,
   ) => void;
+  /** the note under the form; a role's name style has its own (proposal 0052) */
+  note?: JSX.Element;
 }) {
   const { t, i18n } = useLingui();
   const fontLabel = useNameFontLabel();
@@ -373,13 +375,28 @@ export function NameStyleForm(props: {
         <Icon name="sparkle" size={18} />
         <Trans>Surprise me</Trans>
       </NsSurprise>
-      <NsNote>
-        <Trans>
-          In a server, a role colour wins over yours, but your font and effect
-          stay. On light themes your colours are darkened a little so the name
-          stays readable.
-        </Trans>
-      </NsNote>
+      <Show
+        when={props.note}
+        fallback={
+          <>
+            <NsNote>
+              <Trans>
+                In a server, a role colour wins over yours, but your font and
+                effect stay. On light themes your colours are darkened a little
+                so the name stays readable.
+              </Trans>
+            </NsNote>
+            <NsNote>
+              <Trans>
+                A server role with its own name style replaces yours in that
+                server.
+              </Trans>
+            </NsNote>
+          </>
+        }
+      >
+        <NsNote>{props.note}</NsNote>
+      </Show>
     </NsForm>
   );
 }

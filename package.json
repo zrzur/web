@@ -1,6 +1,6 @@
 {
   "name": "zrzur-web",
-  "version": "26.5.2",
+  "version": "27.0.0",
   "license": "AGPL-3.0-only",
   "description": "Zrzur web app (AGPL-3.0)",
   "devDependencies": {

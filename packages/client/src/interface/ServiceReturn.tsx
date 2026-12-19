@@ -3,13 +3,14 @@ import { Match, Switch, createSignal, onMount } from "solid-js";
 import { Trans } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { NAMES } from "@revolt/app/interface/settings/user/connections/ServiceCards";
 import {
   isServiceId,
   serviceConnectionsApi,
   serviceReturnFields,
 } from "@revolt/app/interface/settings/user/connections/serviceConnectionsApi";
 import { useClient } from "@revolt/client";
-import { TranslatedError } from "@revolt/i18n/errors";
+import { TranslatedError, useLinkedServiceError } from "@revolt/i18n/errors";
 import { useModals } from "@revolt/modal";
 import { useNavigate, useParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -29,6 +30,7 @@ export function ServiceReturn() {
   const { openModal } = useModals();
   const [error, setError] = createSignal<unknown>();
   const [denied, setDenied] = createSignal(false);
+  const linkedServiceError = useLinkedServiceError();
 
   const openConnections = () => {
     navigate(state.layout.getLastActivePath(), { replace: true });
@@ -56,7 +58,7 @@ export function ServiceReturn() {
       );
       openConnections();
     } catch (err) {
-      setError(err);
+      setError(linkedServiceError(err, NAMES[service]));
     }
   });
 
