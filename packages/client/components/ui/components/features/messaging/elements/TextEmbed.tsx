@@ -31,10 +31,12 @@ import {
 } from "@revolt/common/lib/saveData";
 import { useInstance } from "@revolt/instance";
 import { Attachment } from "./Attachment";
+import { LiveProgressBar, TextProgressBar } from "./EmbedProgressBar";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./LazyMediaPlayer";
 import { SpecialEmbed } from "./SpecialEmbed";
 import { isPlayerEmbed } from "./embedSettings";
+import { splitDescription } from "./progressBar";
 
 const Base = styled("div", {
   base: {
@@ -211,18 +213,33 @@ const FOLD_AT = 600;
 
 /**
  * A bot's description: long ones (up to 4096 characters) start folded so
- * one embed never fills the whole channel
+ * one embed never fills the whole channel. A bar the bot wrote as text
+ * (`▬▬▬🔘▬▬▬ 0:44 / 3:39`) is drawn as a real one; with a live bar on the
+ * card (`hideBars`) it is left out.
  */
-function LongDescription(props: { text: string }) {
+function LongDescription(props: {
+  text: string;
+  colour?: string;
+  hideBars?: boolean;
+}) {
   const [open, setOpen] = createSignal(false);
   const long = () => props.text.length > FOLD_AT;
+  const parts = createMemo(() => splitDescription(props.text, props.hideBars));
   return (
     <div>
       <Description
         data-message-text
         data-folded={long() && !open() ? "" : undefined}
       >
-        <Markdown content={props.text} />
+        <For each={parts()}>
+          {(part) =>
+            part.kind === "bar" ? (
+              <TextProgressBar bar={part.bar} colour={props.colour} />
+            ) : (
+              <Markdown content={part.text} />
+            )
+          }
+        </For>
       </Description>
       <Show when={long()}>
         <MoreButton
@@ -277,6 +294,8 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
     props.embed.type === "Text" ? (props.embed as TextEmbedClass) : undefined,
   );
   const rows = createMemo(() => fieldRows(rich()?.fields ?? []));
+  /** The bot's live bar (proposal 0050): it moves by itself */
+  const progress = createMemo(() => rich()?.progress);
 
   // one direction for the whole card, from its own words (the author is
   // often a Latin user name, so it does not decide)
@@ -390,8 +409,18 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
             when={props.embed.type === "Text"}
             fallback={<Description>{props.embed.description}</Description>}
           >
-            <LongDescription text={props.embed.description!} />
+            <LongDescription
+              text={props.embed.description!}
+              colour={props.embed.colour}
+              hideBars={!!progress()}
+            />
           </Show>
+        </Show>
+
+        <Show when={progress()}>
+          {(live) => (
+            <LiveProgressBar progress={live()} colour={props.embed.colour} />
+          )}
         </Show>
 
         <For each={rows()}>

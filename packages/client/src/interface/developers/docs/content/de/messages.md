@@ -43,14 +43,26 @@ Ein Embed ist eine Karte unter der Nachricht. Senden braucht „Einbettungen sen
 | `fields`        | Bis zu 25, je mit `name`, `value`, `inline`   |
 | `footer`        | `text`, `icon_url`                            |
 | `timestamp`     | Ein Datum, unten gezeigt                      |
+| `progress`      | Live-Fortschrittsbalken, siehe unten          |
 
 Die genauen Felder und Limits stehen in der [Referenz unten](/developers/docs/messages#post-channels-target-messages).
+
+### Live-Fortschrittsbalken {#progress}
+
+Ein Bot, der Musik spielt (oder alles mit einer Länge), sendet die Zeiten einmal in `progress`, und jede Zrzur-App zeichnet den Balken und bewegt ihn selbst, einmal pro Sekunde. Der Bot muss die Nachricht nicht mehr alle paar Sekunden bearbeiten.
+
+@@2
+
+- `started_at`: wann der Balken bei null stand, als ISO 8601 oder in Unix-Millisekunden. `duration_ms`: die ganze Länge, von 1 bis 86400000 (ein Tag). `paused_at`: gesetzt, solange pausiert ist.
+- Springen: mit einem neuen `started_at` bearbeiten. Pause: `paused_at` setzen. Weiter: `paused_at` zurück auf `null` und `started_at` um die Pause verschieben. Ende: das Embed ohne `progress` senden.
+- Ein Embed mit `progress` pro Nachricht, und es zählt nicht zum Textlimit der Embeds. Apps, die es noch nicht kennen, übergehen es; Apps, die den Live-Balken zeichnen, blenden einen Textbalken in der `description` aus.
+- Das SDK baut es für dich: `Progress.start(219000)`, dann `.pause()`, `.resume()` und `.seek(60000)`.
 
 ## Anhänge {#attachments}
 
 Eine Nachricht verweist per ID auf Dateien. Erst hochladen, dann senden. Jede ID geht einmal: Eine zweite Nutzung antwortet `404 NotFound`. Senden braucht „Dateien hochladen“. Eine Datei, die eine Person deinem Bot über die Option `Attachment` eines Befehls gegeben hat, ist von diesem Befehl schon verwendet; siehe [Slash-Befehle](/developers/docs/commands#attachments).
 
-@@2
+@@3
 
 Größen und Typen stehen unter [Dateien](/developers/docs/files).
 
@@ -71,7 +83,7 @@ Die Antwort ist eine Liste von Nachrichten. Mit `include_users=true` ist sie sta
 
 Um nach einem Neuverbinden aufzuholen, frage nach `after` deiner letzten Nachricht mit `sort=Oldest`: Du bekommst die nächsten Nachrichten der Reihe nach. Mit der Standardreihenfolge kämen die neuesten, und in der Mitte bliebe eine Lücke. Wiederhole mit der ID der letzten erhaltenen Nachricht, bis weniger als `limit` zurückkommen.
 
-@@3
+@@4
 
 Textsuche ist nur für Menschen; Bots bekommen `IsBot`, denn sonst könnten sie lesen, was ihre Intents verbergen. Bots können angeheftete Nachrichten listen (siehe [Anheften und Reaktionen](/developers/docs/messages#pins-and-reactions)). Auch der Erwähnungseingang ist nur für Menschen.
 
@@ -85,7 +97,7 @@ Textsuche ist nur für Menschen; Bots bekommen `IsBot`, denn sonst könnten sie 
 
 ## Referenz {#reference}
 
-@@4
+@@5
 
 ## Anheften und Reaktionen {#pins-and-reactions}
 
@@ -117,4 +129,4 @@ Menschen können außerdem `/shrug`, `/tableflip`, `/unflip`, `/me` und `/spoile
 
 In einem Codeblock mit `ansi` färben Codes der Form ESC `[` Zahl `m` den Text danach: `30` bis `37` die Schrift (grau, rot, grün, gelb, blau, pink, türkis, weiß), `40` bis `47` den Hintergrund, `1` fett, `4` unterstrichen, `0` zurück zu normal. ESC ist das Zeichen `\u001b`.
 
-@@5
+@@6
