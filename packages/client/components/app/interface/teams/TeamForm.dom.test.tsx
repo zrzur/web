@@ -169,8 +169,8 @@ describe("a team's crest and home", () => {
       document
         .querySelector("[data-testid=team-crest-maker] [data-team-crest]")!
         .getAttribute("data-team-crest");
-    // a new team starts with drawn crossed swords
-    expect(crest()).toBe("blade:crossed-swords:raspberry");
+    // a new team starts with the shield: no cross shapes (design rules)
+    expect(crest()).toBe("blade:shield:raspberry");
     byTest("team-crest-shape-hexagon")!.click();
     byTest("set-classic")!.click();
     await settle();
@@ -200,6 +200,33 @@ describe("a team's crest and home", () => {
       "S1",
       "S2",
     ]);
+  });
+
+  it("offers no cross shapes, but a team keeps the one it has", async () => {
+    show();
+    await settle();
+    expect(byTest("team-crest-symbol-sword")).toBeNull();
+    expect(byTest("team-crest-symbol-controller")).toBeNull();
+    expect(byTest("team-crest-symbol-shield")).not.toBeNull();
+    byTest("set-arena")!.click();
+    await settle();
+    for (const id of ["crossed-swords", "gamepad", "bow", "sword-shield"])
+      expect(byTest(`team-crest-symbol-${id}`)).toBeNull();
+    expect(byTest("team-crest-symbol-headset")).not.toBeNull();
+    dispose?.();
+
+    routes["get /teams/T1"] = () => ({
+      ...TEAM,
+      server: "S1",
+      home: { _id: "S1", name: "Home" },
+      crest: { shape: "blade", symbol: "crossed-swords", colour: "raspberry" },
+    });
+    show("T1");
+    await settle();
+    expect(
+      byTest("team-crest-symbol-crossed-swords")!.getAttribute("aria-checked"),
+    ).toBe("true");
+    expect(byTest("team-crest-symbol-gamepad")).toBeNull();
   });
 
   it("asks for a home server before it creates the team", async () => {
@@ -235,7 +262,7 @@ describe("a team's crest and home", () => {
     await settle();
     const patch = raw.mock.calls.find(([method]) => method === "patch");
     expect(patch?.[2]).toMatchObject({
-      crest: { shape: "blade", symbol: "crossed-swords", colour: "raspberry" },
+      crest: { shape: "blade", symbol: "shield", colour: "raspberry" },
       remove: ["Logo"],
     });
     expect((patch?.[2] as { server?: string }).server).toBeUndefined();

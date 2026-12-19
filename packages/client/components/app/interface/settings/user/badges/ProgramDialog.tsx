@@ -27,6 +27,7 @@ import {
   CreatorCategory,
   CreatorChannel,
   CreatorPlatform,
+  OwnershipMethod,
   PROGRAM_BADGE,
   ProgramId,
   failureCode,
@@ -37,7 +38,8 @@ import { useProgramText } from "./useProgramText";
 /**
  * Apply for a badge program from its badge: pick your server or bot, read
  * the checklist the server measured (in your language), write what it is,
- * prove control of the domain (Verified Server) and send it. A draft can be
+ * show it is officially yours (Verified Server: the official domain, or
+ * verified elsewhere on Discord or another platform) and send it. A draft can be
  * picked up again from "Your applications".
  *
  * Content Creator is about you: name one channel or profile on another
@@ -46,6 +48,9 @@ import { useProgramText } from "./useProgramText";
  * the channel, looks for the code and checks the numbers and the quality;
  * Zrzur never connects to the platform.
  */
+/** Verified Server's ways of showing the server is officially yours */
+type ServerProof = Exclude<OwnershipMethod, "profile">;
+
 export function ProgramDialog(props: {
   program: ProgramId;
   /** continue this application (a draft, or one the team asked more of) */
@@ -65,9 +70,9 @@ export function ProgramDialog(props: {
   const [target, setTarget] = createSignal(
     props.application?.target_id ?? props.target ?? "",
   );
-  const [exception, setException] = createSignal(
-    props.application?.exception ?? false,
-  );
+  // Verified Server's members and age are information since K36: the
+  // official-entity exception is no longer asked for
+  const exception = () => props.application?.exception ?? false;
   const [statement, setStatement] = createSignal(
     props.application?.statement ?? "",
   );
@@ -77,7 +82,10 @@ export function ProgramDialog(props: {
   const [authorized, setAuthorized] = createSignal(
     props.application?.authorized ?? false,
   );
-  const [method, setMethod] = createSignal<"dns" | "website">("dns");
+  const startMethod = props.application?.ownership?.method;
+  const [method, setMethod] = createSignal<ServerProof>(
+    startMethod && startMethod !== "profile" ? startMethod : "dns",
+  );
   // Content Creator: the channel
   const creator = () => props.program === "content_creator";
   const channel = props.application?.creator;
@@ -94,7 +102,9 @@ export function ProgramDialog(props: {
   const [works, setWorks] = createSignal((channel?.works ?? []).join("\n"));
   const [schedule, setSchedule] = createSignal(channel?.schedule ?? "");
   const [domain, setDomain] = createSignal(
-    props.application?.ownership?.domain ?? "",
+    props.application?.ownership?.url ??
+      props.application?.ownership?.domain ??
+      "",
   );
   const [code, setCode] = createSignal<string>();
   const [error, setError] = createSignal<string>();
@@ -192,6 +202,11 @@ export function ProgramDialog(props: {
   const ownershipNeeded = () => props.program === "verified_server";
   const [profileCode, setProfileCode] = createSignal<string>();
   const proven = () => !!application()?.ownership?.verified_at;
+  /** a verified account elsewhere: a person looks for the code once sent */
+  const accountWaits = () =>
+    application()?.ownership?.method === "account" && !proven();
+  /** the code was asked for this way of proving it */
+  const issuedHere = () => application()?.ownership?.method === method();
 
   return (
     <Dialog
@@ -208,11 +223,20 @@ export function ProgramDialog(props: {
         <Hint>
           <BadgeMark id={PROGRAM_BADGE[props.program]} size="md" />
           <span>
-            <Trans>
-              Meeting the numbers only lets you apply. A person on the Zrzur
-              team reviews every application. Zrzur is run by volunteers, so we
-              can't promise when.
-            </Trans>
+            {props.program === "verified_server" ? (
+              <Trans>
+                Who you are counts, not size: the mark is for real studios,
+                companies, creators and projects. Show that the server is
+                officially yours. A server already verified on Discord gets the
+                mark right away; a person on the team reviews the others.
+              </Trans>
+            ) : (
+              <Trans>
+                Meeting the numbers only lets you apply. A person on the Zrzur
+                team reviews every application. Zrzur is run by volunteers, so
+                we can't promise when.
+              </Trans>
+            )}
           </span>
         </Hint>
 
@@ -268,23 +292,6 @@ export function ProgramDialog(props: {
                     </Match>
                   </Switch>
                 </Field>
-              </Show>
-
-              <Show
-                when={props.program === "verified_server" && !application()}
-              >
-                <Checkbox
-                  checked={exception()}
-                  onChange={(event) =>
-                    setException(event.currentTarget.checked)
-                  }
-                >
-                  <Trans>
-                    We are an official organisation below the member numbers. A
-                    senior team member and a second person decide, with
-                    documented proof; being well known is not proof.
-                  </Trans>
-                </Checkbox>
               </Show>
 
               <Show when={target() && checklist()}>
@@ -568,18 +575,49 @@ export function ProgramDialog(props: {
                 </Show>
 
                 <Show when={ownershipNeeded() && editable()}>
-                  <section aria-labelledby="program-ownership">
+                  <section
+                    aria-labelledby="program-ownership"
+                    data-ownership-proof={method()}
+                  >
                     <h4 id="program-ownership" style={{ margin: "0 0 8px" }}>
-                      <Trans>Prove you control the official domain</Trans>
+                      <Trans>Show that it is officially yours</Trans>
                     </h4>
                     <Show
                       when={!proven()}
                       fallback={
-                        <Hint role="status">
-                          <Trans>
-                            Control of {application()!.ownership!.domain} is
-                            proven.
-                          </Trans>
+                        <Hint role="status" data-ownership-proven>
+                          <Switch
+                            fallback={
+                              <Trans>
+                                Control of {application()!.ownership!.domain} is
+                                proven.
+                              </Trans>
+                            }
+                          >
+                            <Match
+                              when={
+                                application()!.ownership!.elsewhere ===
+                                "partnered"
+                              }
+                            >
+                              <Trans>
+                                Discord shows your code on{" "}
+                                {application()!.ownership!.guild_name}, a
+                                Discord partner server.
+                              </Trans>
+                            </Match>
+                            <Match
+                              when={
+                                application()!.ownership!.method === "discord"
+                              }
+                            >
+                              <Trans>
+                                Discord shows your code on{" "}
+                                {application()!.ownership!.guild_name}, a server
+                                Discord has verified.
+                              </Trans>
+                            </Match>
+                          </Switch>
                         </Hint>
                       }
                     >
@@ -597,24 +635,40 @@ export function ProgramDialog(props: {
                           </span>
                           <FloatingSelect
                             value={method()}
-                            onChange={(event) =>
+                            onChange={(event) => {
                               setMethod(
-                                event.currentTarget.value as "dns" | "website",
-                              )
-                            }
+                                event.currentTarget.value as ServerProof,
+                              );
+                              setCode(undefined);
+                            }}
                           >
                             <MenuItem value="dns">{t`A DNS TXT record`}</MenuItem>
                             <MenuItem value="website">{t`A file on the website`}</MenuItem>
+                            <MenuItem value="discord">{t`Verified elsewhere: a Discord server`}</MenuItem>
+                            <MenuItem value="account">{t`Verified elsewhere: an account on another platform`}</MenuItem>
                           </FloatingSelect>
                         </Field>
                         <Field>
                           <span>
-                            <Trans>Domain</Trans>
+                            <Switch fallback={<Trans>Domain</Trans>}>
+                              <Match when={method() === "discord"}>
+                                <Trans>Discord invite link</Trans>
+                              </Match>
+                              <Match when={method() === "account"}>
+                                <Trans>Link to the verified account</Trans>
+                              </Match>
+                            </Switch>
                           </span>
                           <input
                             dir="ltr"
-                            maxLength={253}
-                            placeholder="example.com"
+                            maxLength={method() === "account" ? 300 : 253}
+                            placeholder={
+                              method() === "discord"
+                                ? "https://discord.gg/"
+                                : method() === "account"
+                                  ? "https://"
+                                  : "example.com"
+                            }
                             value={domain()}
                             onInput={(event) =>
                               setDomain(event.currentTarget.value)
@@ -622,23 +676,66 @@ export function ProgramDialog(props: {
                           />
                         </Field>
                       </div>
-                      <Show when={code() && application()?.ownership}>
+                      <Switch>
+                        <Match when={method() === "discord"}>
+                          <Hint data-proof-hint="discord">
+                            <Trans>
+                              Discord must mark the server as verified or
+                              partnered. Put the code in the server's
+                              description (Server Settings, Overview or
+                              Discovery; Discord shows it with invites), then
+                              press Check now. When it matches, the mark is
+                              given as soon as you send the application. Use an
+                              invite that does not expire.
+                            </Trans>
+                          </Hint>
+                        </Match>
+                        <Match when={method() === "account"}>
+                          <Hint data-proof-hint="account">
+                            <Trans>
+                              A verified account of the same brand on another
+                              platform. Put the code in its description and
+                              leave it there until the team has decided. A
+                              person on the team looks for it, before
+                              applications without one; Zrzur never connects to
+                              the platform.
+                            </Trans>
+                          </Hint>
+                        </Match>
+                      </Switch>
+                      <Show when={code() && issuedHere()}>
                         <CodeBox>
                           <span>
-                            {application()!.ownership!.method === "dns" ? (
-                              <Trans>
-                                Add a TXT record named{" "}
-                                {application()!.ownership!.record_name} with
-                                this value:
-                              </Trans>
-                            ) : (
-                              <Trans>
-                                Put this value in a file at{" "}
-                                {application()!.ownership!.file_url}:
-                              </Trans>
-                            )}
+                            <Switch>
+                              <Match when={method() === "dns"}>
+                                <Trans>
+                                  Add a TXT record named{" "}
+                                  {application()!.ownership!.record_name} with
+                                  this value:
+                                </Trans>
+                              </Match>
+                              <Match when={method() === "website"}>
+                                <Trans>
+                                  Put this value in a file at{" "}
+                                  {application()!.ownership!.file_url}:
+                                </Trans>
+                              </Match>
+                              <Match when={method() === "discord"}>
+                                <Trans>
+                                  Put this code in the Discord server's
+                                  description:
+                                </Trans>
+                              </Match>
+                              <Match when={method() === "account"}>
+                                <Trans>
+                                  Put this code in the account's description:
+                                </Trans>
+                              </Match>
+                            </Switch>
                           </span>
-                          <code dir="ltr">{code()}</code>
+                          <code dir="ltr" data-ownership-code>
+                            {code()}
+                          </code>
                           <small>
                             <Trans>
                               It is shown only now and works until{" "}
@@ -646,6 +743,11 @@ export function ProgramDialog(props: {
                             </Trans>
                           </small>
                         </CodeBox>
+                      </Show>
+                      <Show when={accountWaits() && issuedHere()}>
+                        <Hint role="status" data-account-waits>
+                          {words.failure("checked_by_reviewer")}
+                        </Hint>
                       </Show>
                       <RowActions>
                         <Button
@@ -666,13 +768,18 @@ export function ProgramDialog(props: {
                             })
                           }
                         >
-                          <Trans>Get a code</Trans>
+                          {issuedHere() ? (
+                            <Trans>Get a new code</Trans>
+                          ) : (
+                            <Trans>Get a code</Trans>
+                          )}
                         </Button>
-                        <Show when={application()?.ownership}>
+                        <Show when={issuedHere() && method() !== "account"}>
                           <Button
                             size="sm"
                             variant="tonal"
                             isDisabled={busy()}
+                            data-ownership-check
                             onPress={() =>
                               void run(async () => {
                                 setApplication(
@@ -716,7 +823,7 @@ export function ProgramDialog(props: {
                       !target() ||
                       !authorized() ||
                       statement().trim().length < 20 ||
-                      (ownershipNeeded() && !proven()) ||
+                      (ownershipNeeded() && !proven() && !accountWaits()) ||
                       !channelReady()
                     }
                     onPress={() =>
@@ -737,11 +844,18 @@ export function ProgramDialog(props: {
             </>
           }
         >
-          <Hint role="status" data-program-sent>
-            <Trans>
-              Sent. A volunteer on the team reviews it when they can; you will
-              get a message with the decision and its reasons.
-            </Trans>
+          <Hint role="status" data-program-sent={application()?.status}>
+            <Show
+              when={application()?.status === "Approved"}
+              fallback={
+                <Trans>
+                  Sent. A volunteer on the team reviews it when they can; you
+                  will get a message with the decision and its reasons.
+                </Trans>
+              }
+            >
+              <Trans>Verified. The mark is on your server now.</Trans>
+            </Show>
           </Hint>
           <RowActions>
             <Button size="sm" onPress={props.onClose}>

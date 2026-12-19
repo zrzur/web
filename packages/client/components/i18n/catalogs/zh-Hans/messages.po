@@ -33881,12 +33881,20 @@ msgid "Steam could not be opened."
 msgstr "无法打开 Steam。"
 
 #: components/i18n/errors.tsx
-msgid "Steam could not confirm the sign-in. Start again from Settings."
-msgstr "Steam 无法确认登录。请从设置中重新开始。"
+msgid "The service could not confirm the sign-in. Start again from Settings."
+msgstr "该服务无法确认登录。请从设置中重新开始。"
 
 #: components/i18n/errors.tsx
-msgid "Steam did not answer. Try again in a few minutes."
-msgstr "Steam 没有响应。请过几分钟再试。"
+msgid "{service} could not confirm the sign-in. Start again from Settings."
+msgstr "{service} 无法确认登录。请从设置中重新开始。"
+
+#: components/i18n/errors.tsx
+msgid "The service did not answer. Try again in a few minutes."
+msgstr "该服务没有响应。请过几分钟再试。"
+
+#: components/i18n/errors.tsx
+msgid "{service} did not answer. Try again in a few minutes."
+msgstr "{service} 没有响应。请过几分钟再试。"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Steam is on too: a game you play on Steam shows even without the desktop app."
@@ -38184,8 +38192,12 @@ msgid "This sound is too long. Sounds can be up to {0} seconds."
 msgstr "音效太长。音效最长 {0} 秒。"
 
 #: components/i18n/errors.tsx
-msgid "This Steam account is already linked to another Zrzur account."
-msgstr "此 Steam 账号已关联到另一个 Zrzur 账号。"
+msgid "This account is already linked to another Zrzur account."
+msgstr "此账号已关联到另一个 Zrzur 账号。"
+
+#: components/i18n/errors.tsx
+msgid "This {service} account is already linked to another Zrzur account."
+msgstr "此 {service} 账号已关联到另一个 Zrzur 账号。"
 
 #: components/ui/components/features/profiles/ProfileGames.tsx
 msgid "This Steam account is private."
@@ -49628,3 +49640,183 @@ msgstr "{elapsed} / {total}"
 msgctxt "progress bar"
 msgid "{elapsed} of {total}, paused"
 msgstr "{elapsed} / {total}，已暂停"
+
+#: src/interface/DesktopReturn.tsx
+msgid "Back to the Zrzur app"
+msgstr "返回 Zrzur 应用"
+
+#: src/interface/DesktopReturn.tsx
+msgid "Zrzur opens to finish linking your account. You can close this page afterwards."
+msgstr "Zrzur 将打开以完成账号关联。之后你可以关闭此页面。"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Needed to be listed"
+msgstr "上架所需"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Server icon"
+msgstr "服务器图标"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Bot avatar"
+msgstr "机器人头像"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Banner"
+msgstr "横幅"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Description"
+msgstr "描述"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Added"
+msgstr "已添加"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Missing"
+msgstr "缺少"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Add a picture, a banner and a description to submit."
+msgstr "添加图片、横幅和描述后即可提交。"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Discover lists only servers and bots with a picture, a banner and a description. Add what's missing, then try again."
+msgstr "发现只收录有图片、横幅和描述的服务器和机器人。请补全缺少的内容后重试。"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgctxt "discover listing"
+msgid "Not shown on Discover until all three are added."
+msgstr "三项全部添加前不会在发现中显示。"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "Genuine human members: {value}"
+msgstr "真实的人类成员：{value}"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "Days since the server was made: {value}"
+msgstr "服务器创建至今的天数：{value}"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "It is officially yours: the official domain, or a server or account verified elsewhere"
+msgstr "它确属你方官方所有：官方域名，或在其他平台已认证的服务器或账号"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "A person on the team looks for the code after you send the application."
+msgstr "你提交申请后，团队成员会查找这个代码。"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "Enter a Discord invite link such as discord.gg/yourserver."
+msgstr "请输入 Discord 邀请链接，例如 discord.gg/yourserver。"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "Discord does not know this invite, or it has expired. Use an invite that does not expire."
+msgstr "Discord 无法识别此邀请，或邀请已过期。请使用永不过期的邀请。"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "Discord could not be reached. Try again in a minute."
+msgstr "无法连接 Discord。请一分钟后重试。"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "Too many checks. Wait ten minutes and try again."
+msgstr "检查次数过多。请等待十分钟后重试。"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "Discord does not mark this server as verified or partnered. Use the official domain or a verified account instead."
+msgstr "Discord 未将此服务器标记为已认证或合作伙伴。请改用官方域名或已认证的账号。"
+
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "This way of proving it is not available for this program."
+msgstr "此证明方式不适用于该计划。"
+
+#: components/app/interface/settings/user/badges/ProgramChecklist.tsx
+msgid "information for the reviewer, not a condition"
+msgstr "供审核人员参考，并非条件"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Who you are counts, not size: the mark is for real studios, companies, creators and projects. Show that the server is officially yours. A server already verified on Discord gets the mark right away; a person on the team reviews the others."
+msgstr "重要的是你是谁，而不是规模：此标记面向真实的工作室、公司、创作者和项目。请证明该服务器确属你方官方所有。已在 Discord 认证的服务器会立即获得标记；其他服务器由团队成员审核。"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Show that it is officially yours"
+msgstr "证明它确属你方官方所有"
+
+#. placeholder {0}: application()!.ownership!.guild_name
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Discord shows your code on {0}, a Discord partner server."
+msgstr "Discord 在 {0}（Discord 合作伙伴服务器）上显示了你的代码。"
+
+#. placeholder {0}: application()!.ownership!.guild_name
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Discord shows your code on {0}, a server Discord has verified."
+msgstr "Discord 在 {0}（Discord 已认证的服务器）上显示了你的代码。"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Verified elsewhere: a Discord server"
+msgstr "已在其他平台认证：Discord 服务器"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Verified elsewhere: an account on another platform"
+msgstr "已在其他平台认证：其他平台上的账号"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Discord invite link"
+msgstr "Discord 邀请链接"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Link to the verified account"
+msgstr "已认证账号的链接"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Discord must mark the server as verified or partnered. Put the code in the server's description (Server Settings, Overview or Discovery; Discord shows it with invites), then press Check now. When it matches, the mark is given as soon as you send the application. Use an invite that does not expire."
+msgstr "Discord 必须将该服务器标记为已认证或合作伙伴。请把代码放入服务器描述（服务器设置中的“概览”或“发现”；Discord 会在邀请中显示它），然后点击“立即检查”。匹配后，你一提交申请就会获得标记。请使用永不过期的邀请。"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "A verified account of the same brand on another platform. Put the code in its description and leave it there until the team has decided. A person on the team looks for it, before applications without one; Zrzur never connects to the platform."
+msgstr "同一品牌在其他平台上的已认证账号。请把代码放入其简介，并保留到团队作出决定为止。团队成员会优先于没有此类账号的申请查找它；Zrzur 从不连接该平台。"
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Put this code in the Discord server's description:"
+msgstr "请将此代码放入 Discord 服务器的描述中："
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Put this code in the account's description:"
+msgstr "请将此代码放入该账号的简介中："
+
+#: components/app/interface/settings/user/badges/ProgramDialog.tsx
+msgid "Verified. The mark is on your server now."
+msgstr "已认证。你的服务器现已带有此标记。"
+
+#: components/ui/components/features/profiles/badges/useBadgeText.ts
+msgid "By application, for real studios, companies, creators and projects of any size: proven ownership of the official website, or a Discord server or account verified elsewhere showing a Zrzur code. A server Discord has verified gets it right away; the Zrzur team reviews the others."
+msgstr "通过申请获得，面向任何规模的真实工作室、公司、创作者和项目：证明拥有官方网站，或在其他平台已认证并显示 Zrzur 代码的 Discord 服务器或账号。Discord 已认证的服务器会立即获得；其他由 Zrzur 团队审核。"
+
+#: components/app/interface/support/NewDesktopOffer.tsx
+msgid "A new Zrzur desktop app is here, faster and lighter."
+msgstr "全新的 Zrzur 桌面应用来了，更快、更轻巧。"
+
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "Members with this role show this name style in this server instead of their own. Without a colour here, the role colour shows."
+msgstr "拥有此角色的成员在本服务器中显示此名称样式，而不是自己的。此处未选颜色时，显示角色颜色。"
+
+#: components/app/interface/settings/user/profile/StyleEditors.tsx
+msgid "A server role with its own name style replaces yours in that server."
+msgstr "如果服务器中的某个角色有自己的名称样式，它会在该服务器中替换你的样式。"
+
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "Role name styles"
+msgstr "角色名称样式"
+
+#: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
+msgid "Members show the name style of their highest role that has one, instead of their own. Off: everyone shows their own."
+msgstr "成员显示其拥有名称样式的最高角色的样式，而不是自己的。关闭时：每个人显示自己的样式。"

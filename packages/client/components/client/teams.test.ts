@@ -6,6 +6,9 @@ import {
   FREE_LOGO_SIZE,
   FREE_TEAM_LIMITS,
   TAG_PATTERN,
+  TEAM_BADGES,
+  TEAM_CREST_CROSS_SYMBOLS,
+  TEAM_CREST_FIGURES,
   TEAM_LEVELS,
   TOP_TEAM_LIMITS,
   canRecruit,
@@ -16,6 +19,7 @@ import {
   memberOf,
   nextTeamLevel,
   normaliseTag,
+  pickableCrestSymbols,
   readTeamPerks,
   sizeLabel,
   sortMembers,
@@ -309,5 +313,18 @@ describe("team looks", () => {
     expect(teamBadgeOf("crown")).toBe("crown");
     expect(teamBadgeOf("nope")).toBe("shield");
     expect(teamBadgeOf(null)).toBe("shield");
+  });
+});
+
+describe("crest symbols to pick", () => {
+  it("leave out cross shapes, but keep the team's own", () => {
+    expect(
+      pickableCrestSymbols(["gamepad", "headset", "crossed-swords", "bow"]),
+    ).toEqual(["headset"]);
+    expect(
+      pickableCrestSymbols(["sword", "shield", "controller"], "sword"),
+    ).toEqual(["sword", "shield"]);
+    for (const id of TEAM_CREST_CROSS_SYMBOLS)
+      expect([...TEAM_CREST_FIGURES, ...TEAM_BADGES]).toContain(id);
   });
 });

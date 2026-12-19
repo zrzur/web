@@ -475,6 +475,7 @@ function Member(props: {
                   username={user().username}
                   colour={user().colour!}
                   userStyle={(props.user ?? props.member?.user)?.style}
+                  roleStyle={props.member?.nameStyleRole?.nameStyle}
                 />
                 <ServerTag userId={(props.user ?? props.member?.user)?.id} />
                 <Show when={(props.user ?? props.member?.user)?.bot}>

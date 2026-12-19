@@ -129,3 +129,58 @@ describe("a name with a role colour", () => {
     expect(box!.contains(letters(el))).toBe(true);
   });
 });
+
+// proposal 0052: the highest role's name style replaces the own one there
+describe("a name with a role name style", () => {
+  const own = {
+    name_font: "mono",
+    name_colour: ["#3b82f6"],
+    name_effect: "halo",
+  };
+
+  it("shows the role style's colours over the role colour and the own style", () => {
+    const el = draw({
+      username: "Maher",
+      colour: ROLE,
+      userStyle: own,
+      roleStyle: { name_font: "serif", name_colour: ["#f59e0b"] },
+    });
+    const all = styles(letters(el), el);
+    expect(all.some((s) => s.color === "rgb(245, 158, 11)")).toBe(true);
+    expect(all.some((s) => /gradient/.test(s.background))).toBe(false);
+    expect(all.some((s) => s.color === "rgb(59, 130, 246)")).toBe(false);
+    expect(all.some((s) => /Georgia/.test(s.fontFamily))).toBe(true);
+    // the own effect is gone with the rest of the own style
+    expect(
+      all.some((s) => /drop-shadow|blur/.test(s.filter + s.textShadow)),
+    ).toBe(false);
+    expect(el.querySelector("[data-role-colour]")).toBeNull();
+  });
+
+  it("keeps the role colour when the role style has no colours", () => {
+    const el = draw({
+      username: "Maher",
+      colour: ROLE,
+      userStyle: own,
+      roleStyle: { name_font: "serif", name_colour: [], name_effect: null },
+    });
+    const all = styles(letters(el), el);
+    expect(all.some((s) => /gradient/.test(s.background))).toBe(true);
+    expect(all.some((s) => /Georgia/.test(s.fontFamily))).toBe(true);
+    expect(letters(el).closest("[data-role-colour]")).not.toBeNull();
+  });
+
+  it("with name styles turned off shows only the role colour", () => {
+    setNameView({ ...view, plain: true });
+    const el = draw({
+      username: "Maher",
+      colour: ROLE,
+      userStyle: own,
+      roleStyle: { name_font: "serif", name_colour: ["#f59e0b"] },
+    });
+    const all = styles(letters(el), el);
+    expect(all.some((s) => /gradient/.test(s.background))).toBe(true);
+    expect(all.some((s) => s.color === "rgb(245, 158, 11)")).toBe(false);
+    expect(all.some((s) => /Georgia/.test(s.fontFamily))).toBe(false);
+  });
+});

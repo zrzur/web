@@ -12,7 +12,6 @@ import { useState } from "@revolt/state";
 import {
   Button,
   ColourPicker,
-  ColouredText,
   Column,
   Form2,
   SettingsFormPanel,
@@ -28,14 +27,20 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { createMaterialColourVariables } from "@revolt/ui/themes";
 
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
-import { useSettingsNavigation } from "../../Settings";
+import { Username } from "@revolt/ui/components/features/legacy/Username";
+import type { UserStyle } from "@revolt/ui/components/features/profiles/userStyle";
+
 import { ChannelPermissionsEditor } from "../../channel/permissions/ChannelPermissionsEditor";
+import { useSettingsNavigation } from "../../Settings";
+import { NameStyleForm } from "../../user/profile/StyleEditors";
 import { LinkedRoleRow } from "./LinkedRoleRow";
 import { ViewAsRoleRow } from "./ViewAsRoleRow";
 
 function RoleColourPicker(props: {
   colour: string | null;
   roleName: string;
+  /** the role's name style as edited (proposal 0052) */
+  nameStyle: UserStyle;
   onChange: (colour: string | null) => void;
 }) {
   const { t } = useLingui();
@@ -99,16 +104,22 @@ function RoleColourPicker(props: {
                   <Avatar
                     size={36}
                     src={me()?.animatedAvatarURL ?? me()?.avatarURL}
-                    fallback={(me()?.displayName ?? me()?.username ?? "?").slice(0, 1)}
+                    fallback={(
+                      me()?.displayName ??
+                      me()?.username ??
+                      "?"
+                    ).slice(0, 1)}
                   />
                 </PreviewAvatar>
                 <PreviewMessageContent>
                   <PreviewUsername>
-                    <ColouredText
-                      colour={props.colour ?? preview.colours["on-surface"]}
-                    >
-                      {props.roleName.trim() || t`Role name`}
-                    </ColouredText>
+                    {/* the name in this role's colour and name style, as
+                        members with it show in the server */}
+                    <Username
+                      username={props.roleName.trim() || t`Role name`}
+                      colour={props.colour ?? undefined}
+                      roleStyle={props.nameStyle}
+                    />
                   </PreviewUsername>
                   <PreviewBody>
                     <Trans>Zrzur rocks!</Trans>
@@ -146,8 +157,14 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
     icon: createFormControl<string | File[] | null>(role()?.icon?.originalUrl),
     colour: createFormControl(role()?.colour || null),
     hoist: createFormControl(role()?.hoist == true),
+    nameStyle: createFormControl<UserStyle>(nameStyleOf(role())),
   });
   /* eslint-enable solid/reactivity */
+
+  function selectNameStyle(style: UserStyle) {
+    editGroup.controls.nameStyle.setValue(cleanNameStyle(style));
+    editGroup.controls.nameStyle.markDirty(true);
+  }
 
   function selectColour(colour: string | null) {
     editGroup.controls.colour.setValue(colour);
@@ -187,6 +204,11 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
       }
     }
 
+    if (editGroup.controls.nameStyle.isDirty) {
+      // an empty style takes it off (the server reads `{}` as a removal)
+      changes.name_style = cleanNameStyle(editGroup.controls.nameStyle.value);
+    }
+
     await props.context.editRole(props.roleId, changes);
   }
 
@@ -195,6 +217,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
     editGroup.controls.icon.setValue(role()?.icon?.originalUrl || null);
     editGroup.controls.hoist.setValue(role()?.hoist || false);
     editGroup.controls.colour.setValue(role()?.colour || null);
+    editGroup.controls.nameStyle.setValue(nameStyleOf(role()));
   }
 
   const submit = Form2.useSubmitHandler(editGroup, onSubmit, onReset);
@@ -237,7 +260,27 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
                 <RoleColourPicker
                   colour={editGroup.controls.colour.value}
                   roleName={editGroup.controls.name.value}
+                  nameStyle={editGroup.controls.nameStyle.value}
                   onChange={selectColour}
+                />
+              </SettingsFormPanel>
+            </SettingsSection>
+
+            <SettingsSection title={<Trans>Name style</Trans>}>
+              <SettingsFormPanel>
+                <NameStyleForm
+                  name={
+                    client().user?.displayName ?? client().user?.username ?? ""
+                  }
+                  value={editGroup.controls.nameStyle.value}
+                  onChange={selectNameStyle}
+                  note={
+                    <Trans>
+                      Members with this role show this name style in this server
+                      instead of their own. Without a colour here, the role
+                      colour shows.
+                    </Trans>
+                  }
                 />
               </SettingsFormPanel>
             </SettingsSection>
@@ -358,6 +401,26 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
       </Column>
     </Show>
   );
+}
+
+/** A role's name style as the form edits it: only the name fields */
+function nameStyleOf(role: ServerRole | undefined): UserStyle {
+  const style = role?.nameStyle;
+  return cleanNameStyle({
+    name_font: style?.name_font ?? undefined,
+    name_colour: style?.name_colour,
+    name_effect: style?.name_effect ?? undefined,
+  });
+}
+
+/** The name fields that are set; `{}` for no style */
+function cleanNameStyle(style: UserStyle): UserStyle {
+  const out: UserStyle = {};
+  if (style.name_font && style.name_font !== "default")
+    out.name_font = style.name_font;
+  if (style.name_colour?.length) out.name_colour = [...style.name_colour];
+  if (style.name_effect) out.name_effect = style.name_effect;
+  return out;
 }
 
 const RoleColourControls = styled("div", {

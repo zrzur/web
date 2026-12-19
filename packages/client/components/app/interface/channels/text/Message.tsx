@@ -268,6 +268,11 @@ export function Message(props: Props) {
                   ? undefined
                   : props.message.author?.style
               }
+              roleStyle={
+                props.message.masquerade
+                  ? undefined
+                  : props.message.member?.nameStyleRole?.nameStyle
+              }
             />
             {/* the server tag they wear, after the name (as Discord's
                 server tags); never on a masquerade or a webhook */}

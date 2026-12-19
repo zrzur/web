@@ -25611,3 +25611,15 @@ msgstr "Settled by <0>{0}</0>, {1}"
 #: src/interface/tournaments/MatchView.tsx
 msgid "The reports differed"
 msgstr "The reports differed"
+
+#: src/interface/DesktopReturn.tsx
+msgid "Back to the Zrzur app"
+msgstr "Back to the Zrzur app"
+
+#: src/interface/DesktopReturn.tsx
+msgid "Zrzur opens to finish linking your account. You can close this page afterwards."
+msgstr "Zrzur opens to finish linking your account. You can close this page afterwards."
+
+#: components/app/interface/support/NewDesktopOffer.tsx
+msgid "A new Zrzur desktop app is here, faster and lighter."
+msgstr "A new Zrzur desktop app is here, faster and lighter."

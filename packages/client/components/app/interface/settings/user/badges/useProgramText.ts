@@ -1,6 +1,11 @@
 import { useLingui } from "@lingui/solid/macro";
 
-import type { ApplicationStatus, ProgramCheck, ProgramId } from "./programsApi";
+import {
+  type ApplicationStatus,
+  type ProgramCheck,
+  type ProgramId,
+  informationOnly,
+} from "./programsApi";
 
 /** Lines only Content Creator has */
 const CREATOR_LINES: Record<string, true> = {
@@ -84,10 +89,15 @@ export function useProgramText() {
     switch (line.code) {
       case "owner":
         return t`You are its owner`;
+      // Verified Server (K36): members and age are information only
       case "members":
-        return t`Genuine human members: ${value} of ${needed}`;
+        return line.needed === undefined || informationOnly(program, line)
+          ? t`Genuine human members: ${value}`
+          : t`Genuine human members: ${value} of ${needed}`;
       case "age":
-        return t`Days since the server was made: ${value} of ${needed}`;
+        return line.needed === undefined || informationOnly(program, line)
+          ? t`Days since the server was made: ${value}`
+          : t`Days since the server was made: ${value} of ${needed}`;
       case "no_burst":
         return t`No sudden burst of joins or new accounts`;
       case "activity_weeks":
@@ -101,7 +111,9 @@ export function useProgramText() {
           ? t`New members still here after their first week: not enough joins yet, a person checks it`
           : t`New members still here after their first week: ${value}% of ${needed}%`;
       case "ownership":
-        return t`Control of the official website or domain is proven`;
+        return program === "verified_server"
+          ? t`It is officially yours: the official domain, or a server or account verified elsewhere`
+          : t`Control of the official website or domain is proven`;
       case "bot_active":
         return t`The bot is not suspended`;
       case "bot_age":
@@ -228,7 +240,13 @@ export function useProgramText() {
         too_many_works: t`Add at most ten links to works.`,
         schedule: t`Describe your livestream schedule in at most 500 characters.`,
         channel_needed: t`Add the address of your channel first.`,
-        checked_by_reviewer: t`A person on the team looks for the code on your channel after you send the application.`,
+        checked_by_reviewer: t`A person on the team looks for the code after you send the application.`,
+        discord_invite: t`Enter a Discord invite link such as discord.gg/yourserver.`,
+        discord_invite_not_found: t`Discord does not know this invite, or it has expired. Use an invite that does not expire.`,
+        discord_unavailable: t`Discord could not be reached. Try again in a minute.`,
+        discord_too_many_checks: t`Too many checks. Wait ten minutes and try again.`,
+        discord_not_verified: t`Discord does not mark this server as verified or partnered. Use the official domain or a verified account instead.`,
+        no_ownership_check: t`This way of proving it is not available for this program.`,
       } as Record<string, string>
     )[code];
   };

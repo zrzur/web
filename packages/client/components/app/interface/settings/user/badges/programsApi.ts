@@ -112,6 +112,32 @@ export type ApplicationStatus =
   | "Withdrawn"
   | "Ended";
 
+/**
+ * How control is shown: Verified Server by its official domain (`dns`,
+ * `website`) or as verified elsewhere (K36: `discord`, a Discord server
+ * Discord marks verified or partnered with the code in its description;
+ * `account`, a verified account of the brand, a reviewer looks); Content
+ * Creator by its channel (`profile`)
+ */
+/**
+ * Verified Server's members and age are information for the reviewer since
+ * K36, never a condition: shown with a muted dot and no target, even when an
+ * older API still sends a target and `met: false`.
+ */
+export const informationOnly = (
+  program: string | undefined,
+  line: { code: string },
+) =>
+  program === "verified_server" &&
+  (line.code === "members" || line.code === "age");
+
+export type OwnershipMethod =
+  | "dns"
+  | "website"
+  | "discord"
+  | "account"
+  | "profile";
+
 export type BadgeApplication = {
   _id: string;
   program: ProgramId;
@@ -123,12 +149,18 @@ export type BadgeApplication = {
   links: string[];
   authorized: boolean;
   ownership?: {
-    method: "dns" | "website" | "profile";
+    method: OwnershipMethod;
     domain: string;
     record_name: string;
     file_url: string;
     expires_at: number;
     verified_at?: number;
+    /** `discord`: the invite; `account`: the link to the verified account */
+    url?: string;
+    /** `discord`, once checked: the Discord server's name */
+    guild_name?: string;
+    /** `discord`, once checked: what Discord marks it */
+    elsewhere?: "verified" | "partnered";
   };
   creator?: CreatorChannel;
   checks: ProgramCheck[];
@@ -221,7 +253,7 @@ export const programsApi = {
   challenge: (
     client: Client,
     id: string,
-    method: "dns" | "website" | "profile",
+    method: OwnershipMethod,
     domain: string,
   ) =>
     raw(client).post(`/badges/applications/${id}/ownership`, {

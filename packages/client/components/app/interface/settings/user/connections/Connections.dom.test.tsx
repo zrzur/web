@@ -68,6 +68,7 @@ vi.mock("@revolt/i18n/errors", () => ({
   TranslatedError: (props: { error: unknown }) => (
     <span data-error>{String((props.error as Error)?.message)}</span>
   ),
+  useLinkedServiceError: () => (error: unknown) => error,
 }));
 vi.mock("@revolt/client", () => ({
   useClient: () => () => ({ user: { id: "me" } }),

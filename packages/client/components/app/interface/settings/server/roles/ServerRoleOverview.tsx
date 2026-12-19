@@ -20,6 +20,7 @@ import {
   Column,
   SettingsRow,
   SettingsSection,
+  Toggle,
 } from "@revolt/ui";
 import {
   createSortList,
@@ -43,6 +44,15 @@ export function ServerRoleOverview(props: { context: Server }) {
   const { navigate } = useSettingsNavigation();
   const { t } = useLingui();
   const { openModal, showError } = useModals();
+
+  // role name styles (proposal 0052): on unless the server switched them off
+  const roleStylesOn = () => !props.context.roleNameStylesDisabled;
+  const canSwitchStyles = () => props.context.havePermission("ManageServer");
+  const switchStyles = useMutation(() => ({
+    mutationFn: (on: boolean) =>
+      props.context.edit({ role_name_styles_disabled: !on }),
+    onError: (error) => showError(error),
+  }));
 
   // the order just dropped, shown until the server's own order comes back
   const [moved, setMoved] = createSignal<string[]>();
@@ -267,6 +277,31 @@ export function ServerRoleOverview(props: { context: Server }) {
             </For>
           </RoleList>
         </Show>
+      </SettingsSection>
+
+      {/* role name styles on or off for the server (proposal 0052) */}
+      <SettingsSection title={<Trans>Name style</Trans>}>
+        <SettingsRow
+          icon={<Icon name="text-aa" size={20} />}
+          title={<Trans>Role name styles</Trans>}
+          description={
+            <Trans>
+              Members show the name style of their highest role that has one,
+              instead of their own. Off: everyone shows their own.
+            </Trans>
+          }
+          disabled={!canSwitchStyles() || switchStyles.isPending}
+          onClick={() => switchStyles.mutate(!roleStylesOn())}
+          control={(ids) => (
+            <Toggle
+              checked={roleStylesOn()}
+              disabled={!canSwitchStyles() || switchStyles.isPending}
+              onChange={(on) => switchStyles.mutate(on)}
+              aria-labelledby={ids.labelId}
+              aria-describedby={ids.descriptionId}
+            />
+          )}
+        />
       </SettingsSection>
 
       <SettingsSection title={<Trans>Default permissions</Trans>}>

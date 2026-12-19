@@ -544,27 +544,25 @@ export const Checklist = styled("ul", {
       overflowWrap: "anywhere",
       "&:lang(ar)": { lineHeight: "22px" },
     },
+    // the status: a small coloured dot before the line (no check marks or
+    // crosses, Maher 2026-12-15)
     "& li > span:first-child": {
       flexShrink: 0,
-      width: "20px",
-      height: "20px",
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
+      width: "8px",
+      height: "8px",
+      marginBlockStart: "6px",
       borderRadius: "999px",
-      fontSize: "12px",
-      fontWeight: 700,
-      background: "var(--z-bg-input)",
-      color: "var(--z-fg-secondary)",
+      background: "var(--z-fg-secondary)",
     },
+    "&:lang(ar) li > span:first-child": { marginBlockStart: "7px" },
     "& li[data-met='true'] > span:first-child": {
-      background:
-        "color-mix(in srgb, var(--z-status-success) 18%, transparent)",
-      color: "var(--z-status-success)",
+      background: "var(--z-status-success)",
     },
     "& li[data-met='false'] > span:first-child": {
-      background: "color-mix(in srgb, var(--z-danger) 18%, transparent)",
-      color: "var(--z-danger)",
+      background: "var(--z-danger)",
+    },
+    "& li[data-met='person'] > span:first-child": {
+      background: "var(--z-status-warning)",
     },
   },
 });

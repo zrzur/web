@@ -636,6 +636,35 @@ export const TEAM_CREST_FIGURES = [
 ] as const;
 export type TeamCrestFigure = (typeof TEAM_CREST_FIGURES)[number];
 
+/**
+ * Crest symbols drawn with a cross in them (+ or a crossguard): left out of
+ * the pickers for new choices (no cross shapes, design rules). A team that
+ * already has one keeps it, and it is still drawn; the server's lists stay
+ * as they are.
+ */
+export const TEAM_CREST_CROSS_SYMBOLS: readonly string[] = [
+  "gamepad",
+  "crossed-swords",
+  "bow",
+  "sword-shield",
+  "north-star",
+  "khanjar",
+  "sword",
+  "controller",
+];
+
+/**
+ * The symbols of a list the crest picker offers: no cross shapes, except
+ * `keep`, the symbol the team has saved
+ */
+export const pickableCrestSymbols = (
+  list: readonly string[],
+  keep?: string,
+): string[] =>
+  list.filter(
+    (symbol) => symbol === keep || !TEAM_CREST_CROSS_SYMBOLS.includes(symbol),
+  );
+
 /** A team's ready-made crest: a shape, a symbol and a colour from the
  * lists, and an optional second colour for eyes, bands and rings */
 export type TeamCrest = {

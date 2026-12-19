@@ -22,6 +22,7 @@ import {
   useTabs,
 } from "@revolt/app/interface/desktop/tabs/TabsContext";
 import { ChangeRequestNotice } from "@revolt/app/interface/settings/user/account/ChangeRequestNotice";
+import { NewDesktopOffer } from "@revolt/app/interface/support/NewDesktopOffer";
 import { NoticeCenter } from "@revolt/app/interface/support/NoticeCenter";
 import { SaveDataOffer } from "@revolt/app/interface/support/SaveDataOffer";
 import { ConfirmEmailStrip } from "@revolt/auth/src/invite/ConfirmEmailStrip";
@@ -410,6 +411,8 @@ const Interface = (props: { children?: JSX.Element }) => {
           <UsernameNotice />
           <NoticeCenter />
           <SaveDataOffer />
+          {/* the old desktop app cannot update itself: point it at the new one */}
+          <NewDesktopOffer />
           <Show when={richPresenceEnabled(client())}>
             <ActivityIntro />
           </Show>

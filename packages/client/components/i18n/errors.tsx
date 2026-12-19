@@ -75,6 +75,34 @@ function isTranslatedMessage(error: unknown): error is Error {
   );
 }
 
+/**
+ * A failed account link (`LinkedAccountTaken`, `LinkedSignInFailed`,
+ * `LinkedServiceFailed`), worded with the service's name; any other error
+ * goes on as it is
+ */
+export function useLinkedServiceError() {
+  const { t } = useLingui();
+  const message = (type: unknown, service: string) => {
+    switch (type) {
+      case "LinkedAccountTaken":
+        return t`This ${service} account is already linked to another Zrzur account.`;
+      case "LinkedSignInFailed":
+        return t`${service} could not confirm the sign-in. Start again from Settings.`;
+      case "LinkedServiceFailed":
+        return t`${service} did not answer. Try again in a few minutes.`;
+      default:
+        return undefined;
+    }
+  };
+  return (error: unknown, service: string): unknown => {
+    const text = message(
+      (cleanError(error) as { type?: unknown } | undefined)?.type,
+      service,
+    );
+    return text === undefined ? error : translatedError(text, error);
+  };
+}
+
 /** fetch() rejects with a TypeError when the server can't be reached */
 function isNetworkFailure(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
@@ -699,12 +727,14 @@ export function useError() {
         AlreadyConnected: () => t`You're already in this call.`,
         NotConnected: () => t`You're not in this call.`,
         UnknownNode: () => t`Voice isn't available right now. Try again later.`,
+        // where the service is known, useLinkedServiceError names it in
+        // these three
         LinkedAccountTaken: () =>
-          t`This Steam account is already linked to another Zrzur account.`,
+          t`This account is already linked to another Zrzur account.`,
         LinkedSignInFailed: () =>
-          t`Steam could not confirm the sign-in. Start again from Settings.`,
+          t`The service could not confirm the sign-in. Start again from Settings.`,
         LinkedServiceFailed: () =>
-          t`Steam did not answer. Try again in a few minutes.`,
+          t`The service did not answer. Try again in a few minutes.`,
         LinkedRefreshTooSoon: () =>
           t`You refreshed a moment ago. ${plural(
             Math.max(1, Math.ceil((fields.retry_after ?? 60) / 60)),

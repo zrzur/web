@@ -376,14 +376,17 @@ export const billingApi = {
     raw(client)
       .get("/billing/gifts")
       .then((value) => value as GiftCode[]),
-  /** What a gift link gives and whether it can still be redeemed */
+  /**
+   * What a gift link gives and whether it can still be redeemed. The code
+   * goes in the body, never in the path, so no proxy log holds it (K35)
+   */
   gift: (client: Client, code: string) =>
     raw(client)
-      .get(`/billing/gifts/${encodeURIComponent(code)}`)
+      .post("/billing/gifts/lookup", { code })
       .then((value) => value as GiftCode),
   redeemGift: (client: Client, code: string) =>
     raw(client)
-      .post(`/billing/gifts/${encodeURIComponent(code)}/redeem`)
+      .post("/billing/gifts/redeem", { code })
       .then((value) => value as GiftCode),
 };
 

@@ -4,10 +4,17 @@ import { ApiError } from "@zrzur/sdk";
 import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { errorDetails, errorTitle, translatedError, useError } from "./errors";
+import {
+  errorDetails,
+  errorTitle,
+  translatedError,
+  useError,
+  useLinkedServiceError,
+} from "./errors";
 
 let dispose: (() => void) | undefined;
 let translate: ReturnType<typeof useError>;
+let linkedServiceError: ReturnType<typeof useLinkedServiceError>;
 
 beforeEach(() => {
   i18n.loadAndActivate({ locale: "en", messages: {} });
@@ -17,6 +24,7 @@ beforeEach(() => {
       <I18nProvider i18n={i18n}>
         {(() => {
           translate = useError();
+          linkedServiceError = useLinkedServiceError();
           return null;
         })()}
       </I18nProvider>
@@ -326,5 +334,48 @@ describe("tournament edits at the same time", () => {
         }),
       ),
     ).toBe("Someone else changed this tournament just now. Try again.");
+  });
+});
+
+describe("linked account taken", () => {
+  const taken = () =>
+    new ApiError(409, "POST", "/users/@me/connections/twitch/finish", {
+      type: "LinkedAccountTaken",
+    });
+
+  it("names the service the account is on", () => {
+    for (const service of ["Twitch", "GitHub", "Steam", "Bluesky"])
+      expect(translate(linkedServiceError(taken(), service))).toBe(
+        `This ${service} account is already linked to another Zrzur account.`,
+      );
+  });
+
+  it("names no service when it is not known", () => {
+    expect(translate(taken())).toBe(
+      "This account is already linked to another Zrzur account.",
+    );
+  });
+
+  it("names the service that failed", () => {
+    const failed = (type: string) =>
+      new ApiError(502, "POST", "/users/@me/connections/github/finish", {
+        type,
+      });
+    expect(
+      translate(linkedServiceError(failed("LinkedSignInFailed"), "GitHub")),
+    ).toBe("GitHub could not confirm the sign-in. Start again from Settings.");
+    expect(
+      translate(linkedServiceError(failed("LinkedServiceFailed"), "Twitch")),
+    ).toBe("Twitch did not answer. Try again in a few minutes.");
+    expect(translate(failed("LinkedServiceFailed"))).toBe(
+      "The service did not answer. Try again in a few minutes.",
+    );
+  });
+
+  it("leaves other errors as they are", () => {
+    const other = new ApiError(502, "POST", "/x", {
+      type: "LinkedRefreshTooSoon",
+    });
+    expect(linkedServiceError(other, "Twitch")).toBe(other);
   });
 });

@@ -70,8 +70,9 @@ const RULES: { badge: string; text: string; numbers: string[] }[] = [
   },
   {
     badge: "server_verified",
-    text: "By application, reviewed by the Zrzur team: at least 10,000 genuine human members, 180 days, and proven ownership of the official website (DNS or website check).",
-    numbers: ["10", "180", "DNS"],
+    // identity, not size (K36, 2026-12-15): no member or age number
+    text: "By application, for real studios, companies, creators and projects of any size: proven ownership of the official website, or a Discord server or account verified elsewhere showing a Zrzur code. A server Discord has verified gets it right away; the Zrzur team reviews the others.",
+    numbers: [],
   },
   {
     badge: "verified_bot_developer",
