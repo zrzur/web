@@ -4,6 +4,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [27.0.3] - 2026-12-24
+
 ### Fixed
 
 - Discover server pages: in Arabic, a list in the description has its dots on the right, beside the lines, and each line keeps its own word order. A server whose rounded online number is 0 no longer says "0 online", on the page or in its preview.
@@ -1917,6 +1919,7 @@ The entries below come from the upstream Stoat project (formerly Revolt) before 
 * truncate UserMenu status text ([#517](https://github.com/stoatchat/for-web/issues/517)) ([1332562](https://github.com/stoatchat/for-web/commit/133256223ccf6c8826ef63b6b234a1d7319a4fa3))
 
 [Unreleased]: https://github.com/zrzur/web/compare/v27.0.0...HEAD
+[27.0.3]: https://github.com/zrzur/web/releases/tag/v27.0.3
 [27.0.0]: https://github.com/zrzur/web/releases/tag/v27.0.0
 [26.5.2]: https://github.com/zrzur/web/releases/tag/v26.5.2
 [26.5.1]: https://github.com/zrzur/web/releases/tag/v26.5.1
