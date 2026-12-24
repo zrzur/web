@@ -4,6 +4,10 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+
+- Discover server pages: in Arabic, a list in the description has its dots on the right, beside the lines, and each line keeps its own word order. A server whose rounded online number is 0 no longer says "0 online", on the page or in its preview.
+
 ## [27.0.0] - 2026-12-19
 
 ### Added

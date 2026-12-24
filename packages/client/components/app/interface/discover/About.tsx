@@ -27,7 +27,9 @@ const AboutText = styled("div", {
     "&:lang(ar)": { lineHeight: "26px" },
 
     "& p, & ul, & ol, & blockquote": { margin: 0 },
-    "& ul, & ol": { marginBlock: "4px" },
+    // the page's side carries the dots; each line keeps its own word order
+    "& ul, & ol": { marginBlock: "4px", direction: "inherit" },
+    "& li": { direction: "inherit", unicodeBidi: "plaintext" },
     "& li + li": { marginTop: "4px" },
     // a writer's headings stay below the page's own "About" heading
     "& h1, & h2, & h3, & h4, & h5, & h6": {

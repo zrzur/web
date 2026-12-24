@@ -336,7 +336,7 @@ function docsPage(res, url) {
 export function countsLine(card) {
   const members = roughCount(card.member_count ?? 0);
   const online =
-    card.online_count == null ? undefined : roughCount(card.online_count);
+    card.online_count ? roughCount(card.online_count) : undefined;
   const words = {
     ar: [`≈ ${members} عضو`, online && `≈ ${online} متصل`],
     de: [`≈ ${members} Mitglieder`, online && `≈ ${online} online`],

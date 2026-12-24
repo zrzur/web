@@ -74,7 +74,8 @@ export function fromServer(server: DiscoverServer): Listing {
     language: server.language,
     count: server.member_count,
     // already rounded by the API; absent for small servers and Invisible members
-    online: server.online_count ?? undefined,
+    // the API rounds: one or two people come as 0, which says nothing
+    online: server.online_count || undefined,
     link: server.link,
   };
 }

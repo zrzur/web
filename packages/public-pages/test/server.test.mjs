@@ -37,6 +37,11 @@ test("online count is optional", () => {
     countsLine({ member_count: 120, online_count: null, language: "en" }),
     /online/,
   );
+  // rounded down to nobody: say nothing rather than "0 online"
+  assert.equal(
+    countsLine({ member_count: 120, online_count: 0, language: "en" }),
+    "≈ 100 members",
+  );
   assert.match(
     countsLine({ member_count: 120, online_count: 40, language: "en" }),
     /online/,
