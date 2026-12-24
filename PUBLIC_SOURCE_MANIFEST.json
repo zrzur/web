@@ -34,7 +34,7 @@
     },
     {
       "path": ".github/workflows/source-check.yml",
-      "sha256": "3f5d6bba0d17bdc89df5105ffd2b7f74eafea71d961deb24b40afb578e2b8188",
+      "sha256": "a49fc2116ebb0e01c2395e4232401aa7fc6b241e13c1b7a084a958e7e5a2e447",
       "bytes": 952,
       "category": "reviewed-build-and-ci"
     },
@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "5ad8b9ffe4b52fd1501b998ea607efc339b7e42fab43e25ac43d4c82d67da49a",
-      "bytes": 304672,
+      "sha256": "3ae3e6ee5fda45a09c54c13323c5a165d45a6f6afe122ffff0d7f5ed507f8b75",
+      "bytes": 305017,
       "category": "public-documentation"
     },
     {
@@ -322,7 +322,7 @@
     },
     {
       "path": "RELEASE.json",
-      "sha256": "6cbcdb369d48b1b6cc60bd1be206a5b146007112fdfbfd38c91022f1a905a35c",
+      "sha256": "315570e454cdf4930403d0891e3e587b2d4f486145d6db174105f789606fcf96",
       "bytes": 281,
       "category": "product-source-or-build-manifest"
     },
@@ -340,8 +340,8 @@
     },
     {
       "path": "ZRZUR_RELEASE.md",
-      "sha256": "23235bcc160107bf1c9bf42d622b79ebed25196da37a9d64584ac7d78c7b9448",
-      "bytes": 3567,
+      "sha256": "bbbfb1ad88c883cbaa1d269f7e057cc22db57fc4f67672cf130339a1dbd4e824",
+      "bytes": 3576,
       "category": "public-documentation"
     },
     {
@@ -580,7 +580,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "a15a790eb738b2e585216fbf8f262f5b4dfe7ec3fe38e5750cdd7989a3a015c7",
+      "sha256": "00dc3ac3fee9a69fe56ae80940334de4081b43ebe6fef4feacae248c534f1694",
       "bytes": 728,
       "category": "product-source-or-build-manifest"
     },
@@ -1192,8 +1192,8 @@
     },
     {
       "path": "packages/client/components/app/interface/discover/About.tsx",
-      "sha256": "2e7ed558b7a7cfea1d47f40e7a1f9b0af31e460bc027c2727da6aecc04c5ea2e",
-      "bytes": 1515,
+      "sha256": "825eb9fcfcdea5a0d593ddf5b5570f999b1a41c1804036e276816aec8b363b07",
+      "bytes": 1677,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1216,8 +1216,8 @@
     },
     {
       "path": "packages/client/components/app/interface/discover/Cards.tsx",
-      "sha256": "de37afa3da2f65e3f7e8d408d475b12ca5fdf08c65ef023167ac0ed62e46e1f1",
-      "bytes": 21342,
+      "sha256": "7b6a1b1a7d7a11f5410b3c9da4fbc206e849990dcf84746037348e8530c81dac",
+      "bytes": 21413,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42838,8 +42838,8 @@
     },
     {
       "path": "packages/public-pages/src/server.mjs",
-      "sha256": "1ad79075648403f63e06a6348d70abe05212ca2038d3ae344cc042d827904798",
-      "bytes": 20747,
+      "sha256": "7dfc5618b2f9b835e51529ff06ca4e14e971f21a86ee0469ec0ae6b54b0a3a01",
+      "bytes": 20739,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42892,8 +42892,8 @@
     },
     {
       "path": "packages/public-pages/test/server.test.mjs",
-      "sha256": "086c8cc169837955146ed46c89bb696d026f45e16981be781ec5a1e3eb6ce93b",
-      "bytes": 2881,
+      "sha256": "02b116138b39756b135c7006d3a9d4f05adbc5cdbb802af6dfbe0b68e580a419",
+      "bytes": 3061,
       "category": "synthetic-test-source-or-fixture"
     },
     {
