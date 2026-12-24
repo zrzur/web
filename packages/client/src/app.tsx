@@ -141,6 +141,11 @@ const ServiceReturn = lazy(() =>
     default: m.ServiceReturn,
   })),
 );
+const DiscordMovePage = lazy(() =>
+  import("./interface/discordMove/DiscordMovePage").then((m) => ({
+    default: m.DiscordMovePage,
+  })),
+);
 // the page behind an invite link: open to everyone, its own small chunk
 const InvitePage = lazy(() => import("@revolt/auth/src/invite/InvitePage"));
 // every badge and how it is earned: open to everyone, its own small chunk
@@ -209,6 +214,7 @@ const appRoutes = () => (
       <Route path="/admin/*" component={Admin} />
       <Route path="/oauth2/*" component={OAuthPages} />
       <Route path="/voice-sign-in" component={VoiceSignIn} />
+      <Route path="/discord-move/*" component={DiscordMovePage} />
       <Route path="/designs/*" component={Designs} />
       <Route path="/settings" component={SettingsRedirect} />
       <Route path="/settings/:page" component={SettingsRedirect} />

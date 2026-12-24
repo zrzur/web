@@ -55,6 +55,8 @@ export type LinkedAccounts = {
   playstation?: ServiceConnection;
   /** Proven with a DNS record or a file, not a sign-in page */
   bluesky?: ServiceConnection;
+  /** Roles back in servers moved from Discord (proposal 0047) */
+  discord?: ServiceConnection;
 };
 
 /** Where Steam sends people back to, in this app */

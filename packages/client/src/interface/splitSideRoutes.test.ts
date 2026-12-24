@@ -37,6 +37,7 @@ const NOT_IN_SIDE = new Set([
   "/voice-sign-in",
   "/connections/steam/return",
   "/connections/:service/return",
+  "/discord-move/*",
   "/settings",
   "/settings/:page",
   "/invite-dialog/:code",

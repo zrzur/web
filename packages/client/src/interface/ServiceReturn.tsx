@@ -5,7 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { NAMES } from "@revolt/app/interface/settings/user/connections/ServiceCards";
 import {
-  isServiceId,
+  isSignInServiceId,
   serviceConnectionsApi,
   serviceReturnFields,
 } from "@revolt/app/interface/settings/user/connections/serviceConnectionsApi";
@@ -17,7 +17,7 @@ import { useState } from "@revolt/state";
 import { Button, CircularProgress } from "@revolt/ui";
 
 /**
- * Where Twitch, GitHub and Battle.net send people back after they signed in
+ * Where Twitch, GitHub, Battle.net and Discord send people back after they signed in
  * there. Passes the state and code to the server, which finishes the link,
  * then opens Settings → Connections with the preview. The address is
  * replaced at once, so the one-use code never stays in the history.
@@ -41,7 +41,7 @@ export function ServiceReturn() {
     const fields = serviceReturnFields(window.location.search);
     window.history.replaceState(null, "", window.location.pathname);
     const service = params.service;
-    if (!isServiceId(service)) {
+    if (!isSignInServiceId(service)) {
       setError(new Error("Unknown service"));
       return;
     }

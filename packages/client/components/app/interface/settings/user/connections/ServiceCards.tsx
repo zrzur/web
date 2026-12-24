@@ -40,7 +40,7 @@ import {
 /** The linked-accounts part of the privacy policy */
 const PRIVACY_URL = "https://zrzur.com/legal/privacy#linked-accounts";
 
-export const ICONS: Record<ServiceId | "bluesky", IconName> = {
+export const ICONS: Record<ServiceId | "bluesky" | "discord", IconName> = {
   twitch: "video-camera",
   github: "code",
   battlenet: "identification-badge",
@@ -48,10 +48,11 @@ export const ICONS: Record<ServiceId | "bluesky", IconName> = {
   xbox: "game-controller",
   playstation: "game-controller",
   bluesky: "at",
+  discord: "users",
 };
 
 /** The service's name: a proper name, the same in every language */
-export const NAMES: Record<ServiceId | "bluesky", string> = {
+export const NAMES: Record<ServiceId | "bluesky" | "discord", string> = {
   twitch: "Twitch",
   github: "GitHub",
   battlenet: "Battle.net",
@@ -59,6 +60,7 @@ export const NAMES: Record<ServiceId | "bluesky", string> = {
   xbox: "Xbox",
   playstation: "PlayStation",
   bluesky: "Bluesky",
+  discord: "Discord",
 };
 
 /**
@@ -263,7 +265,9 @@ function WhatWeCopy(props: { service: ServiceId }) {
         <Trans>your gamertag, and nothing else, and keep it in the EU.</Trans>
       </Match>
       <Match when={props.service === "playstation"}>
-        <Trans>your PSN online ID, and nothing else, and keep it in the EU.</Trans>
+        <Trans>
+          your PSN online ID, and nothing else, and keep it in the EU.
+        </Trans>
       </Match>
     </Switch>
   );
@@ -294,7 +298,13 @@ function HowItUpdates(props: { service: ServiceId }) {
           sign-in.
         </Trans>
       </Match>
-      <Match when={IN_EU.includes(props.service) || props.service === "xbox" || props.service === "playstation"}>
+      <Match
+        when={
+          IN_EU.includes(props.service) ||
+          props.service === "xbox" ||
+          props.service === "playstation"
+        }
+      >
         <Trans>
           we read it once, when you link. Link again to update it. We keep no
           sign-in.
@@ -422,7 +432,10 @@ function ServiceConnect(props: { service: ServiceId; available: boolean }) {
               checked={agreed()}
               onChange={(event) => setAgreed(event.currentTarget.checked)}
             >
-              <ConsentLabel name={name()} inEu={IN_EU.includes(props.service)} />
+              <ConsentLabel
+                name={name()}
+                inEu={IN_EU.includes(props.service)}
+              />
             </Checkbox>
             <Show when={error()}>
               <ErrorLine role="alert">
@@ -636,7 +649,10 @@ export function ServiceLinked(props: {
               checked={agreeNew()}
               onChange={(event) => setAgreeNew(event.currentTarget.checked)}
             >
-              <ConsentLabel name={name()} inEu={IN_EU.includes(service() as ServiceId)} />
+              <ConsentLabel
+                name={name()}
+                inEu={IN_EU.includes(service() as ServiceId)}
+              />
             </Checkbox>
             <Actions>
               <Button
@@ -1027,4 +1043,13 @@ const RepoFacts = styled("span", {
     color: "var(--z-fg-secondary)",
   },
 });
-export { Actions, Body, Consent, ConsentTitle, ErrorLine, Note, PolicyLink, Small };
+export {
+  Actions,
+  Body,
+  Consent,
+  ConsentTitle,
+  ErrorLine,
+  Note,
+  PolicyLink,
+  Small,
+};

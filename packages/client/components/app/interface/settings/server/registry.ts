@@ -26,7 +26,8 @@ export type PageId =
   | "safety"
   | "log"
   | "apps"
-  | "wings";
+  | "wings"
+  | "discord";
 
 /**
  * Page ids and addresses from before. The long pages of 2026-11 were split
@@ -462,6 +463,8 @@ const PAGE_WORDS: Record<PageId, string> = {
   log: "audit log سجل التدقيق protokoll",
   apps: "apps التطبيقات bots webhooks",
   wings: "wings الأجنحة flügel",
+  discord:
+    "discord move moved member roles carry over ديسكورد نقل منقول أدوار الأعضاء discord umzug umgezogen mitgliederrollen",
 };
 
 /** What the search matches a section by */

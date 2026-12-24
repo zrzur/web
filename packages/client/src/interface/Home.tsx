@@ -22,6 +22,7 @@ import { Icon, IconName } from "@revolt/ui/icons/Icon";
 
 import { compareNames } from "@revolt/common/lib/arabicFold";
 import { HeaderIcon } from "./common/CommonHeader";
+import { moveAvailability } from "./discordMove/availability";
 import { HomeCalendar } from "./home/HomeCalendar";
 import { useGreeting } from "./home/greeting";
 
@@ -161,6 +162,18 @@ export function HomePage() {
                     openModal({ type: "join_server", client: client() })
                   }
                 />
+                <Show when={moveAvailability(client()).open}>
+                  <Way
+                    icon="sign-in"
+                    title={<Trans>Move your server from Discord</Trans>}
+                    line={
+                      <Trans>
+                        Channels, roles and emoji come over in a few clicks.
+                      </Trans>
+                    }
+                    onClick={() => navigate("/discord-move")}
+                  />
+                </Show>
                 <Way
                   icon="compass"
                   title={<Trans>Find a community</Trans>}
@@ -314,6 +327,14 @@ export function HomePage() {
                 }
               >
                 <Trans>Join the Zrzur community</Trans>
+              </FooterLink>
+            </Show>
+            <Show when={moveAvailability(client()).open}>
+              <FooterLink
+                icon="sign-in"
+                onClick={() => navigate("/discord-move")}
+              >
+                <Trans>Move a server from Discord</Trans>
               </FooterLink>
             </Show>
             <FooterLink

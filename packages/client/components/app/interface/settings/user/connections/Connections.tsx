@@ -27,6 +27,8 @@ import {
 import { SteamTile } from "@revolt/ui/components/features/profiles/SteamTile";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { BlueskyCard } from "./BlueskyCard";
+import { DiscordCard } from "./DiscordCard";
 import {
   ConsentLabel,
   MayReveal,
@@ -34,7 +36,6 @@ import {
   SignInStuck,
   UsTransfer,
 } from "./ServiceCards";
-import { BlueskyCard } from "./BlueskyCard";
 import {
   type LinkedAccount,
   type LinkedAccounts,
@@ -63,6 +64,11 @@ export function Connections() {
   }
 
   onMount(load);
+
+  const offeredDiscord = () => {
+    const discord = data()?.discord;
+    return discord?.available || discord?.account ? discord : undefined;
+  };
 
   const setAccount = (account?: LinkedAccount) =>
     setData((current) =>
@@ -138,6 +144,27 @@ export function Connections() {
                       ...current,
                       bluesky: {
                         available: current.bluesky?.available ?? true,
+                        account,
+                      },
+                    }
+                  : current,
+              )
+            }
+          />
+        )}
+      </Show>
+      {/* only where the server offers it, or while an account is linked */}
+      <Show when={offeredDiscord()}>
+        {(connection) => (
+          <DiscordCard
+            connection={connection()}
+            onChange={(account) =>
+              setData((current) =>
+                current
+                  ? {
+                      ...current,
+                      discord: {
+                        available: current.discord?.available ?? true,
                         account,
                       },
                     }
