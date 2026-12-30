@@ -8,6 +8,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 - Calls: a set of icons of our own for the call's buttons (microphone, headphones, camera, sharing, room lock, hang up, answer), solid and larger, the same in the call, the voice panel, direct calls and the small call window, and the same as in the desktop app. Home is a house with a door.
 - Voice settings: each device with its volume in one box, and the microphone test right under it.
+- The repository's front page is shorter and its README says what is where: `doc/` and the documents are in `docs/`, how to contribute and the security policy in `.github/`, the emoji list script in `scripts/emoji`. Unused files of the original project are gone (git-town, Renovate, release-please, Nix, `.vscode`).
 
 ### Fixed
 
