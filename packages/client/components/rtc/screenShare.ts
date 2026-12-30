@@ -312,6 +312,9 @@ export function captureOptions(
   };
 }
 
+/** Bits per second of the sound shared with a screen, both sides together */
+export const SHARED_SOUND_BITRATE = 128_000;
+
 /** Publish options matching a quality */
 export function publishOptions(
   quality: ScreenShareQuality,
@@ -325,6 +328,13 @@ export function publishOptions(
     // watching gets the size and frame rate the sharer chose.
     simulcast: false,
     degradationPreference: quality.degradationPreference,
+    // the shared sound is a game or a film, not a voice: without these it
+    // took the microphone's settings (one channel, a voice's bitrate, silence
+    // cut). The same values as the desktop app's.
+    audioPreset: { maxBitrate: SHARED_SOUND_BITRATE },
+    forceStereo: true,
+    dtx: false,
+    red: false,
     ...(videoCodec ? { videoCodec } : {}),
   };
 }
