@@ -126,7 +126,7 @@ function ConnectedUser() {
       {/* a small mark in the corner: the face stays visible */}
       <Show when={isMuted()}>
         <MutedMark role="img" aria-label={t`Muted`}>
-          <Icon name="microphone-slash" size={10} />
+          <Icon name="call-mic-off" size={12} />
         </MutedMark>
       </Show>
     </UserIcon>

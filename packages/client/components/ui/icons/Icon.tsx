@@ -1,4 +1,4 @@
-import { JSX, Show, createMemo, splitProps } from "solid-js";
+import { JSX, Show, createMemo, createUniqueId, splitProps } from "solid-js";
 
 import { useState } from "@revolt/state";
 
@@ -48,11 +48,18 @@ export function Icon(props: Props) {
 
   // one drawing serves every style (icon.css sets the line weight)
   // own keys only: a name like "toString" or "__proto__" draws nothing
+  // a cut-out (mask) needs a name no other icon on the page has: the first
+  // one of that name counts, and it may be hidden
+  const cut = `icon-cut-${createUniqueId()}`;
   const drawing = () => {
     const markup = Object.hasOwn(iconRegistry, local.name)
       ? (iconRegistry[local.name] as unknown)
       : undefined;
-    return typeof markup === "string" ? markup : undefined;
+    return typeof markup === "string"
+      ? markup
+          .replaceAll("id=cut", `id=${cut}`)
+          .replaceAll("url(#cut)", `url(#${cut})`)
+      : undefined;
   };
 
   // legacy call sites size icons with width/height (iconSize()/symbolSize())

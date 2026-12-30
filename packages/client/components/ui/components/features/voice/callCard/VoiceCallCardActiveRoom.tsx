@@ -126,9 +126,7 @@ export function VoiceCallCardActiveRoom() {
         >
           <Icon
             name={
-              voice.channel()?.voice?.locked
-                ? "lock-simple"
-                : "lock-simple-open"
+              voice.channel()?.voice?.locked ? "call-lock" : "call-lock-open"
             }
             size={18}
           />

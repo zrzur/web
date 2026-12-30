@@ -77,13 +77,13 @@ function VoiceTab() {
   return (
     <Column gap="xl">
       <VoiceInputOptions />
+      <MicTestOptions />
       <PushToTalkOptions>
         <Show when={state.voice.inputMode === "voice"}>
           <InputSensitivityRows />
         </Show>
       </PushToTalkOptions>
       <VoiceProcessingOptions />
-      <MicTestOptions />
       <SoundboardOptions />
     </Column>
   );
