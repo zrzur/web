@@ -4,6 +4,10 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+
+- Bot commands in the chat of a voice room answer also when that room is the first thing opened; before, every command said "The bot did not respond in time" until a text channel had been opened once.
+
 ## [27.0.3] - 2026-12-24
 
 ### Fixed
