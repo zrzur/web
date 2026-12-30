@@ -136,9 +136,9 @@ it("muted and deafened show as such, with the other word on the button", () => {
   const undeafen = button("Undeafen");
   expect(unmute.getAttribute("aria-pressed")).toBe("true");
   expect(undeafen.getAttribute("aria-pressed")).toBe("true");
-  expect(unmute.querySelector("[data-icon='microphone-slash']")).not.toBeNull();
+  expect(unmute.querySelector("[data-icon='call-mic-off']")).not.toBeNull();
   expect(
-    undeafen.querySelector("[data-icon='headphones-slash']"),
+    undeafen.querySelector("[data-icon='call-headphones-off']"),
   ).not.toBeNull();
 });
 

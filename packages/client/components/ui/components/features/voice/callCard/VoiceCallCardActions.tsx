@@ -40,7 +40,7 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
   const { openModal } = useModals();
   const { layout } = useDevice();
 
-  const iconSize = () => (props.size === "xs" ? 18 : 22);
+  const iconSize = () => (props.size === "xs" ? 20 : 24);
 
   return (
     <Actions
@@ -71,9 +71,9 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
       >
         <Show
           when={voice.unmuted()}
-          fallback={<Icon name="microphone-slash" size={iconSize()} />}
+          fallback={<Icon name="call-mic-off" size={iconSize()} />}
         >
-          <Icon name="microphone" size={iconSize()} />
+          <Icon name="call-mic" size={iconSize()} />
         </Show>
       </ControlButton>
       {/* the floating card keeps two buttons: microphone and hang up */}
@@ -97,9 +97,9 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
         >
           <Show
             when={voice.deafen() || !voice.listenPermission}
-            fallback={<Icon name="headphones" size={iconSize()} />}
+            fallback={<Icon name="call-headphones" size={iconSize()} />}
           >
-            <Icon name="headphones-slash" size={iconSize()} />
+            <Icon name="call-headphones-off" size={iconSize()} />
           </Show>
         </ControlButton>
         <ControlButton
@@ -123,9 +123,9 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
         >
           <Show
             when={voice.video()}
-            fallback={<Icon name="video-camera-slash" size={iconSize()} />}
+            fallback={<Icon name="call-camera-off" size={iconSize()} />}
           >
-            <Icon name="video-camera" size={iconSize()} />
+            <Icon name="call-camera" size={iconSize()} />
           </Show>
         </ControlButton>
         <Show when={canShareScreen}>
@@ -148,7 +148,7 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
             }
             onClick={() => limits().video && voice.toggleScreenshare()}
           >
-            <Icon name="monitor-arrow-up" size={iconSize()} />
+            <Icon name="call-share" size={iconSize()} />
           </ControlButton>
           <Show when={voice.videoPermission && voice.shareCap()}>
             {(cap) => (
@@ -183,9 +183,7 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           >
             <Icon
               name={
-                voice.channel()?.voice?.locked
-                  ? "lock-simple"
-                  : "lock-simple-open"
+                voice.channel()?.voice?.locked ? "call-lock" : "call-lock-open"
               }
               size={iconSize()}
             />
@@ -199,7 +197,7 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
         label={t`Disconnect`}
         onClick={() => voice.disconnect()}
       >
-        <Icon name="phone-disconnect" size={iconSize()} filled />
+        <Icon name="call-end" size={iconSize()} />
       </ControlButton>
     </Actions>
   );

@@ -17,18 +17,17 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { useMediaDevices } from "./mediaDevices";
 
 /**
- * Devices and volume, on the shared settings panels:
+ * Each device and how loud it is, in one box:
  * [icon] [label / current device] ........ [select | slider]
  */
 export function VoiceInputOptions() {
   return (
-    <>
-      <SettingsSection title={<Trans>Devices</Trans>}>
-        <SelectInput kind="audioinput" />
-        <SelectInput kind="audiooutput" />
-      </SettingsSection>
-      <VolumeSliders />
-    </>
+    <SettingsSection title={<Trans>Devices</Trans>}>
+      <SelectInput kind="audioinput" />
+      <InputVolume />
+      <SelectInput kind="audiooutput" />
+      <OutputVolume />
+    </SettingsSection>
   );
 }
 
@@ -126,53 +125,61 @@ export function SelectInput(props: { kind: MediaDeviceKind }) {
   );
 }
 
-function VolumeSliders() {
+/** The device's volume, under the device (its icon is on that row) */
+function InputVolume() {
   const state = useState();
   const { t } = useLingui();
 
   return (
-    <SettingsSection title={<Trans>Volume</Trans>}>
-      <SettingsRow
-        icon={<Icon name="microphone" size={20} />}
-        title={<Trans>Input volume</Trans>}
-        control={() => (
-          <SliderWidth>
-            <Slider
-              aria-label={t`Input volume`}
-              min={0}
-              max={3}
-              mark={1}
-              step={0.1}
-              value={state.voice.inputVolume}
-              onInput={(event) =>
-                (state.voice.inputVolume = event.currentTarget.value)
-              }
-              labelFormatter={(label) => (label * 100).toFixed(0) + "%"}
-            />
-          </SliderWidth>
-        )}
-      />
-      <SettingsRow
-        icon={<Icon name="speaker-high" size={20} />}
-        title={<Trans>Output volume</Trans>}
-        control={() => (
-          <SliderWidth>
-            <Slider
-              aria-label={t`Output volume`}
-              min={0}
-              max={3}
-              mark={1}
-              step={0.1}
-              value={state.voice.outputVolume}
-              onInput={(event) =>
-                (state.voice.outputVolume = event.currentTarget.value)
-              }
-              labelFormatter={(label) => (label * 100).toFixed(0) + "%"}
-            />
-          </SliderWidth>
-        )}
-      />
-    </SettingsSection>
+    <SettingsRow
+      icon={<span />}
+      title={<Trans>Input volume</Trans>}
+      control={() => (
+        <SliderWidth>
+          <Slider
+            aria-label={t`Input volume`}
+            min={0}
+            max={3}
+            mark={1}
+            step={0.1}
+            value={state.voice.inputVolume}
+            onInput={(event) =>
+              (state.voice.inputVolume = event.currentTarget.value)
+            }
+            labelFormatter={(label) => (label * 100).toFixed(0) + "%"}
+          />
+        </SliderWidth>
+      )}
+    />
+  );
+}
+
+/** The device's volume, under the device (its icon is on that row) */
+function OutputVolume() {
+  const state = useState();
+  const { t } = useLingui();
+
+  return (
+    <SettingsRow
+      icon={<span />}
+      title={<Trans>Output volume</Trans>}
+      control={() => (
+        <SliderWidth>
+          <Slider
+            aria-label={t`Output volume`}
+            min={0}
+            max={3}
+            mark={1}
+            step={0.1}
+            value={state.voice.outputVolume}
+            onInput={(event) =>
+              (state.voice.outputVolume = event.currentTarget.value)
+            }
+            labelFormatter={(label) => (label * 100).toFixed(0) + "%"}
+          />
+        </SliderWidth>
+      )}
+    />
   );
 }
 

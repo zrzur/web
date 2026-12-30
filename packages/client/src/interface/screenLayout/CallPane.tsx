@@ -89,7 +89,7 @@ export function CallPane() {
                 onClick={() => voice.toggleMute()}
               >
                 <Icon
-                  name={voice.unmuted() ? "microphone" : "microphone-slash"}
+                  name={voice.unmuted() ? "call-mic" : "call-mic-off"}
                   size={20}
                 />
               </button>
@@ -103,7 +103,9 @@ export function CallPane() {
                 onClick={() => voice.toggleDeafen()}
               >
                 <Icon
-                  name={voice.deafen() ? "headphones-slash" : "headphones"}
+                  name={
+                    voice.deafen() ? "call-headphones-off" : "call-headphones"
+                  }
                   size={20}
                 />
               </button>
@@ -136,7 +138,7 @@ export function CallPane() {
                 title={t`Leave the call`}
                 onClick={() => voice.disconnect()}
               >
-                <Icon name="phone-disconnect" size={20} />
+                <Icon name="call-end" size={20} />
               </button>
             </div>
           </Head>

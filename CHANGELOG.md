@@ -4,8 +4,14 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Calls: a set of icons of our own for the call's buttons (microphone, headphones, camera, sharing, room lock, hang up, answer), solid and larger, the same in the call, the voice panel, direct calls and the small call window, and the same as in the desktop app. Home is a house with a door.
+- Voice settings: each device with its volume in one box, and the microphone test right under it.
+
 ### Fixed
 
+- Invite and gift links: the Copy button follows the corners of its box, and waits as a quiet button until the link is there instead of a faded accent one.
 - Bot commands in the chat of a voice room answer also when that room is the first thing opened; before, every command said "The bot did not respond in time" until a text channel had been opened once.
 
 ## [27.0.3] - 2026-12-24

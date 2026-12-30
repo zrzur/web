@@ -461,10 +461,7 @@ Unavailable.Action = function Action(props: ChannelPageProps) {
               title={micOn() ? t`Join muted` : t`Join with microphone on`}
               onClick={() => void voice.toggleMute()}
             >
-              <Icon
-                name={micOn() ? "microphone" : "microphone-slash"}
-                size={20}
-              />
+              <Icon name={micOn() ? "call-mic" : "call-mic-off"} size={20} />
             </MicToggle>
             <Retry
               type="button"
