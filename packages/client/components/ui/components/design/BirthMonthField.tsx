@@ -225,7 +225,9 @@ export function BirthMonthField(props: Props) {
   return (
     <Fieldset aria-labelledby={props.label ? legendId : undefined}>
       <Show when={props.label}>
-        <Legend id={legendId}>{props.label}</Legend>
+        <Legend data-field-label id={legendId}>
+          {props.label}
+        </Legend>
       </Show>
       <Row>
         <Control

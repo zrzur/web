@@ -1127,9 +1127,9 @@ const PreviewBanner = styled("button", {
       outlineOffset: "-2px",
     },
     aspectRatio: "680 / 240",
-    backgroundColor: "var(--z-bg-raised)",
-    backgroundImage:
-      "linear-gradient(120deg, color-mix(in srgb, var(--z-accent) 32%, var(--z-bg-raised)), color-mix(in srgb, var(--z-accent) 10%, var(--z-bg-sidebar)))",
+    // the accent, about a quarter, in the dark page: one flat colour
+    backgroundColor:
+      "color-mix(in srgb, var(--z-accent) 28%, var(--z-bg-sidebar))",
     backgroundSize: "cover",
     backgroundPosition: "center",
   },

@@ -98,8 +98,8 @@ const Track = styled("span", {
     borderRadius: "11px",
     // off: a recessed track; on: the primary button's flat fill
     border:
-      "1px solid var(--z-field-border-hover, color-mix(in srgb, var(--z-fg-primary) 12%, transparent))",
-    background: "var(--z-field-bg, var(--z-bg-input, var(--z-bg-app)))",
+      "1px solid var(--z-switch-off-border, var(--z-field-border-hover, transparent))",
+    background: "var(--z-switch-off-bg, var(--z-field-bg, var(--z-bg-input)))",
     boxShadow: "var(--z-field-shadow, inset 0 1px 1px rgb(0 0 0 / 0.16))",
     transition:
       "background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease",
@@ -122,7 +122,7 @@ const Knob = styled("span", {
     width: "16px",
     height: "16px",
     borderRadius: "50%",
-    background: "var(--z-fg-secondary)",
+    background: "var(--z-switch-off-knob, var(--z-fg-secondary))",
     transition:
       "transform 0.18s var(--z-ease-standard, ease), background-color 0.18s ease",
 

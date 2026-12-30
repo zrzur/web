@@ -92,17 +92,6 @@ const Stage = styled("section", {
     height: "340px",
     isolation: "isolate",
     background: "var(--z-designs-page)",
-    // the light starts at the very top: on the site, behind its header
-    "&::before": {
-      content: "''",
-      position: "absolute",
-      zIndex: -1,
-      insetInline: 0,
-      insetBlock: "calc(var(--dz-under, 0px) * -1) 0",
-      background:
-        "radial-gradient(90% 90% at 50% -20%, var(--z-designs-glow), transparent 70%)",
-      pointerEvents: "none",
-    },
     "@container (max-width: 599px)": {
       marginBlockStart: "-68px",
       height: "280px",

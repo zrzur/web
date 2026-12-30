@@ -193,7 +193,7 @@ export function CreatePollModal(
         />
 
         <Group role="group" aria-labelledby="poll-answers-label">
-          <Label id="poll-answers-label">
+          <Label data-field-label id="poll-answers-label">
             <Trans>Answers</Trans>
           </Label>
           <For each={answers}>

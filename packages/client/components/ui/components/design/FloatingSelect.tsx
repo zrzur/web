@@ -224,7 +224,7 @@ export function FloatingSelect(props: FloatingSelectProps) {
     <>
       <Field>
         <Show when={local.label}>
-          <FieldLabel>
+          <FieldLabel data-field-label>
             {local.label}
             {local.required && " *"}
           </FieldLabel>
@@ -234,6 +234,7 @@ export function FloatingSelect(props: FloatingSelectProps) {
           type="button"
           open={isOpen()}
           aria-haspopup="menu"
+          data-select-trigger
           aria-expanded={isOpen()}
           disabled={local.disabled}
           onClick={() => (isOpen() ? close(false) : open())}

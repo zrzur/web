@@ -150,7 +150,9 @@ export function TextField(rawProps: Props) {
     <Field class={`z-text-field ${local.class ?? ""}`}>
       <Show when={local.label || (local.counter && rest.maxlength)}>
         <LabelRow>
-          <Label for={fieldId()}>{local.label}</Label>
+          <Label data-field-label for={fieldId()}>
+            {local.label}
+          </Label>
           {local.labelAside}
           <Show when={local.counter && rest.maxlength}>
             <Counter

@@ -3,10 +3,10 @@ import { For, Show, createSignal } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { useClient } from "@revolt/client";
-import { useNavigate } from "@revolt/routing";
 import { openWithForm } from "@revolt/app/interface/channels/text/interactions/ticketActions";
 import { serverTickets } from "@revolt/app/interface/settings/server/tickets/store";
+import { useClient } from "@revolt/client";
+import { useNavigate } from "@revolt/routing";
 import { Dialog, DialogProps, TextField, useSnackbar } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -102,39 +102,41 @@ export function OpenTicketModal(
     >
       <Stack>
         <Show when={!props.kind}>
-        <Group>
-          <GroupLabel id="ticket-kinds">
-            <Trans>What is it about?</Trans>
-          </GroupLabel>
-          <Kinds role="radiogroup" aria-labelledby="ticket-kinds">
-            <For each={types()}>
-              {(type) => (
-                <Kind
-                  type="button"
-                  role="radio"
-                  aria-checked={kind() === type.id}
-                  data-testid={`ticket-type-${type.id}`}
-                  onClick={() => setKind(type.id)}
-                >
-                  <Dot aria-hidden="true" />
-                  <Show when={(type as { emoji?: string }).emoji}>
-                    <KindEmoji aria-hidden="true">
-                      {(type as { emoji?: string }).emoji}
-                    </KindEmoji>
-                  </Show>
-                  <KindName dir="auto">
-                    {type.name}
-                    <Show when={(type as { description?: string }).description}>
-                      <KindLine>
-                        {(type as { description?: string }).description}
-                      </KindLine>
+          <Group>
+            <GroupLabel data-field-label id="ticket-kinds">
+              <Trans>What is it about?</Trans>
+            </GroupLabel>
+            <Kinds role="radiogroup" aria-labelledby="ticket-kinds">
+              <For each={types()}>
+                {(type) => (
+                  <Kind
+                    type="button"
+                    role="radio"
+                    aria-checked={kind() === type.id}
+                    data-testid={`ticket-type-${type.id}`}
+                    onClick={() => setKind(type.id)}
+                  >
+                    <Dot aria-hidden="true" />
+                    <Show when={(type as { emoji?: string }).emoji}>
+                      <KindEmoji aria-hidden="true">
+                        {(type as { emoji?: string }).emoji}
+                      </KindEmoji>
                     </Show>
-                  </KindName>
-                </Kind>
-              )}
-            </For>
-          </Kinds>
-        </Group>
+                    <KindName dir="auto">
+                      {type.name}
+                      <Show
+                        when={(type as { description?: string }).description}
+                      >
+                        <KindLine>
+                          {(type as { description?: string }).description}
+                        </KindLine>
+                      </Show>
+                    </KindName>
+                  </Kind>
+                )}
+              </For>
+            </Kinds>
+          </Group>
         </Show>
         <TextField
           label={t`In a few words (optional)`}

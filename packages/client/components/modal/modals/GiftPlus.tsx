@@ -178,7 +178,7 @@ export function GiftPlusModal(
         }
       >
         <Body>
-          <Label>
+          <Label data-field-label>
             <Trans>Who is it for?</Trans>
           </Label>
           {/* search and list are one box, as in the other windows: the
@@ -236,7 +236,7 @@ export function GiftPlusModal(
             </Friends>
           </Picker>
 
-          <Label>
+          <Label data-field-label>
             <Trans>How long?</Trans>
           </Label>
           <ChoiceCards
@@ -246,7 +246,7 @@ export function GiftPlusModal(
             aria-label={t`Gift length`}
           />
 
-          <Label for="gift-note">
+          <Label data-field-label for="gift-note">
             <Trans>Note (optional)</Trans>
           </Label>
           <Note

@@ -80,7 +80,9 @@ export function NumberStepper(props: {
   return (
     <Wrap data-size={props.size ?? "md"}>
       <Show when={props.label}>
-        <Label for={id}>{props.label}</Label>
+        <Label data-field-label for={id}>
+          {props.label}
+        </Label>
       </Show>
       <Box
         data-invalid={props["aria-invalid"] ? "" : undefined}

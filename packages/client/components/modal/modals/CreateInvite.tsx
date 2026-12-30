@@ -146,7 +146,7 @@ export function CreateInviteModal(
       description={
         <Trans>Send it straight to a friend, or share the link.</Trans>
       }
-      width={480}
+      width={474}
     >
       {/* fills the dialog: see Dialog, data-dialog-fill */}
       <Body data-dialog-fill>
@@ -211,7 +211,7 @@ export function CreateInviteModal(
           </Friends>
         </Show>
 
-        <Label>
+        <Label data-field-label>
           <Trans>Or send an invite link to a friend</Trans>
         </Label>
         <LinkRow>

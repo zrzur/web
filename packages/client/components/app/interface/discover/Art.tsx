@@ -69,8 +69,6 @@ const Frame = styled("div", {
     position: "absolute",
     inset: 0,
     overflow: "hidden",
-    // the same glow as the top of the page, so a drawn picture belongs to it
-    backgroundImage: "var(--dz-glow)",
     "& svg, & img": {
       display: "block",
       width: "100%",
