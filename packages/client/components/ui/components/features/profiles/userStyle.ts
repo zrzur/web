@@ -146,7 +146,7 @@ const ARABIC = "'IBM Plex Sans Arabic'";
 
 /**
  * Display-name fonts: what ships with the system, and open fonts already in
- * the app (all SIL OFL 1.1, `@fontsource/*` in THIRD-PARTY-LICENSES.md), each
+ * the app (all SIL OFL 1.1, `@fontsource/*` in docs/THIRD-PARTY-LICENSES.md), each
  * loaded the first time a name uses it.
  */
 export const NAME_FONTS: {
