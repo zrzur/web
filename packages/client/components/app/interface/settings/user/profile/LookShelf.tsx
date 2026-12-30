@@ -182,7 +182,6 @@ export function LookShelf(props: {
               <Maker>
                 <Trans>Wearing now</Trans>
               </Maker>
-              <Tick />
             </Tile>
           )}
         </Show>
@@ -203,9 +202,6 @@ export function LookShelf(props: {
               <Maker>
                 <bdi>{creatorName(creators()[item.creator_id])}</bdi>
               </Maker>
-              <Show when={props.value === ref(item)}>
-                <Tick />
-              </Show>
             </Tile>
           )}
         </For>
@@ -244,15 +240,6 @@ export function LookShelf(props: {
         </Match>
       </Switch>
     </Shelf>
-  );
-}
-
-/** the check on the design worn */
-function Tick() {
-  return (
-    <Check aria-hidden="true">
-      <Icon name="check" size={12} />
-    </Check>
   );
 }
 
@@ -367,23 +354,6 @@ const Maker = styled("span", {
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
-  },
-});
-
-const Check = styled("span", {
-  base: {
-    // the opposite corner to the heart
-    position: "absolute",
-    top: "6px",
-    insetInlineEnd: "6px",
-    display: "grid",
-    placeItems: "center",
-    width: "20px",
-    height: "20px",
-    borderRadius: "50%",
-    background: "var(--z-accent)",
-    color: "var(--z-accent-text, white)",
-    "--z-icon-color": "currentColor",
   },
 });
 

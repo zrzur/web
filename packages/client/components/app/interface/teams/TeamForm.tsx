@@ -1233,7 +1233,7 @@ const RemoveChip = styled("button", {
     height: "18px",
     padding: 0,
     border: 0,
-    borderRadius: "999px",
+    borderRadius: "6px",
     background: "none",
     cursor: "pointer",
     "--z-icon-color": "var(--z-fg-secondary)",

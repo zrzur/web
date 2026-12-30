@@ -849,7 +849,7 @@ const ClearButton = styled("button", {
     placeItems: "center",
     width: "24px",
     height: "24px",
-    borderRadius: "999px",
+    borderRadius: "8px",
     cursor: "pointer",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",

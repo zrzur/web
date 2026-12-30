@@ -1392,8 +1392,6 @@ const BuiltinMark = styled("span", {
     width: "28px",
     height: "28px",
     flexShrink: 0,
-    borderRadius: "50%",
-    background: "var(--z-box-bg)",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "currentColor",
   },

@@ -1183,7 +1183,7 @@ const EditHint = styled("span", {
     placeItems: "center",
     width: "28px",
     height: "28px",
-    borderRadius: "50%",
+    borderRadius: "8px",
     background: "rgb(0 0 0 / 0.55)",
     color: "#fff",
     "--z-icon-color": "#fff",

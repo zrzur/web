@@ -14,7 +14,7 @@ export type Props = {
    * Button size
    * @default thin
    */
-  readonly size?: "thin" | "normal";
+  readonly size?: "thin" | "normal" | "list";
 
   /**
    * Button attention

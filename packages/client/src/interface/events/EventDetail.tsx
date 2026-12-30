@@ -1414,7 +1414,7 @@ const RoundAction = styled("button", {
     placeItems: "center",
     width: "32px",
     height: "32px",
-    borderRadius: "50%",
+    borderRadius: "10px",
     cursor: "pointer",
     color: "var(--z-fg-secondary)",
     background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",

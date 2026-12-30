@@ -655,8 +655,6 @@ const EmptyIcon = styled("span", {
     height: "48px",
     display: "grid",
     placeItems: "center",
-    borderRadius: "50%",
-    background: "var(--z-hover)",
     "--z-icon-color": "var(--z-fg-muted)",
   },
 });
