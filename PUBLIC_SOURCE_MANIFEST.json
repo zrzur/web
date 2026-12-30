@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "85d4f24e4155b56b05b8ce4ad98d82b3b65d4d595dd41dd6ae82bb65d0eda657",
-      "bytes": 305789,
+      "sha256": "c21bc9ced40f68ebc21d1cb3a6eb1dbd1fa2550974a2db92f53825e8b945b8b4",
+      "bytes": 305932,
       "category": "public-documentation"
     },
     {
@@ -7732,14 +7732,14 @@
     },
     {
       "path": "packages/client/components/rtc/screenShare.test.ts",
-      "sha256": "775e738f3e2a1442aafd6a342fdf70d4311743b8a70b21d8cc9cccdfa8db8ddf",
-      "bytes": 18335,
+      "sha256": "b616f3dbb8a938af631e117d35661abd04bad7a740fcf269205b9dcb0883c0c3",
+      "bytes": 18507,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/rtc/screenShare.ts",
-      "sha256": "464f5b3c792cfef40aebe6860e4e844f693c2d3761e2d7feceb441590bf7b72d",
-      "bytes": 20369,
+      "sha256": "11fb420c49e4ec820b204409d9835dcf14f94bd210918e5d263af7afce0abbab",
+      "bytes": 20808,
       "category": "product-source-or-build-manifest"
     },
     {

@@ -145,6 +145,11 @@ describe("capture and publish options", () => {
       // one layer: viewers are never moved down to a smaller copy
       simulcast: false,
       degradationPreference: "maintain-framerate",
+      // the shared sound: both sides, clear, and quiet parts stay
+      audioPreset: { maxBitrate: 128_000 },
+      forceStereo: true,
+      dtx: false,
+      red: false,
     });
   });
 
