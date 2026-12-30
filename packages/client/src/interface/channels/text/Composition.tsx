@@ -57,6 +57,7 @@ import {
 } from "@revolt/app/interface/channels/text/activeComposer";
 import {
   applyBuiltin,
+  attachInteractions,
   CommandPicker,
   runActiveCommand,
 } from "@revolt/app/interface/channels/text/interactions";
@@ -137,6 +138,9 @@ export function MessageComposition(props: Props) {
   const state = useState();
   const { t } = useLingui();
   const client = useClient();
+  // a command can be sent from every composer (a voice room's chat and a
+  // thread too), so every composer hears the bot's answer
+  attachInteractions(client());
   const botDms = useBotDms();
   const { limits } = useInstance();
   const { openModal, isOpen, showError } = useModals();

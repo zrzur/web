@@ -12,6 +12,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 ### Fixed
 
 - Invite and gift links: the Copy button follows the corners of its box, and waits as a quiet button until the link is there instead of a faded accent one.
+- Bot commands in the chat of a voice room answer also when that room is the first thing opened; before, every command said "The bot did not respond in time" until a text channel had been opened once.
 
 ## [27.0.3] - 2026-12-24
 

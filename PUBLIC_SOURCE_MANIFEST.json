@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c26473154e994dfdde62a39a498950cded3bb6748b56ea2717cbc4c2ee8ed24e",
-      "bytes": 305588,
+      "sha256": "85d4f24e4155b56b05b8ce4ad98d82b3b65d4d595dd41dd6ae82bb65d0eda657",
+      "bytes": 305789,
       "category": "public-documentation"
     },
     {
@@ -39946,8 +39946,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/text/Composition.tsx",
-      "sha256": "a1da2dead74a65958c4ac3d1ee331e9cf325578ad5306c8dcfddbc3fb672b7ca",
-      "bytes": 51139,
+      "sha256": "cc8cf3180137d3e35fd5c9b364420b214b7f8efd469909d291f1257bcab9a441",
+      "bytes": 51326,
       "category": "product-source-or-build-manifest"
     },
     {
