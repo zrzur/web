@@ -49820,3 +49820,35 @@ msgstr "角色名称样式"
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Members show the name style of their highest role that has one, instead of their own. Off: everyone shows their own."
 msgstr "成员显示其拥有名称样式的最高角色的样式，而不是自己的。关闭时：每个人显示自己的样式。"
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Grid view"
+msgstr "网格视图"
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Show my own camera"
+msgstr "显示我的摄像头"
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Show people without video"
+msgstr "显示没有视频的人"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Card size"
+msgstr "卡片大小"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Small card"
+msgstr "小卡片"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Medium card"
+msgstr "中卡片"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Large card"
+msgstr "大卡片"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+msgid "Invite to voice"
+msgstr "邀请加入语音"

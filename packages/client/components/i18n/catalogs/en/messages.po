@@ -51499,3 +51499,35 @@ msgstr "Role name styles"
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Members show the name style of their highest role that has one, instead of their own. Off: everyone shows their own."
 msgstr "Members show the name style of their highest role that has one, instead of their own. Off: everyone shows their own."
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Grid view"
+msgstr "Grid view"
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Show my own camera"
+msgstr "Show my own camera"
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Show people without video"
+msgstr "Show people without video"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Card size"
+msgstr "Card size"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Small card"
+msgstr "Small card"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Medium card"
+msgstr "Medium card"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Large card"
+msgstr "Large card"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+msgid "Invite to voice"
+msgstr "Invite to voice"

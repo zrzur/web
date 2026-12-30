@@ -67,7 +67,7 @@ const Note = styled("div", {
       width: "28px",
       height: "28px",
       marginTop: "-5px",
-      borderRadius: "999px",
+      borderRadius: "8px",
       cursor: "pointer",
       "--z-icon-color": "var(--z-fg-secondary)",
     },

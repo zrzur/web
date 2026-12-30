@@ -47,6 +47,7 @@ import { FocusedParticipant, watchCallSize } from "../callCard/CallFocus";
 import { IosShareNote } from "../callCard/IosShareNote";
 import { ParticipantTile } from "../callCard/ParticipantTile";
 import { toggleScreenFullscreen } from "../callCard/screenFullscreen";
+import { othersRows } from "../callCard/tileGrid";
 import { ControlButton } from "../callCard/VoiceCallCardActions";
 import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 
@@ -613,10 +614,28 @@ function FocusView(props: {
 }) {
   const voice = useVoice();
   let ref: HTMLDivElement | undefined;
-  onMount(() => watchCallSize(ref));
+  const [size, setSize] = createSignal({ width: 0, height: 0 });
+  onMount(() => watchCallSize(ref, setSize));
+  // four in a row, the rest beneath, as in a voice room
+  const rows = createMemo(() =>
+    othersRows(
+      Math.max(voice.vidTracks().length - 1, 0) + props.waiting().length,
+      size().width,
+      size().height,
+    ),
+  );
 
   return (
-    <div ref={ref} class="z-dmcall-focus" data-dm-call-focus>
+    <div
+      ref={ref}
+      class="z-dmcall-focus"
+      data-dm-call-focus
+      style={{
+        "--vc-others-tile": `${rows().tile}px`,
+        "--vc-others-row": `${rows().row}px`,
+        "--vc-others-height": `${rows().height + 8}px`,
+      }}
+    >
       <FocusedParticipant />
       {/* a phone keeps the faces in view, small (owner, 2026-11-29); on a
           computer the button that hides them is in the stage's corner
@@ -859,7 +878,7 @@ type Size = "xs" | "sm";
 function MicButton(props: { size: Size }) {
   const { t } = useLingui();
   const voice = useVoice();
-  const iconSize = () => (props.size === "xs" ? 20 : 24);
+  const iconSize = () => (props.size === "xs" ? 18 : 24);
 
   return (
     <ControlButton
@@ -928,7 +947,7 @@ function HangUp(props: { size: Size }) {
       label={t`Disconnect`}
       onClick={() => voice.disconnect()}
     >
-      <Icon name="call-end" size={props.size === "xs" ? 20 : 24} />
+      <Icon name="call-end" size={props.size === "xs" ? 18 : 24} />
     </ControlButton>
   );
 }

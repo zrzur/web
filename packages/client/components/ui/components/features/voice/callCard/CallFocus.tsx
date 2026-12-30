@@ -5,7 +5,6 @@ import { TrackLoop } from "solid-livekit-components";
 import { styled } from "styled-system/jsx";
 
 import { useVoice } from "@revolt/rtc";
-import { IconButton } from "@revolt/ui/components/design";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ParticipantTile } from "./ParticipantTile";
@@ -22,12 +21,16 @@ import { ParticipantTile } from "./ParticipantTile";
  * The size of the call area, for the focused tile to keep its picture's
  * shape inside it (ParticipantTile: --vc-w, --vc-h). Call inside onMount.
  */
-export function watchCallSize(element: HTMLElement | undefined) {
+export function watchCallSize(
+  element: HTMLElement | undefined,
+  onSize?: (size: { width: number; height: number }) => void,
+) {
   if (!element) return;
   createResizeObserver(element, ({ width, height }, el) => {
     if (el === element) {
       element.style.setProperty("--vc-w", `${width}px`);
       element.style.setProperty("--vc-h", `${height}px`);
+      onSize?.({ width, height });
     }
   });
 }
@@ -50,32 +53,59 @@ export function FocusedParticipant() {
 }
 
 /**
- * Hide or show the strip of the others under the focused tile: a plain
- * button among the call's own buttons, shown only while a tile is large.
- * Owner, 2026-12-06: the round button that sat for good in the middle of
- * the picture's bottom edge covered the shared screen.
+ * Hides the people under a large tile and brings them back: right above
+ * them, with how many they are, as in the desktop app. Not over the
+ * picture: a round button there covered the shared screen (2026-12-06).
  */
-export function OthersToggle() {
+export function OthersToggle(props: { count: number }) {
   const voice = useVoice();
   const { t } = useLingui();
-  const label = () => (voice.showBar() ? t`Hide others` : t`Show others`);
 
   return (
-    <Show when={voice.focusId()}>
-      <IconButton
-        size="sm"
-        variant="toolbar"
-        aria-label={label()}
+    <Show when={voice.focusId() && props.count}>
+      <Others
+        type="button"
         aria-pressed={voice.showBar()}
         data-call-others-toggle
-        onPress={() => voice.toggleShowBar()}
-        use:floating={{ tooltip: { placement: "top", content: label() } }}
+        onClick={() => voice.toggleShowBar()}
       >
-        <Icon name="users" size={20} />
-      </IconButton>
+        <Icon name="users" size={16} />
+        {voice.showBar() ? t`Hide others` : t`Show others`}
+        <span>{props.count}</span>
+        <Icon name={voice.showBar() ? "caret-down" : "caret-up"} size={14} />
+      </Others>
     </Show>
   );
 }
+
+const Others = styled("button", {
+  base: {
+    alignSelf: "center",
+    flexShrink: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    height: "28px",
+    padding: "0 10px",
+    border: "none",
+    borderRadius: "8px",
+    background: "transparent",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "currentColor",
+    fontFamily: "inherit",
+    fontSize: "12px",
+    fontWeight: 600,
+    cursor: "pointer",
+    "& span:not(.z-icon)": { color: "var(--z-fg-muted)" },
+    _hover: {
+      background: "var(--z-nav-hover)",
+      color: "var(--z-fg-primary)",
+    },
+    _focusVisible: { outline: "2px solid var(--z-focus)" },
+    // a phone's strip is swiped, it has no such button
+    _phone: { display: "none" },
+  },
+});
 
 const FocusBox = styled("div", {
   base: {
