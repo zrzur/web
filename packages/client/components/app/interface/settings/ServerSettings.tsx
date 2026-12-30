@@ -341,7 +341,7 @@ const Config: SettingsConfiguration<Server> = {
           entries: [
             page(
               "overview",
-              "identification-card",
+              "info",
               <Trans>Overview</Trans>,
               <Trans>Name, picture, description and notifications.</Trans>,
             ),
@@ -390,7 +390,7 @@ const Config: SettingsConfiguration<Server> = {
             ),
             page(
               "insights",
-              "waveform",
+              "chart-bar",
               <Trans context="server insights">Insights</Trans>,
               <Trans>Joins, messages and activity, day by day.</Trans>,
               !manage(),
@@ -424,7 +424,7 @@ const Config: SettingsConfiguration<Server> = {
             ),
             page(
               "stickers",
-              "image",
+              "sticker",
               <Trans>Stickers</Trans>,
               <Trans>Pictures members send on their own.</Trans>,
             ),
@@ -477,7 +477,7 @@ const Config: SettingsConfiguration<Server> = {
             ),
             page(
               "lobby",
-              "house",
+              "hand-waving",
               <Trans context="server-settings">Lobby</Trans>,
               <Trans>What new members see first.</Trans>,
               !lobbyOn(),

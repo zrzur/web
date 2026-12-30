@@ -725,6 +725,13 @@ export function createZrzurSemanticVariables(
       : theme.density === "spacious"
         ? "40px"
         : "34px";
+  // the rows of the side lists (channels, home): the desktop app's 36 px
+  const listRowHeight =
+    theme.density === "compact"
+      ? "32px"
+      : theme.density === "spacious"
+        ? "40px"
+        : "36px";
   const baseGroupSpacing = theme.messageGroupSpacing ?? 12;
   const groupSpacing =
     theme.density === "compact"
@@ -993,6 +1000,7 @@ export function createZrzurSemanticVariables(
       : "var(--z-nav-selected)",
     "--z-hover": "var(--z-nav-hover)",
     "--z-selected": "var(--z-nav-selected)",
+    "--z-nav-active": "var(--z-nav-selected)",
     "--z-nav-icon": "var(--z-icon-muted)",
     // rail / unread edge only — not a fill behind every selected row
     "--z-nav-active-bar": "var(--z-unread, var(--z-fg-primary))",
@@ -1277,6 +1285,7 @@ export function createZrzurSemanticVariables(
     "--z-status-error": dark ? d.error : l.danger,
     "--z-density-pad": densityPad,
     "--z-row-height": rowHeight,
+    "--z-list-row-height": listRowHeight,
     "--message-group-spacing": `${groupSpacing}px`,
     /* Restrained atmosphere — a faint accent wash, not a full-scene gradient */
     "--z-atmosphere": "none",

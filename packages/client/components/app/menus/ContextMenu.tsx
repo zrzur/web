@@ -150,7 +150,7 @@ export const ContextMenuItem = styled("a", {
     // that read clearly, one icon size, a softly rounded row
     borderRadius: "var(--z-shape-row, 8px)",
     fontSize: "15px",
-    fontWeight: 500,
+    fontWeight: 400,
     lineHeight: "20px",
     color: "color-mix(in srgb, var(--z-fg-primary) 86%, var(--z-fg-secondary))",
     "--z-icon-color": "var(--z-icon-muted)",

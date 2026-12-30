@@ -3,7 +3,8 @@
 These files in this folder are Zrzur's own drawings, not from Hugeicons, and fall under this repository's licence:
 
 - `poll.svg`: three result bars of different lengths, for polls.
-- `ticket.svg`: a solid admission ticket with a notch on each side and a tear line of three cut-out dashes, for tickets (filled in every Appearance style).
+- `ticket.svg`: an admission ticket in outline with a notch on each side and a dashed tear line, for tickets.
+- `chart-bar.svg`: three upright bars, for a server's insights; the sound wave there read as audio.
 - `game-controller.svg`: a rounded gamepad with a cross pad and two buttons, for games.
 - `feather.svg`: a quill feather with its shaft and two barbs, for Zrzur's Feathers (server boosts).
 - `keyboard.svg`: a plain keyboard (two rows of keys and a space bar, no cable), for keyboard shortcuts; Hugeicons' keyboard has a cable on top that reads as a robot's antenna at 20 px.

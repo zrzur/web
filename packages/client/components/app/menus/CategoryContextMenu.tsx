@@ -9,9 +9,10 @@ import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 
 import {
+  add as MdAdd,
   badge as MdBadge,
+  create_new_folder as MdCreateNewFolder,
   delete as MdDelete,
-  library_add as MdLibraryAdd,
   mark_chat_read as MdMarkChatRead,
 } from "@revolt/ui/icons/legacy";
 
@@ -133,10 +134,10 @@ export function CategoryContextMenu(props: {
       </Show>
 
       <Show when={props.server.havePermission("ManageChannel")}>
-        <ContextMenuButton icon={MdLibraryAdd} onClick={createChannel}>
+        <ContextMenuButton icon={MdAdd} onClick={createChannel}>
           <Trans>Create channel</Trans>
         </ContextMenuButton>
-        <ContextMenuButton icon={MdLibraryAdd} onClick={createCategory}>
+        <ContextMenuButton icon={MdCreateNewFolder} onClick={createCategory}>
           <Trans>Create category</Trans>
         </ContextMenuButton>
       </Show>

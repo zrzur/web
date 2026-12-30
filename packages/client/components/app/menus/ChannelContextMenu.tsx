@@ -11,14 +11,15 @@ import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 
 import {
+  add as MdAdd,
   badge as MdBadge,
+  create_new_folder as MdCreateNewFolder,
   delete as MdDelete,
-  group_add as MdGroupAdd,
-  library_add as MdLibraryAdd,
   link as MdLink,
   logout as MdLogout,
   mark_chat_read as MdMarkChatRead,
   open_in_new as MdOpenInNew,
+  person_add as MdPersonAdd,
   report as MdReport,
   settings as MdSettings,
 } from "@revolt/ui/icons/legacy";
@@ -164,7 +165,7 @@ export function ChannelContextMenu(props: { channel: Channel }) {
           </ContextMenuButton>
         </Show>
         <Show when={props.channel.havePermission("InviteOthers")}>
-          <ContextMenuButton icon={MdGroupAdd} onClick={createInvite}>
+          <ContextMenuButton icon={MdPersonAdd} onClick={createInvite}>
             <Trans>Create invite</Trans>
           </ContextMenuButton>
         </Show>
@@ -197,10 +198,10 @@ export function ChannelContextMenu(props: { channel: Channel }) {
       </Show>
 
       <Show when={props.channel.server?.havePermission("ManageChannel")}>
-        <ContextMenuButton icon={MdLibraryAdd} onClick={createChannel}>
+        <ContextMenuButton icon={MdAdd} onClick={createChannel}>
           <Trans>Create channel</Trans>
         </ContextMenuButton>
-        <ContextMenuButton icon={MdLibraryAdd} onClick={createCategory}>
+        <ContextMenuButton icon={MdCreateNewFolder} onClick={createCategory}>
           <Trans>Create category</Trans>
         </ContextMenuButton>
       </Show>

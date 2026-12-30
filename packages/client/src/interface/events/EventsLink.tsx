@@ -174,12 +174,23 @@ const Row = styled(A, {
     gap: "12px",
     // the same row as a channel: height and the 8 px padding that puts the
     // icon on the list's start line
-    minHeight: "var(--z-row-height, 34px)",
+    minHeight: "var(--z-list-row-height, 36px)",
     marginInline: "8px",
     // no gap between pinned rows, as between channels (owner, 2026-11-20)
     marginBlock: 0,
     "&:first-child": { marginBlockStart: "8px" },
     paddingInline: "8px",
+    position: "relative",
+    // the desktop app's row: 2 px between rows, the name 16 px
+    "@media (min-width: 601px)": {
+      gap: "10px",
+      marginBlockStart: "2px",
+      "&:first-child": { marginBlockStart: "12px" },
+      paddingInline: "10px",
+      fontSize: "16px",
+      lineHeight: "20px",
+      fontWeight: 500,
+    },
     borderRadius: "8px",
     color: "var(--z-fg-secondary)",
     fontSize: "15px",
@@ -189,8 +200,20 @@ const Row = styled(A, {
     _hover: { background: "var(--z-nav-hover)", color: "var(--z-fg-primary)" },
     _focusVisible: { outline: "2px solid var(--z-focus)" },
     "&[aria-current=page]": {
-      background: "var(--z-nav-active)",
+      background: "var(--z-nav-selected)",
       color: "var(--z-fg-primary)",
+      // the small mark that says "here", as on a chosen channel
+      "&::before": {
+        content: "''",
+        position: "absolute",
+        insetInlineStart: 0,
+        top: "50%",
+        width: "3px",
+        height: "16px",
+        translate: "0 -50%",
+        borderRadius: "999px",
+        background: "var(--z-accent)",
+      },
     },
     _phone: { minHeight: "44px" },
   },
