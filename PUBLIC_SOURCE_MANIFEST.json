@@ -15,6 +15,18 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": ".github/CONTRIBUTING.md",
+      "sha256": "74ade348625be324d78f4f781ebf12a610a8f825a273ab600197f86f1fb4a6a6",
+      "bytes": 2281,
+      "category": "reviewed-build-and-ci"
+    },
+    {
+      "path": ".github/SECURITY.md",
+      "sha256": "ab57d1215ae6b406c66170f71b70dda38ed33b3fdcec66b5d6590e354d08b673",
+      "bytes": 1988,
+      "category": "reviewed-build-and-ci"
+    },
+    {
       "path": ".github/dependabot.yml",
       "sha256": "6acf4c4c761682bbd32786b56133c3ff477aeb81c45406a5b0bd975f4a40c441",
       "bytes": 833,
@@ -34,8 +46,8 @@
     },
     {
       "path": ".github/workflows/source-check.yml",
-      "sha256": "a49fc2116ebb0e01c2395e4232401aa7fc6b241e13c1b7a084a958e7e5a2e447",
-      "bytes": 952,
+      "sha256": "dbf90591a8fcf1b504b0a72f3999272f51dc1635d79b8d3d69375e87bd8a4b74",
+      "bytes": 957,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -58,8 +70,8 @@
     },
     {
       "path": ".mise/config.toml",
-      "sha256": "378864ae095bcb283e99863c49c5af89eea41805578efb24c8eab52efdbdcf6b",
-      "bytes": 592,
+      "sha256": "a000b3a813f18b62502fa285a98fe10bfbcb869cf5c0febab4c73557cca91d5a",
+      "bytes": 553,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -148,8 +160,8 @@
     },
     {
       "path": ".mise/tasks/lifecycle/generateemoji",
-      "sha256": "fed28dcb04738ea9191ffb284582fa6b73922480b275dc24c539dbb026cbd6dc",
-      "bytes": 215,
+      "sha256": "f136db50456eb7f76238571da6451cefeb0e1407a889ab4fb178f298489afe48",
+      "bytes": 219,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -196,14 +208,14 @@
     },
     {
       "path": ".mise/tasks/mdbook/_default",
-      "sha256": "38f9bdb3b9861c28d65cebb30f160e688f2cb44db45ac2b5c1034c2de76f9929",
-      "bytes": 106,
+      "sha256": "84095f2e0702ebadcc84d42faf35494f44b5b54dc2d116e678f4760055739bd8",
+      "bytes": 107,
       "category": "reviewed-build-and-ci"
     },
     {
       "path": ".mise/tasks/mdbook/build",
-      "sha256": "10723859e5e38b863acbc7c4323fc28b32323ec9a4624d78a0a094539a0874e4",
-      "bytes": 106,
+      "sha256": "d86a1b2a16cf106e7866b354e30ed48bb16b10a41cdc135d85616c31a61009e8",
+      "bytes": 107,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -237,45 +249,9 @@
       "category": "product-source-or-build-manifest"
     },
     {
-      "path": ".release-please-manifest.json",
-      "sha256": "6726d64d1d0970a092da0041c3df09f1d8fea21dfa9e025c20686de12b217fe8",
-      "bytes": 19,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": ".vscode/extensions.json",
-      "sha256": "346e0fb0b657a776d30126373270c7fcf8e532233e7b64908d2e8d3043608b2f",
-      "bytes": 122,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": ".vscode/launch.json",
-      "sha256": "bcedc0fe282ae7cc40e31a1d612e48d25e0366cc4d087b11bd9a150c3a45d8a7",
-      "bytes": 266,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": ".vscode/settings.json",
-      "sha256": "9d50c1089450ecf9ddca59d89165fec587597677bf305aed3208e4ca8996a1f3",
-      "bytes": 808,
-      "category": "product-source-or-build-manifest"
-    },
-    {
       "path": "CHANGELOG.md",
-      "sha256": "c21bc9ced40f68ebc21d1cb3a6eb1dbd1fa2550974a2db92f53825e8b945b8b4",
-      "bytes": 305932,
-      "category": "public-documentation"
-    },
-    {
-      "path": "CODE_OF_CONDUCT.md",
-      "sha256": "7e96e46b4b380023870b57578c9c6615b7068bc821923a6fff1bb51cbfa50ab2",
-      "bytes": 4955,
-      "category": "public-documentation"
-    },
-    {
-      "path": "CONTRIBUTING.md",
-      "sha256": "ea74efe678bdec135ea44c8944431a239aed5cbb5bab98f97069a748bf6636fa",
-      "bytes": 2238,
+      "sha256": "73e7ea9008bd0b8ac97ad666b3a13db8ffa274e3dd4570cd2b640f850cf1dc5f",
+      "bytes": 306248,
       "category": "public-documentation"
     },
     {
@@ -285,39 +261,21 @@
       "category": "product-source-or-build-manifest"
     },
     {
-      "path": "GUIDELINES.md",
-      "sha256": "6452bd6a6fc05bd8582b234e47cbbe03ebb36e61ee475e547d797ebb3b2f4b9d",
-      "bytes": 1318,
-      "category": "public-documentation"
-    },
-    {
       "path": "LICENSE",
       "sha256": "80fd696e1ccbf756a2978a30a1afdf54cbf8f2a6fbf73ec59dfc5712164aab05",
       "bytes": 34460,
       "category": "license-and-attribution"
     },
     {
-      "path": "MODIFICATIONS.md",
-      "sha256": "8665b4583db2d6985961712d53247b7b8a0a7ff4f6e5f2aa11c4b4f279d88565",
-      "bytes": 6553,
-      "category": "public-documentation"
-    },
-    {
       "path": "NOTICE",
-      "sha256": "bfb0b0f914a162f235c1afa0004024c53b8e4457f522f4fa509dcaacb2d0af0f",
-      "bytes": 2325,
+      "sha256": "2e3221c2112e33a8c3c470052e537fb52c91e6955990ed9db576a40f9488559a",
+      "bytes": 2330,
       "category": "license-and-attribution"
     },
     {
-      "path": "PUBLICATION_POLICY.md",
-      "sha256": "574896cf57512020bf0cc7118a07319cfe33a8c22fba04c19eddd3be7ddee8d3",
-      "bytes": 1319,
-      "category": "public-documentation"
-    },
-    {
       "path": "README.md",
-      "sha256": "b922e41b19b9674b7d2368744ee0a38a6201bc97c07874fb4f97f3b77ecccc97",
-      "bytes": 7469,
+      "sha256": "d1e094ac53278e83e71b6512fd6258673a2d40e4f092d4b14d6aa7eaa4457ea4",
+      "bytes": 8924,
       "category": "public-documentation"
     },
     {
@@ -325,162 +283,6 @@
       "sha256": "315570e454cdf4930403d0891e3e587b2d4f486145d6db174105f789606fcf96",
       "bytes": 281,
       "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "SECURITY.md",
-      "sha256": "ab57d1215ae6b406c66170f71b70dda38ed33b3fdcec66b5d6590e354d08b673",
-      "bytes": 1988,
-      "category": "public-documentation"
-    },
-    {
-      "path": "THIRD-PARTY-LICENSES.md",
-      "sha256": "7d0e4cbdf615b8b362fe1b4bc1e9779d69bd84d5c5a762736712091735f23308",
-      "bytes": 58637,
-      "category": "license-and-attribution"
-    },
-    {
-      "path": "ZRZUR_RELEASE.md",
-      "sha256": "bbbfb1ad88c883cbaa1d269f7e057cc22db57fc4f67672cf130339a1dbd4e824",
-      "bytes": 3576,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/.gitignore",
-      "sha256": "3c4dbff9eeda9410a0b9eb423472981db8997d666388b4cd2424700c3974d64b",
-      "bytes": 5,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/book.toml",
-      "sha256": "371a75d69e8bf6849b090c4eced4684fc8ac34b6c46fa1d70c710db201c182f9",
-      "bytes": 68,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/SUMMARY.md",
-      "sha256": "31a3b46bbbcf93d71033ca36b14add027008b7d1fc11be3b4406cd7d577fe53d",
-      "bytes": 1398,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/client/session-lifecycle.md",
-      "sha256": "3de1b35970686890da69be8b0e934b94cef2c8c9481d3b9270b73d08b27aad4d",
-      "bytes": 7499,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/client/user-limits.md",
-      "sha256": "f45848be76e5b6eccf2016aa07951f6bcc6ad629b1d8914b724afb38ca69416f",
-      "bytes": 1299,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/i18n/translating-errors.md",
-      "sha256": "f674b3147bde53fed0bf62b9ba486c7517451464ff5f51d462287dd13ae7e247",
-      "bytes": 420,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/i18n/using-dayjs.md",
-      "sha256": "82cbbe581a80e0cf64b9a21e59b02cba32753cfbdcd51c5ddb8320a26aee65c7",
-      "bytes": 279,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/i18n/using-durations.md",
-      "sha256": "64a6b136dd878e29ffcdc5a777e8f6e88d3282f9fcab308e56f6f104bd054e8a",
-      "bytes": 532,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/i18n/using-lingui.md",
-      "sha256": "0874e54b14384c43fc5141218703791869e8f7f488912c5fcc510a7e09928167",
-      "bytes": 1036,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/modal/guidelines.md",
-      "sha256": "d8e4e0568683b5949c13214be37d7fe4ba0d9473e101b17d463fa9709f05bbed",
-      "bytes": 1034,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/state/creating.md",
-      "sha256": "a95d83938e58c3bc667f39f8508db5b178dec20436fcc8ffa3ea7deea6507c30",
-      "bytes": 5412,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/state/state.md",
-      "sha256": "debaa000ab37900e8141d393d2b1186f3f32f33a61266312b3766b87b1e71f98",
-      "bytes": 2048,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/ui/themes/reference.md",
-      "sha256": "053d4631253cb48d95303020502af72946021272c4a6f0fe5cefd68ce594279b",
-      "bytes": 1642,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/components/ui/tools/form2.md",
-      "sha256": "c71dbe5d7f3fa430f3f9452c998eb550b4740414cc259371ca522615d069c36b",
-      "bytes": 1956,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/contribution-guide.md",
-      "sha256": "a2e0109f410dca34922e45d3fb97c72769fcfdcbf99968441c813e4552aa97d6",
-      "bytes": 756,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/feature-matrix.md",
-      "sha256": "1fbdb98c00577c4b6aa216e83e6143ce581d401f206a565e4ec63c25773a7fcc",
-      "bytes": 14113,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/hello.md",
-      "sha256": "7b73d39776fd3e049493f34736febca95b126940c0063eaf11182941c904eb73",
-      "bytes": 379,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/responsive/device.md",
-      "sha256": "51d6448cf384d9dad7106a0fe4d10af0223e95ffbdb2c81da25119324f35498c",
-      "bytes": 1655,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/responsive/feature-detection.md",
-      "sha256": "976ac01d24bba497bda665bc355cf8947ed508c051ef758e811b37e9f6b8793a",
-      "bytes": 408,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/user-interface/channels/text-channels.md",
-      "sha256": "c93701964d7326858605f52e9dd8227b9239b8f0394a130e90fcf97a03febba3",
-      "bytes": 4535,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/user-interface/icons.md",
-      "sha256": "d49bdcab69b2cd074a32ce012e523683313f6774ab6e42253a8dfa80fd460797",
-      "bytes": 872,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/user-interface/navigation/conversations.md",
-      "sha256": "a11a391df5ab830fad7599e0fb18d0f3388a836dee3703cab6c453082f47734a",
-      "bytes": 363,
-      "category": "public-documentation"
-    },
-    {
-      "path": "doc/src/user-interface/navigation/server-sidebar.md",
-      "sha256": "783d2b3b752f325d553f186df53d804728a54b95451f524f49fccc0411103538",
-      "bytes": 956,
-      "category": "public-documentation"
     },
     {
       "path": "docker/csp.js",
@@ -525,57 +327,177 @@
       "category": "synthetic-test-source-or-fixture"
     },
     {
+      "path": "docs/.gitignore",
+      "sha256": "3c4dbff9eeda9410a0b9eb423472981db8997d666388b4cd2424700c3974d64b",
+      "bytes": 5,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/GUIDELINES.md",
+      "sha256": "6452bd6a6fc05bd8582b234e47cbbe03ebb36e61ee475e547d797ebb3b2f4b9d",
+      "bytes": 1318,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/MODIFICATIONS.md",
+      "sha256": "8665b4583db2d6985961712d53247b7b8a0a7ff4f6e5f2aa11c4b4f279d88565",
+      "bytes": 6553,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/PUBLICATION_POLICY.md",
+      "sha256": "574896cf57512020bf0cc7118a07319cfe33a8c22fba04c19eddd3be7ddee8d3",
+      "bytes": 1319,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/THIRD-PARTY-LICENSES.md",
+      "sha256": "7d0e4cbdf615b8b362fe1b4bc1e9779d69bd84d5c5a762736712091735f23308",
+      "bytes": 58637,
+      "category": "license-and-attribution"
+    },
+    {
+      "path": "docs/ZRZUR_RELEASE.md",
+      "sha256": "bbbfb1ad88c883cbaa1d269f7e057cc22db57fc4f67672cf130339a1dbd4e824",
+      "bytes": 3576,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/book.toml",
+      "sha256": "371a75d69e8bf6849b090c4eced4684fc8ac34b6c46fa1d70c710db201c182f9",
+      "bytes": 68,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/SUMMARY.md",
+      "sha256": "31a3b46bbbcf93d71033ca36b14add027008b7d1fc11be3b4406cd7d577fe53d",
+      "bytes": 1398,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/client/session-lifecycle.md",
+      "sha256": "3de1b35970686890da69be8b0e934b94cef2c8c9481d3b9270b73d08b27aad4d",
+      "bytes": 7499,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/client/user-limits.md",
+      "sha256": "f45848be76e5b6eccf2016aa07951f6bcc6ad629b1d8914b724afb38ca69416f",
+      "bytes": 1299,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/i18n/translating-errors.md",
+      "sha256": "f674b3147bde53fed0bf62b9ba486c7517451464ff5f51d462287dd13ae7e247",
+      "bytes": 420,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/i18n/using-dayjs.md",
+      "sha256": "82cbbe581a80e0cf64b9a21e59b02cba32753cfbdcd51c5ddb8320a26aee65c7",
+      "bytes": 279,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/i18n/using-durations.md",
+      "sha256": "64a6b136dd878e29ffcdc5a777e8f6e88d3282f9fcab308e56f6f104bd054e8a",
+      "bytes": 532,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/i18n/using-lingui.md",
+      "sha256": "0874e54b14384c43fc5141218703791869e8f7f488912c5fcc510a7e09928167",
+      "bytes": 1036,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/modal/guidelines.md",
+      "sha256": "d8e4e0568683b5949c13214be37d7fe4ba0d9473e101b17d463fa9709f05bbed",
+      "bytes": 1034,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/state/creating.md",
+      "sha256": "a95d83938e58c3bc667f39f8508db5b178dec20436fcc8ffa3ea7deea6507c30",
+      "bytes": 5412,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/state/state.md",
+      "sha256": "debaa000ab37900e8141d393d2b1186f3f32f33a61266312b3766b87b1e71f98",
+      "bytes": 2048,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/ui/themes/reference.md",
+      "sha256": "053d4631253cb48d95303020502af72946021272c4a6f0fe5cefd68ce594279b",
+      "bytes": 1642,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/components/ui/tools/form2.md",
+      "sha256": "c71dbe5d7f3fa430f3f9452c998eb550b4740414cc259371ca522615d069c36b",
+      "bytes": 1956,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/contribution-guide.md",
+      "sha256": "fc3a877e39664f698e86626faea88ae73b8a6232fd08cb5cf1f5154797ea5301",
+      "bytes": 761,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/feature-matrix.md",
+      "sha256": "1fbdb98c00577c4b6aa216e83e6143ce581d401f206a565e4ec63c25773a7fcc",
+      "bytes": 14113,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/hello.md",
+      "sha256": "7b73d39776fd3e049493f34736febca95b126940c0063eaf11182941c904eb73",
+      "bytes": 379,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/responsive/device.md",
+      "sha256": "51d6448cf384d9dad7106a0fe4d10af0223e95ffbdb2c81da25119324f35498c",
+      "bytes": 1655,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/responsive/feature-detection.md",
+      "sha256": "976ac01d24bba497bda665bc355cf8947ed508c051ef758e811b37e9f6b8793a",
+      "bytes": 408,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/user-interface/channels/text-channels.md",
+      "sha256": "c93701964d7326858605f52e9dd8227b9239b8f0394a130e90fcf97a03febba3",
+      "bytes": 4535,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/user-interface/icons.md",
+      "sha256": "d49bdcab69b2cd074a32ce012e523683313f6774ab6e42253a8dfa80fd460797",
+      "bytes": 872,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/user-interface/navigation/conversations.md",
+      "sha256": "a11a391df5ab830fad7599e0fb18d0f3388a836dee3703cab6c453082f47734a",
+      "bytes": 363,
+      "category": "public-documentation"
+    },
+    {
+      "path": "docs/src/user-interface/navigation/server-sidebar.md",
+      "sha256": "783d2b3b752f325d553f186df53d804728a54b95451f524f49fccc0411103538",
+      "bytes": 956,
+      "category": "public-documentation"
+    },
+    {
       "path": "eslint.config.mjs",
       "sha256": "1b61a96ad880e4d4f1a4eaccaa9aaa416dac4d418e2f833a849c701c97b2f895",
       "bytes": 5061,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "flake.lock",
-      "sha256": "0e9a360bc49bfc41a44f060f3dfe322aad950c098b0c44ed230556c17d1f565b",
-      "bytes": 1114,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "flake.nix",
-      "sha256": "4d508576ea16693043cb91aa59c6a90b87bfa51acf973a71cd6aca9e6c278335",
-      "bytes": 2702,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "git-town.toml",
-      "sha256": "2aaf30c8e96c4f00454cfa4b33539cf0e21153bd7212849c36eb9ce10ca70d3f",
-      "bytes": 167,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "lifecycle/deno.json",
-      "sha256": "c084ba5d48f4408cb9825e534abaf64562c86804cee0a6981554bd7c8cd1d20c",
-      "bytes": 61,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "lifecycle/deno.lock",
-      "sha256": "dbb716d3072d38186ca4173f800c0b4f58975dd9e70d9a00307c4919ca096ff7",
-      "bytes": 511,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "lifecycle/emoji-extensions.json",
-      "sha256": "b5444ea6a911f8cf7a125cd9cb68da519812a7b1126afed576c28c520eec75c3",
-      "bytes": 6935,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "lifecycle/generateEmojiMapping.ts",
-      "sha256": "9d5d6e853febded51c1e3561960683d6df6b69083d97642197e412702fe8ad2f",
-      "bytes": 3291,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "lifecycle/migrateTranslations.ts",
-      "sha256": "cb2c5a46065a593c5bc9e9b89244a1c73c67c17c686bac9bd0f52c7825b1458d",
-      "bytes": 2144,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10030,8 +9952,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/userStyle.ts",
-      "sha256": "6ad67939f3d19c988a63368927fdcb0643ed7e878822e969f7fe98e5acc5cdba",
-      "bytes": 25367,
+      "sha256": "5982c8d60bdaf9ed947e9afd09c794daf0831783cdf335492bd19c9158233198",
+      "bytes": 25372,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42544,8 +42466,8 @@
     },
     {
       "path": "packages/client/vendor/zrzur-e2ee/SOURCES.md",
-      "sha256": "7b8b7cb7fb18517ce53aab9a48ab17d34fae45396d7cdc25a96bc51571b27880",
-      "bytes": 1774,
+      "sha256": "3032340a4b76860244065f3578f36afcfd36366323a422d861dde95532a56ed8",
+      "bytes": 1779,
       "category": "public-documentation"
     },
     {
@@ -43221,16 +43143,28 @@
       "category": "product-source-or-build-manifest"
     },
     {
-      "path": "release-please-config.json",
-      "sha256": "fd4718f041a4a12c266057959d8401d742162a8c26e6cbfaead6631c9c24a6d2",
-      "bytes": 343,
-      "category": "product-source-or-build-manifest"
+      "path": "scripts/emoji/deno.json",
+      "sha256": "c084ba5d48f4408cb9825e534abaf64562c86804cee0a6981554bd7c8cd1d20c",
+      "bytes": 61,
+      "category": "reviewed-build-and-ci"
     },
     {
-      "path": "renovate.json",
-      "sha256": "80c64c0fe5be6b35ac01f60722065d6c60ac0001b6b1038936cc5504582471ce",
-      "bytes": 213,
-      "category": "product-source-or-build-manifest"
+      "path": "scripts/emoji/deno.lock",
+      "sha256": "dbb716d3072d38186ca4173f800c0b4f58975dd9e70d9a00307c4919ca096ff7",
+      "bytes": 511,
+      "category": "reviewed-build-and-ci"
+    },
+    {
+      "path": "scripts/emoji/emoji-extensions.json",
+      "sha256": "b5444ea6a911f8cf7a125cd9cb68da519812a7b1126afed576c28c520eec75c3",
+      "bytes": 6935,
+      "category": "reviewed-build-and-ci"
+    },
+    {
+      "path": "scripts/emoji/generateEmojiMapping.ts",
+      "sha256": "9d5d6e853febded51c1e3561960683d6df6b69083d97642197e412702fe8ad2f",
+      "bytes": 3291,
+      "category": "reviewed-build-and-ci"
     },
     {
       "path": "scripts/publication_guard.py",
