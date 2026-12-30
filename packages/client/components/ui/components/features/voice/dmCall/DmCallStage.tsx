@@ -130,14 +130,14 @@ function JoinBar(props: { channel: Channel }) {
               })
             }
           >
-            <Icon name="video-camera" size={20} />
+            <Icon name="call-camera" size={20} />
           </Button>
           <Button
             variant="filled"
             data-dm-call-join
             onPress={() => voice.connect(props.channel)}
           >
-            <Icon name="phone" size={18} />
+            <Icon name="call-answer" size={18} />
             {t`Join`}
           </Button>
         </div>

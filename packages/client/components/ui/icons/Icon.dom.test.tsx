@@ -11,6 +11,10 @@ vi.mock("@revolt/state", () => ({ useState: () => undefined }));
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const svgDir = resolve(__dirname, "hugeicons");
+/** as in scripts/icon-drawings.mjs: a cut-out keeps its name */
+const SVGO = [
+  { name: "preset-default", params: { overrides: { cleanupIds: false } } },
+];
 
 /**
  * Each icon file through svgo's default preset. That is what
@@ -31,6 +35,7 @@ async function optimisedFiles() {
         f.slice(0, -4),
         optimize(readFileSync(join(svgDir, f), "utf8"), {
           path: join(svgDir, f),
+          plugins: SVGO,
         }).data as string,
       ]),
   );
@@ -42,7 +47,10 @@ function shape(el: Element): unknown {
     tag: el.localName,
     ns: el.namespaceURI,
     attrs: Object.fromEntries(
-      [...el.attributes].map((a) => [a.name, a.value]).sort(),
+      // a cut-out has a name of its own on every drawn icon
+      [...el.attributes]
+        .map((a) => [a.name, a.value.replace(/icon-cut-[\w-]+/, "cut")])
+        .sort(),
     ),
     children: [...el.children].map(shape),
   };
@@ -94,6 +102,21 @@ describe("Icon", () => {
     }
     // 203 icons through svgo and jsdom: 7.4 s once in a full parallel run
   }, 30_000);
+
+  it("gives the cut-out of every icon on the page its own name", () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    dispose = render(
+      () => [<Icon name="call-mic-off" />, <Icon name="call-mic-off" />],
+      host,
+    );
+    const ids = [...host.querySelectorAll("mask")].map((m) => m.id);
+    const used = [...host.querySelectorAll("g[mask]")].map((g) =>
+      g.getAttribute("mask"),
+    );
+    expect(new Set(ids).size).toBe(2);
+    expect(used).toEqual(ids.map((id) => `url(#${id})`));
+  });
 
   it("follows a name change and draws nothing for an unknown name", () => {
     const host = document.createElement("div");

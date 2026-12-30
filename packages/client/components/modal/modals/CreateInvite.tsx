@@ -490,14 +490,21 @@ const CopyButton = styled("button", {
     height: "34px",
     minWidth: "84px",
     paddingInline: "16px",
-    borderRadius: "calc(var(--z-radius, 10px) - 3px)",
+    // the box's own corner, less its edge and the 4 px around the button
+    borderRadius: "calc(var(--z-box-radius) - 5px)",
     fontSize: "14px",
     color: "var(--z-on-accent, #fff)",
     // flat, like every filled button (no gradient)
     background: "var(--z-accent-fill, var(--z-accent))",
     _hover: { background: "var(--z-accent-hover, var(--z-accent))" },
     "&:active": { transform: "scale(0.97)" },
-    _disabled: { opacity: 0.5, cursor: "default" },
+    // no link yet: a quiet button, not a faded accent one
+    "&:disabled, &:disabled:hover": {
+      cursor: "default",
+      color: "var(--z-fg-muted)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+      transform: "none",
+    },
     // copied: white on the success colour is unreadable, so tint instead
     "&[data-copied='true'], &[data-copied='true']:hover": {
       color: "var(--z-live)",

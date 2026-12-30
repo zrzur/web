@@ -4,7 +4,7 @@
  */
 export const hugeiconsMap = {
   cloud: "CloudIcon",
-  house: "Home01Icon",
+  // house and the call-* icons: Zrzur's own (hugeicons/ZRZUR-OWN.md)
   users: "UserMultipleIcon",
   "users-three": "UserGroupIcon",
   "gear-six": "Settings01Icon",

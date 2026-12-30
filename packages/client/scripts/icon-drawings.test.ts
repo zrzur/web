@@ -76,6 +76,18 @@ describe("icon drawings", () => {
     expect(() => innerMarkup(wrap('<path d="M0 0"/>', svg))).toThrow();
   });
 
+  it("lets a drawing cut a part out of itself, and nothing else", () => {
+    const cut = '<mask id="cut"><path d="M0 0h24v24H0z" fill="#fff"/></mask>';
+    expect(innerMarkup(wrap(`${cut}<g mask="url(#cut)"/>`))).toContain("cut");
+    for (const bad of [
+      '<mask id="app"/>',
+      '<g id="cut"/>',
+      '<g mask="url(#other)"/>',
+      '<g mask="url(https://example.test/#cut)"/>',
+    ])
+      expect(() => innerMarkup(wrap(bad))).toThrow();
+  });
+
   it("checks the elements the Hugeicons generator writes", () => {
     expect(() =>
       checkElement("path", { d: "M0 0", "stroke-linecap": "round" }),

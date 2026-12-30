@@ -105,10 +105,7 @@ export function VoiceRoomModal(
             onClick={() => void voice.toggleMute()}
           >
             <MicIcon>
-              <Icon
-                name={micOn() ? "microphone" : "microphone-slash"}
-                size={22}
-              />
+              <Icon name={micOn() ? "call-mic" : "call-mic-off"} size={22} />
             </MicIcon>
             <span>
               <Show when={micOn()} fallback={<Trans>Join muted</Trans>}>

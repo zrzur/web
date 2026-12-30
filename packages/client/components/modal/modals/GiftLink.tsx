@@ -40,9 +40,7 @@ export function GiftLinkModal(
   const startPurchase = useStartPurchase();
   const pay = usePaymentMethod();
 
-  const [kind, setKind] = createSignal<"Plus" | "Wings">(
-    props.kind ?? "Plus",
-  );
+  const [kind, setKind] = createSignal<"Plus" | "Wings">(props.kind ?? "Plus");
   const [months, setMonths] = createSignal("1");
   const [count, setCount] = createSignal(1);
   const [note, setNote] = createSignal("");
@@ -178,13 +176,13 @@ export function GiftLinkModal(
       description={
         gift() ? (
           <Trans>
-            Anyone with this link can redeem it once. Send it to the person
-            it is for.
+            Anyone with this link can redeem it once. Send it to the person it
+            is for.
           </Trans>
         ) : (
           <Trans>
-            Paid once. You get a link to send; whoever opens it first gets
-            the gift.
+            Paid once. You get a link to send; whoever opens it first gets the
+            gift.
           </Trans>
         )
       }
@@ -244,8 +242,7 @@ export function GiftLinkModal(
                   fallback={
                     <Empty>
                       <Trans>
-                        No friends to show. Copy the link and share it
-                        yourself.
+                        No friends to show. Copy the link and share it yourself.
                       </Trans>
                     </Empty>
                   }
@@ -365,9 +362,7 @@ export function GiftLinkModal(
             <li>
               <Icon name="check" size={14} />
               <span>
-                <Trans>
-                  Gifts don't renew. Nothing more is charged later.
-                </Trans>
+                <Trans>Gifts don't renew. Nothing more is charged later.</Trans>
               </span>
             </li>
             <Show when={!checkoutAvailable()}>
@@ -375,8 +370,8 @@ export function GiftLinkModal(
                 <Icon name="check" size={14} />
                 <span>
                   <Trans>
-                    Purchases aren't open yet. Nothing can be bought or
-                    charged right now.
+                    Purchases aren't open yet. Nothing can be bought or charged
+                    right now.
                   </Trans>
                 </span>
               </li>
@@ -414,10 +409,13 @@ const LinkRow = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    padding: "6px 6px 6px 12px",
-    borderRadius: "8px",
-    border: "1px solid var(--z-field-border)",
-    background: "var(--z-field-bg)",
+    // the same box as an invite's link
+    minHeight: "44px",
+    paddingBlock: "4px",
+    paddingInline: "14px 4px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
   },
 });
 
@@ -437,16 +435,23 @@ const CopyButton = styled("button", {
   base: {
     display: "inline-flex",
     alignItems: "center",
+    justifyContent: "center",
     gap: "6px",
-    height: "30px",
-    paddingInline: "10px",
-    borderRadius: "6px",
-    border: "1px solid var(--z-field-border)",
-    background: "transparent",
+    height: "34px",
+    minWidth: "84px",
+    paddingInline: "14px",
+    borderRadius: "calc(var(--z-box-radius) - 5px)",
+    border: "none",
+    background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
     color: "var(--z-fg-primary)",
-    fontSize: "13px",
+    fontSize: "14px",
     fontWeight: 600,
     cursor: "pointer",
+    transition: "background-color .15s ease, transform .1s ease",
+    _hover: {
+      background: "color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
+    },
+    "&:active": { transform: "scale(0.97)" },
     _focusVisible: { outline: "2px solid var(--z-focus)" },
   },
 });

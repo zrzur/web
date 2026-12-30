@@ -264,9 +264,9 @@ export function AccountBar(props: {
               >
                 <Show
                   when={offCall() || voice.unmuted()}
-                  fallback={<Icon name="microphone-slash" size={20} />}
+                  fallback={<Icon name="call-mic-off" size={20} />}
                 >
-                  <Icon name="microphone" size={20} />
+                  <Icon name="call-mic" size={20} />
                 </Show>
               </button>
 
@@ -340,9 +340,9 @@ export function AccountBar(props: {
                   when={
                     !offCall() && (voice.deafen() || !voice.listenPermission)
                   }
-                  fallback={<Icon name="headphones" size={20} />}
+                  fallback={<Icon name="call-headphones" size={20} />}
                 >
-                  <Icon name="headphones-slash" size={20} />
+                  <Icon name="call-headphones-off" size={20} />
                 </Show>
               </button>
 
@@ -546,7 +546,7 @@ function VoiceSection() {
             tooltip: { placement: "top", content: t`Disconnect` },
           }}
         >
-          <Icon name="phone-disconnect" size={20} filled />
+          <Icon name="call-end" size={20} />
         </button>
       </VoiceHead>
       <VoiceActions>
@@ -566,9 +566,9 @@ function VoiceSection() {
         >
           <Show
             when={voice.video()}
-            fallback={<Icon name="video-camera-slash" size={20} />}
+            fallback={<Icon name="call-camera-off" size={20} />}
           >
-            <Icon name="video-camera" size={20} />
+            <Icon name="call-camera" size={20} />
           </Show>
         </button>
         <Show when={canShareScreen}>
@@ -588,7 +588,7 @@ function VoiceSection() {
               },
             }}
           >
-            <Icon name="monitor-arrow-up" size={20} />
+            <Icon name="call-share" size={20} />
           </button>
         </Show>
         <Show when={voice.channel()?.server}>
@@ -632,9 +632,7 @@ function VoiceSection() {
           >
             <Icon
               name={
-                voice.channel()?.voice?.locked
-                  ? "lock-simple"
-                  : "lock-simple-open"
+                voice.channel()?.voice?.locked ? "call-lock" : "call-lock-open"
               }
               size={20}
             />
@@ -943,7 +941,7 @@ function PhoneCallStrip() {
         aria-label={t`Disconnect`}
         onClick={() => voice.disconnect()}
       >
-        <Icon name="phone-disconnect" size={20} filled />
+        <Icon name="call-end" size={20} />
       </button>
     </CallStrip>
   );

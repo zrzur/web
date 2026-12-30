@@ -89,12 +89,12 @@ function Person() {
             aria-label={t`Does not hear`}
             title={t`Does not hear`}
           >
-            <Icon name="headphones-slash" size={18} />
+            <Icon name="call-headphones-off" size={18} />
           </span>
         </Show>
         <Show when={muted() && !deafened()}>
           <span role="img" aria-label={t`Muted`} title={t`Muted`}>
-            <Icon name="microphone-slash" size={18} />
+            <Icon name="call-mic-off" size={18} />
           </span>
         </Show>
       </span>

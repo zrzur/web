@@ -804,12 +804,12 @@ function PersonTile(props: { channel: Channel; small?: boolean }) {
           <bdi>{user().username}</bdi>
           <Show when={muted()}>
             <span data-mark="muted" role="img" aria-label={t`Muted`}>
-              <Icon name="microphone-slash" size={16} />
+              <Icon name="call-mic-off" size={16} />
             </span>
           </Show>
           <Show when={deafened()}>
             <span data-mark="deafened" role="img" aria-label={t`Deafened`}>
-              <Icon name="headphones-slash" size={16} />
+              <Icon name="call-headphones-off" size={16} />
             </span>
           </Show>
         </div>
@@ -859,7 +859,7 @@ type Size = "xs" | "sm";
 function MicButton(props: { size: Size }) {
   const { t } = useLingui();
   const voice = useVoice();
-  const iconSize = () => (props.size === "xs" ? 18 : 22);
+  const iconSize = () => (props.size === "xs" ? 20 : 24);
 
   return (
     <ControlButton
@@ -881,9 +881,9 @@ function MicButton(props: { size: Size }) {
     >
       <Show
         when={voice.unmuted()}
-        fallback={<Icon name="microphone-slash" size={iconSize()} />}
+        fallback={<Icon name="call-mic-off" size={iconSize()} />}
       >
-        <Icon name="microphone" size={iconSize()} />
+        <Icon name="call-mic" size={iconSize()} />
       </Show>
     </ControlButton>
   );
@@ -908,9 +908,9 @@ function CameraButton(props: { size: Size }) {
     >
       <Show
         when={voice.video()}
-        fallback={<Icon name="video-camera-slash" size={22} />}
+        fallback={<Icon name="call-camera-off" size={24} />}
       >
-        <Icon name="video-camera" size={22} />
+        <Icon name="call-camera" size={24} />
       </Show>
     </ControlButton>
   );
@@ -928,11 +928,7 @@ function HangUp(props: { size: Size }) {
       label={t`Disconnect`}
       onClick={() => voice.disconnect()}
     >
-      <Icon
-        name="phone-disconnect"
-        size={props.size === "xs" ? 18 : 22}
-        filled
-      />
+      <Icon name="call-end" size={props.size === "xs" ? 20 : 24} />
     </ControlButton>
   );
 }

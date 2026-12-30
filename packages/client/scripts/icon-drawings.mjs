@@ -40,6 +40,11 @@ const ROOT = {
   fill: "none",
 };
 
+/** svgo's default passes, but a cut keeps its name */
+export const SVGO = [
+  { name: "preset-default", params: { overrides: { cleanupIds: false } } },
+];
+
 /** Attribute values that need no quotes in HTML */
 const BARE = /^[\w.#-]+$/;
 
@@ -56,6 +61,7 @@ const ELEMENTS = new Set([
   "polyline",
   "polygon",
   "g",
+  "mask",
 ]);
 const ATTRIBUTES = new Set([
   "d",
@@ -80,7 +86,14 @@ const ATTRIBUTES = new Set([
   "opacity",
   "transform",
   "class",
+  "maskUnits",
 ]);
+/**
+ * A part cut out of a drawing (the gap beside the slash of "microphone
+ * off"): one mask per icon, always called "cut", used only by the drawing
+ * itself. Icon.tsx gives it a name of its own for every icon on the page.
+ */
+const CUT = { id: "cut", mask: "url(#cut)" };
 const allowedAttribute = (name) =>
   ATTRIBUTES.has(name) || /^stroke-[a-z]+(-[a-z]+)*$/.test(name);
 
@@ -88,7 +101,11 @@ const allowedAttribute = (name) =>
 export function checkElement(tag, attrs, file = "icon") {
   if (!ELEMENTS.has(tag)) throw new Error(`${file}: <${tag}> is not allowed`);
   for (const [name, value] of Object.entries(attrs)) {
-    if (!allowedAttribute(name))
+    const cut =
+      Object.hasOwn(CUT, name) &&
+      value === CUT[name] &&
+      (name === "id") === (tag === "mask");
+    if (!cut && !allowedAttribute(name))
       throw new Error(`${file}: <${tag} ${name}> is not allowed`);
     if (/["'<>\\]/.test(value))
       throw new Error(`${file}: <${tag} ${name}> has a quote or bracket`);
@@ -168,7 +185,10 @@ export async function buildDrawings(client = clientDir()) {
     const name = file.slice(0, -4);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
       throw new Error(`${file}: icon names are lowercase words and dashes`);
-    out[name] = innerMarkup(optimize(source, { path }).data, file);
+    out[name] = innerMarkup(
+      optimize(source, { path, plugins: SVGO }).data,
+      file,
+    );
   }
   return out;
 }
