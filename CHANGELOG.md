@@ -19,6 +19,12 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - Streamer mode and Screen layout have their own rows in the settings, under This device.
 - Server lobby: a small bar for the first steps, and a plain banner in the lobby's colour when there is no picture.
 - The repository's front page is shorter and its README says what is where: `doc/` and the documents are in `docs/`, how to contribute and the security policy in `.github/`, the emoji list script in `scripts/emoji`. Unused files of the original project are gone (git-town, Renovate, release-please, Nix, `.vscode`).
+- More of the desktop app's look. Profiles: the status as a thought beside the picture, a colour banner where there is none, friends and servers in common listed at once, and Try again when a profile did not load. Notifications: a box like every other one, tighter rows. Designs: tiles in the theme's own colour. Discover's checklist says "Missing" in red. An event's page has the way back in its bar and its picture at one height.
+- Starting Zrzur shows its mark alone, breathing calmly.
+- A shared screen shown large keeps the picture clear: only microphone, headphones, More and hang up sit under it, and they fade out when the mouse rests.
+- Server lobby: finished first steps have a green dot, and the banner is 200 px high unless the server chose another height.
+- The sign-in pages have no button for light and dark any more; they keep the look chosen in the settings (dark at first).
+- Drawings for gaming communities and in the frame guide have no plus shapes.
 
 ### Fixed
 
