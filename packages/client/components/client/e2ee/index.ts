@@ -24,10 +24,14 @@ export function e2eeOf(client: Client): E2ee {
     e2ee = made;
     attached.set(client, made);
     client.on("ready", () => void made.refresh());
-    client.on("logout", () => made.dispose());
     if (client.user) void made.refresh();
   }
   return e2ee;
+}
+
+/** This account signs out here: lock, and keep nothing of it in this browser */
+export function signOutE2ee(client: Client) {
+  attached.get(client)?.dispose();
 }
 
 /** Install on a new client (Instance); a stand-in without events is left alone */

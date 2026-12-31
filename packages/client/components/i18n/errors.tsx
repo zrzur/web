@@ -318,6 +318,10 @@ export function useError() {
       const err = error as API.Error;
 
       // Zrzur errors are not in the generated API types yet
+      // said on this device, never by the server (e2ee/sendError.ts)
+      if ((err.type as string) === "E2eeTextOnly") {
+        return t`This chat is end-to-end encrypted. Only text can be sent here.`;
+      }
       if ((err.type as string) === "TooManyBotCreations") {
         const { max, resets_at, days } = err as unknown as {
           max?: number;
