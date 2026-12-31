@@ -380,11 +380,12 @@ export function CreatePollModal(
           <For each={answers.filter((a) => a.text.trim())}>
             {(answer) => (
               <PreviewRow>
-                <PreviewMark data-multiple={multiple()} aria-hidden="true" />
                 <Show when={answer.emoji}>
                   <Emoji emoji={answer.emoji!} />
                 </Show>
                 <span>{answer.text}</span>
+                {/* at the row's end, as in the poll itself */}
+                <PreviewMark data-multiple={multiple()} aria-hidden="true" />
               </PreviewRow>
             )}
           </For>
@@ -530,27 +531,31 @@ const PreviewRow = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    minHeight: "44px",
-    paddingBlock: "12px",
-    paddingInline: "12px",
-    borderRadius: "var(--z-radius-sm)",
+    minHeight: "50px",
+    paddingBlock: "8px",
+    paddingInline: "16px",
+    borderRadius: "8px",
     border: "1px solid var(--z-border-subtle)",
     background: "var(--z-bg-input)",
     fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: 600,
+    "--emoji-size": "24px",
     color: "var(--z-fg-primary)",
     wordBreak: "break-word",
-    "& img": { inlineSize: "20px", blockSize: "20px" },
+    "& > span:last-of-type": { marginInlineStart: "auto" },
+    "& img": { margin: 0 },
   },
 });
 
 const PreviewMark = styled("span", {
   base: {
     flexShrink: 0,
-    inlineSize: "16px",
-    blockSize: "16px",
+    inlineSize: "24px",
+    blockSize: "24px",
     borderRadius: "var(--z-radius-pill)",
     border: "2px solid var(--z-border-strong)",
-    "&[data-multiple='true']": { borderRadius: "var(--z-radius-xs)" },
+    "&[data-multiple='true']": { borderRadius: "6px" },
   },
 });
 
