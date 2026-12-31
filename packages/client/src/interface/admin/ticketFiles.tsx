@@ -3,6 +3,7 @@ import { type JSX, For, Show, createSignal, onCleanup } from "solid-js";
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { humanFileSize } from "@revolt/ui/components/utils/files/humanFileSize";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { type SectionProps, fileUrl } from "./kit";
@@ -19,13 +20,6 @@ import type { TicketAttachment } from "./staffApi";
 export const MAX_FILES = 5;
 /** And each at most this large */
 export const MAX_FILE_BYTES = 20 * 1024 * 1024;
-
-/** "1.2 MB" */
-export function fileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-}
 
 const LINK = /\bhttps?:\/\/[^\s<>"'`]+[^\s<>"'`.,;:!?)\]}]/gi;
 
@@ -106,7 +100,7 @@ export function MessageFiles(
               <Icon name="file" size={18} />
               <span>
                 <bdi>{a.filename}</bdi>
-                <small>{fileSize(a.size)}</small>
+                <small>{humanFileSize(a.size)}</small>
               </span>
               <Icon name="download-simple" size={16} />
             </a>
@@ -252,7 +246,7 @@ function Chip(props: { file: File; onRemove: () => void }) {
         <img src={src} alt="" />
       </Show>
       <bdi>{props.file.name}</bdi>
-      <small>{fileSize(props.file.size)}</small>
+      <small>{humanFileSize(props.file.size)}</small>
       <button
         type="button"
         aria-label={t`Remove`}

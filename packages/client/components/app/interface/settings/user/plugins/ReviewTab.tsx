@@ -14,6 +14,7 @@ import {
   SettingsStatus,
   TextField,
 } from "@revolt/ui";
+import { humanFileSize } from "@revolt/ui/components/utils/files/humanFileSize";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Card, ErrorText, Muted, PermissionList, Pre, Row } from "./common";
@@ -100,7 +101,7 @@ function ReviewCard(props: { item: ReviewItem; onDone: () => void }) {
         <Show when={props.item.publisher?.verified}> ✓</Show>
         {" · "}
         {release().entrypoint} · {release().platforms.join(", ")} ·{" "}
-        {(release().size / 1024).toFixed(1)} KB
+        {humanFileSize(release().size)}
         {" · "}sha256 <code>{release().package_sha256.slice(0, 16)}…</code>
       </Muted>
       <Show when={release().changelog}>
