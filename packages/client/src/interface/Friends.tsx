@@ -816,7 +816,7 @@ const Names = styled("div", {
       display: "flex",
       alignItems: "baseline",
       gap: "6px",
-      fontSize: "15px",
+      fontSize: "16px",
       fontWeight: 600,
       color: "var(--z-fg-primary)",
       overflow: "hidden",
@@ -824,14 +824,14 @@ const Names = styled("div", {
       textOverflow: "ellipsis",
     },
     "& strong span": {
-      fontSize: "13px",
+      fontSize: "14px",
       fontWeight: 400,
       color: "var(--z-fg-muted)",
       opacity: 0,
       transition: "opacity 0.12s ease",
     },
     "& small": {
-      fontSize: "13px",
+      fontSize: "14px",
       color: "var(--z-fg-muted)",
       overflow: "hidden",
       whiteSpace: "nowrap",
@@ -845,11 +845,11 @@ const Actions = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    // row actions: round surface buttons that light up on hover
+    // row actions: surface buttons that light up on hover
     "& button": {
       width: "34px !important",
       height: "34px !important",
-      borderRadius: "50% !important",
+      borderRadius: "10px !important",
       background: "var(--z-btn-surface-bg) !important",
       border: "1px solid var(--z-btn-surface-border) !important",
       boxShadow: "var(--z-btn-surface-lift)",

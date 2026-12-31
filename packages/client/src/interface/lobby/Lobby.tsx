@@ -1122,7 +1122,7 @@ const BannerVeil = styled("div", {
   },
 });
 
-/** No banner: ink field with violet + soft pink atmosphere */
+/** No banner: the lobby's colour running out into the page */
 const BannerArt = styled("div", {
   base: {
     height: "var(--lobby-banner-height, 208px)",
@@ -1130,27 +1130,7 @@ const BannerArt = styled("div", {
     position: "relative",
     overflow: "hidden",
     background:
-      "var(--lobby-banner-paint, radial-gradient(ellipse at 85% 10%, color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 65%, transparent), transparent 65%), linear-gradient(120deg, var(--z-bg-raised), color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 28%, var(--z-bg-chat))))",
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      width: "360px",
-      height: "360px",
-      border: "1px solid rgb(255 255 255 / 0.12)",
-      borderRadius: "50%",
-      insetInlineEnd: "-30px",
-      top: "-220px",
-    },
-    "&::after": {
-      content: '""',
-      position: "absolute",
-      width: "360px",
-      height: "360px",
-      border: "1px solid rgb(255 255 255 / 0.08)",
-      borderRadius: "50%",
-      insetInlineEnd: "40px",
-      top: "-175px",
-    },
+      "var(--lobby-banner-paint, linear-gradient(135deg, color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 55%, transparent), var(--z-bg-chat)))",
     _phone: { height: "clamp(100px, var(--lobby-banner-height), 180px)" },
   },
 });
@@ -1461,31 +1441,30 @@ const AboutFold = styled("div", {
   },
 });
 
-/** A ring that fills as steps are done */
+/** A bar that fills as steps are done, and the count */
 const Progress = styled("div", {
   base: {
-    display: "grid",
-    placeItems: "center",
-    // small enough that the card's title row keeps the other cards' height
-    width: "32px",
-    height: "32px",
-    marginBlock: "-6px",
-    borderRadius: "50%",
-    background:
-      "conic-gradient(var(--lobby-accent, var(--lobby-accent-fallback)) var(--done), color-mix(in srgb, var(--z-fg-primary) 12%, transparent) 0)",
-    boxShadow:
-      "inset 0 0 0 1px color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    "&::before": {
+      content: '""',
+      width: "80px",
+      height: "6px",
+      borderRadius: "999px",
+      backgroundColor:
+        "color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
+      backgroundImage:
+        "linear-gradient(var(--lobby-accent, var(--lobby-accent-fallback)) 0 0)",
+      backgroundRepeat: "no-repeat",
+      backgroundSize: "var(--done) 100%",
+      _rtl: { backgroundPosition: "right" },
+    },
     "& > span": {
-      display: "grid",
-      placeItems: "center",
-      width: "26px",
-      height: "26px",
-      borderRadius: "50%",
-      // the card's own colour, so the ring reads as cut out of it
-      background: "var(--z-card-solid, var(--z-bg-raised))",
-      fontSize: "10px",
-      fontWeight: 800,
+      fontSize: "12px",
+      fontWeight: 500,
       color: "var(--z-fg-secondary)",
+      fontVariantNumeric: "tabular-nums",
     },
   },
 });

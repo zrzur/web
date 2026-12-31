@@ -9,6 +9,13 @@ import type { SystemStyleObject } from "styled-system/types";
  */
 const autoDirection = { defaultProps: { dir: "auto" } } as const;
 
+/**
+ * List items and table cells: each line is read in its own order, but the
+ * bullet, the number and the cell stay on the interface's side (one side
+ * for everything, owner 2026-12-18; styles.css)
+ */
+const ownOrder = { defaultProps: { "data-own-order": "" } } as const;
+
 const inlineCodeStyles: SystemStyleObject = {
   flexShrink: 0,
   padding: "1px 4px",
@@ -155,80 +162,71 @@ export const listItem = styled(
   {
     base: {},
   },
-  autoDirection,
+  ownOrder,
 );
 
-export const unorderedList = styled(
-  "ul",
-  {
-    base: {
-      listStylePosition: "outside",
-      paddingInlineStart: "1.5em",
+export const unorderedList = styled("ul", {
+  base: {
+    listStylePosition: "outside",
+    paddingInlineStart: "1.5em",
 
-      "& li": {
-        listStyleType: "disc",
-      },
+    "& li": {
+      listStyleType: "disc",
+    },
 
-      "& li li": {
-        listStyleType: "circle",
+    "& li li": {
+      listStyleType: "circle",
+    },
+  },
+});
+
+export const orderedList = styled("ol", {
+  base: {
+    listStylePosition: "outside",
+    paddingInlineStart: "1.5em",
+    listStyleType: "none",
+    counterReset: "list-counter var(--start-number, 0)",
+
+    "& li": {
+      display: "list-item",
+      counterIncrement: "list-counter",
+
+      "&::before": {
+        content: 'counter(list-counter) ". "',
+        // on the interface's side, before an Arabic line in English too
+        float: "inline-start",
+        marginInlineEnd: "0.35em",
+        fontWeight: "inherit",
       },
     },
   },
-  autoDirection,
-);
+});
 
-export const orderedList = styled(
-  "ol",
-  {
-    base: {
-      listStylePosition: "outside",
-      paddingInlineStart: "1.5em",
-      listStyleType: "none",
-      counterReset: "list-counter var(--start-number, 0)",
+export const blockquote = styled("blockquote", {
+  base: {
+    margin: "var(--gap-sm) 0",
+    padding: "var(--gap-sm) var(--gap-md)",
+    borderRadius: "var(--borderRadius-sm)",
+    borderInlineStart: "var(--gap-sm) solid var(--border)",
 
-      "& li": {
-        display: "list-item",
-        counterIncrement: "list-counter",
+    "&, & > blockquote > blockquote": {
+      color: "var(--md-sys-color-on-secondary-container)",
+      background: "var(--md-sys-color-secondary-container)",
+      "--border": "var(--md-sys-color-secondary)",
+    },
 
-        "&::before": {
-          content: 'counter(list-counter) ". "',
-          fontWeight: "inherit",
-        },
-      },
+    "& > blockquote, & > blockquote > blockquote > blockquote": {
+      color: "var(--md-sys-color-on-tertiary-container)",
+      background: "var(--md-sys-color-tertiary-container)",
+      "--border": "var(--md-sys-color-tertiary)",
+    },
+
+    "& blockquote": {
+      borderBlock: "1px solid var(--border)",
+      borderInlineEnd: "1px solid var(--border)",
     },
   },
-  autoDirection,
-);
-
-export const blockquote = styled(
-  "blockquote",
-  {
-    base: {
-      margin: "var(--gap-sm) 0",
-      padding: "var(--gap-sm) var(--gap-md)",
-      borderRadius: "var(--borderRadius-sm)",
-      borderInlineStart: "var(--gap-sm) solid var(--border)",
-
-      "&, & > blockquote > blockquote": {
-        color: "var(--md-sys-color-on-secondary-container)",
-        background: "var(--md-sys-color-secondary-container)",
-        "--border": "var(--md-sys-color-secondary)",
-      },
-
-      "& > blockquote, & > blockquote > blockquote > blockquote": {
-        color: "var(--md-sys-color-on-tertiary-container)",
-        background: "var(--md-sys-color-tertiary-container)",
-        "--border": "var(--md-sys-color-tertiary)",
-      },
-
-      "& blockquote": {
-        borderBlock: "1px solid var(--border)",
-        borderInlineEnd: "1px solid var(--border)",
-      },
-    },
-  },
-  autoDirection,
-);
+});
 
 export const table = styled("table", {
   base: {
@@ -245,7 +243,7 @@ export const tableHeader = styled(
       border: "1px solid var(--md-sys-color-outline)",
     },
   },
-  autoDirection,
+  ownOrder,
 );
 
 export const tableElement = styled(
@@ -256,7 +254,7 @@ export const tableElement = styled(
       border: "1px solid var(--md-sys-color-outline)",
     },
   },
-  autoDirection,
+  ownOrder,
 );
 
 export const code = styled("code", {

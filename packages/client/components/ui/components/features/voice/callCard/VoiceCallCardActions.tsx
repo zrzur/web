@@ -14,6 +14,7 @@ import { useState } from "@revolt/state";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { lazyRetry } from "../../../utils/lazyRetry";
 import { controlsRoom } from "../rooms/roomControlsOpen";
+import type { CardSize } from "./callView";
 
 // a commentator's share quality in a tournament's commentary room
 // (proposal 0007); only loaded when the join answer set a cap
@@ -25,13 +26,24 @@ const CommentaryShareQuality = lazyRetry(
   () => null,
 );
 
+const CallCardMenu = lazyRetry(
+  () => import("./CallCardMenu"),
+  () => null,
+);
+
 // the soundboard button and its state are not in the app's first download
 const SoundboardButton = lazyRetry(
   () => import("../soundboard/SoundboardButton"),
   () => null,
 );
 
-export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
+export function VoiceCallCardActions(props: {
+  size: "xs" | "sm";
+  /** show the soundboard button: where the voice card's own is not on screen */
+  soundboard?: boolean;
+  /** the floating card on a computer, in one of its sizes */
+  card?: CardSize;
+}) {
   const voice = useVoice();
   const state = useState();
   const { t } = useLingui();
@@ -40,11 +52,16 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
   const { openModal } = useModals();
   const { layout } = useDevice();
 
-  const iconSize = () => (props.size === "xs" ? 20 : 24);
+  const iconSize = () =>
+    props.size === "sm" ? 24 : props.card === "small" ? 16 : 18;
+  /** camera, screen and more: not on a phone's pill nor on the small card */
+  const every = () =>
+    props.size === "sm" || (!!props.card && props.card !== "small");
 
   return (
     <Actions
       compact={props.size === "xs"}
+      card={props.card}
       data-voice-controls
       data-voice-channel={voice.channel()?.id}
       data-server-muted={voice.serverMuted}
@@ -76,8 +93,8 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           <Icon name="call-mic" size={iconSize()} />
         </Show>
       </ControlButton>
-      {/* the floating card keeps two buttons: microphone and hang up */}
-      <Show when={props.size !== "xs"}>
+      {/* a phone's floating pill keeps two buttons: microphone and hang up */}
+      <Show when={props.size === "sm" || props.card}>
         <ControlButton
           size={props.size}
           tone={voice.deafen() || !voice.listenPermission ? "off" : "neutral"}
@@ -102,6 +119,8 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
             <Icon name="call-headphones-off" size={iconSize()} />
           </Show>
         </ControlButton>
+      </Show>
+      <Show when={every()}>
         <ControlButton
           size={props.size}
           tone={limits().video && voice.video() ? "on" : "neutral"}
@@ -159,8 +178,9 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
             )}
           </Show>
         </Show>
-        {/* server calls only; the button loads with the first one */}
-        <Show when={voice.channel()?.server}>
+        {/* server calls only; on a computer the button is in the voice card
+            at the bottom of the channel list, so it never shows twice */}
+        <Show when={props.soundboard && voice.channel()?.server}>
           <SoundboardButton size={props.size} />
         </Show>
         {/* your own temporary room: lock it, hide it, hand it over. A phone's
@@ -168,6 +188,7 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
             own above the bar (VoiceCallCardActiveRoom) */}
         <Show
           when={
+            props.size === "sm" &&
             layout() !== "phone" &&
             controlsRoom(voice.channel(), client().user?.id)
           }
@@ -190,6 +211,26 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           </ControlButton>
         </Show>
       </Show>
+      <Show when={props.card === "small"}>
+        {/* what the small card has no room for, and the sizes */}
+        <span
+          style={{ display: "contents" }}
+          use:floating={{
+            contextMenu: () => <CallCardMenu buttons />,
+            contextMenuHandler: "click",
+          }}
+        >
+          <ControlButton
+            size={props.size}
+            label={t`More`}
+            aria-haspopup="menu"
+            data-voice-control="more"
+            onClick={() => undefined}
+          >
+            <Icon name="dots-three" size={iconSize()} />
+          </ControlButton>
+        </span>
+      </Show>
       <ControlButton
         size={props.size}
         tone="danger"
@@ -211,11 +252,12 @@ type ControlProps = {
   onClick: () => void;
   children: JSX.Element;
   "aria-pressed"?: boolean;
+  "aria-haspopup"?: "menu";
   [data: `data-${string}`]: unknown;
 };
 
 /**
- * Round call control (mute, deafen, camera, share, disconnect)
+ * Call control, a rounded square (mute, deafen, camera, share, disconnect)
  */
 export function ControlButton(props: ControlProps) {
   const [local, rest] = splitProps(props, [
@@ -254,15 +296,12 @@ const control = cva({
     alignItems: "center",
     justifyContent: "center",
     border: "none",
-    borderRadius: "var(--borderRadius-full)",
+    borderRadius: "10px",
     cursor: "pointer",
     transition:
       "background-color .15s ease, color .15s ease, transform .1s ease",
     "--z-icon-color": "currentColor",
 
-    "&:active:not([aria-disabled='true'])": {
-      transform: "scale(.94)",
-    },
     // a new icon (muted, deafened) arrives with a small turn
     "& > .z-icon": {
       animation: "zIconSwap 240ms cubic-bezier(0.3, 1.45, 0.55, 1) both",
@@ -280,7 +319,6 @@ const control = cva({
   variants: {
     size: {
       xs: { width: "34px", height: "34px" },
-      // rounded squares in the call's bar, circles in the small card
       sm: { width: "48px", height: "48px", borderRadius: "14px" },
     },
     tone: {
@@ -323,11 +361,6 @@ const control = cva({
       tone: "danger",
       css: { width: "64px" },
     },
-    {
-      size: "xs",
-      tone: "danger",
-      css: { width: "44px" },
-    },
   ],
 });
 
@@ -351,13 +384,16 @@ const Actions = styled("div", {
   },
   variants: {
     compact: {
-      true: {
+      true: { flexWrap: "nowrap" },
+    },
+    // the floating card's sizes (callView.ts)
+    card: {
+      small: {
         gap: "6px",
-        padding: "4px",
-        borderRadius: "var(--borderRadius-full)",
-        border: "1px solid var(--z-border-subtle)",
-        background: "var(--z-bg-raised)",
+        "& button": { width: "28px", height: "28px", borderRadius: "8px" },
       },
+      medium: { "& button": { width: "32px", height: "32px" } },
+      large: {},
     },
   },
 });

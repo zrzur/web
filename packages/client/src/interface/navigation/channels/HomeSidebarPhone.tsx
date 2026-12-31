@@ -24,8 +24,10 @@ import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import { touchHitAreaSolo } from "@revolt/ui/components/utils/touchHitArea";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { isPendingRequest } from "@revolt/client/shield";
 import { textMatches } from "@revolt/common/lib/arabicFold";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
+import { MessageRequestsGroup } from "./MessageRequests";
 import { SpamFolder } from "./SpamFolder";
 import { SidebarBase } from "./common";
 
@@ -52,9 +54,17 @@ export function HomeSidebarPhone(props: Props) {
 
   /** type to narrow the list */
   const [query, setQuery] = createSignal("");
+  // first messages from people who aren't friends wait in their own group;
+  // a search looks through all of them
+  const requests = createMemo(() =>
+    query().trim() ? [] : props.conversations().filter(isPendingRequest),
+  );
   const conversations = createMemo(() => {
     const q = query().trim();
-    if (!q) return props.conversations();
+    if (!q)
+      return requests().length
+        ? props.conversations().filter((channel) => !isPendingRequest(channel))
+        : props.conversations();
     return props
       .conversations()
       .filter((channel) =>
@@ -145,6 +155,17 @@ export function HomeSidebarPhone(props: Props) {
         <Section>
           <Trans>Conversations</Trans>
         </Section>
+
+        <MessageRequestsGroup count={requests().length}>
+          <For each={requests()}>
+            {(channel) => (
+              <Entry
+                channel={channel}
+                active={channel.id === props.channelId}
+              />
+            )}
+          </For>
+        </MessageRequestsGroup>
 
         <Show when={!conversations().length}>
           <Empty>

@@ -1,5 +1,13 @@
 import { useLingui } from "@lingui/solid/macro";
-import { createEffect, createMemo, For, on, onMount, Show } from "solid-js";
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  For,
+  on,
+  onMount,
+  Show,
+} from "solid-js";
 import { TrackLoop } from "solid-livekit-components";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
@@ -8,7 +16,6 @@ import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { InRoom, useVoice } from "@revolt/rtc";
-import { IconButton } from "@revolt/ui/components/design";
 import { scrollableStyles } from "@revolt/ui/directives";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -25,8 +32,10 @@ import { controlsRoom } from "../rooms/roomControlsOpen";
 import { WeakNetworkSign } from "../WeakNetworkSign";
 
 import { FocusedParticipant, OthersToggle, watchCallSize } from "./CallFocus";
+import { hideWithoutVideo } from "./callView";
 import { IosShareNote } from "./IosShareNote";
 import { ParticipantTile, tile } from "./ParticipantTile";
+import { bestGrid, othersRows, RING_ROOM } from "./tileGrid";
 import { VoiceCallCardActions } from "./VoiceCallCardActions";
 import { VoiceCallCardStatus } from "./VoiceCallCardStatus";
 
@@ -40,6 +49,10 @@ const StagePanel = lazyRetry(
 // nothing where the server has both features off)
 const CapturePanel = lazyRetry(
   () => import("../capture/CapturePanel"),
+  () => null,
+);
+const CallMoreMenu = lazyRetry(
+  () => import("./CallMoreMenu"),
   () => null,
 );
 const SoundboardPicker = lazyRetry(
@@ -65,10 +78,9 @@ export function VoiceCallCardActiveRoom() {
   const client = useClient();
   const { openModal } = useModals();
   const collapsed = createMemo(() => voice.layout() === "collapsed");
-  // desktop: every call button sits in the voice card at the bottom of the
-  // channel list (AccountBar), so the room shows no second row of them. A
-  // phone has no such card, and full screen covers it: there they stay here.
-  const ownControls = () =>
+  // the voice card at the bottom of the channel list (AccountBar) is not on
+  // screen: on a phone, and under a call in full screen
+  const noVoiceCard = () =>
     layout() === "phone" || voice.layout() === "fullscreen";
   // a new call starts with the soundboard closed
   createEffect(
@@ -100,7 +112,7 @@ export function VoiceCallCardActiveRoom() {
       <Show
         when={
           !collapsed() &&
-          ownControls() &&
+          noVoiceCard() &&
           soundboardOpen() &&
           voice.channel()?.server &&
           voice.channel()
@@ -144,13 +156,12 @@ export function VoiceCallCardActiveRoom() {
         >
           {/* the voice card already says "Connected" on desktop: here only
               the notices (reconnected, a device unplugged, rejoin) */}
-          <VoiceCallCardStatus noticesOnly={!ownControls()} />
+          <InviteButton />
+          <VoiceCallCardStatus noticesOnly={!noVoiceCard()} />
         </VoiceCallControlHolder>
-        <Show when={ownControls()}>
-          <VoiceCallCardActions size="sm" />
-        </Show>
+        <VoiceCallCardActions size="sm" soundboard={noVoiceCard()} />
         <VoiceCallControlHolder right collapsed={collapsed()}>
-          <OthersToggle />
+          <MoreButton />
           <LayoutButtons />
         </VoiceCallControlHolder>
       </VoiceCallControls>
@@ -160,7 +171,7 @@ export function VoiceCallCardActiveRoom() {
 
 /**
  * Full screen: the signal bars (and "Connected" while it shows) sit in a
- * round chip like the buttons, not loose in the corner
+ * chip like the buttons, not loose in the corner
  */
 const statusChip = css({
   "& > [data-voice-state]": {
@@ -169,7 +180,7 @@ const statusChip = css({
     minWidth: "40px",
     height: "40px",
     paddingInline: "11px",
-    borderRadius: "999px",
+    borderRadius: "10px",
     background:
       "color-mix(in srgb, var(--z-fg-primary) 10%, var(--z-bg-raised))",
     color: "var(--z-fg-secondary)",
@@ -187,7 +198,7 @@ const RoomPill = styled("button", {
     paddingInline: "16px",
     marginBlockEnd: "8px",
     border: "1px solid var(--z-border-subtle)",
-    borderRadius: "999px",
+    borderRadius: "14px",
     background: "var(--z-bg-raised)",
     color: "var(--z-fg-primary)",
     fontFamily: "inherit",
@@ -198,6 +209,78 @@ const RoomPill = styled("button", {
     _focusVisible: { outline: "2px solid var(--z-focus)" },
   },
 });
+
+/** A button at either end of the row under the call */
+const rowButton = css({
+  flexShrink: 0,
+  display: "grid",
+  placeItems: "center",
+  width: "36px",
+  height: "36px",
+  padding: 0,
+  border: "none",
+  borderRadius: "10px",
+  background: "transparent",
+  "--z-icon-color": "var(--z-icon-neutral)",
+  cursor: "pointer",
+  _hover: { background: "var(--z-nav-hover)" },
+  _focusVisible: { outline: "2px solid var(--z-focus)" },
+});
+
+/** Invite to this voice channel (servers, for those who may) */
+function InviteButton() {
+  const voice = useVoice();
+  const { layout } = useDevice();
+  const { t } = useLingui();
+  const { openModal } = useModals();
+
+  return (
+    <Show
+      when={
+        layout() !== "phone" &&
+        voice.channel()?.server &&
+        voice.channel()?.havePermission("InviteOthers")
+      }
+    >
+      <button
+        type="button"
+        class={rowButton}
+        aria-label={t`Invite to voice`}
+        data-call-invite
+        onClick={() =>
+          openModal({ type: "create_invite", channel: voice.channel()! })
+        }
+        use:floating={{
+          tooltip: { placement: "top", content: t`Invite to voice` },
+        }}
+      >
+        <Icon name="user-plus" size={20} />
+      </button>
+    </Show>
+  );
+}
+
+/** The call's "More" menu */
+function MoreButton() {
+  const { t } = useLingui();
+
+  return (
+    <button
+      type="button"
+      class={rowButton}
+      aria-label={t`More`}
+      aria-haspopup="menu"
+      data-call-more
+      use:floating={{
+        tooltip: { placement: "top", content: t`More` },
+        contextMenu: () => <CallMoreMenu />,
+        contextMenuHandler: "click",
+      }}
+    >
+      <Icon name="dots-three" size={20} />
+    </button>
+  );
+}
 
 /**
  * Only fullscreen remains: the voice room already fills the channel view
@@ -210,11 +293,11 @@ function LayoutButtons() {
     voice.layout() === "fullscreen" ? t`Exit full screen` : t`Full screen`;
 
   return (
-    <IconButton
-      size="sm"
-      variant="toolbar"
+    <button
+      type="button"
+      class={rowButton}
       aria-label={label()}
-      onPress={() => voice.toggleLayout("fullscreen")}
+      onClick={() => voice.toggleLayout("fullscreen")}
       use:floating={{
         tooltip: {
           placement: "top",
@@ -228,7 +311,7 @@ function LayoutButtons() {
       >
         <Icon name="arrows-in" size={20} />
       </Show>
-    </IconButton>
+    </button>
   );
 }
 
@@ -240,38 +323,72 @@ const TILE_MIN_WIDTH = "250px",
  */
 function Participants() {
   const voice = useVoice();
+  const { layout } = useDevice();
+  const [size, setSize] = createSignal({ width: 0, height: 0 });
 
   // Modify this value to get test tracks
   const testTrackCount = 0;
 
   let callRef: HTMLDivElement | undefined;
 
-  const tileWidth = () => {
-    const vidWidth = Math.round(
-      100 / (voice.vidTracks().length + testTrackCount),
+  // "More": people without video left out; if that leaves nobody, everyone
+  // stays
+  const tracks = createMemo(() => {
+    const all = voice.vidTracks();
+    if (!hideWithoutVideo()) return all;
+    const video = all.filter(
+      (track) => track.publication && !track.publication.isMuted,
     );
+    return video.length ? video : all;
+  });
+  const others = createMemo(() => tracks().filter((t) => !voice.isFocus(t)));
+  /** The place for tiles, less the room for the speaking ring */
+  const place = () =>
+    [
+      Math.max(size().width - 2 * RING_ROOM, 1),
+      Math.max(size().height - 2 * RING_ROOM, 1),
+    ] as const;
+  const rows = createMemo(() => othersRows(others().length, ...place()));
+
+  const tileWidth = () => {
+    // a computer: the columns that give the largest tiles, as in the
+    // desktop app; a phone keeps one under another
+    if (layout() !== "phone" && size().width) {
+      const [width, height] = place();
+      if (voice.focusId()) return `${rows().tile}px`;
+      const best = bestGrid(tracks().length + testTrackCount, width, height);
+      return `${Math.floor(Math.min(Math.max(best.width, 160), width))}px`;
+    }
+    const vidWidth = Math.round(100 / (tracks().length + testTrackCount));
     return `max(${TILE_MIN_WIDTH}, ${vidWidth}% - var(--gap-md))`;
   };
 
   // a focus whose track left ends by itself (rtc/state.tsx: focusId)
 
-  onMount(() => watchCallSize(callRef));
+  onMount(() => watchCallSize(callRef, setSize));
 
   return (
     <Call ref={callRef} class={voice.focusId() ? "" : scrollableStyles()}>
       <InRoom>
         <FocusedParticipant />
+        <OthersToggle count={others().length} />
         <Grid
           focus={!!voice.focusId()}
           show={voice.showBar()}
-          class={voice.focusId() ? scrollableStyles({ direction: "x" }) : ""}
-          style={{ "--vc-tile-width": tileWidth() }}
+          class={
+            voice.focusId()
+              ? scrollableStyles({
+                  direction: layout() === "phone" ? "x" : "y",
+                })
+              : ""
+          }
+          style={{
+            "--vc-tile-width": tileWidth(),
+            "--vc-others-height": `${rows().height + 2 * RING_ROOM}px`,
+            "--vc-others-row": `${rows().row}px`,
+          }}
         >
-          <TrackLoop
-            tracks={() => voice.vidTracks().filter((t) => !voice.isFocus(t))}
-          >
-            {() => <ParticipantTile />}
-          </TrackLoop>
+          <TrackLoop tracks={others}>{() => <ParticipantTile />}</TrackLoop>
           <For each={Array(testTrackCount)}>
             {() => (
               <div
@@ -388,6 +505,11 @@ const Grid = styled("div", {
     alignContent: "safe center",
     minHeight: "100%",
     gap: "var(--gap-md)",
+    "@media (min-width: 601px)": {
+      gap: "8px",
+      // room for the speaking ring, which the scrolled area would cut
+      padding: "4px",
+    },
   },
 
   variants: {
@@ -402,11 +524,28 @@ const Grid = styled("div", {
           width: "auto",
           height: "100%",
         },
+
+        // four in a row, the rest beneath, the wheel for more
+        "@media (min-width: 601px)": {
+          flexDirection: "row",
+          flexShrink: 0,
+          alignSelf: "center",
+          alignContent: "start",
+          width: "100%",
+          height: "var(--vc-others-height)",
+          paddingInline:
+            "max(4px, calc((100% - var(--vc-others-row)) / 2 - 1px))",
+          "& .vc_tile": {
+            width: "var(--vc-tile-width)",
+            height: "auto",
+          },
+        },
       },
     },
     show: {
       false: {
         height: 0,
+        "@media (min-width: 601px)": { display: "none" },
       },
     },
   },

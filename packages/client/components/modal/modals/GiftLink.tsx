@@ -216,7 +216,7 @@ export function GiftLinkModal(
                 {copied() ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
               </CopyButton>
             </LinkRow>
-            <Label>
+            <Label data-field-label>
               <Trans>Send it to a friend</Trans>
             </Label>
             <Show when={sentTo()}>
@@ -276,7 +276,7 @@ export function GiftLinkModal(
         }
       >
         <Body>
-          <Label>
+          <Label data-field-label>
             <Trans>What is it?</Trans>
           </Label>
           <ChoiceCards
@@ -298,7 +298,7 @@ export function GiftLinkModal(
           />
 
           <Show when={kind() === "Wings"}>
-            <Label for="gift-wings">
+            <Label data-field-label for="gift-wings">
               <Trans>How many Wings?</Trans>
             </Label>
             <Stepper>
@@ -324,7 +324,7 @@ export function GiftLinkModal(
             </Stepper>
           </Show>
 
-          <Label>
+          <Label data-field-label>
             <Trans>How long?</Trans>
           </Label>
           <ChoiceCards
@@ -334,7 +334,7 @@ export function GiftLinkModal(
             aria-label={t`Gift length`}
           />
 
-          <Label for="gift-link-note">
+          <Label data-field-label for="gift-link-note">
             <Trans>Note (optional)</Trans>
           </Label>
           <Note

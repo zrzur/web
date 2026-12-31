@@ -8,7 +8,7 @@ import { SettingsRow, SettingsSection, Toggle } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
- * Streamer mode switch (My account), plus "on while sharing the screen"
+ * Settings › Streamer mode: its switch, plus "on while sharing the screen"
  */
 export function StreamerModeSection() {
   const state = useState();

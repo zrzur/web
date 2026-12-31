@@ -118,7 +118,8 @@ type Props = DialogProps & {
 
   /**
    * Semantic width:
-   * sm 420 (confirmations), md 500 (forms), lg 600, xl 760
+   * one width for every ordinary box, 474 (sm, md and lg; sm stays a short
+   * sheet on a phone), and 680 for xl
    */
   size?: "sm" | "md" | "lg" | "xl";
 
@@ -333,6 +334,12 @@ export function Dialog(props: Props) {
     return "secondary";
   };
 
+  /** A button that only closes the box takes the place of the X */
+  const showCross = () =>
+    props.showClose !== false &&
+    !!props.title &&
+    !actions().some((action) => !action.onClick && !action.isDisabled);
+
   const buttonVariant = (v: ReturnType<typeof actionVariant>) => {
     if (v === "primary") return "filled" as const;
     if (v === "destructive") return "_error" as const;
@@ -352,7 +359,7 @@ export function Dialog(props: Props) {
       {(action, index) => (
         <Button
           variant={buttonVariant(actionVariant(action, index()))}
-          size="md"
+          size="lg"
           shape="square"
           data-start={action.placement === "start" || undefined}
           aria-busy={action.isLoading || undefined}
@@ -435,15 +442,17 @@ export function Dialog(props: Props) {
                 padding: props.padding ? `${props.padding}px` : undefined,
                 "--z-dialog-width": props.width
                   ? `${props.width}px`
-                  : props.appearance === "creation" && !props.size
-                    ? "440px"
-                    : undefined,
+                  : undefined,
               }}
               onClick={(e) => e.stopPropagation()}
             >
               <Grabber data-sheet-drag aria-hidden="true" />
               <Show when={props.title || props.description}>
-                <Header data-dialog-header data-sheet-drag>
+                <Header
+                  data-dialog-header
+                  data-sheet-drag
+                  data-cross={showCross() ? "" : undefined}
+                >
                   <HeaderText>
                     <Show when={props.title}>
                       <Title id={titleId}>{props.title}</Title>
@@ -457,7 +466,7 @@ export function Dialog(props: Props) {
                 </Header>
               </Show>
 
-              <Show when={props.showClose !== false && props.title}>
+              <Show when={showCross()}>
                 <CloseBtn
                   type="button"
                   data-dialog-close
@@ -488,17 +497,7 @@ export function Dialog(props: Props) {
               </Show>
 
               <Show when={actions().length && !props.actionsAtEnd}>
-                <Actions
-                  data-dialog-actions
-                  data-pair={
-                    actions().length === 2 &&
-                    !actions().some((a) => a.placement === "start")
-                      ? ""
-                      : undefined
-                  }
-                >
-                  {actionButtons()}
-                </Actions>
+                <Actions data-dialog-actions>{actionButtons()}</Actions>
               </Show>
             </Container>
           </div>
@@ -618,14 +617,14 @@ const ScrimSurface = styled("div", {
 const Container = styled("div", {
   base: {
     position: "relative",
-    // compact by default (owner review 2026-11-01: windows felt too big)
-    padding: "20px",
-    width: "min(100%, var(--z-dialog-width, 440px))",
+    // the desktop app's one box: 474 wide, 16 px in
+    padding: "16px",
+    width: "min(100%, var(--z-dialog-width, 474px))",
     maxWidth: "calc(100vw - 32px)",
     // the body scrolls instead of the whole dialog, so the title and the
     // footer actions stay reachable on short windows
     // never the full window height: tall content scrolls inside (owner review)
-    maxHeight: "min(calc(100dvh - 96px), 640px)",
+    maxHeight: "min(calc(100dvh - 96px), 760px)",
     borderRadius: "var(--z-shape-dialog, 16px)",
     border: "1px solid var(--z-popover-border, var(--z-border-strong))",
     // floating surface language shared with menus and popovers
@@ -653,6 +652,18 @@ const Container = styled("div", {
     "@media (min-width: 601px)": {
       background:
         "var(--z-dialog-surface, var(--z-float-sheen, none), var(--z-dialog-bg, var(--z-bg-raised)))",
+      // the names of fields in a box, and its selects as high as its fields
+      "& [data-field-label]": {
+        fontSize: "16px",
+        lineHeight: "20px",
+        fontWeight: 500,
+        color: "var(--z-fg-primary)",
+      },
+      "& [data-select-trigger]": {
+        minHeight: "44px",
+        paddingInline: "14px 12px",
+        fontSize: "15px",
+      },
     },
     // inside a dialog everything is as on the Settings page: its boxes,
     // dividers, labels, icons and buttons (owner, 2026-11-20); the window
@@ -660,19 +671,22 @@ const Container = styled("div", {
 
     "&[data-creation='true']": {
       boxSizing: "border-box",
-      width: "min(100%, var(--z-dialog-width, 440px))",
-      padding: "20px",
+      width: "min(100%, var(--z-dialog-width, 474px))",
+      padding: "16px",
       borderRadius: "var(--z-shape-dialog, 16px)",
       // a creation form shows whole where the window allows it, so its last
       // row is not cut in half at the fold
-      maxHeight: "min(calc(100dvh - 96px), 720px)",
+      maxHeight: "min(calc(100dvh - 96px), 708px)",
       "& [data-dialog-header]": { marginBlockEnd: "20px" },
       "& .z-text-field": { width: "100%", minWidth: 0 },
       "& [data-dialog-actions]": {
         marginBlockStart: "20px",
-        paddingBlockStart: "20px",
-        borderTop: "1px solid var(--z-border-subtle)",
-        gap: "12px",
+        // phones keep the line over the buttons
+        _phone: {
+          paddingBlockStart: "20px",
+          borderTop: "1px solid var(--z-border-subtle)",
+          gap: "12px",
+        },
       },
       "@media (max-width: 479px)": {
         padding: "16px",
@@ -733,13 +747,13 @@ const Container = styled("div", {
   variants: {
     size: {
       sm: {
-        "--z-dialog-width": "380px",
+        "--z-dialog-width": "474px",
       },
       md: {
-        "--z-dialog-width": "440px",
+        "--z-dialog-width": "474px",
       },
       lg: {
-        "--z-dialog-width": "520px",
+        "--z-dialog-width": "474px",
       },
       xl: {
         "--z-dialog-width": "680px",
@@ -805,8 +819,10 @@ const Header = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "14px",
-    paddingInlineEnd: "36px",
     marginBlockEnd: "20px",
+    // the title keeps clear of the X; on a phone it always did
+    "&[data-cross]": { paddingInlineEnd: "36px" },
+    _phone: { paddingInlineEnd: "36px" },
   },
   variants: {
     withIcon: {
@@ -828,15 +844,16 @@ const HeaderText = styled("div", {
 const CloseBtn = styled("button", {
   base: {
     position: "absolute",
-    top: "16px",
-    insetInlineEnd: "16px",
+    top: "12px",
+    insetInlineEnd: "12px",
     width: "32px",
     height: "32px",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     border: "none",
-    borderRadius: "50%",
+    // no icon in a circle
+    borderRadius: "var(--z-shape-button, 10px)",
     background: "transparent",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",
@@ -873,9 +890,10 @@ const Title = styled("h2", {
   base: {
     ...typography.raw({ class: "headline", size: "small" }),
     margin: 0,
-    fontSize: "18px",
+    fontSize: "24px",
     fontWeight: 700,
-    lineHeight: "26px",
+    lineHeight: "30px",
+    _phone: { fontSize: "18px", lineHeight: "26px" },
     color: "var(--z-header-primary, var(--z-fg-primary))",
     overflowWrap: "anywhere",
   },
@@ -884,9 +902,10 @@ const Title = styled("h2", {
 const Description = styled("p", {
   base: {
     margin: 0,
-    fontSize: "15px",
-    lineHeight: "24px",
+    fontSize: "14px",
+    lineHeight: "20px",
     color: "var(--z-fg-secondary)",
+    _phone: { fontSize: "15px", lineHeight: "24px" },
   },
 });
 
@@ -971,36 +990,35 @@ const Actions = styled("div", {
     display: "flex",
     justifyContent: "flex-end",
     alignItems: "center",
-    // one row, never two: a dialog with more to offer puts it in its body
-    flexWrap: "nowrap",
+    // together at the end, 40 high and at least 100 wide; words too long
+    // for one row (German, Russian) take a second one
+    flexWrap: "wrap",
     marginBlockStart: "20px",
-    "& > button": { flexShrink: 0, whiteSpace: "nowrap" },
-    // an action that stands apart (Report) keeps to the row's start
-    "& > button[data-start]": { marginInlineEnd: "auto" },
-    // two answers (Cancel and the main action): the whole row, half each,
-    // 40 px, the main one at the end of the line
-    "&[data-pair]": {
-      gap: "12px",
-      "& > button": { flex: "1 1 0", minWidth: 0, minHeight: "40px" },
-      // phones keep their stacked full-width buttons (phone rule)
-      _phone: { "& > button": { flex: "none", minHeight: "44px" } },
+    "& > button": {
+      flexShrink: 0,
+      whiteSpace: "nowrap",
+      minWidth: "100px",
+      fontSize: "16px",
+      "--padding-inline": "16px",
     },
+    // an action that stands apart (Report) keeps to the row's start
+    "& > button[data-start]": { marginInlineEnd: "auto", minWidth: 0 },
     // phones: full-width buttons, the primary on top of the others
     _phone: {
       flexDirection: "column-reverse",
+      flexWrap: "nowrap",
       alignItems: "stretch",
       // 44 px to tap on a phone (notes/mobile-design-rules.md §1)
-      "& > button": { width: "100%", minHeight: "44px" },
+      "& > button": { width: "100%", minHeight: "44px", fontSize: "15px" },
     },
     // at the end of a long form: one row in the given order, never wrapped;
     // on phones the buttons share the row
     "&[data-at-end]": {
-      flexWrap: "nowrap",
-      marginBlockStart: "24px",
-      paddingBlockStart: "20px",
-      borderTop: "1px solid var(--z-border-subtle)",
       "& > button": { flex: "none", whiteSpace: "nowrap" },
       _phone: {
+        marginBlockStart: "24px",
+        paddingBlockStart: "20px",
+        borderTop: "1px solid var(--z-border-subtle)",
         flexDirection: "row",
         alignItems: "center",
         gap: "8px",

@@ -8,9 +8,9 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 /**
  * Owner, 2026-12-13 (desktop app in German, Quran bot's welcome message): a
  * short Arabic paragraph after a blank line started on the left while the
- * other paragraphs of the same message sat on the right. Every block a
- * person or bot wrote takes its own direction, and the text lines up as one
- * box (styles.css).
+ * other paragraphs of the same message sat on the right. Every block reads
+ * in its own order; since 2026-12-18 all of them start on the interface's
+ * side, as in the desktop app (styles.css).
  */
 
 vi.mock("@revolt/app", () => ({
@@ -104,33 +104,23 @@ describe("message text direction", () => {
     for (const p of paragraphs) expect(p.getAttribute("dir")).toBe("auto");
   });
 
-  it("gives headings, list items, quotes and table cells their own", () => {
+  it("keeps lists, quotes and tables on the interface's side", () => {
+    // owner, 2026-12-18: one side for everything; only the order of the
+    // words inside a line follows the line
     const host = show(
-      "# عنوان\n\n- أول\n- second\n\n> اقتباس\n\n| اسم | name |\n| --- | --- |\n| أ | b |",
+      "# عنوان\n\n- أول\n- second\n\n1. ثاني\n\n> اقتباس\n\n| اسم | name |\n| --- | --- |\n| أ | b |",
     );
-    for (const selector of ["h1", "li", "th", "td"]) {
+    expect(host.querySelector("h1")!.getAttribute("dir")).toBe("auto");
+    for (const selector of ["ul", "ol", "blockquote", "table"])
+      expect(host.querySelector(selector)!.hasAttribute("dir")).toBe(false);
+    for (const selector of ["li", "th", "td"]) {
       const found = [...host.querySelectorAll(selector)];
       expect(found.length, selector).toBeGreaterThan(0);
-      for (const element of found)
-        expect(element.getAttribute("dir"), selector).toBe("auto");
+      for (const element of found) {
+        expect(element.hasAttribute("dir"), selector).toBe(false);
+        expect(element.hasAttribute("data-own-order"), selector).toBe(true);
+      }
     }
-  });
-
-  it("gives lists, quotes and tables the direction of their first letter", () => {
-    // dir="auto" on them found no letter (each child has its own dir) and
-    // fell back to left to right: Arabic bullets and quote bars on the left
-    const host = show(
-      [
-        "- أول\n- second",
-        "1. first\n2. ثاني",
-        "> اقتباس",
-        "| اسم | name |\n| --- | --- |\n| أ | b |",
-      ].join("\n\n"),
-    );
-    expect(host.querySelector("ul")!.getAttribute("dir")).toBe("rtl");
-    expect(host.querySelector("ol")!.getAttribute("dir")).toBe("ltr");
-    expect(host.querySelector("blockquote")!.getAttribute("dir")).toBe("rtl");
-    expect(host.querySelector("table")!.getAttribute("dir")).toBe("rtl");
   });
 
   it("keeps code left to right", () => {
@@ -154,9 +144,12 @@ describe("message text box (styles.css)", () => {
     );
   });
 
-  it("lets each line of a paragraph take its own direction", () => {
+  it("reads each line in its own order, all from one side", () => {
     expect(css).toMatch(
-      /\[data-message-text\]\s*:is\(p, li, h1, h2, h3, h4, h5, h6, td, th\)\[dir="auto"\]\s*\)\s*\{\s*unicode-bidi:\s*plaintext;/,
+      /\[data-own-order\]\)\s*\{\s*unicode-bidi:\s*plaintext;/,
+    );
+    expect(css).not.toMatch(
+      /\[data-message-text\] \[dir="auto"\][^{]*\{\s*text-align/,
     );
   });
 });

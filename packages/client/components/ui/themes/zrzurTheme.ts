@@ -44,11 +44,11 @@ export const ZRZUR_UNIFIED_DARK = {
   card: "#141522",
   cardHover: "#181A28",
   field: "#1D1F31",
-  // the secondary button in a box (Edit, Change; owner, 2026-12-08, design 6
-  // of seven): a breath lighter at the top, an indigo hairline
-  button: "linear-gradient(180deg, #23253B, #1C1E30)",
-  buttonHover: "linear-gradient(180deg, #2A2D45, #222439)",
-  buttonLine: "rgb(160 170 255 / 0.12)",
+  // the secondary button in a box (Edit, Change): one flat step above the
+  // box, the same as in the desktop app
+  button: "#20233A",
+  buttonHover: "#292D45",
+  buttonLine: "#2E3249",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
   bgFloating: "#11121C",
@@ -725,6 +725,13 @@ export function createZrzurSemanticVariables(
       : theme.density === "spacious"
         ? "40px"
         : "34px";
+  // the rows of the side lists (channels, home): the desktop app's 36 px
+  const listRowHeight =
+    theme.density === "compact"
+      ? "32px"
+      : theme.density === "spacious"
+        ? "40px"
+        : "36px";
   const baseGroupSpacing = theme.messageGroupSpacing ?? 12;
   const groupSpacing =
     theme.density === "compact"
@@ -905,6 +912,11 @@ export function createZrzurSemanticVariables(
       : dark
         ? "linear-gradient(rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.025)), var(--z-card-bg)"
         : "linear-gradient(rgb(0 0 0 / 0.025), rgb(0 0 0 / 0.025)), var(--z-card-bg)",
+    // Discover's cards, on its darker page
+    "--z-discover-card": dark ? "#141521" : "var(--z-card-solid)",
+    "--z-discover-card-hover": dark
+      ? "#181927"
+      : "color-mix(in srgb, black 2.5%, var(--z-card-solid))",
     "--z-card-border-hover": brandShell
       ? "rgb(160 170 255 / 0.14)"
       : "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
@@ -914,7 +926,12 @@ export function createZrzurSemanticVariables(
       "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     // the current tab / choice, raised out of its track
     // one step above the box, so the current choice shows inside a box too
-    "--z-tab-active-bg": brandShell ? "var(--z-slate-1)" : "var(--z-bg-raised)",
+    // (light) a box is --z-bg-raised there: the chosen one did not show
+    "--z-tab-active-bg": brandShell
+      ? "var(--z-slate-1)"
+      : dark
+        ? "var(--z-bg-raised)"
+        : l.slate2,
     // no frame around the current tab: a soft fill says it (owner,
     // 2026-12-07: squares appeared around tabs on a click)
     "--z-tab-active-lift": "none",
@@ -964,12 +981,13 @@ export function createZrzurSemanticVariables(
       ? brandShell
         ? d.hover
         : "color-mix(in srgb, white 6%, transparent)"
-      : "color-mix(in srgb, black 4.5%, transparent)",
+      : // the page's own blue, not black: black made a dull grey patch
+        "rgb(46 53 102 / 0.06)",
     "--z-nav-selected": dark
       ? brandShell
         ? d.selected
         : "color-mix(in srgb, white 9%, transparent)"
-      : "color-mix(in srgb, black 6.5%, transparent)",
+      : "rgb(46 53 102 / 0.1)",
     // a breath of the theme's own lavender, not grey, so the hovered row and
     // its toolbar read as one family (owner, 2026-12-06)
     "--z-message-hover": dark
@@ -982,6 +1000,7 @@ export function createZrzurSemanticVariables(
       : "var(--z-nav-selected)",
     "--z-hover": "var(--z-nav-hover)",
     "--z-selected": "var(--z-nav-selected)",
+    "--z-nav-active": "var(--z-nav-selected)",
     "--z-nav-icon": "var(--z-icon-muted)",
     // rail / unread edge only — not a fill behind every selected row
     "--z-nav-active-bar": "var(--z-unread, var(--z-fg-primary))",
@@ -1089,15 +1108,16 @@ export function createZrzurSemanticVariables(
     "--z-bg-popover": brandShell
       ? "var(--z-bg-floating)"
       : "var(--z-dialog-bg, var(--z-bg-shell))",
-    // the second tone of every box (owner, 2026-12-06: "blend another colour
-    // in, as the settings boxes have"): the settings card's light top that
-    // fades into the base, laid over menus, dialogs, tooltips, dropdowns and
-    // the dock. An image layer, so the colour tokens stay plain colours.
-    // Half as strong since (owner, 2026-12-06: the boxes read too light; a
-    // colour test put the menus' top 1.13:1 off the page, now about 1.06)
-    "--z-float-sheen": dark
-      ? "linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0))"
-      : "none",
+    // menus, dialogs, tooltips, dropdowns and the dock are one flat colour,
+    // as in the desktop app
+    "--z-float-sheen": "none",
+    // a switch that is off: a recessed track; on a light page a white knob
+    // in a grey track (the dark knob in a pale one read as on)
+    "--z-switch-off-bg": dark ? "var(--z-field-bg)" : "var(--z-support)",
+    "--z-switch-off-border": dark
+      ? "var(--z-field-border-hover)"
+      : "transparent",
+    "--z-switch-off-knob": dark ? "var(--z-fg-secondary)" : "#FFFFFF",
     "--z-bg-modal": bgChat,
     // no dark holes inside a box (owner, 2026-12-08): with "توت ليلي" the
     // wells (picture slots, radio dots, tiles) are the field colour
@@ -1265,6 +1285,7 @@ export function createZrzurSemanticVariables(
     "--z-status-error": dark ? d.error : l.danger,
     "--z-density-pad": densityPad,
     "--z-row-height": rowHeight,
+    "--z-list-row-height": listRowHeight,
     "--message-group-spacing": `${groupSpacing}px`,
     /* Restrained atmosphere — a faint accent wash, not a full-scene gradient */
     "--z-atmosphere": "none",

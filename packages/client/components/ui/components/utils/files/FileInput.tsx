@@ -357,7 +357,7 @@ const CornerRemove = styled("button", {
     width: "28px",
     height: "28px",
     padding: 0,
-    borderRadius: "50%",
+    borderRadius: "8px",
     border: "1px solid var(--z-border-strong)",
     background: "var(--z-bg-raised, var(--z-surface-raised))",
     color: "var(--z-fg-secondary)",

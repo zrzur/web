@@ -51,6 +51,8 @@ const Group = styled("div", {
     flexDirection: "column",
     gap: "4px",
     marginBlockEnd: "8px",
+    // the same inset as the conversations around it
+    "& > button": { marginInline: "8px", width: "calc(100% - 16px)" },
   },
 });
 
@@ -70,7 +72,7 @@ const Toggle = styled("button", {
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-raised)",
     border: "1px solid var(--z-border-soft)",
-    borderRadius: "var(--borderRadius-md)",
+    borderRadius: "8px",
     "&:hover": { background: "var(--z-hover)" },
     "&:focus-visible": {
       outline: "2px solid var(--z-focus)",
@@ -100,14 +102,14 @@ const Count = styled("span", {
     fontSize: "12px",
     lineHeight: "20px",
     textAlign: "center",
-    color: "var(--md-sys-color-on-primary)",
-    background: "var(--md-sys-color-primary)",
+    color: "var(--z-on-mention-badge, #FFFFFF)",
+    background: "var(--z-mention-badge, var(--z-accent-fill))",
   },
 });
 
 const Explainer = styled("p", {
   base: {
-    margin: "0 8px 4px",
+    margin: "0 16px 4px",
     fontSize: "12px",
     lineHeight: "16px",
     color: "var(--z-fg-secondary)",

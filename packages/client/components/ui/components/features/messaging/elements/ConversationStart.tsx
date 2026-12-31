@@ -244,9 +244,6 @@ const ThreadSign = styled("div", {
     display: "grid",
     placeItems: "center",
     marginBottom: "8px",
-    borderRadius: "50%",
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
     "--z-icon-color": "var(--z-fg-secondary)",
   },
 });

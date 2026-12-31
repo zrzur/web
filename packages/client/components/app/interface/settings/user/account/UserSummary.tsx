@@ -100,10 +100,10 @@ const Card = styled("section", {
 const Banner = styled("div", {
   base: {
     height: "96px",
-    backgroundColor: "var(--z-bg-raised)",
+    // the accent, about a quarter, in the dark page: one flat colour
+    backgroundColor:
+      "color-mix(in srgb, var(--z-accent) 28%, var(--z-bg-sidebar))",
     // longhands only, so an inline banner image keeps cover/center
-    backgroundImage:
-      "linear-gradient(120deg, color-mix(in srgb, var(--z-accent) 32%, var(--z-bg-raised)), color-mix(in srgb, var(--z-accent) 10%, var(--z-bg-sidebar)))",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

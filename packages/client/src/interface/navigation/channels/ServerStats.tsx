@@ -82,7 +82,7 @@ export function ServerStats(props: { server: Server }) {
 const section = css({
   display: "flex",
   flexDirection: "column",
-  gap: "1px",
+  gap: "2px",
   paddingBlockEnd: "6px",
 });
 
@@ -94,6 +94,12 @@ const Title = styled("div", {
     fontWeight: 600,
     color: "var(--z-fg-muted)",
     _phone: { fontSize: "12px" },
+    "@media (min-width: 601px)": {
+      paddingInline: "18px",
+      fontSize: "14px",
+      lineHeight: "18px",
+      fontWeight: 500,
+    },
   },
 });
 
@@ -102,18 +108,19 @@ const Row = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
-    minHeight: "34px",
-    marginInline: "6px",
-    paddingInline: "8px",
-    borderRadius: "6px",
+    gap: "10px",
+    minHeight: "var(--z-list-row-height, 36px)",
+    marginInline: "8px",
+    paddingInline: "10px",
+    borderRadius: "8px",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-fg-muted)",
-    fontSize: "15px",
+    fontSize: "16px",
+    lineHeight: "20px",
     fontWeight: 500,
     cursor: "default",
     userSelect: "none",
-    _phone: { minHeight: "44px" },
+    _phone: { minHeight: "44px", fontSize: "15px" },
   },
 });
 
@@ -139,7 +146,7 @@ const lockBadge = css({
   height: "13px",
   display: "grid",
   placeItems: "center",
-  borderRadius: "50%",
+  borderRadius: "4px",
   background: "var(--z-bg-sidebar, var(--z-bg-nav))",
   "--z-icon-color": "var(--z-fg-muted)",
 });

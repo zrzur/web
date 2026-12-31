@@ -35,7 +35,6 @@ import {
 import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
 import { needsCallConfirm } from "@revolt/ui/components/features/voice/dmCall/dmCallView";
-import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { RulesIcon } from "@revolt/ui/icons/RulesIcon";
@@ -393,7 +392,7 @@ export function ChannelHeader(props: Props) {
           </Match>
           <Match when={props.channel.type === "DirectMessage"}>
             <HeaderIcon>
-              <Symbol type="outlined">alternate_email</Symbol>
+              <Icon name="at" size={22} />
             </HeaderIcon>
             <OverflowingText>
               <TextWithEmoji
@@ -417,7 +416,7 @@ export function ChannelHeader(props: Props) {
           </Match>
           <Match when={props.channel.type === "SavedMessages"}>
             <HeaderIcon>
-              <Symbol type="outlined">note_stack</Symbol>
+              <Icon name="notebook" size={22} />
             </HeaderIcon>
             <Trans>Saved notes</Trans>
           </Match>
@@ -446,9 +445,7 @@ export function ChannelHeader(props: Props) {
               },
             }}
           >
-            <Symbol type="outlined" size={20}>
-              call
-            </Symbol>
+            <Icon name="phone" size={20} />
           </IconButton>
           {/* DMs and groups: a call with the camera on from the start (on a
               very narrow phone it is in the More sheet, see `narrow`) */}
@@ -466,9 +463,7 @@ export function ChannelHeader(props: Props) {
                 },
               }}
             >
-              <Symbol type="outlined" size={20}>
-                videocam
-              </Symbol>
+              <Icon name="video-camera" size={20} />
             </IconButton>
           </Show>
         </Show>
@@ -509,9 +504,7 @@ export function ChannelHeader(props: Props) {
               },
             }}
           >
-            <Symbol type="outlined" size={20}>
-              {ignoring() ? "visibility" : "visibility_off"}
-            </Symbol>
+            <Icon name={ignoring() ? "eye" : "eye-slash"} size={20} />
           </IconButton>
         </Show>
 
@@ -539,9 +532,7 @@ export function ChannelHeader(props: Props) {
               },
             }}
           >
-            <Symbol type="outlined" size={20}>
-              settings
-            </Symbol>
+            <Icon name="gear-six" size={20} />
           </IconButton>
         </Show>
 
@@ -563,9 +554,7 @@ export function ChannelHeader(props: Props) {
               },
             }}
           >
-            <Symbol type="outlined" size={20}>
-              person_add
-            </Symbol>
+            <Icon name="user-plus" size={20} />
           </IconButton>
         </Show>
 
@@ -683,9 +672,7 @@ export function ChannelHeader(props: Props) {
                   })
             }
           >
-            <Symbol type="outlined" size={20}>
-              push_pin
-            </Symbol>
+            <Icon name="push-pin" size={20} />
           </IconButton>
         </Show>
 
@@ -738,9 +725,7 @@ export function ChannelHeader(props: Props) {
               },
             }}
           >
-            <Symbol type="outlined" size={20}>
-              group
-            </Symbol>
+            <Icon name="users" size={20} />
           </IconButton>
         </Show>
 
@@ -784,9 +769,7 @@ export function ChannelHeader(props: Props) {
                   },
                 }}
               >
-                <Symbol type="outlined" size={20}>
-                  search
-                </Symbol>
+                <Icon name="magnifying-glass" size={20} />
               </IconButton>
             }
           >

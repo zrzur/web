@@ -337,7 +337,7 @@ const Remove = styled("button", {
     placeItems: "center",
     width: "28px",
     height: "28px",
-    borderRadius: "999px",
+    borderRadius: "8px",
     border: "none",
     cursor: "pointer",
     color: "#fff",

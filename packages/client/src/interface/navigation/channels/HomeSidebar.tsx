@@ -1,7 +1,7 @@
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
-import { Match, Show, Switch, createMemo, splitProps } from "solid-js";
+import { For, Match, Show, Switch, createMemo, splitProps } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
@@ -44,11 +44,13 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { eventsEnabled } from "../../events/EventsLink";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { isPendingRequest } from "@revolt/client/shield";
 import { isSpamFriendRequest } from "@revolt/client/spamRequests";
 import { teamOfChat } from "@revolt/client/teamTags";
 import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { ConversationSlot } from "./ConversationSlot";
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
+import { MessageRequestsGroup } from "./MessageRequests";
 import { SpamFolder } from "./SpamFolder";
 import { SidebarBase } from "./common";
 
@@ -108,6 +110,16 @@ const HomeSidebarWide = (props: Props) => {
 
   const savedNotesChannelId = createMemo(() => props.openSavedNotes());
 
+  // first messages from people who aren't friends wait in their own group
+  const requests = createMemo(() =>
+    props.conversations().filter(isPendingRequest),
+  );
+  const conversations = createMemo(() =>
+    requests().length
+      ? props.conversations().filter((channel) => !isPendingRequest(channel))
+      : props.conversations(),
+  );
+
   let scrollTargetElement!: HTMLDivElement;
 
   const pendingRequests = createMemo(() => {
@@ -134,7 +146,7 @@ const HomeSidebarWide = (props: Props) => {
           <MenuButton
             class={touchHitArea}
             href="/app"
-            size="normal"
+            size="list"
             icon={<Symbol>home</Symbol>}
             attention={
               Instance.relPath(location.pathname) === "/app"
@@ -147,12 +159,10 @@ const HomeSidebarWide = (props: Props) => {
             </ButtonTitle>
           </MenuButton>
 
-          <div style={{ height: "5px" }} />
-
           <MenuButton
             class={touchHitArea}
             href="/friends"
-            size="normal"
+            size="list"
             icon={<Symbol>group</Symbol>}
             attention={
               Instance.relPath(location.pathname) === "/friends"
@@ -171,13 +181,11 @@ const HomeSidebarWide = (props: Props) => {
             </ButtonTitle>
           </MenuButton>
 
-          <div style={{ height: "5px" }} />
-
           <Show when={eventsEnabled(client())}>
             <MenuButton
               class={touchHitArea}
               href="/events"
-              size="normal"
+              size="list"
               icon={<Symbol>calendar_month</Symbol>}
               attention={
                 Instance.relPath(location.pathname) === "/events"
@@ -190,8 +198,6 @@ const HomeSidebarWide = (props: Props) => {
                 <Trans>My events</Trans>
               </ButtonTitle>
             </MenuButton>
-
-            <div style={{ height: "5px" }} />
           </Show>
 
           {/* your teams, invites and applications, one tap away */}
@@ -199,7 +205,7 @@ const HomeSidebarWide = (props: Props) => {
             <MenuButton
               class={touchHitArea}
               href="/teams"
-              size="normal"
+              size="list"
               icon={<Symbol>groups</Symbol>}
               attention={
                 Instance.relPath(location.pathname).startsWith("/team")
@@ -212,14 +218,12 @@ const HomeSidebarWide = (props: Props) => {
                 <Trans>Teams</Trans>
               </ButtonTitle>
             </MenuButton>
-
-            <div style={{ height: "5px" }} />
           </Show>
 
           <MenuButton
             class={touchHitArea}
             href="/designs"
-            size="normal"
+            size="list"
             icon={<Symbol>palette</Symbol>}
             attention={
               inStudio() ? "normal" : inDesigns() ? "selected" : "normal"
@@ -230,15 +234,13 @@ const HomeSidebarWide = (props: Props) => {
             </ButtonTitle>
           </MenuButton>
 
-          <div style={{ height: "5px" }} />
-
           {/* the Zrzur Team's admin panel: only for those the panel gate
               lets in now (the server checks every request again) */}
           <Show when={device.layout() !== "phone" && adminEntryShown(client())}>
             <MenuButton
               class={touchHitArea}
               href="/admin"
-              size="normal"
+              size="list"
               icon={<Symbol>shield-check</Symbol>}
               attention={
                 Instance.relPath(location.pathname).startsWith("/admin")
@@ -251,17 +253,15 @@ const HomeSidebarWide = (props: Props) => {
                 <Trans>Admin panel</Trans>
               </ButtonTitle>
             </MenuButton>
-
-            <div style={{ height: "5px" }} />
           </Show>
 
           <Switch
             fallback={
               <MenuButton
                 class={touchHitArea}
-                size="normal"
+                size="list"
                 attention={"normal"}
-                icon={<Symbol>note_stack</Symbol>}
+                icon={<Symbol>notebook</Symbol>}
                 onClick={() => props.openSavedNotes(navigate)}
               >
                 <ButtonTitle>
@@ -274,8 +274,8 @@ const HomeSidebarWide = (props: Props) => {
               <MenuButton
                 class={touchHitArea}
                 href={`/channel/${savedNotesChannelId()}`}
-                size="normal"
-                icon={<Symbol>note_stack</Symbol>}
+                size="list"
+                icon={<Symbol>notebook</Symbol>}
                 attention={
                   props.channelId && savedNotesChannelId() === props.channelId
                     ? "selected"
@@ -290,12 +290,10 @@ const HomeSidebarWide = (props: Props) => {
           </Switch>
 
           <Show when={showStudio()}>
-            <div style={{ height: "5px" }} />
-
             <MenuButton
               class={touchHitArea}
               href="/designs/studio"
-              size="normal"
+              size="list"
               icon={<Icon name="upload-simple" size={20} />}
               attention={inStudio() ? "selected" : "normal"}
               aria-current={inStudio() ? "page" : undefined}
@@ -348,7 +346,20 @@ const HomeSidebarWide = (props: Props) => {
               </Symbol>
             </button>
           </Category>
-          <Show when={!props.conversations().length}>
+          <MessageRequestsGroup count={requests().length}>
+            <For each={requests()}>
+              {(channel) => (
+                <Entry
+                  // @ts-expect-error missing type on Entry
+                  role="listitem"
+                  channel={channel}
+                  active={channel.id === props.channelId}
+                  isMobile={isMobile}
+                />
+              )}
+            </For>
+          </MessageRequestsGroup>
+          <Show when={!conversations().length}>
             <EmptyConversations>
               <Trans>
                 Your conversations will appear here. Start a group or find a
@@ -359,7 +370,7 @@ const HomeSidebarWide = (props: Props) => {
 
           <Deferred>
             <VirtualContainer
-              items={props.conversations()}
+              items={conversations()}
               scrollTarget={scrollTargetElement}
               itemSize={{ height: 48 }}
             >
@@ -457,8 +468,8 @@ const Category = styled("div", {
     paddingInline: "16px",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingTop: "16px",
-    paddingBottom: "8px",
+    paddingTop: "12px",
+    paddingBottom: "4px",
 
     ...typography.raw({ class: "label", size: "small" }),
     fontSize: "12px",
@@ -527,10 +538,10 @@ function Entry(
       class={touchHitArea}
       {...remote}
       href={`/channel/${local.channel.id}`}
-      size="normal"
+      size="list"
       // a name over a second line needs more than a plain row's 34 px; the
       // list gives each conversation 48 px
-      style={{ "--z-row-height": "44px" }}
+      style={{ "--z-list-row-height": "44px" }}
       alert={
         !local.active &&
         local.channel.unread &&

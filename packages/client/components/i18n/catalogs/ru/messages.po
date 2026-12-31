@@ -49820,3 +49820,35 @@ msgstr "Стили имён ролей"
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Members show the name style of their highest role that has one, instead of their own. Off: everyone shows their own."
 msgstr "Участники показывают стиль имени своей самой высокой роли, у которой он есть, вместо своего. Выключено: каждый показывает свой."
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Grid view"
+msgstr "Сетка"
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Show my own camera"
+msgstr "Показывать мою камеру"
+
+#: components/ui/components/features/voice/callCard/CallMoreMenu.tsx
+msgid "Show people without video"
+msgstr "Показывать участников без видео"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Card size"
+msgstr "Размер карточки"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Small card"
+msgstr "Маленькая карточка"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Medium card"
+msgstr "Средняя карточка"
+
+#: components/ui/components/features/voice/callCard/CallCardMenu.tsx
+msgid "Large card"
+msgstr "Большая карточка"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
+msgid "Invite to voice"
+msgstr "Пригласить в голосовой канал"

@@ -258,9 +258,11 @@ export function CommunityGallery(props: {
                           onToggle={() => void toggleFavourite(item)}
                         />
                         <Show when={props.current === ref(item)}>
-                          <Check title={t`You wear this`}>
-                            <Icon name="check" size={12} />
-                          </Check>
+                          <WornDot
+                            role="img"
+                            title={t`You wear this`}
+                            aria-label={t`You wear this`}
+                          />
                         </Show>
                       </Card>
                     )}
@@ -549,19 +551,15 @@ const Thumb = styled("div", {
   },
 });
 
-const Check = styled("span", {
+const WornDot = styled("span", {
   base: {
     position: "absolute",
-    top: "6px",
-    insetInlineEnd: "6px",
-    display: "grid",
-    placeItems: "center",
-    width: "20px",
-    height: "20px",
+    top: "10px",
+    insetInlineEnd: "10px",
+    width: "8px",
+    height: "8px",
     borderRadius: "50%",
-    background: "var(--z-accent-fill, var(--z-accent))",
-    color: "var(--z-on-accent, #fff)",
-    "--z-icon-color": "currentColor",
+    background: "var(--z-accent)",
   },
 });
 

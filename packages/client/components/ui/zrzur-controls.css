@@ -286,6 +286,22 @@ html[data-reduce-motion] *::after {
     transition-duration: 60ms;
   }
 
+  /* the picture in a button gives in while it is held (90 ms) and springs
+     back when let go (240 ms), as in the desktop app (alive.rs) */
+  :where(button, [role="button"]):where(
+      :not(:disabled):not([aria-disabled="true"])
+    )
+    > :where(.z-icon) {
+    transition: scale 240ms cubic-bezier(0.3, 1.45, 0.55, 1);
+  }
+  :where(button, [role="button"]):where(
+      :not(:disabled):not([aria-disabled="true"])
+    ):active
+    > :where(.z-icon) {
+    scale: 0.86;
+    transition: scale 90ms ease-out;
+  }
+
   /* wide things (cards, rows) press less, or they seem to jump */
   :where([role="radio"], [role="button"][data-card], button[data-card]):where(
       :not(:disabled):not([aria-disabled="true"])

@@ -100,7 +100,7 @@
   margin-inline-start: 0;
   padding: 3px 10px;
   border: 1px solid var(--z-border-subtle);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--z-bg-raised);
 }
 .z-dmcall-bar-text > [data-call-e2ee] {
@@ -128,7 +128,7 @@
   height: 32px;
   padding: 0;
   border: 1px solid var(--z-border-subtle);
-  border-radius: 999px;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--z-bg-raised) 88%, transparent);
   color: var(--z-fg-secondary);
   cursor: pointer;
@@ -152,7 +152,7 @@
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 16px;
+  gap: 12px;
   flex: 1;
   min-height: 0;
   min-width: 0;
@@ -791,10 +791,16 @@
 }
 
 .z-dmcall-tiles.z-dmcall-strip {
-  flex: 0 0 max(20%, 100px);
+  /* four in a row, the rest beneath, the wheel for more (tileGrid.ts) */
+  flex: 0 0 var(--vc-others-height, max(20%, 100px));
+  flex-wrap: wrap;
+  align-content: start;
   justify-content: safe center;
-  overflow-x: auto;
-  overflow-y: hidden;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline: max(0px, calc((100% - var(--vc-others-row, 100%)) / 2 - 1px));
+  overflow-x: hidden;
+  overflow-y: auto;
   scrollbar-width: none;
 }
 
@@ -804,13 +810,15 @@
 
 .z-dmcall-tiles.z-dmcall-strip > * {
   flex: 0 0 auto;
-  height: 100%;
-  width: auto;
+  height: auto;
+  width: var(--vc-others-tile, 128px);
   max-width: none;
   aspect-ratio: 16 / 9;
 }
 
 .z-dmcall-tiles.z-dmcall-strip .vc_tile {
+  height: auto !important;
+  width: var(--vc-others-tile, 128px) !important;
   aspect-ratio: 16 / 9 !important;
 }
 
@@ -847,14 +855,20 @@
    (16:9 tiles were wider than the screen and cut off; owner, 2026-11-29) */
 .z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip {
   flex: 0 0 64px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
   justify-content: safe center;
   gap: 8px;
 }
 .z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip > * {
   height: 64px;
+  width: auto;
   aspect-ratio: 1 / 1;
 }
 .z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip .vc_tile {
+  height: 64px !important;
+  width: auto !important;
   aspect-ratio: 1 / 1 !important;
 }
 .z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip .z-dmcall-tile {

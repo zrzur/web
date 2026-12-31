@@ -14,7 +14,7 @@ export type Props = {
    * Button size
    * @default thin
    */
-  readonly size?: "thin" | "normal";
+  readonly size?: "thin" | "normal" | "list";
 
   /**
    * Button attention
@@ -200,6 +200,20 @@ const base = cva({
         height: "var(--z-row-height, 34px)",
         gap: "8px",
         fontSize: "15px",
+      },
+      // a row of the side lists (channels, home), as in the desktop app:
+      // 36 px, the icon 10 px in, the name 16 px and never bolder
+      list: {
+        height: "var(--z-list-row-height, 36px)",
+        gap: "8px",
+        fontSize: "15px",
+        "@media (min-width: 601px)": {
+          gap: "10px",
+          padding: "0 10px",
+          fontSize: "16px",
+          lineHeight: "20px",
+          fontWeight: 500,
+        },
       },
       thin: {
         height: "30px",

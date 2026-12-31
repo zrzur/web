@@ -71,9 +71,6 @@ export const paletteTokens = {
   // pictures and the owners' card: a piece of the same night
   "--dz-sky": ART_SKY,
   "--dz-wash-blue": `color-mix(in srgb, ${z("discover", PALETTE.discover)} 28%, transparent)`,
-  // the soft light at the top, the same as on Designs
-  "--dz-glow": `radial-gradient(90% 90% at 50% -20%, color-mix(in srgb, ${z("accent-fill", PALETTE.action)} 16%, transparent), transparent 70%)`,
-  "--dz-glow-fade": "linear-gradient(black 55%, transparent)",
   // words on listing art: the art stays dark in every theme
   "--dz-on-art": PALETTE.title,
   "--dz-mark": z("fg-secondary", PALETTE.textSecondary),

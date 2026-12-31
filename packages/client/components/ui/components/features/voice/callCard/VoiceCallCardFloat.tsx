@@ -7,6 +7,7 @@ import {
   Switch,
   createEffect,
   createSignal,
+  on,
   onCleanup,
   onMount,
 } from "solid-js";
@@ -21,6 +22,7 @@ import { useState } from "@revolt/state";
 import { SlideState } from "@revolt/ui/components/navigation/SlideDrawer";
 
 import { VoiceCallCardPreview } from "./VoiceCallCardPreview";
+import { CARD_SIZES, cardSize } from "./callView";
 import {
   type Corner,
   type Insets,
@@ -70,10 +72,6 @@ function saveCorner(corner: Corner) {
   }
 }
 
-/** Size of the floating card (px); narrower on a very small screen */
-const FLOAT_W = 300,
-  FLOAT_H = 170;
-
 /** The part of the page that is really on screen (px) */
 function viewport(): Size {
   return {
@@ -97,9 +95,11 @@ function floatSize(view: Size): Size {
       width: Math.max(0, Math.min(PILL_W, view.width - 2 * EDGE_GAP)),
       height: PILL_H,
     };
+  // the size chosen from the card's menu; narrower on a very small screen
+  const card = CARD_SIZES[cardSize()];
   return {
-    width: Math.max(0, Math.min(FLOAT_W, view.width - 2 * EDGE_GAP)),
-    height: Math.max(0, Math.min(FLOAT_H, view.height - 2 * EDGE_GAP)),
+    width: Math.max(0, Math.min(card.width, view.width - 2 * EDGE_GAP)),
+    height: Math.max(0, Math.min(card.height, view.height - 2 * EDGE_GAP)),
   };
 }
 
@@ -226,6 +226,8 @@ export default function VoiceCallCardFloat(props: {
       if (mode() === "floating") setFloat(corner);
     });
   };
+  // another size chosen: it grows or shrinks into its corner
+  createEffect(on(cardSize, keepInCorner, { defer: true }));
   onMount(() => {
     addEventListener("resize", keepInCorner);
     visualViewport?.addEventListener("resize", keepInCorner);
@@ -405,8 +407,8 @@ const Float = styled("div", {
     {
       mode: ["floating", "moving"],
       css: {
-        "--flt-w": "300px",
-        "--flt-h": "170px",
+        "--flt-w": "184px",
+        "--flt-h": "92px",
         width: "var(--flt-w)",
         height: "var(--flt-h)",
       },

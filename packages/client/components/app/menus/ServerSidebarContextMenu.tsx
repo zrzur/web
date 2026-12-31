@@ -5,7 +5,10 @@ import { Server } from "@zrzur/sdk/solid";
 
 import { useModals } from "@revolt/modal";
 
-import { library_add as MdLibraryAdd } from "@revolt/ui/icons/legacy";
+import {
+  add as MdAdd,
+  create_new_folder as MdCreateNewFolder,
+} from "@revolt/ui/icons/legacy";
 
 import { ContextMenu, ContextMenuButton } from "./ContextMenu";
 
@@ -38,10 +41,10 @@ export function ServerSidebarContextMenu(props: { server: Server }) {
   return (
     <ContextMenu>
       <Show when={props.server?.havePermission("ManageChannel")}>
-        <ContextMenuButton icon={MdLibraryAdd} onClick={createChannel}>
+        <ContextMenuButton icon={MdAdd} onClick={createChannel}>
           <Trans>Create channel</Trans>
         </ContextMenuButton>
-        <ContextMenuButton icon={MdLibraryAdd} onClick={createCategory}>
+        <ContextMenuButton icon={MdCreateNewFolder} onClick={createCategory}>
           <Trans>Create category</Trans>
         </ContextMenuButton>
       </Show>

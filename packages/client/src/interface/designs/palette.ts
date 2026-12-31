@@ -48,8 +48,6 @@ export const designsTokens = {
   "--z-designs-on-art-muted": "rgb(247 248 252 / 0.72)",
   "--z-designs-on-art-edge": "rgb(255 255 255 / 0.14)",
   "--z-designs-status-online": z("presence-online", "#55DCC8"),
-  // the soft light at the top of the page: the action colour, kept deep
-  "--z-designs-glow": `color-mix(in srgb, ${z("accent-fill", PALETTE.action)} 16%, transparent)`,
   "--z-designs-glass-blur": "none",
   "--z-designs-glass-lift": "none",
 } as const;

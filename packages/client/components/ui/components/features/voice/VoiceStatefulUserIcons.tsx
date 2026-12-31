@@ -1,10 +1,30 @@
 import { Show } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
+import { styled } from "styled-system/jsx";
 
 import { useState } from "@revolt/state";
 
 import { Symbol } from "../../utils/Symbol";
+
+/** "Live" on someone who shares their screen: a small red label */
+const LiveLabel = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    minHeight: "16px",
+    padding: "0 5px",
+    borderRadius: "3px",
+    background: "var(--z-live-badge)",
+    color: "#fff",
+    fontSize: "10px",
+    lineHeight: "12px",
+    fontWeight: 800,
+    textTransform: "uppercase",
+    whiteSpace: "nowrap",
+  },
+});
 
 /**
  * Component that shows user voice status icons populated with client state
@@ -33,7 +53,7 @@ export function VoiceStatefulUserIcons(props: {
           aria-label={t`Server muted`}
           title={t`Server muted`}
         >
-          microphone-slash
+          call-mic-off
         </Symbol>
       </Show>
       <Show when={props.serverDeafened}>
@@ -43,7 +63,7 @@ export function VoiceStatefulUserIcons(props: {
           aria-label={t`Server deafened`}
           title={t`Server deafened`}
         >
-          speaker-slash
+          call-headphones-off
         </Symbol>
       </Show>
       <Show when={isMuted() && !props.serverMuted}>
@@ -67,7 +87,7 @@ export function VoiceStatefulUserIcons(props: {
                 : undefined,
           }}
         >
-          mic_off
+          call-mic-off
         </Symbol>
       </Show>
       <Show when={props.deafened && !props.serverDeafened}>
@@ -77,14 +97,17 @@ export function VoiceStatefulUserIcons(props: {
           aria-hidden={false}
           aria-label={t`Deafened`}
         >
-          headset_off
+          call-headphones-off
         </Symbol>
       </Show>
       <Show when={props.camera}>
-        <Symbol size={16}>camera_video</Symbol>
+        <Symbol size={16}>call-camera</Symbol>
       </Show>
       <Show when={props.screenshare}>
-        <Symbol size={16}>screen_share</Symbol>
+        {/* one more small grey icon was not seen among the others */}
+        <LiveLabel>
+          {t({ message: "Live", context: "tournament status" })}
+        </LiveLabel>
       </Show>
     </>
   );

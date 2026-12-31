@@ -754,7 +754,7 @@ export function UserContextMenu(props: {
           <ContextMenuButton
             symbol={
               <IconSlot>
-                <Symbol size={16}>do_not_disturb_on</Symbol>
+                <Symbol size={16}>gavel</Symbol>
               </IconSlot>
             }
             onClick={banMember}
@@ -769,7 +769,7 @@ export function UserContextMenu(props: {
         <ContextMenuButton
           symbol={
             <IconSlot>
-              <Symbol size={16}>do_not_disturb_on</Symbol>
+              <Symbol size={16}>gavel</Symbol>
             </IconSlot>
           }
           onClick={banUser}

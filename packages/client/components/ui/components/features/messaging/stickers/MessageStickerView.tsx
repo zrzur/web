@@ -137,7 +137,7 @@ const SaveButton = styled("button", {
     height: "30px",
     paddingInline: "10px 12px",
     border: "1px solid var(--z-border-subtle)",
-    borderRadius: "999px",
+    borderRadius: "10px",
     background: "var(--z-bg-raised)",
     color: "var(--z-fg-primary)",
     fontSize: "13px",

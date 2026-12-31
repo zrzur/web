@@ -162,7 +162,7 @@ export function SettingsChoices<T extends string>(props: {
 
   return (
     <Choices aria-disabled={props.disabled}>
-      <ChoicesLegend>{props.label}</ChoicesLegend>
+      <ChoicesLegend data-field-label>{props.label}</ChoicesLegend>
       <For each={props.options}>
         {(option) => (
           <Choice
