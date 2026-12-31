@@ -628,8 +628,8 @@
     },
     {
       "path": "packages/client/components/activities/index.tsx",
-      "sha256": "942e24b3937fa6a36a95e2a3b759213f049ed7f05fd45dd555cb03b88e6b25bf",
-      "bytes": 4136,
+      "sha256": "de7aedf7c70d16f02a20c99564a015cf3a6e988131352fe1f2e19a2f262dd04e",
+      "bytes": 4434,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -730,8 +730,8 @@
     },
     {
       "path": "packages/client/components/activities/screens.dom.test.tsx",
-      "sha256": "f84d91ec6251f93141f061179887e9123ed970e5561e30257a06fa13d9f5c459",
-      "bytes": 7056,
+      "sha256": "56d9204106e46a19b1728819a4f23ede01e4e6c2f24398a2004b7491ee557e11",
+      "bytes": 7995,
       "category": "synthetic-test-source-or-fixture"
     },
     {
