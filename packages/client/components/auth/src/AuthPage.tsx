@@ -302,7 +302,7 @@ const Showcase = styled("aside", {
       minHeight: 0,
       overflow: "hidden",
       borderRadius: "28px",
-      color: "#F4F4FB",
+      color: "var(--z-fg-primary, #F4F4FB)",
       alignItems: "center",
       textAlign: "center",
       // as the Zrzur Lounge banner (owner, 2026-12-09): the app's own
@@ -400,7 +400,7 @@ const ShowcasePattern = styled("div", {
   },
 });
 
-/** Our logo, large and white in the middle, lit by the accent */
+/** Our logo, large in the middle (white on dark, ink on light), lit by the accent */
 const ShowcaseLogo = styled("svg", {
   base: {
     width: "clamp(180px, 28%, 300px)",
@@ -432,7 +432,7 @@ const ShowcaseText = styled("div", {
     "& p": {
       margin: "14px auto 0",
       maxWidth: "440px",
-      color: "rgb(236 236 248 / 0.74)",
+      color: "var(--z-fg-secondary, rgb(236 236 248 / 0.74))",
       fontSize: "16px",
       lineHeight: "26px",
       textWrap: "pretty",
@@ -1038,7 +1038,7 @@ export function AuthPage(props: { children?: JSX.Element }) {
               </For>
             </ShowcasePattern>
             <ShowcaseLogo viewBox="20 76 216 112" aria-hidden="true">
-              <path fill="#FFFFFF" fill-rule="evenodd" d={MARK_PATH} />
+              <path fill="currentColor" fill-rule="evenodd" d={MARK_PATH} />
             </ShowcaseLogo>
             <ShowcaseText>
               <h2>

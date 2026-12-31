@@ -422,10 +422,14 @@ function MentionKind(props: { message: Message }) {
     <Show when={!byName()}>
       <Switch>
         <Match when={props.message.mentionsEveryone}>
-          <Kind>@everyone</Kind>
+          <Kind>
+            <bdi>@everyone</bdi>
+          </Kind>
         </Match>
         <Match when={props.message.mentionsOnline}>
-          <Kind>@here</Kind>
+          <Kind>
+            <bdi>@here</bdi>
+          </Kind>
         </Match>
         <Match when={role()}>
           {(r) => (

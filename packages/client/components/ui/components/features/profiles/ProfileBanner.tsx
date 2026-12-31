@@ -124,7 +124,10 @@ export function ProfileBanner(props: {
                 data-testid="profile-status-bubble"
                 title={props.user.status?.text ?? undefined}
               >
-                <TextWithEmoji content={status()} />
+                {/* its own direction, so a long line is cut at its end */}
+                <span dir="auto">
+                  <TextWithEmoji content={status()} />
+                </span>
               </Bubble>
             </Thought>
           </Show>
@@ -267,9 +270,13 @@ const Puff = styled("i", {
 const Bubble = styled("p", {
   base: {
     minWidth: 0,
-    whiteSpace: "nowrap",
-    textOverflow: "ellipsis",
     margin: 0,
+    "& > span": {
+      display: "block",
+      overflow: "hidden",
+      whiteSpace: "nowrap",
+      textOverflow: "ellipsis",
+    },
     marginBlockEnd: "12px",
     paddingBlock: "5px",
     paddingInline: "14px",
