@@ -322,7 +322,6 @@ export function Discoverable(props: {
                     <For each={LISTING_REQUIREMENTS}>
                       {(requirement) => (
                         <li data-ok={checklist()[requirement]}>
-                          <Dot aria-hidden="true" />
                           <span>{requirementLabel(requirement)}</span>
                           <State>
                             {checklist()[requirement]
@@ -1080,7 +1079,7 @@ const Note = styled("div", {
   },
 });
 
-/** K34 requirements: one row each, a coloured dot before the label */
+/** K34 requirements: one row each, its state in a word at the end */
 const Checklist = styled("ul", {
   base: {
     display: "flex",
@@ -1094,31 +1093,21 @@ const Checklist = styled("ul", {
       alignItems: "center",
       gap: "10px",
       fontSize: "14px",
+      lineHeight: "20px",
       color: "var(--z-fg-primary)",
-      "--dot": "var(--z-danger, #F27488)",
-    },
-    "& > li[data-ok='true']": {
-      "--dot": "var(--z-presence-online, #55DCC8)",
     },
   },
 });
 
-const Dot = styled("span", {
-  base: {
-    flexShrink: 0,
-    width: "8px",
-    height: "8px",
-    borderRadius: "50%",
-    background: "var(--dot)",
-  },
-});
-
-/** "Added" / "Missing" in words too, not only by colour */
+/** "Added", or "Missing" in red */
 const State = styled("span", {
   base: {
     marginInlineStart: "auto",
     fontSize: "13px",
-    color: "var(--z-fg-muted)",
+    lineHeight: "18px",
+    fontWeight: 600,
+    color: "var(--z-danger, #F27488)",
+    "[data-ok='true'] > &": { fontWeight: 400, color: "var(--z-fg-muted)" },
   },
 });
 

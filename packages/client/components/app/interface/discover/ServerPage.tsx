@@ -601,7 +601,8 @@ export const IconFrame = styled("div", {
   base: {
     flexShrink: 0,
     padding: "6px",
-    borderRadius: "28px",
+    // the picture's own corner plus the ring, so the ring is even
+    borderRadius: "30px",
     background: "var(--dz-page)",
     lineHeight: 0,
     // a bot's picture is round
@@ -653,8 +654,8 @@ export const Aside = styled("aside", {
     marginTop: "24px",
     minWidth: 0,
     borderRadius: "14px",
-    border: "1px solid var(--dz-edge)",
-    background: "var(--z-card-bg)",
+    border: "1px solid var(--z-card-border, var(--dz-edge))",
+    background: "var(--z-box-bg)",
     position: "sticky",
     top: "80px",
     alignSelf: "start",
