@@ -724,7 +724,11 @@ const TournamentIcon = styled("div", {
 
 const NewUser = styled("div", {
   base: {
-    fill: "var(--md-sys-color-primary)",
+    display: "flex",
+    alignItems: "center",
+    height: "20px",
+    "--z-icon-color": "var(--z-icon-muted)",
+    "& > *": { display: "flex" },
   },
 });
 

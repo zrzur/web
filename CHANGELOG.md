@@ -15,6 +15,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - Cards of bots, gifts and events are equally wide.
 - Server lobby: no bar above the banner.
 - New channel, event, server, group and poll are made in steps, as in the desktop app: a line of steps on top, each choice with its sign and one line about it, and what was typed stays when going back.
+- Event cards have the width of the other link cards; messages of one person under the "New" line stay together; the sign for new members sits on the line of the name.
 - A server's picture is chosen and cropped in the shape servers have, a rounded square.
 - The server's menu has **Create channel** and **Create category**, for who may do so.
 - Cancel is a filled button beside the main one in every dialog.
