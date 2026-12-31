@@ -28,6 +28,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- One of the ready profile pictures has tall eyes now, as in the desktop app, in place of plus-shaped ones.
 - The sound shared with a screen is stereo and clear, and its quiet parts stay. It was sent like a microphone: one channel, a voice's quality.
 - Invite and gift links: the Copy button follows the corners of its box, and waits as a quiet button until the link is there instead of a faded accent one.
 - Bot commands in the chat of a voice room answer also when that room is the first thing opened; before, every command said "The bot did not respond in time" until a text channel had been opened once.
