@@ -396,74 +396,77 @@ export function ForumChannel(props: ChannelPageProps) {
             <List>
               <For each={posts()}>
                 {(post) => (
-                  <Post
-                    type="button"
-                    data-unread={postIsNew(post) ? "" : undefined}
-                    data-mentions={postMentions(post) || undefined}
-                    onClick={() =>
-                      navigate(`/server/${post.serverId}/channel/${post.id}`)
-                    }
+                  <div
                     use:floating={{
                       contextMenu: () => <ChannelContextMenu channel={post} />,
                     }}
                   >
-                    <PostText>
-                      <PostTitle>
-                        <Show when={post.thread?.pinned}>
-                          <PinMark>
-                            <Icon name="push-pin" size={14} />
-                            <span class={srOnly}>
-                              <Trans>Pinned</Trans>
-                            </span>
-                          </PinMark>
-                        </Show>
-                        <Show when={post.thread?.locked}>
-                          <Icon name="lock-simple" size={14} />
-                        </Show>
-                        <PostName>{post.name}</PostName>
-                      </PostTitle>
-                      <FirstLine post={post} message={first().get(post.id)} />
-                      <PostMeta>
-                        <Show when={postIsNew(post)}>
-                          <NewLabel data-testid="forum-post-new">
-                            <Trans context="forum post">New</Trans>
-                          </NewLabel>
-                        </Show>
-                        <Show when={seenBefore() && postMentions(post)}>
-                          {(count) => (
-                            <MentionCount>
-                              <span aria-hidden="true">@{count()}</span>
+                    <Post
+                      type="button"
+                      data-unread={postIsNew(post) ? "" : undefined}
+                      data-mentions={postMentions(post) || undefined}
+                      onClick={() =>
+                        navigate(`/server/${post.serverId}/channel/${post.id}`)
+                      }
+                    >
+                      <PostText>
+                        <PostTitle>
+                          <Show when={post.thread?.pinned}>
+                            <PinMark>
+                              <Icon name="push-pin" size={14} />
                               <span class={srOnly}>
-                                {t`${plural(count(), {
-                                  one: "# mention",
-                                  other: "# mentions",
-                                })}`}
+                                <Trans>Pinned</Trans>
                               </span>
-                            </MentionCount>
-                          )}
-                        </Show>
-                        <PostTags post={post} />
-                        <Show when={topReaction(first().get(post.id))}>
-                          {(top) => (
-                            <Chosen>
-                              <Emoji emoji={top().emoji} />
-                              {top().count}
-                            </Chosen>
-                          )}
-                        </Show>
-                        <span>
-                          {t`${plural(post.thread?.messageCount ?? 0, {
-                            one: "# message",
-                            other: "# messages",
-                          })}`}
-                        </span>
-                        <span>· {dayjs(activity(post)).fromNow()}</span>
-                      </PostMeta>
-                    </PostText>
-                    <Show when={pictureOf(first().get(post.id))}>
-                      {(src) => <Picture src={src()} alt="" loading="lazy" />}
-                    </Show>
-                  </Post>
+                            </PinMark>
+                          </Show>
+                          <Show when={post.thread?.locked}>
+                            <Icon name="lock-simple" size={14} />
+                          </Show>
+                          <PostName>{post.name}</PostName>
+                        </PostTitle>
+                        <FirstLine post={post} message={first().get(post.id)} />
+                        <PostMeta>
+                          <Show when={postIsNew(post)}>
+                            <NewLabel data-testid="forum-post-new">
+                              <Trans context="forum post">New</Trans>
+                            </NewLabel>
+                          </Show>
+                          <Show when={seenBefore() && postMentions(post)}>
+                            {(count) => (
+                              <MentionCount>
+                                <span aria-hidden="true">@{count()}</span>
+                                <span class={srOnly}>
+                                  {t`${plural(count(), {
+                                    one: "# mention",
+                                    other: "# mentions",
+                                  })}`}
+                                </span>
+                              </MentionCount>
+                            )}
+                          </Show>
+                          <PostTags post={post} />
+                          <Show when={topReaction(first().get(post.id))}>
+                            {(top) => (
+                              <Chosen>
+                                <Emoji emoji={top().emoji} />
+                                {top().count}
+                              </Chosen>
+                            )}
+                          </Show>
+                          <span>
+                            {t`${plural(post.thread?.messageCount ?? 0, {
+                              one: "# message",
+                              other: "# messages",
+                            })}`}
+                          </span>
+                          <span>· {dayjs(activity(post)).fromNow()}</span>
+                        </PostMeta>
+                      </PostText>
+                      <Show when={pictureOf(first().get(post.id))}>
+                        {(src) => <Picture src={src()} alt="" loading="lazy" />}
+                      </Show>
+                    </Post>
+                  </div>
                 )}
               </For>
             </List>
@@ -586,6 +589,7 @@ const Chosen = styled("span", {
 
 const Post = styled("button", {
   base: {
+    width: "100%",
     display: "flex",
     alignItems: "center",
     gap: "16px",
