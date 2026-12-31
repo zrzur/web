@@ -13,6 +13,7 @@ import {
 import { useLingui } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
 import { Track } from "livekit-client";
+import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { callVideoHeld, saveData } from "@revolt/common/lib/saveData";
@@ -87,10 +88,12 @@ export function VoiceCallCardPiP() {
     pill() ? 32 : { small: 24, medium: 28, large: 32 }[cardSize()];
 
   return (
-    <MiniCard
+    <div
       data-voice-pip
-      pill={pill()}
-      small={!pill() && cardSize() === "small"}
+      class={miniCard({
+        pill: pill(),
+        small: !pill() && cardSize() === "small",
+      })}
       use:floating={{
         // the card's sizes; a phone's pill has one
         contextMenu: pill() ? undefined : () => <CallCardMenu />,
@@ -122,7 +125,7 @@ export function VoiceCallCardPiP() {
         </Show>
       </Back>
       <VoiceCallCardActions size="xs" card={pill() ? undefined : cardSize()} />
-    </MiniCard>
+    </div>
   );
 }
 
@@ -250,7 +253,7 @@ const Back = styled("button", {
   },
 });
 
-const MiniCard = styled("div", {
+const miniCard = cva({
   base: {
     userSelect: "none",
     // a finger on the card moves it, it does not scroll or zoom the page

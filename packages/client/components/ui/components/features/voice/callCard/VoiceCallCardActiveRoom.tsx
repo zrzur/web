@@ -211,22 +211,20 @@ const RoomPill = styled("button", {
 });
 
 /** A button at either end of the row under the call */
-const RowButton = styled("button", {
-  base: {
-    flexShrink: 0,
-    display: "grid",
-    placeItems: "center",
-    width: "36px",
-    height: "36px",
-    padding: 0,
-    border: "none",
-    borderRadius: "10px",
-    background: "transparent",
-    "--z-icon-color": "var(--z-icon-neutral)",
-    cursor: "pointer",
-    _hover: { background: "var(--z-nav-hover)" },
-    _focusVisible: { outline: "2px solid var(--z-focus)" },
-  },
+const rowButton = css({
+  flexShrink: 0,
+  display: "grid",
+  placeItems: "center",
+  width: "36px",
+  height: "36px",
+  padding: 0,
+  border: "none",
+  borderRadius: "10px",
+  background: "transparent",
+  "--z-icon-color": "var(--z-icon-neutral)",
+  cursor: "pointer",
+  _hover: { background: "var(--z-nav-hover)" },
+  _focusVisible: { outline: "2px solid var(--z-focus)" },
 });
 
 /** Invite to this voice channel (servers, for those who may) */
@@ -244,8 +242,9 @@ function InviteButton() {
         voice.channel()?.havePermission("InviteOthers")
       }
     >
-      <RowButton
+      <button
         type="button"
+        class={rowButton}
         aria-label={t`Invite to voice`}
         data-call-invite
         onClick={() =>
@@ -256,7 +255,7 @@ function InviteButton() {
         }}
       >
         <Icon name="user-plus" size={20} />
-      </RowButton>
+      </button>
     </Show>
   );
 }
@@ -266,8 +265,9 @@ function MoreButton() {
   const { t } = useLingui();
 
   return (
-    <RowButton
+    <button
       type="button"
+      class={rowButton}
       aria-label={t`More`}
       aria-haspopup="menu"
       data-call-more
@@ -278,7 +278,7 @@ function MoreButton() {
       }}
     >
       <Icon name="dots-three" size={20} />
-    </RowButton>
+    </button>
   );
 }
 
@@ -293,8 +293,9 @@ function LayoutButtons() {
     voice.layout() === "fullscreen" ? t`Exit full screen` : t`Full screen`;
 
   return (
-    <RowButton
+    <button
       type="button"
+      class={rowButton}
       aria-label={label()}
       onClick={() => voice.toggleLayout("fullscreen")}
       use:floating={{
@@ -310,7 +311,7 @@ function LayoutButtons() {
       >
         <Icon name="arrows-in" size={20} />
       </Show>
-    </RowButton>
+    </button>
   );
 }
 

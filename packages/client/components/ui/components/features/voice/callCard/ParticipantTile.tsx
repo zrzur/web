@@ -653,6 +653,8 @@ const OverlayInner = styled("div", {
     // no backdrop blur: over a playing video it is redone on every frame
     background: "rgba(0, 0, 0, .65)",
     "--z-icon-color": "currentColor",
+    // no icons: no gap after the name either
+    "& > :empty": { display: "none" },
   },
 });
 
