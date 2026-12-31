@@ -84,7 +84,7 @@ export function LobbyAppearanceEditor(props: {
         label: t`Banner height`,
         min: 100,
         max: 360,
-        fallback: 200,
+        fallback: 208,
         format: (n: number) => `${n}px`,
       },
       {

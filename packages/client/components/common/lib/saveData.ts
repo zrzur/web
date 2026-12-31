@@ -1,4 +1,5 @@
 import { createSignal } from "solid-js";
+import { sizeUnit } from "./sizeUnit";
 
 /**
  * "Save data": for people whose mobile internet is weak or paid by the
@@ -311,10 +312,10 @@ export function shortSize(bytes?: number) {
   if (!bytes || bytes <= 0) return undefined;
   if (bytes >= 1_000_000) {
     const mb = bytes / 1_000_000;
-    return `${mb >= 10 ? Math.round(mb) : Math.round(mb * 10) / 10} MB`;
+    return `${mb >= 10 ? Math.round(mb) : Math.round(mb * 10) / 10} ${sizeUnit("MB")}`;
   }
-  if (bytes >= 1_000) return `${Math.round(bytes / 1_000)} KB`;
-  return `${bytes} B`;
+  if (bytes >= 1_000) return `${Math.round(bytes / 1_000)} ${sizeUnit("KB")}`;
+  return `${bytes} ${sizeUnit("B")}`;
 }
 
 /**

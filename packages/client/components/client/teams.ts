@@ -1,6 +1,7 @@
 import type { Client } from "@zrzur/sdk/solid";
 
 import { initialsText } from "../common/lib/initials";
+import { sizeUnit } from "../common/lib/sizeUnit";
 
 /**
  * Zrzur Teams: the types and routes of proposal 0008 (workspace
@@ -376,8 +377,8 @@ export function sizeLabel(bytes: number, locale?: string) {
     }).format(value);
   const MIB = 1_048_576;
   if (bytes >= 1_000_000)
-    return `${format(bytes % MIB === 0 ? bytes / MIB : bytes / 1_000_000)} MB`;
-  return `${format(Math.max(1, Math.round(bytes / 1000)))} KB`;
+    return `${format(bytes % MIB === 0 ? bytes / MIB : bytes / 1_000_000)} ${sizeUnit("MB", locale)}`;
+  return `${format(Math.max(1, Math.round(bytes / 1000)))} ${sizeUnit("KB", locale)}`;
 }
 
 /**

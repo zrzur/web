@@ -180,7 +180,11 @@ export function DocsPortal(props: {
     { id: "resources", label: t`Working with the API`, icon: "code" },
     { id: "going-live", label: t`Going live`, icon: "shield-check" },
     { id: "tutorials", label: t`Tutorials`, icon: "graduation-cap" },
-    { id: "reference", label: t`Reference`, icon: "notebook" },
+    {
+      id: "reference",
+      label: t({ message: "Reference", context: "documentation" }),
+      icon: "notebook",
+    },
   ];
 
   const groupOf = (id: PageGroup) => groups().find((g) => g.id === id);

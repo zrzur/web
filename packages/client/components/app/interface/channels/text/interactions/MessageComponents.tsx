@@ -1146,8 +1146,8 @@ const Separator = styled("div", {
 const Card = styled("div", {
   base: {
     position: "relative",
-    padding: "14px 16px",
-    borderRadius: "var(--z-box-radius)",
+    padding: "16px",
+    borderRadius: "8px",
     // a step above the chat, so the card reads as raised, never as a hole
     background: "var(--z-box-bg)",
     border: "var(--z-box-border)",
@@ -1155,7 +1155,6 @@ const Card = styled("div", {
     // the blocks inside (card > veil > content > blocks) start at the padding
     "& > div > div > div": { marginBlockStart: 0, gap: "8px" },
     "&[data-accent]": {
-      paddingInlineStart: "18px",
       _before: {
         content: '""',
         position: "absolute",

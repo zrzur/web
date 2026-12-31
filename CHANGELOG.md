@@ -11,6 +11,11 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- Embeds and bots' cards: the coloured stripe is equally wide to its ends and cut only by the card's corners, instead of thinning out along them. More room inside, titles and field names a size larger, a grey stripe where an embed has no colour.
+- A link to an event is a full card: its picture, when it is, how many are interested, a few lines about it, the server and the place, and **Interested**, which answers right there.
+- File sizes are written in the units of your language (Mo, МБ, م.ب).
+- Your profile in the settings: the name, the pronouns and the text about you are written on the card itself, see-through and at the same place, so nothing changes its colour or moves when you click.
+- Lobby: the server's banner has its own shape again (3 to 1, up to 320 px high) instead of a strip that showed only its middle.
 - Encrypted chats: this browser remembers which chats are encrypted (until you sign out). Messages, edits, forwards and calls there go out encrypted or not at all. Polls, stickers and invites cannot be sent in them yet, and the app says so. After this update, encrypted messages ask to be unlocked once more.
 - Calls: a set of icons of our own for the call's buttons (microphone, headphones, camera, sharing, room lock, hang up, answer), solid and larger, the same in the call, the voice panel, direct calls and the small call window, and the same as in the desktop app. Home is a house with a door.
 - Voice settings: each device with its volume in one box, and the microphone test right under it.
@@ -30,6 +35,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- The stripe of an embed takes a plain colour only.
+- Wrong words in the translations: Spanish said "Default permissions" where it meant "Everyone", French used one word for Cancel and Discard, Russian mixed genders in the theme mode; words with two meanings have a translation for each place, and French uses one kind of apostrophe.
 - One of the ready profile pictures has tall eyes now, as in the desktop app, in place of plus-shaped ones.
 - The sound shared with a screen is stereo and clear, and its quiet parts stay. It was sent like a microphone: one channel, a voice's quality.
 - Invite and gift links: the Copy button follows the corners of its box, and waits as a quiet button until the link is there instead of a faded accent one.

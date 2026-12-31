@@ -9,6 +9,7 @@ import {
   on,
   onCleanup,
   Show,
+  untrack,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -842,10 +843,29 @@ export function UserProfileEditor(props: Props) {
                   ref={focusNow}
                   data-size="name"
                   dir="auto"
+                  // the name's own font while it is written, as beside it
+                  style={
+                    previewTheme()
+                      ? {
+                          ...nameStyle(style(), {
+                            colour: false,
+                            always: true,
+                            surface: "dark",
+                          }),
+                          color: "#fff",
+                        }
+                      : nameStyle(style(), { colour: false, always: true })
+                  }
                   maxlength={32}
                   aria-label={t`Display name`}
                   placeholder={props.user.username}
-                  value={editGroup.controls.displayName.value ?? ""}
+                  // the name the card shows is the one to change: never an
+                  // empty field. Read once, so that it can be cleared
+                  value={untrack(
+                    () =>
+                      editGroup.controls.displayName.value ||
+                      props.user.username,
+                  )}
                   onInput={(event) =>
                     write(
                       editGroup.controls.displayName,
@@ -931,7 +951,7 @@ export function UserProfileEditor(props: Props) {
                 <InlineArea
                   ref={focusNow}
                   dir="auto"
-                  rows={5}
+                  rows={1}
                   maxlength={2000}
                   aria-label={t`Bio`}
                   placeholder={t`Something cool about me...`}
@@ -1225,9 +1245,11 @@ const fieldBase = {
   border: "none",
   outline: "none",
   borderRadius: "6px",
-  background: "var(--z-bg-input)",
-  boxShadow: "0 0 0 2px var(--z-accent)",
-  color: "var(--z-fg-primary)",
+  // written on the card itself: its colours stay, with a thin line round it
+  background: "transparent",
+  boxShadow:
+    "inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent)",
+  color: "inherit",
   font: "inherit",
 } as const;
 
@@ -1259,8 +1281,13 @@ const InlineArea = styled("textarea", {
     ...fieldBase,
     width: "calc(100% + 12px)",
     marginInline: "-6px",
-    padding: "4px 6px",
-    resize: "vertical",
+    padding: "2px 6px",
+    // as tall as its words, so opening it moves nothing
+    fieldSizing: "content",
+    minHeight: "23px",
+    maxHeight: "232px",
+    resize: "none",
+    display: "block",
     fontSize: "13px",
     lineHeight: "19px",
   },
