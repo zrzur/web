@@ -6,7 +6,6 @@ import { styled } from "styled-system/jsx";
 import {
   type FrameKitFile,
   downloadFrameKit,
-  frameKitUrl,
 } from "@revolt/app/interface/settings/user/profile/studio/frameKit";
 import { Button } from "@revolt/ui";
 import {
@@ -589,14 +588,14 @@ function TemplateDiagram() {
   );
 }
 
-/** an eight-point star in 4 px blocks, drawn at 4, 3 and 2 px */
+/** a stepped diamond in 4 px blocks, drawn at 4, 3 and 2 px */
 const STAR = [
   "...#...",
-  ".#####.",
+  "..###..",
   ".##o##.",
   "##ooo##",
   ".##o##.",
-  ".#####.",
+  "..###..",
   "...#...",
 ];
 
@@ -651,7 +650,10 @@ function ThemeCheck() {
               class="card"
               style={{
                 width: `${width}px`,
-                ...frameBorderImage(frameKitUrl("example"), width),
+                ...frameBorderImage(
+                  `${import.meta.env.BASE_URL}brand/frame-example.svg`,
+                  width,
+                ),
               }}
             />
             <small>
@@ -682,9 +684,9 @@ function Example(props: {
         <rect class="mock" x="28" y="84" width="64" height="4" rx="2" />
         <rect class="mock" x="28" y="94" width="52" height="4" rx="2" />
         <Show when={props.kind === "corners"}>
-          <path class="art" d="M54 8h12v6h6v12h-6v6H54v-6h-6V14h6z" />
-          <path class="art" d="M10 16h8v4h4v8h-4v4h-8v-4H6v-8h4z" />
-          <path class="art" d="M102 16h8v4h4v8h-4v4h-8v-4h-4v-8h4z" />
+          <path class="art" d="M60 8L72 20L60 32L48 20Z" />
+          <path class="art" d="M14 16L22 24L14 32L6 24Z" />
+          <path class="art" d="M106 16L114 24L106 32L98 24Z" />
           <rect class="band" x="16" y="22" width="88" height="102" rx="10" />
         </Show>
         <Show when={props.kind === "outline"}>
@@ -699,11 +701,11 @@ function Example(props: {
         </Show>
         <Show when={props.kind === "plain"}>
           <rect class="band" x="16" y="22" width="88" height="102" rx="10" />
-          <path class="art" d="M52 6h16v8h8v12h-8v6H52v-6h-8V14h8z" />
+          <path class="art" d="M60 6L73 19L60 32L47 19Z" />
         </Show>
         <Show when={props.kind === "over"}>
           <rect class="band" x="16" y="22" width="88" height="102" rx="10" />
-          <path class="bad" d="M58 56h24v8h8v20h-8v8H58v-8h-8V64h8z" />
+          <path class="bad" d="M70 56L88 74L70 92L52 74Z" />
         </Show>
         <Show when={props.kind === "letters"}>
           <rect class="band" x="16" y="22" width="88" height="102" rx="10" />
@@ -727,7 +729,7 @@ function Example(props: {
         </Show>
       </svg>
       <p>
-        <Icon name={props.good ? "check-circle" : "x-circle"} size={16} />
+        <i aria-hidden="true" />
         <span>{props.children}</span>
       </p>
     </li>
@@ -1081,12 +1083,16 @@ const Examples = styled("ul", {
       lineHeight: "20px",
       color: "var(--z-fg-primary)",
     },
-    "& p svg": {
-      width: "16px",
-      background: "none",
+    // a small dot: green for a do, red for a don't
+    "& p i": {
       flexShrink: 0,
-      marginBlockStart: "2px",
+      width: "6px",
+      height: "6px",
+      marginBlockStart: "7px",
+      borderRadius: "999px",
+      background: "var(--z-danger)",
     },
+    "& [data-good] p i": { background: "var(--z-presence-online, #55DCC8)" },
     _phone: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
   },
 });

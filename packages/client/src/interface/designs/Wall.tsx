@@ -1203,8 +1203,9 @@ const TileBase = styled("div", {
     minWidth: 0,
     overflow: "hidden",
     borderRadius: "var(--z-shape-card, 14px)",
-    background: "var(--z-designs-art-ground)",
-    color: "var(--z-designs-on-art)",
+    border: "1px solid var(--z-card-border, var(--z-designs-edge))",
+    background: "var(--z-designs-tile)",
+    color: "var(--z-fg-primary)",
     outline: "2px solid transparent",
     outlineOffset: "-2px",
     transition: "outline-color 120ms cubic-bezier(0.2, 0, 0, 1)",
@@ -1323,7 +1324,7 @@ const captionBase = {
     whiteSpace: "nowrap",
     fontSize: "12px",
     lineHeight: "16px",
-    color: "var(--z-designs-on-art-muted)",
+    color: "var(--z-fg-muted)",
   },
 } as const;
 
@@ -1360,7 +1361,7 @@ const Word = styled("span", {
     whiteSpace: "nowrap",
     fontSize: "28px",
     lineHeight: "36px",
-    color: "var(--z-designs-on-art)",
+    color: "var(--z-fg-primary)",
 
     // never cut: a long name gets smaller until it fits the tile
     "&[data-ink]": {
@@ -1408,8 +1409,8 @@ const Paint = styled("div", {
       whiteSpace: "nowrap",
       padding: "2px 8px",
       borderRadius: "6px",
-      background: "var(--z-designs-art-ground)",
-      color: "var(--z-designs-on-art)",
+      background: "var(--z-designs-tile)",
+      color: "var(--z-fg-primary)",
       fontSize: "12px",
       lineHeight: "20px",
       fontWeight: 600,

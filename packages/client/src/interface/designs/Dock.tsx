@@ -292,7 +292,7 @@ function Status() {
       </Show>
       <Show when={tryOn.saved() && !tryOn.changed()}>
         <Line role="status">
-          <Icon name="check-circle" size={16} />
+          <i aria-hidden="true" />
           <span>
             <Trans>Saved to your profile.</Trans>
           </span>
@@ -516,8 +516,15 @@ const Line = styled("div", {
     paddingInline: "8px",
     fontSize: "13px",
     lineHeight: "20px",
-    color: "var(--z-designs-status-online)",
-    "--z-icon-color": "currentColor",
+    color: "var(--z-fg-primary)",
+    // a small dot says it went well
+    "& > i": {
+      flexShrink: 0,
+      width: "6px",
+      height: "6px",
+      borderRadius: "999px",
+      background: "var(--z-designs-status-online)",
+    },
     "&[data-error]": { color: "var(--z-danger)" },
     "& > span:nth-child(2)": { flex: 1 },
     "& button": {
