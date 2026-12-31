@@ -652,8 +652,8 @@
     },
     {
       "path": "packages/client/components/activities/links.ts",
-      "sha256": "f6f59227339794c09b7d7af96d9278de90989928449ab2ca949e4cf8ce980c7f",
-      "bytes": 3246,
+      "sha256": "e5afbba83ccfa0de43f8ea098971e3ffa5373fbacc047a5d1725e1e90f597774",
+      "bytes": 3251,
       "category": "product-source-or-build-manifest"
     },
     {
