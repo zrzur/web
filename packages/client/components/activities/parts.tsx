@@ -1,18 +1,16 @@
 /** Small pieces every screen of the activities shares */
 import { type JSX, For, Match, Show, Switch, createSignal } from "solid-js";
 
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Initials } from "@revolt/ui/components/utils";
-import { floating } from "@revolt/ui/directives";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import type { ActivityKind, FileRef, RoomActivity } from "./types";
 import { nameOf } from "./words";
-
-void floating;
 
 export const kindIcon = (kind: ActivityKind): IconName =>
   kind === "watch" ? "play" : kind === "draw" ? "paint-brush" : "activities";
@@ -125,8 +123,9 @@ export function SmallButton(props: {
   "data-activity"?: string;
 }) {
   return (
-    <Press
+    <button
       type="button"
+      class={press}
       aria-label={props.label}
       aria-pressed={props.pressed}
       disabled={props.disabled}
@@ -138,7 +137,7 @@ export function SmallButton(props: {
       use:floating={{ tooltip: { placement: "top", content: props.label } }}
     >
       <Icon name={props.icon} size={props.size ?? 20} />
-    </Press>
+    </button>
   );
 }
 
@@ -220,28 +219,26 @@ const More = styled("span", {
     color: "var(--z-fg-secondary)",
   },
 });
-const Press = styled("button", {
-  base: {
-    flexShrink: 0,
-    display: "grid",
-    placeItems: "center",
-    width: "36px",
-    height: "36px",
-    padding: 0,
-    border: "none",
-    borderRadius: "10px",
-    background: "transparent",
-    "--z-icon-color": "var(--z-icon-neutral)",
-    cursor: "pointer",
-    transition: "transform .1s ease",
-    _hover: { "--z-icon-color": "var(--z-fg-primary)" },
-    _active: { transform: "scale(0.94)" },
-    _disabled: { opacity: 0.4, cursor: "default" },
-    _focusVisible: { outline: "2px solid var(--z-focus)" },
-    "&[aria-pressed='true']": { "--z-icon-color": "var(--z-accent)" },
-    _phone: { width: "44px", height: "44px" },
-    _motionReduce: { transition: "none" },
-  },
+const press = css({
+  flexShrink: 0,
+  display: "grid",
+  placeItems: "center",
+  width: "36px",
+  height: "36px",
+  padding: 0,
+  border: "none",
+  borderRadius: "10px",
+  background: "transparent",
+  "--z-icon-color": "var(--z-icon-neutral)",
+  cursor: "pointer",
+  transition: "transform .1s ease",
+  _hover: { "--z-icon-color": "var(--z-fg-primary)" },
+  _active: { transform: "scale(0.94)" },
+  _disabled: { opacity: 0.4, cursor: "default" },
+  _focusVisible: { outline: "2px solid var(--z-focus)" },
+  "&[aria-pressed='true']": { "--z-icon-color": "var(--z-accent)" },
+  _phone: { width: "44px", height: "44px" },
+  _motionReduce: { transition: "none" },
 });
 const Test = styled("span", {
   base: {

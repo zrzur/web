@@ -66,6 +66,8 @@ const make = () =>
     length: createSignal<{ id: string; ms: number }>(),
     failed: createSignal<string>(),
     seeking: createSignal<number>(),
+    using: createSignal<Lent>(),
+    line: createSignal(0),
   }));
 const signals = make();
 
@@ -94,7 +96,11 @@ let refusals: { id: string; refused: Refused } | undefined;
 let post: ((value: Json) => void) | undefined;
 
 export const currentTurn = () => turn;
-export const using = () => lent;
+/** Reactive: a screen may be drawn before this part follows the server */
+const [using, setUsing] = signals.using;
+export { using };
+/** goes up with every new connection: what a screen shows is asked anew */
+const [line, setLine] = signals.line;
 export const speakThrough = (to: typeof post) => (post = to);
 export const tellPage = (...values: (Json | undefined)[]) => {
   for (const v of values) if (v !== undefined) post?.(v);
@@ -244,7 +250,8 @@ export const forgetRoom = (channel: string) => void asked.delete(channel);
 
 /** What runs in this room and what may be opened there, once a connection */
 export function fetchRoom(channel: string): Promise<void> {
-  if (!lent) return Promise.resolve();
+  line();
+  if (!using() || !lent) return Promise.resolve();
   const before = asked.get(channel);
   if (before) return before;
   const by = lent;
@@ -494,6 +501,7 @@ const SIGN = 25_000;
 export function attach(to: Lent): () => void {
   detach();
   lent = to;
+  setUsing(to);
   const { client } = to;
   const onEvent = (e: unknown) => hear(e as Event);
   // a new connection: what was heard before may be old
@@ -501,6 +509,7 @@ export function attach(to: Lent): () => void {
     asked.clear();
     rooms.clear();
     tests.clear();
+    setLine((n) => n + 1);
     void back();
     void whatRuns(to);
   };
@@ -544,6 +553,7 @@ function detach() {
   refusals = undefined;
   doubt = Infinity;
   lent = undefined;
+  setUsing(undefined);
 }
 
 /** What runs in the servers and chats, one question after the other */

@@ -225,13 +225,15 @@ function Start(props: Common & { v: View<"start"> }) {
             <Trans>This version has not been reviewed yet.</Trans>
           </p>
         </Show>
-        <Cover
-          kind="app"
-          name={card().name}
-          file={card().cover}
-          icon={card().icon}
-          colour={card().colour}
-        />
+        <Front>
+          <Cover
+            kind="app"
+            name={card().name}
+            file={card().cover}
+            icon={card().icon}
+            colour={card().colour}
+          />
+        </Front>
         <Part>
           <h3>
             <Trans>It sees your name and picture</Trans>
@@ -321,7 +323,9 @@ function Asks(props: {
             <Words>
               <span id={`activity-ask-${a.id}`}>{permissionName(a.id)}</span>
               <Show when={a.reason}>
-                <small>“{a.reason}”</small>
+                <small>
+                  <bdi>“{a.reason}”</bdi>
+                </small>
               </Show>
             </Words>
             <Toggle
@@ -798,6 +802,16 @@ function WatchNote(props: Common & { starts: boolean }) {
   );
 }
 
+/** In a low window the facts come first, and the picture not at all */
+const Front = styled("div", {
+  base: {
+    flexShrink: 0,
+    "@media (max-height: 859px)": {
+      "& > *": { aspectRatio: "auto", height: "168px" },
+    },
+    "@media (max-height: 639px)": { display: "none" },
+  },
+});
 const Body = styled("div", {
   base: {
     display: "flex",

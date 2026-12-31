@@ -1,4 +1,4 @@
-import { type JSX, createSignal } from "solid-js";
+import { type JSX, createSignal, For } from "solid-js";
 import { render } from "solid-js/web";
 
 import { i18n } from "@lingui/core";
@@ -61,15 +61,17 @@ vi.mock("@revolt/ui/components/design/Dialog", () => ({
     <section>
       <h2>{p.title}</h2>
       {p.children}
-      {p.actions?.map((a) => (
-        <button
-          data-action
-          disabled={a.isDisabled}
-          onClick={() => a.onClick?.()}
-        >
-          {a.text}
-        </button>
-      ))}
+      <For each={p.actions}>
+        {(a) => (
+          <button
+            data-action
+            disabled={a.isDisabled}
+            onClick={() => a.onClick?.()}
+          >
+            {a.text}
+          </button>
+        )}
+      </For>
     </section>
   ),
 }));
@@ -171,7 +173,7 @@ describe("the box before an address is opened", () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const root = show(() => (
       <ActivityModal
-        type="activity"
+        {...{ type: "activity" }}
         view={{ view: "link", url: "https://game.example/path?q=1" }}
         reply={reply}
         show={shown()}

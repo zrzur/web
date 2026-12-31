@@ -60,7 +60,10 @@ export function ActivityBanner(props: { channel: string }) {
   };
   const wrong = () => {
     const p = problem();
-    return p?.channel === props.channel ? p.what : undefined;
+    // while the person is in one, its stage says it
+    return p?.channel === props.channel && session()?.channel !== props.channel
+      ? p.what
+      : undefined;
   };
   const full = (a: RoomActivity) =>
     !!a.app?.max_people && a.people.length >= a.app.max_people;

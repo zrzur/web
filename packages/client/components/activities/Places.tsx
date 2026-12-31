@@ -12,7 +12,6 @@ import { useClient } from "@revolt/client";
 import { IconButton } from "@revolt/ui/components/design/IconButton";
 import { MessageBox } from "@revolt/ui/components/features/messaging/composition/MessageBox";
 import { ControlButton } from "@revolt/ui/components/features/voice/callCard/VoiceCallCardActions";
-import { floating } from "@revolt/ui/directives";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { isPendingRequest } from "@revolt/client/shield";
@@ -20,8 +19,6 @@ import { ActivityBanner } from "./Banner";
 import { ActivityStage } from "./Stage";
 import { fetchRoom, mayOpenIn, mine, runningIn, session, using } from "./store";
 import { nameOf } from "./words";
-
-void floating;
 
 /** In the call: what runs there, or the activity itself */
 export function CallActivity(props: { channel: Channel }) {
@@ -228,7 +225,7 @@ const InChat = styled("div", {
     minHeight: "220px",
     maxHeight: "72dvh",
     paddingInline: "16px",
-    paddingBlockEnd: "8px",
+    paddingBlock: "8px",
     _phone: { height: "44dvh", paddingInline: "8px" },
   },
 });

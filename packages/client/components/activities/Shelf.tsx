@@ -432,7 +432,11 @@ function Tiles(props: {
               />
               <span>
                 <Line look="name">{e.name}</Line>
-                <Line look="quiet">{e.line}</Line>
+                <Line look="quiet">
+                  <Said dir={e.card || e.ad ? "auto" : undefined}>
+                    {e.line}
+                  </Said>
+                </Line>
               </span>
             </About>
           </Tile>
@@ -504,13 +508,15 @@ function Page(props: {
       <Show
         when={preview()?.src}
         fallback={
-          <Cover
-            kind={e().kind}
-            name={e().name}
-            file={e().cover}
-            icon={e().icon}
-            colour={e().colour}
-          />
+          <Show when={!e().own}>
+            <Cover
+              kind={e().kind}
+              name={e().name}
+              file={e().cover}
+              icon={e().icon}
+              colour={e().colour}
+            />
+          </Show>
         }
       >
         <Show
@@ -579,6 +585,7 @@ function Page(props: {
             {(url) => (
               <Button
                 variant="filled"
+                size="lg"
                 onPress={() => {
                   props.pressed();
                   window.open(url(), "_blank", "noopener,noreferrer");
@@ -594,6 +601,7 @@ function Page(props: {
         <Match when={props.start}>
           <Button
             variant="filled"
+            size="lg"
             isDisabled={props.busy}
             onPress={() => props.start!(false)}
             data-activity="start"
@@ -605,6 +613,7 @@ function Page(props: {
           <Show when={card()?.can_test && isBeside(card()!, true)}>
             <Button
               variant="outlined"
+              size="lg"
               isDisabled={props.busy}
               onPress={() => props.start!(true)}
               data-activity="start-test"
@@ -631,6 +640,17 @@ function Page(props: {
   );
 }
 
+/** The developer's own words, in whatever language: cut at their end, and
+ * still at the side the app's language starts */
+const Said = styled("span", {
+  base: {
+    display: "block",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    textAlign: "left",
+    "[dir=rtl] &": { textAlign: "right" },
+  },
+});
 const Box = styled("div", {
   base: {
     display: "flex",
