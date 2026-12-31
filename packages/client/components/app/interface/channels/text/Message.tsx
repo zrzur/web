@@ -34,6 +34,10 @@ import {
   TournamentSystemMessage,
 } from "../../../../../src/interface/tournaments/TournamentSystemMessage";
 
+import {
+  AuthorLabel,
+  isForumPost,
+} from "@revolt/app/interface/channels/forumPost";
 import { useClient } from "@revolt/client";
 import { isOnlyGifLink, isOnlyMediaLink } from "@revolt/common/lib/gifs";
 import { useTime } from "@revolt/i18n";
@@ -185,6 +189,12 @@ export function Message(props: Props) {
     }),
     pictureUrlsOf,
   );
+
+  const startedPost = () =>
+    !props.message.masquerade &&
+    !props.message.webhook &&
+    isForumPost(props.message.channel) &&
+    props.message.channel?.thread?.ownerId === props.message.authorId;
 
   /**
    * Determine whether this message is only a GIF or a direct media link,
@@ -389,123 +399,134 @@ export function Message(props: Props) {
           </>
         }
         info={
-          <Switch fallback={<div />}>
-            <Match when={fromServer()}>
-              <div />
-            </Match>
-            {/* a bot under another name always says it is a bot, and which one */}
-            <Match when={props.message.masquerade && props.message.author?.bot}>
-              <Tooltip
-                content={t`Sent by the bot ${botName()}`}
-                placement="top"
+          <>
+            {/* who started this post of a forum */}
+            <Show when={startedPost()}>
+              <AuthorLabel />
+            </Show>
+            <Switch fallback={<div />}>
+              <Match when={fromServer()}>
+                <div />
+              </Match>
+              {/* a bot under another name always says it is a bot, and which one */}
+              <Match
+                when={props.message.masquerade && props.message.author?.bot}
               >
-                <span tabindex="0" aria-label={t`Sent by the bot ${botName()}`}>
-                  <BotLabel
-                    official={props.message.author?.officialBot}
-                    verified={props.message.author?.verifiedBot}
+                <Tooltip
+                  content={t`Sent by the bot ${botName()}`}
+                  placement="top"
+                >
+                  <span
+                    tabindex="0"
+                    aria-label={t`Sent by the bot ${botName()}`}
+                  >
+                    <BotLabel
+                      official={props.message.author?.officialBot}
+                      verified={props.message.author?.verifiedBot}
+                    />
+                  </span>
+                </Tooltip>
+              </Match>
+              <Match when={personMasquerade()}>
+                <Tooltip content={t`Sent by ${realName()}`} placement="top">
+                  <SentBy tabindex="0" aria-label={t`Sent by ${realName()}`}>
+                    {t`via ${realName()}`}
+                  </SentBy>
+                </Tooltip>
+              </Match>
+              <Match when={props.message.iconRole}>
+                <Tooltip content={props.message.iconRole!.name} placement="top">
+                  <Avatar
+                    size={16}
+                    shape="rounded-square"
+                    src={props.message.iconRole!.icon?.previewUrl}
                   />
-                </span>
-              </Tooltip>
-            </Match>
-            <Match when={personMasquerade()}>
-              <Tooltip content={t`Sent by ${realName()}`} placement="top">
-                <SentBy tabindex="0" aria-label={t`Sent by ${realName()}`}>
-                  {t`via ${realName()}`}
-                </SentBy>
-              </Tooltip>
-            </Match>
-            <Match when={props.message.iconRole}>
-              <Tooltip content={props.message.iconRole!.name} placement="top">
-                <Avatar
-                  size={16}
-                  shape="rounded-square"
-                  src={props.message.iconRole!.icon?.previewUrl}
+                </Tooltip>
+              </Match>
+              <Match
+                when={
+                  props.message.masquerade &&
+                  props.message.authorId === BRIDGE_USER
+                }
+              >
+                <Tooltip
+                  content={t`Message was sent on another platform`}
+                  placement="top"
+                >
+                  <Symbol size={16}>link</Symbol>
+                </Tooltip>
+              </Match>
+              <Match when={props.message.author?.official}>
+                <OfficialLabel />
+              </Match>
+              <Match when={props.message.author?.privileged}>
+                <Tooltip content={t`Official Communication`} placement="top">
+                  <Symbol size={16}>brightness_alert</Symbol>
+                </Tooltip>
+              </Match>
+              <Match when={props.message.author?.bot}>
+                {/* the same word tag as profiles and the member list */}
+                <BotLabel
+                  official={props.message.author?.officialBot}
+                  verified={props.message.author?.verifiedBot}
                 />
-              </Tooltip>
-            </Match>
-            <Match
-              when={
-                props.message.masquerade &&
-                props.message.authorId === BRIDGE_USER
-              }
-            >
-              <Tooltip
-                content={t`Message was sent on another platform`}
-                placement="top"
-              >
-                <Symbol size={16}>link</Symbol>
-              </Tooltip>
-            </Match>
-            <Match when={props.message.author?.official}>
-              <OfficialLabel />
-            </Match>
-            <Match when={props.message.author?.privileged}>
-              <Tooltip content={t`Official Communication`} placement="top">
-                <Symbol size={16}>brightness_alert</Symbol>
-              </Tooltip>
-            </Match>
-            <Match when={props.message.author?.bot}>
-              {/* the same word tag as profiles and the member list */}
-              <BotLabel
-                official={props.message.author?.officialBot}
-                verified={props.message.author?.verifiedBot}
-              />
-            </Match>
-            <Match when={props.message.webhook}>
-              <Tooltip content={t`Webhook`} placement="top">
-                <Symbol size={16} fill>
-                  webhooks-logo
-                </Symbol>
-              </Tooltip>
-            </Match>
-            <Match when={props.message.isSuppressed}>
-              <Tooltip content={t`Silent`} placement="top">
-                <Symbol size={16} fill>
-                  notifications_off
-                </Symbol>
-              </Tooltip>
-            </Match>
-            <Match when={timedOut() && moderationPerms()}>
-              <Tooltip
-                content={t`Timed Out until ${props.message.member!.timeout!.toLocaleString()}`}
-                placement="top"
-              >
-                <Symbol size={16} color="var(--md-sys-color-error)">
-                  timer_off
-                </Symbol>
-              </Tooltip>
-            </Match>
-            <Match
-              when={
-                props.message.authorId &&
-                dayjs().diff(decodeTime(props.message.authorId), "day") < 1
-              }
-            >
-              <NewUser>
-                <Tooltip content={t`New to Zrzur`} placement="top">
+              </Match>
+              <Match when={props.message.webhook}>
+                <Tooltip content={t`Webhook`} placement="top">
                   <Symbol size={16} fill>
-                    spa
+                    webhooks-logo
                   </Symbol>
                 </Tooltip>
-              </NewUser>
-            </Match>
-            <Match
-              when={
-                props.message.member &&
-                dayjs().diff(props.message.member.joinedAt, "day") < 1
-              }
-            >
-              <NewUser>
-                <Tooltip content={t`New to the server`} placement="top">
-                  <Symbol size={16}>spa</Symbol>
+              </Match>
+              <Match when={props.message.isSuppressed}>
+                <Tooltip content={t`Silent`} placement="top">
+                  <Symbol size={16} fill>
+                    notifications_off
+                  </Symbol>
                 </Tooltip>
-              </NewUser>
-            </Match>
-            {/* <Match when={props.message.authorId === "01EX2NCWQ0CHS3QJF0FEQS1GR4"}>
+              </Match>
+              <Match when={timedOut() && moderationPerms()}>
+                <Tooltip
+                  content={t`Timed Out until ${props.message.member!.timeout!.toLocaleString()}`}
+                  placement="top"
+                >
+                  <Symbol size={16} color="var(--md-sys-color-error)">
+                    timer_off
+                  </Symbol>
+                </Tooltip>
+              </Match>
+              <Match
+                when={
+                  props.message.authorId &&
+                  dayjs().diff(decodeTime(props.message.authorId), "day") < 1
+                }
+              >
+                <NewUser>
+                  <Tooltip content={t`New to Zrzur`} placement="top">
+                    <Symbol size={16} fill>
+                      spa
+                    </Symbol>
+                  </Tooltip>
+                </NewUser>
+              </Match>
+              <Match
+                when={
+                  props.message.member &&
+                  dayjs().diff(props.message.member.joinedAt, "day") < 1
+                }
+              >
+                <NewUser>
+                  <Tooltip content={t`New to the server`} placement="top">
+                    <Symbol size={16}>spa</Symbol>
+                  </Tooltip>
+                </NewUser>
+              </Match>
+              {/* <Match when={props.message.authorId === "01EX2NCWQ0CHS3QJF0FEQS1GR4"}>
             <span />
             <span>placeholder &middot; </span>
           </Match> */}
-          </Switch>
+            </Switch>
+          </>
         }
         compact={
           !!props.message.systemMessage ||

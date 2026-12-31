@@ -49924,3 +49924,8 @@ msgstr "置顶帖子"
 #: components/app/menus/shared/ThreadMenuEntries.tsx
 msgid "Unpin post"
 msgstr "取消置顶帖子"
+
+#: components/app/interface/channels/forumPost.tsx
+msgctxt "forum post"
+msgid "Author"
+msgstr "楼主"

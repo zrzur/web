@@ -49924,3 +49924,8 @@ msgstr "Закрепить публикацию"
 #: components/app/menus/shared/ThreadMenuEntries.tsx
 msgid "Unpin post"
 msgstr "Открепить публикацию"
+
+#: components/app/interface/channels/forumPost.tsx
+msgctxt "forum post"
+msgid "Author"
+msgstr "Автор"

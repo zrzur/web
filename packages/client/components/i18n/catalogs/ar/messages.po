@@ -51766,3 +51766,8 @@ msgstr "تثبيت المنشور"
 #: components/app/menus/shared/ThreadMenuEntries.tsx
 msgid "Unpin post"
 msgstr "إلغاء تثبيت المنشور"
+
+#: components/app/interface/channels/forumPost.tsx
+msgctxt "forum post"
+msgid "Author"
+msgstr "صاحب المنشور"

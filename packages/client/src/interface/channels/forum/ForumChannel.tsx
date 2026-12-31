@@ -31,6 +31,7 @@ import { Button, Header } from "@revolt/ui";
 import { IconButton } from "@revolt/ui/components/design";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { PostTags } from "@revolt/app/interface/channels/forumPost";
 import { startAccess } from "@revolt/app/interface/channels/threadAccess";
 import { Tag } from "@revolt/modal/modals/ForumTag";
 
@@ -225,9 +226,6 @@ export function ForumChannel(props: ChannelPageProps) {
       // at once: a reload right after must find the mark on the server
       props.channel.ack(newest, true).catch(() => undefined);
   });
-
-  const tagName = (id: string) =>
-    props.channel.forum?.tags.find((entry) => entry.id === id);
 
   const newPost = () =>
     openModal({ type: "create_thread", channel: props.channel });
@@ -444,24 +442,7 @@ export function ForumChannel(props: ChannelPageProps) {
                             </MentionCount>
                           )}
                         </Show>
-                        <For each={post.thread?.tags ?? []}>
-                          {(id) => (
-                            <Show when={tagName(id)}>
-                              {(entry) => (
-                                <TagLabel>
-                                  <Show when={validTagEmoji(entry().emoji)}>
-                                    {(emoji) => (
-                                      <>
-                                        <Emoji emoji={emoji()} />{" "}
-                                      </>
-                                    )}
-                                  </Show>
-                                  {entry().name}
-                                </TagLabel>
-                              )}
-                            </Show>
-                          )}
-                        </For>
+                        <PostTags post={post} />
                         <Show when={topReaction(first().get(post.id))}>
                           {(top) => (
                             <Chosen>
@@ -645,15 +626,6 @@ const PostMeta = styled("span", {
     gap: "8px",
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
-  },
-});
-
-const TagLabel = styled("span", {
-  base: {
-    padding: "2px 8px",
-    borderRadius: "var(--z-radius-pill)",
-    background: "var(--z-accent-muted)",
-    color: "var(--z-fg-primary)",
   },
 });
 

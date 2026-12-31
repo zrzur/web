@@ -51605,3 +51605,8 @@ msgstr "Beitrag anheften"
 #: components/app/menus/shared/ThreadMenuEntries.tsx
 msgid "Unpin post"
 msgstr "Beitrag lösen"
+
+#: components/app/interface/channels/forumPost.tsx
+msgctxt "forum post"
+msgid "Author"
+msgstr "Autor"
