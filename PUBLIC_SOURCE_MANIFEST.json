@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "73e7ea9008bd0b8ac97ad666b3a13db8ffa274e3dd4570cd2b640f850cf1dc5f",
-      "bytes": 306248,
+      "sha256": "6639c0f7a8d4699c79104645db6c4f879997a2dd76db4326fb8ce4ffbd308c05",
+      "bytes": 306356,
       "category": "public-documentation"
     },
     {
@@ -12742,8 +12742,8 @@
     },
     {
       "path": "packages/client/public/avatars/avatar-11-cyan.svg",
-      "sha256": "1829db69f3721b708ac625adac171e7d12f31848c4288b45f7cfb500d37f1549",
-      "bytes": 806,
+      "sha256": "a02de5bb19d75e6ff317068c228a358b37a539c85f5e1eec0640111a6fdcd2ae",
+      "bytes": 846,
       "category": "reviewed-product-asset"
     },
     {
@@ -12802,7 +12802,7 @@
     },
     {
       "path": "packages/client/public/avatars/catalog.json",
-      "sha256": "f6d56c83ae72b4baf22d8bbd880f719047184a680d7cb14066473a1f29e3620d",
+      "sha256": "5bc034512d28084d345525c59dfe35d41a34f447150a2e12f339475065e19da7",
       "bytes": 6491,
       "category": "reviewed-product-asset"
     },
