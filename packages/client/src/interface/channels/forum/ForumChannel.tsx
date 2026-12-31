@@ -453,13 +453,15 @@ export function ForumChannel(props: ChannelPageProps) {
                               </Chosen>
                             )}
                           </Show>
-                          <span>
+                          {/* one piece: a narrow phone never leaves the time alone */}
+                          <span style={{ "white-space": "nowrap" }}>
                             {t`${plural(post.thread?.messageCount ?? 0, {
                               one: "# message",
                               other: "# messages",
                             })}`}
+                            {" · "}
+                            {dayjs(activity(post)).fromNow()}
                           </span>
-                          <span>· {dayjs(activity(post)).fromNow()}</span>
                         </PostMeta>
                       </PostText>
                       <Show when={pictureOf(first().get(post.id))}>
