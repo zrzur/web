@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "4946ac59bc3905ed51426904fc410246262c620af1ae8b611eafad04e1a84def",
-      "bytes": 310128,
+      "sha256": "822ed6af39861cce0d786e2132aa199e10083302eae72d41816fe3c32b937952",
+      "bytes": 310539,
       "category": "public-documentation"
     },
     {
@@ -3724,8 +3724,8 @@
     },
     {
       "path": "packages/client/components/app/menus/ChannelContextMenu.tsx",
-      "sha256": "a95981698ded3b69b91143c89023234840c6492000e627a99f5f72c0575390a5",
-      "bytes": 7048,
+      "sha256": "4f290c5ddc4c4ec23367deff2a66794b30d0640353ed66015010a3361c7abe4c",
+      "bytes": 7222,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3822,6 +3822,12 @@
       "path": "packages/client/components/app/menus/shared/SuppressMentionsMenuItems.tsx",
       "sha256": "247b3129dc55b736b667ba916e940f773a65585e903f65811ba9c5a96fa773f0",
       "bytes": 1681,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/app/menus/shared/ThreadMenuEntries.tsx",
+      "sha256": "fab216fed9b9d8558d89c20aebc35ed2b8ff63fb016b09d628e4ed1ca427b862",
+      "bytes": 4888,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4972,8 +4978,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "5ef40689994ece4c363646a17db96bd338aafd8f05bd1bdca7ff23793f5b369e",
-      "bytes": 2125640,
+      "sha256": "7df51d846e830c48bbd65614e1c1859a4ecf9fa11d8e04fc34810108a92d5df1",
+      "bytes": 2126857,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5116,8 +5122,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "87eb18f2f3b37d47ce5221aab90885934d576f25be02c375c18f4e1df96c0e7d",
-      "bytes": 1946296,
+      "sha256": "0d56ef7d929c64f6eee1d7e1281b79302438bc82c8ad39f71c34250b0adf05c9",
+      "bytes": 1947398,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5152,8 +5158,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "866ef8dbb6cf5bdd4216d24b725807611100f1ef00da28eae9424c14a6e39dca",
-      "bytes": 1872587,
+      "sha256": "4fcf672751accc92d8f38cf0b9e8114ff6bc5090c2363cd316b9e24d21dbdbc8",
+      "bytes": 1873624,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5176,8 +5182,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/es/messages.po",
-      "sha256": "6f244ec863719ef1e90b7c1cd19d45d10afde6c693ef6048c48bb115333bf52a",
-      "bytes": 1839102,
+      "sha256": "3169defccc2c4669cce9a3620ecc2b966f05b4218f55dc791de9537b6df70c5b",
+      "bytes": 1840242,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5236,8 +5242,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/fr/messages.po",
-      "sha256": "c57fa535bf5c30ed43eaa39df37f8e270d3a4bebd2d68c3ef25eeeded5cafe6a",
-      "bytes": 1868648,
+      "sha256": "28f9088e156caee68f32ce082536cb1f133a406e12e8bca68ad1247dae3f7c11",
+      "bytes": 1869760,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5500,8 +5506,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ru/messages.po",
-      "sha256": "05741caa0ff95c95999ca4c26dd57250ccef7d6cfea020d7923e2826ba7d44c5",
-      "bytes": 2134629,
+      "sha256": "2038cad501c70a9b333e20ed6e56ebba9d424f83d10fb6fe379850f1f5bbfcb2",
+      "bytes": 2135979,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5668,8 +5674,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/zh-Hans/messages.po",
-      "sha256": "13503a7c96fdda8f241a43e926baa328fa240a6488ad9b9ab9199c616cb1da00",
-      "bytes": 1781078,
+      "sha256": "4f0cacc580026650e82212fb10f3ba7d41dbf9cab1670f4d2b7946fcfa8e4c92",
+      "bytes": 1782145,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6334,8 +6340,8 @@
     },
     {
       "path": "packages/client/components/modal/modals.tsx",
-      "sha256": "e4fbe00017d546f86c095d41ca8bc7e0fafc791efb1fdea6ad1411fe9de3edd2",
-      "bytes": 22397,
+      "sha256": "cb511d4facb97befaad9613bfae777a5006fa4b1ff88138c426e9cef93e5b6ad",
+      "bytes": 22611,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6484,8 +6490,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/CreateThread.tsx",
-      "sha256": "4bbabded6c7b8f9fa85d4f5d9ef4d57e3a6e5ed6230deeb37c6c6e3e46a1494d",
-      "bytes": 5829,
+      "sha256": "235db7c0ca1501bbec2b5182502bb486553e5d77407ee4370ec56b703a4e0ca3",
+      "bytes": 6785,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6777,6 +6783,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/modal/modals/PostFiles.tsx",
+      "sha256": "299994e2d93d6312a8e9217b41d8a196ea853047ec3802dd589296b228a2ca4e",
+      "bytes": 4015,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/modal/modals/PromoteServer.tsx",
       "sha256": "1cb5acf24615328d68680a61277a20fa036ae8da90cbecc5b089ac19fd019825",
       "bytes": 39049,
@@ -6822,6 +6834,12 @@
       "path": "packages/client/components/modal/modals/RenameSession.tsx",
       "sha256": "0a4d75929a6fc4f92fe4c4f8714460926af0cb326603fbea76014c404075de4e",
       "bytes": 1710,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/modal/modals/RenameThread.tsx",
+      "sha256": "c020db8d2b042a50a3ed29eed935e2a20802ae03c17bbfb25c389f2e79196743",
+      "bytes": 2031,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7162,8 +7180,8 @@
     },
     {
       "path": "packages/client/components/modal/types.ts",
-      "sha256": "5ffe7f535c8c75749689eaaac177a494eca05d1102522081323158ccb024f252",
-      "bytes": 13093,
+      "sha256": "55d21e3f9d936eb4e087459ef93e0e9683e74fd5adb2293bf7d8f97c6de9b5db",
+      "bytes": 13158,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39903,21 +39921,33 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/src/interface/channels/forum/FirstLine.tsx",
+      "sha256": "d1d950a3a63b41af0d8aa15bf8c3f30e44421937201170d799eaae013e100a72",
+      "bytes": 3712,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/src/interface/channels/forum/ForumChannel.dom.test.tsx",
+      "sha256": "f7d7c464e0ae4078eda806f4ed60792283ec7713bdedb51a46fe9d400ead6543",
+      "bytes": 9047,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/src/interface/channels/forum/ForumChannel.tsx",
-      "sha256": "28537603bd42e3e1f8c07d3b595e863e48e3f5649c24689523721843cfa5cf7d",
-      "bytes": 12839,
+      "sha256": "8abc4b417236dcc154f5dde09c9955bb7b34b477566f34a99e02961f2aa9cd61",
+      "bytes": 21739,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/channels/forum/posts.test.ts",
-      "sha256": "b3922bc612fdf5c5d799434049553b6d02e6a0454c19334354dbe93964d333c0",
-      "bytes": 1468,
+      "sha256": "dbde3ea42be19802251c146f7daa79b4663df8720f511f793ba844952071a42f",
+      "bytes": 2431,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/src/interface/channels/forum/posts.ts",
-      "sha256": "f920b49287d61a0d75a97120934af159f6873327472401fec7952a5c4aafffc0",
-      "bytes": 928,
+      "sha256": "4f53292c2e7c729c3f916622406873ceef9a0c421c05c27286dea6d6088baa75",
+      "bytes": 2287,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -43278,7 +43308,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "d274d13ca112df98cfe50132def4749d347cfa8e"
+      "commit": "4a4df24f6ec724f9e7122902f770e6420ac8c5e9"
     }
   ]
 }
