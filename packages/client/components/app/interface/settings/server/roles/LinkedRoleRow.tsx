@@ -99,7 +99,12 @@ export function LinkedRoleRow(props: { server: Server; roleId: string }) {
     setError(undefined);
     try {
       if (service) {
-        await linkedRolesApi.set(client(), props.server.id, props.roleId, service);
+        await linkedRolesApi.set(
+          client(),
+          props.server.id,
+          props.roleId,
+          service,
+        );
       } else {
         await linkedRolesApi.remove(client(), props.server.id, props.roleId);
       }
@@ -134,7 +139,9 @@ export function LinkedRoleRow(props: { server: Server; roleId: string }) {
           <MenuItem value="">{t`Off`}</MenuItem>
           <For each={[...LINKED_ROLE_SERVICES]}>
             {(service) => (
-              <MenuItem value={service}>{LINKED_SERVICE_NAMES[service]}</MenuItem>
+              <MenuItem value={service}>
+                {LINKED_SERVICE_NAMES[service]}
+              </MenuItem>
             )}
           </For>
         </FloatingSelect>
@@ -176,7 +183,9 @@ export function MemberLinkedRoles(props: {
         await linkedRolesApi.claim(client(), props.server.id, linked.role);
         setHave((list) => [...list, linked.role]);
       }
-      queries.invalidateQueries({ queryKey: ["linked-roles", props.server.id] });
+      queries.invalidateQueries({
+        queryKey: ["linked-roles", props.server.id],
+      });
     } catch (error) {
       setFailed({ role: linked.role, error });
     } finally {
@@ -216,7 +225,9 @@ export function MemberLinkedRoles(props: {
                   isDisabled={busy() === linked.role}
                   onPress={() => toggle(linked)}
                 >
-                  {have().includes(linked.role) ? t`Drop` : t`Take`}
+                  {have().includes(linked.role)
+                    ? t`Drop`
+                    : t({ message: "Take", context: "linked role" })}
                 </Button>
               </li>
             );

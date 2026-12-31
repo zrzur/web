@@ -53,13 +53,13 @@ export function useNameFontLabel() {
       modern: t`Modern`,
       elegant: t`Elegant`,
       strong: t`Strong`,
-      clear: t`Clear`,
+      clear: t({ message: "Clear", context: "font" }),
       soft: t`Soft`,
       slab: t`Slab`,
       classic: t`Classic`,
       comic: t`Comic`,
       typewriter: t`Typewriter`,
-      code: t`Code`,
+      code: t({ message: "Code", context: "font" }),
       kufi: t`Arabic sans`,
     })[id] ?? id;
 }
