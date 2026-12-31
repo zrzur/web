@@ -8,11 +8,9 @@ export type ServerFlowArtName =
   | "people"
   | "copy";
 
-/** Soft solid shapes, as in the logo, in the two brand colours and on a tile */
+/** Soft solid shapes, as in the logo, in the two brand colours, without a tile */
 const LIGHT = "var(--z-fg-primary, #F0F1F8)";
 const ACCENT = "var(--z-accent-fill, #E0195F)";
-const TILE =
-  "color-mix(in srgb, var(--z-accent-fill, #E0195F) 22%, transparent)";
 
 /**
  * Small pictures for the create server rows, drawn for Zrzur inline like the
@@ -20,12 +18,17 @@ const TILE =
  * the logo, so they read as part of the app.
  */
 const ART: Record<ServerFlowArtName, () => JSX.Element> = {
-  // a plus: start with nothing
+  // a blank page and a pencil (a thick plus reads as a cross)
   scratch: () => (
-    <path
-      d="M16 8.5a2.2 2.2 0 0 1 2.2 2.2v3.1h3.1a2.2 2.2 0 0 1 0 4.4h-3.1v3.1a2.2 2.2 0 0 1-4.4 0v-3.1h-3.1a2.2 2.2 0 0 1 0-4.4h3.1v-3.1A2.2 2.2 0 0 1 16 8.5Z"
-      fill={LIGHT}
-    />
+    <>
+      <rect x="6.5" y="6" width="15.5" height="20" rx="3.4" fill={LIGHT} />
+      <rect x="9.9" y="10.6" width="8.7" height="2" rx="1" fill={ACCENT} />
+      <rect x="9.9" y="14.6" width="5" height="2" rx="1" fill={ACCENT} />
+      <path
+        d="M24.1 13.1a1.9 1.9 0 0 1 2.7 0l.6.6a1.9 1.9 0 0 1 0 2.7l-6.9 6.9c-.2.2-.5.4-.8.5l-2.9.8a.7.7 0 0 1-.9-.9l.8-2.9c.1-.3.3-.6.5-.8Z"
+        fill={ACCENT}
+      />
+    </>
   ),
   // a game pad with the logo's outline
   gaming: () => (
@@ -107,7 +110,6 @@ export function ServerFlowArt(props: {
       data-flow-art={props.name}
       style={{ "flex-shrink": 0 }}
     >
-      <rect width="32" height="32" rx="9" style={{ fill: TILE }} />
       {ART[props.name]()}
     </svg>
   );

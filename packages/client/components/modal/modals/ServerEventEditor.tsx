@@ -24,7 +24,6 @@ import { ALLOWED_IMAGE_TYPES } from "@revolt/state";
 import {
   Button,
   Checkbox,
-  ChoiceCards,
   DateTimeField,
   Dialog,
   DialogProps,
@@ -35,6 +34,8 @@ import {
   SettingsFormPanel,
   SettingsRow,
   SettingsSection,
+  StepChoices,
+  StepsLine,
   TextField,
   Toggle,
 } from "@revolt/ui";
@@ -134,6 +135,25 @@ export function locationIsSafe(location: string): boolean {
   ].includes(scheme);
   return !(dangerous || rest.startsWith("//") || !rest.startsWith(" "));
 }
+
+/** The last step: the review */
+const LAST_STEP = 5;
+
+/** The step where a problem is put right */
+const PROBLEM_STEP: Record<string, number> = {
+  location: 0,
+  place: 0,
+  title: 1,
+  "start-missing": 2,
+  "start-past": 2,
+  "start-far": 2,
+  "end-past": 2,
+  "end-before": 2,
+  "end-long": 2,
+  roles: 3,
+  invited: 3,
+  seats: 4,
+};
 
 /**
  * Schedule a server event, or change one: title, description, when, where
@@ -282,7 +302,11 @@ export function ServerEventEditorModal(
     );
 
   /** Another kind of place starts again from that kind's first channel */
+  // a new event starts with no place chosen
+  const [placed, setPlaced] = createSignal(!!existing);
+
   function changeKind(next: PlaceKind) {
+    setPlaced(true);
     if (next !== kind()) setChannel("");
     setKind(next);
   }
@@ -296,6 +320,7 @@ export function ServerEventEditorModal(
   };
 
   const place = (): API.ServerEventPlace | undefined => {
+    if (!placed()) return undefined;
     if (kind() === "External") {
       const location = group.controls.location.value.trim();
       return location ? { type: "External", location } : undefined;
@@ -397,51 +422,63 @@ export function ServerEventEditorModal(
       : undefined;
   };
 
+  /** What is missing or wrong, in the order of the steps */
+  function problems(): string[] {
+    const startsAt = start();
+    const found: (string | undefined)[] = [
+      kind() === "External" && !locationIsSafe(group.controls.location.value)
+        ? "location"
+        : undefined,
+      place() ? undefined : "place",
+      group.controls.title.value.trim() ? undefined : "title",
+      eventTimeProblem(
+        startsAt,
+        hasEnd() ? end() : undefined,
+        new Date(),
+        !existing ||
+          startsAt?.toISOString() !==
+            new Date(existing.starts_at).toISOString(),
+      ),
+      !invitedOnly && visibility() === "Roles" && !roles().length
+        ? "roles"
+        : undefined,
+      !invitedOnly && visibility() === "Invited" && !invited().length
+        ? "invited"
+        : undefined,
+      limited() && seatCount() === undefined ? "seats" : undefined,
+    ];
+    return found.filter((code): code is string => !!code);
+  }
+
+  // the steps of the desktop app: the place, what it is about, when, who
+  // sees it, seats and reminders, and the review. An event that exists can
+  // be opened at any of them.
+  const [step, setStep] = createSignal(0);
+  const [reached, setReached] = createSignal(existing ? LAST_STEP : 0);
+  let form!: HTMLFormElement;
+  function go(to: number) {
+    setStep(to);
+    setReached((before) => Math.max(before, to));
+    setProblem(undefined);
+    form?.closest("[data-dialog-body]")?.scrollTo({ top: 0 });
+  }
+  function next() {
+    const missing = problems().find((code) => PROBLEM_STEP[code] === step());
+    if (missing) setProblem(missing);
+    else go(step() + 1);
+  }
+
   async function save(draft: boolean) {
     setError(undefined);
     const startsAt = start();
     const endsAt = hasEnd() ? end() : undefined;
-    const startChanged =
-      !existing ||
-      startsAt?.toISOString() !== new Date(existing.starts_at).toISOString();
-    const timeProblem = eventTimeProblem(
-      startsAt,
-      endsAt,
-      new Date(),
-      startChanged,
-    );
-    if (!group.controls.title.value.trim()) {
-      setProblem("title");
+    const missing = problems()[0];
+    if (missing) {
+      go(PROBLEM_STEP[missing] ?? step());
+      setProblem(missing);
       return;
     }
-    if (timeProblem) {
-      setProblem(timeProblem);
-      return;
-    }
-    if (
-      kind() === "External" &&
-      !locationIsSafe(group.controls.location.value)
-    ) {
-      setProblem("location");
-      return;
-    }
-    const where = place();
-    if (!where) {
-      setProblem("place");
-      return;
-    }
-    if (!invitedOnly && visibility() === "Roles" && !roles().length) {
-      setProblem("roles");
-      return;
-    }
-    if (!invitedOnly && visibility() === "Invited" && !invited().length) {
-      setProblem("invited");
-      return;
-    }
-    if (limited() && seatCount() === undefined) {
-      setProblem("seats");
-      return;
-    }
+    const where = place()!;
     setProblem(undefined);
 
     try {
@@ -476,7 +513,11 @@ export function ServerEventEditorModal(
         if (description) changes.description = description;
         else if (existing.description) remove.push("Description");
         // a draft moves too; only a running event keeps its start
-        if (startChanged && existing.status !== "Active")
+        if (
+          startsAt?.toISOString() !==
+            new Date(existing.starts_at).toISOString() &&
+          existing.status !== "Active"
+        )
           changes.starts_at = startsAt!.toISOString();
         if (endsAt) changes.ends_at = endsAt.toISOString();
         else if (existing.ends_at) remove.push("EndsAt");
@@ -538,7 +579,10 @@ export function ServerEventEditorModal(
     }
   }
 
-  const submit = Form2.useSubmitHandler(group, () => onSubmit());
+  // Enter: the next step, and the event itself only at the last one
+  const submit = Form2.useSubmitHandler(group, () =>
+    step() < LAST_STEP ? next() : onSubmit(),
+  );
 
   // the cover: an own picture (cropped to 16:9) or a ready one, never both
   let coverInput: HTMLInputElement | undefined;
@@ -622,6 +666,43 @@ export function ServerEventEditorModal(
     return name ?? (kind() === "Voice" ? t`Voice channel` : t`Text channel`);
   };
 
+  /** what the chosen place needs, right under it */
+  const placeNeeds = () => (
+    <Switch>
+      <Match when={kind() === "External"}>
+        <Form2.TextField
+          maxlength={100}
+          counter
+          name="location"
+          control={group.controls.location}
+          label={t`Address or link`}
+          data-testid="server-event-location"
+        />
+      </Match>
+      <Match when={channels().length}>
+        <FloatingSelect
+          id="server-event-channel"
+          label={kind() === "Voice" ? t`Voice channel` : t`Text channel`}
+          value={chosenChannel()}
+          onChange={(event) => setChannel(event.currentTarget.value)}
+        >
+          <For each={channels()}>
+            {(entry) => <MenuItem value={entry.id}>{entry.name}</MenuItem>}
+          </For>
+        </FloatingSelect>
+      </Match>
+      <Match when={!channels().length}>
+        <Hint>
+          {kind() === "Voice" ? (
+            <Trans>This server has no voice channel you can see.</Trans>
+          ) : (
+            <Trans>This server has no text channel you can see.</Trans>
+          )}
+        </Hint>
+      </Match>
+    </Switch>
+  );
+
   return (
     <Dialog
       tone={existing ? "edit" : "create"}
@@ -630,598 +711,640 @@ export function ServerEventEditorModal(
       showClose={false}
       show={props.show}
       onClose={props.onClose}
-      size="lg"
-      actionsAtEnd
-      title={existing ? <Trans>Edit event</Trans> : <Trans>New event</Trans>}
+      steps={
+        <StepsLine
+          steps={[
+            t`Location`,
+            t`Event info`,
+            t`Date and time`,
+            t`Who sees it`,
+            t`Seats and reminders`,
+            t`Review`,
+          ]}
+          now={step()}
+          reached={reached()}
+          onStep={go}
+        />
+      }
+      title={
+        <Switch
+          fallback={
+            existing ? <Trans>Edit event</Trans> : <Trans>New event</Trans>
+          }
+        >
+          <Match when={step() === 0}>
+            <Trans>Where is your event?</Trans>
+          </Match>
+          <Match when={step() === 1}>
+            <Trans>What's your event about?</Trans>
+          </Match>
+          <Match when={step() === 2}>
+            <Trans>Date and time</Trans>
+          </Match>
+          <Match when={step() === 3}>
+            <Trans>Who sees it</Trans>
+          </Match>
+          <Match when={step() === 4}>
+            <Trans>Seats and reminders</Trans>
+          </Match>
+          <Match when={step() === LAST_STEP}>
+            <Trans>Here's a preview of your event.</Trans>
+          </Match>
+        </Switch>
+      }
+      description={
+        <Switch>
+          <Match when={step() === 0}>
+            <Trans>So no one gets lost on where to go.</Trans>
+          </Match>
+          <Match when={step() === 1}>
+            <Trans>Fill out the details of your event.</Trans>
+          </Match>
+          <Match when={step() === LAST_STEP}>
+            <Trans>This is how members will see it.</Trans>
+          </Match>
+        </Switch>
+      }
       actions={[
-        { variant: "text", text: <Trans>Cancel</Trans> },
-        ...(existing
-          ? []
-          : [
+        ...(step() > 0
+          ? [
               {
-                variant: "secondary" as const,
-                text: (
-                  <span data-testid="server-event-draft">
-                    {/* short, so the three buttons share one row on a phone */}
-                    <Trans context="event editor">Save draft</Trans>
-                  </span>
-                ),
-                onClick: () => {
-                  void onSubmit(true);
+                variant: "text" as const,
+                placement: "start" as const,
+                text: <Trans>Back</Trans>,
+                onClick: (): false => {
+                  go(step() - 1);
                   return false;
                 },
-                isDisabled: !Form2.canSubmit(group) || saving(),
               },
-            ]),
-        {
-          text: (
-            <span data-testid="server-event-publish">
-              {existing ? (
-                <Trans>Save</Trans>
-              ) : (
-                <Trans context="scheduled events">Publish</Trans>
-              )}
-            </span>
-          ),
-          onClick: () => {
-            void onSubmit();
-            return false;
-          },
-          isDisabled: !Form2.canSubmit(group) || saving(),
-          isLoading: saving(),
-        },
+            ]
+          : []),
+        step() === LAST_STEP && !existing
+          ? {
+              variant: "secondary" as const,
+              text: (
+                <span data-testid="server-event-draft">
+                  {/* short, so the three buttons share one row on a phone */}
+                  <Trans context="event editor">Save draft</Trans>
+                </span>
+              ),
+              onClick: (): false => {
+                void onSubmit(true);
+                return false;
+              },
+              isDisabled: saving(),
+            }
+          : { variant: "text" as const, text: <Trans>Cancel</Trans> },
+        step() < LAST_STEP
+          ? {
+              text: (
+                <span data-testid="server-event-next">
+                  <Trans>Next</Trans>
+                </span>
+              ),
+              onClick: (): false => {
+                next();
+                return false;
+              },
+              isDisabled:
+                step() === 0
+                  ? !existing && !place()
+                  : !group.controls.title.value.trim() && step() > 1,
+            }
+          : {
+              text: (
+                <span data-testid="server-event-publish">
+                  {existing ? <Trans>Save</Trans> : <Trans>Create event</Trans>}
+                </span>
+              ),
+              onClick: (): false => {
+                void onSubmit();
+                return false;
+              },
+              isDisabled: saving(),
+              isLoading: saving(),
+            },
       ]}
       isDisabled={group.isPending || saving()}
     >
-      <form onSubmit={submit} data-testid="server-event-form">
+      <form ref={form} onSubmit={submit} data-testid="server-event-form">
         <Fields>
-          {/* how it shows in the list, as it is typed */}
-          <SettingsSection>
-            <div aria-hidden="true" data-testid="server-event-preview">
-              <SettingsRow
-                icon={
-                  <DateMark>
-                    <b>{previewDay().day}</b>
-                    <small>{previewDay().month}</small>
-                  </DateMark>
-                }
-                title={
-                  <PreviewTitle dir="auto">
-                    {group.controls.title.value.trim() ||
-                      t({ message: "Title", context: "scheduled events" })}
-                  </PreviewTitle>
-                }
-                description={
-                  <PreviewMeta>
-                    <span>{previewWhen()}</span>
-                    <span aria-hidden="true">·</span>
-                    <bdi>{previewPlace()}</bdi>
-                  </PreviewMeta>
-                }
-              />
-            </div>
-          </SettingsSection>
-
-          <SettingsSection title={<Trans>Details</Trans>}>
-            <SettingsFormPanel>
-              <Show when={!existing}>
-                <FloatingSelect
-                  id="server-event-template"
-                  label={t`Start from`}
-                  value={template()}
-                  onChange={(event) => useTemplate(event.currentTarget.value)}
-                >
-                  <MenuItem value="blank">{t`An empty event`}</MenuItem>
-                  <For each={EVENT_TEMPLATES}>
-                    {(entry) => (
-                      <MenuItem value={entry.id}>
-                        {templateText(entry.id)[0]}
-                      </MenuItem>
-                    )}
-                  </For>
-                </FloatingSelect>
-              </Show>
-              <Form2.TextField
-                minlength={1}
-                maxlength={100}
-                counter
-                name="title"
-                control={group.controls.title}
-                label={t({ message: "Title", context: "scheduled events" })}
-                data-testid="server-event-title"
-              />
-              <Form2.TextField
-                maxlength={1000}
-                counter
-                rows={3}
-                name="description"
-                control={group.controls.description}
-                label={t`Description (optional)`}
-                helper={t`Markdown works here.`}
-              />
-            </SettingsFormPanel>
-          </SettingsSection>
-
-          <SettingsSection title={<Trans context="event editor">Time</Trans>}>
-            <SettingsFormPanel>
-              <DateTimeField
-                label={t`Starts`}
-                value={start()}
-                min={existing?.status === "Active" ? undefined : new Date()}
-                hour12={hour12()}
-                testId="server-event-start"
-                // a running event keeps its start (the server refuses it)
-                disabled={existing?.status === "Active"}
-                helper={
-                  existing?.status === "Active"
-                    ? t`It has started, so the start stays as it is.`
-                    : undefined
-                }
-                onChange={(value) => {
-                  // keep the length when the start moves
-                  const length =
-                    start() && end()
-                      ? end()!.getTime() - start()!.getTime()
-                      : 0;
-                  setStart(value);
-                  if (length > 0) setEnd(new Date(value.getTime() + length));
-                }}
-              />
-              <Show when={hasEnd()}>
-                <DateTimeField
-                  label={t({ message: "Ends", context: "scheduled events" })}
-                  value={end()}
-                  min={start()}
-                  hour12={hour12()}
-                  testId="server-event-end"
-                  onChange={setEnd}
-                />
-              </Show>
-              <FloatingSelect
-                id="server-event-repeat"
-                label={t({ message: "Repeat", context: "scheduled events" })}
-                value={repeat()}
-                onChange={(event) =>
-                  setRepeat(event.currentTarget.value as Repeat)
-                }
-              >
-                <MenuItem value="None">{t`Does not repeat`}</MenuItem>
-                <MenuItem value="Daily">{t`Every day`}</MenuItem>
-                <MenuItem value="Weekly">{t`Every week`}</MenuItem>
-                <MenuItem value="EveryTwoWeeks">{t`Every 2 weeks`}</MenuItem>
-                <MenuItem value="Monthly">{t`Every month`}</MenuItem>
-              </FloatingSelect>
-            </SettingsFormPanel>
-            <SettingsRow
-              title={<Trans>Set an end time</Trans>}
-              description={
-                hasEnd() ? undefined : (
-                  <Trans>
-                    Without an end time it ends 12 hours after it starts, or
-                    when a manager ends it.
-                  </Trans>
-                )
-              }
-              onClick={() => setHasEnd(!hasEnd())}
-              control={(ids) => (
-                <Toggle
-                  id="server-event-has-end"
-                  aria-labelledby={ids.labelId}
-                  checked={hasEnd()}
-                  onChange={setHasEnd}
-                />
-              )}
+          <Part hidden={step() !== 0}>
+            <StepChoices<PlaceKind>
+              aria-label={t`Location`}
+              value={placed() ? kind() : undefined}
+              onChange={changeKind}
+              options={[
+                {
+                  value: "Voice",
+                  label: t`Voice channel`,
+                  detail: t`Talk together with voice, video and screen sharing.`,
+                  icon: <Icon name="speaker-high" size={24} />,
+                  get below() {
+                    return placeNeeds();
+                  },
+                },
+                {
+                  value: "Text",
+                  label: t`Text channel`,
+                  detail: t`Meet in the chat, for questions and announcements.`,
+                  icon: <Icon name="hash" size={24} />,
+                  get below() {
+                    return placeNeeds();
+                  },
+                },
+                {
+                  value: "External",
+                  label: t`Somewhere else`,
+                  detail: t`A link, another app or a place in person.`,
+                  icon: <Icon name="globe" size={24} />,
+                  get below() {
+                    return placeNeeds();
+                  },
+                },
+              ]}
             />
-          </SettingsSection>
-
-          <SettingsSection
-            title={<Trans context="scheduled events">Where</Trans>}
-          >
-            <SettingsFormPanel>
-              <ChoiceCards<PlaceKind>
-                aria-label={t({
-                  message: "Where",
-                  context: "scheduled events",
-                })}
-                value={kind()}
-                onChange={changeKind}
-                options={[
-                  {
-                    value: "Voice",
-                    label: t`Voice channel`,
-                    icon: <Icon name="speaker-high" size={20} />,
-                  },
-                  {
-                    value: "Text",
-                    label: t`Text channel`,
-                    icon: <Icon name="hash" size={20} />,
-                  },
-                  {
-                    value: "External",
-                    label: t`Somewhere else`,
-                    icon: <Icon name="globe" size={20} />,
-                  },
-                ]}
-              />
-              <Switch>
-                <Match when={kind() === "External"}>
-                  <Form2.TextField
-                    maxlength={100}
-                    counter
-                    name="location"
-                    control={group.controls.location}
-                    label={t`Address or link`}
-                    data-testid="server-event-location"
-                  />
-                </Match>
-                <Match when={channels().length}>
-                  <FloatingSelect
-                    id="server-event-channel"
-                    label={
-                      kind() === "Voice" ? t`Voice channel` : t`Text channel`
-                    }
-                    value={chosenChannel()}
-                    onChange={(event) => setChannel(event.currentTarget.value)}
-                  >
-                    <For each={channels()}>
-                      {(entry) => (
-                        <MenuItem value={entry.id}>{entry.name}</MenuItem>
-                      )}
-                    </For>
-                  </FloatingSelect>
-                </Match>
-                <Match when={!channels().length}>
-                  <Hint>
-                    {kind() === "Voice" ? (
-                      <Trans>
-                        This server has no voice channel you can see.
-                      </Trans>
-                    ) : (
-                      <Trans>
-                        This server has no text channel you can see.
-                      </Trans>
-                    )}
-                  </Hint>
-                </Match>
-              </Switch>
-              <Show when={settled(clashes)?.length}>
-                <Warning role="status" data-testid="server-event-clash">
-                  <Icon name="warning" size={16} />
-                  <span>
-                    <Trans>
-                      At this time there is another event: {clashNames()}.
-                    </Trans>
-                  </span>
-                </Warning>
-              </Show>
-            </SettingsFormPanel>
-          </SettingsSection>
-
-          <SettingsSection
-            title={<Trans>Cover</Trans>}
-            description={
-              <Trans>
-                Upload a picture of your own; it is cropped to 16:9. The ready
-                covers are there if you have none.
-              </Trans>
-            }
-          >
-            <SettingsFormPanel>
-              <input
-                ref={coverInput}
-                type="file"
-                hidden
-                accept={ALLOWED_IMAGE_TYPES.join(",")}
-                onChange={onCoverPicked}
-                data-testid="server-event-cover-file"
-              />
-              <CoverPreview
-                type="button"
-                onClick={pickCover}
-                data-empty={!hasCover() || undefined}
-                aria-label={
-                  hasCover() ? t`Change the cover` : t`Upload a cover picture`
-                }
-                data-testid="server-event-cover-preview"
+            <Show when={!existing}>
+              <FloatingSelect
+                id="server-event-template"
+                label={t`Start from`}
+                value={template()}
+                onChange={(event) => useTemplate(event.currentTarget.value)}
               >
-                <Switch
-                  fallback={
-                    <CoverEmpty>
-                      <Icon name="image" size={28} />
-                      <span>
-                        <Trans>No cover yet</Trans>
-                      </span>
-                    </CoverEmpty>
-                  }
-                >
-                  <Match when={readyCover()}>
-                    {(chosen) => <DrawnCover kind={chosen()} />}
-                  </Match>
-                  <Match when={ownCoverUrl()}>
-                    {(url) => (
-                      <img
-                        src={url()}
-                        alt=""
-                        data-testid="server-event-cover-own"
-                      />
-                    )}
-                  </Match>
-                </Switch>
-              </CoverPreview>
-              <CoverActions>
-                <Button
-                  size="sm"
-                  variant="tonal"
-                  onPress={pickCover}
-                  data-testid="server-event-cover-upload"
-                >
-                  <Icon name="upload-simple" size={16} />
-                  {ownCoverUrl() && !readyCover() ? (
-                    <Trans>Change picture</Trans>
-                  ) : (
-                    <Trans>Upload a picture</Trans>
-                  )}
-                </Button>
-                <Show when={hasCover()}>
-                  <Button
-                    size="sm"
-                    variant="text"
-                    onPress={removeCover}
-                    data-testid="server-event-cover-remove"
-                  >
-                    <Trans>Remove</Trans>
-                  </Button>
-                </Show>
-              </CoverActions>
-              <Show when={coverWrongType()}>
-                <Hint role="alert">
-                  <Trans>
-                    This file is not a picture. Choose a PNG, JPEG, GIF or WebP
-                    file.
-                  </Trans>
-                </Hint>
-              </Show>
-              <Show when={coverTooBig()}>
-                <Hint role="alert">
-                  <Trans>
-                    This picture is too large. Choose a smaller one.
-                  </Trans>
-                </Hint>
-              </Show>
-              <ReadyLabel id="server-event-ready-covers">
-                <Trans>Or a ready cover</Trans>
-              </ReadyLabel>
-              <Covers
-                role="radiogroup"
-                aria-labelledby="server-event-ready-covers"
-              >
-                <For each={COVER_KINDS}>
-                  {(coverKind, index) => (
-                    <CoverChoice
-                      type="button"
-                      role="radio"
-                      aria-checked={readyCover() === coverKind}
-                      aria-label={t`Ready cover ${index() + 1}`}
-                      onClick={() => {
-                        if (readyCover() === coverKind)
-                          return setReadyCover(undefined);
-                        setReadyCover(coverKind);
-                        group.controls.cover.setValue(null);
-                      }}
-                      data-testid={`server-event-cover-${coverKind}`}
-                    >
-                      <DrawnCover kind={coverKind} />
-                    </CoverChoice>
+                <MenuItem value="blank">{t`An empty event`}</MenuItem>
+                <For each={EVENT_TEMPLATES}>
+                  {(entry) => (
+                    <MenuItem value={entry.id}>
+                      {templateText(entry.id)[0]}
+                    </MenuItem>
                   )}
                 </For>
-              </Covers>
-            </SettingsFormPanel>
-          </SettingsSection>
-
-          {/* the choices carry the title "Who sees it" themselves */}
-          <SettingsSection>
-            <SettingsFormPanel>
-              <Show
-                when={!invitedOnly}
-                fallback={
-                  <Hint>
-                    <Trans>Only the invited people see this event.</Trans>
-                  </Hint>
-                }
-              >
-                <SettingsChoices<Visibility>
-                  label={<Trans>Who sees it</Trans>}
-                  value={visibility()}
-                  onChange={setVisibility}
-                  options={[
-                    {
-                      value: "Place",
-                      title: <Trans>Everyone who sees its place</Trans>,
-                      description: (
-                        <Trans>Members who can open the channel.</Trans>
-                      ),
-                    },
-                    {
-                      value: "Roles",
-                      title: <Trans>Some roles</Trans>,
-                      description: (
-                        <Trans>The roles you choose, and the organisers.</Trans>
-                      ),
-                    },
-                    {
-                      value: "Invited",
-                      title: <Trans>Invited only</Trans>,
-                      description: (
-                        <Trans>
-                          Only they and the organisers see this event. Nobody
-                          else learns that it exists.
-                        </Trans>
-                      ),
-                    },
-                  ]}
-                />
-                <Show when={visibility() === "Invited"}>
-                  <MemberPicker
-                    server={props.server}
-                    label={t`Invite people`}
-                    value={invited()}
-                    onChange={setInvited}
-                    max={MAX_INVITED}
-                    testId="server-event-invited"
-                  />
-                </Show>
-                <Show when={visibility() === "Roles"}>
-                  <RoleList data-testid="server-event-roles">
-                    <For each={props.server.orderedRoles}>
-                      {(role) => (
-                        <Checkbox
-                          checked={roles().includes(role.id)}
-                          onChange={(event) =>
-                            setRoles(
-                              event.currentTarget.checked
-                                ? [...roles(), role.id]
-                                : roles().filter((id) => id !== role.id),
-                            )
-                          }
-                        >
-                          {role.name}
-                        </Checkbox>
-                      )}
-                    </For>
-                  </RoleList>
-                </Show>
-              </Show>
-              <FloatingSelect
-                id="server-event-attendee-list"
-                label={t`Who sees the names of the people coming`}
-                value={attendeeList()}
-                onChange={(event) =>
-                  setAttendeeList(event.currentTarget.value as AttendeeList)
-                }
-              >
-                <MenuItem value="Organisers">{t`Organisers only`}</MenuItem>
-                <MenuItem value="Participants">{t`People taking part`}</MenuItem>
-                <MenuItem value="Everyone">
-                  {t`Everyone who sees the event`}
-                </MenuItem>
               </FloatingSelect>
-            </SettingsFormPanel>
-          </SettingsSection>
-
-          <Show when={canManage()}>
+            </Show>
+          </Part>
+          <Part plain hidden={step() !== 1}>
+            <SettingsSection>
+              <SettingsFormPanel>
+                <Form2.TextField
+                  minlength={1}
+                  maxlength={100}
+                  counter
+                  name="title"
+                  control={group.controls.title}
+                  label={t({ message: "Title", context: "scheduled events" })}
+                  data-testid="server-event-title"
+                />
+                <Form2.TextField
+                  maxlength={1000}
+                  counter
+                  rows={3}
+                  name="description"
+                  control={group.controls.description}
+                  label={t`Description (optional)`}
+                  helper={t`Markdown works here.`}
+                />
+              </SettingsFormPanel>
+            </SettingsSection>
             <SettingsSection
-              title={<Trans>Helpers</Trans>}
+              title={<Trans>Cover</Trans>}
               description={
                 <Trans>
-                  Helpers can change this event and manage who comes, without
-                  managing the server's other events.
+                  Upload a picture of your own; it is cropped to 16:9. The ready
+                  covers are there if you have none.
                 </Trans>
               }
             >
               <SettingsFormPanel>
-                <MemberPicker
-                  server={props.server}
-                  label={t`Add a helper`}
-                  value={helpers()}
-                  onChange={setHelpers}
-                  max={MAX_HELPERS}
-                  exclude={[existing?.creator ?? client().user?.id ?? ""]}
-                  testId="server-event-helpers"
+                <input
+                  ref={coverInput}
+                  type="file"
+                  hidden
+                  accept={ALLOWED_IMAGE_TYPES.join(",")}
+                  onChange={onCoverPicked}
+                  data-testid="server-event-cover-file"
                 />
+                <CoverPreview
+                  type="button"
+                  onClick={pickCover}
+                  data-empty={!hasCover() || undefined}
+                  aria-label={
+                    hasCover() ? t`Change the cover` : t`Upload a cover picture`
+                  }
+                  data-testid="server-event-cover-preview"
+                >
+                  <Switch
+                    fallback={
+                      <CoverEmpty>
+                        <Icon name="image" size={28} />
+                        <span>
+                          <Trans>No cover yet</Trans>
+                        </span>
+                      </CoverEmpty>
+                    }
+                  >
+                    <Match when={readyCover()}>
+                      {(chosen) => <DrawnCover kind={chosen()} />}
+                    </Match>
+                    <Match when={ownCoverUrl()}>
+                      {(url) => (
+                        <img
+                          src={url()}
+                          alt=""
+                          data-testid="server-event-cover-own"
+                        />
+                      )}
+                    </Match>
+                  </Switch>
+                </CoverPreview>
+                <CoverActions>
+                  <Button
+                    size="sm"
+                    variant="tonal"
+                    onPress={pickCover}
+                    data-testid="server-event-cover-upload"
+                  >
+                    <Icon name="upload-simple" size={16} />
+                    {ownCoverUrl() && !readyCover() ? (
+                      <Trans>Change picture</Trans>
+                    ) : (
+                      <Trans>Upload a picture</Trans>
+                    )}
+                  </Button>
+                  <Show when={hasCover()}>
+                    <Button
+                      size="sm"
+                      variant="text"
+                      onPress={removeCover}
+                      data-testid="server-event-cover-remove"
+                    >
+                      <Trans>Remove</Trans>
+                    </Button>
+                  </Show>
+                </CoverActions>
+                <Show when={coverWrongType()}>
+                  <Hint role="alert">
+                    <Trans>
+                      This file is not a picture. Choose a PNG, JPEG, GIF or
+                      WebP file.
+                    </Trans>
+                  </Hint>
+                </Show>
+                <Show when={coverTooBig()}>
+                  <Hint role="alert">
+                    <Trans>
+                      This picture is too large. Choose a smaller one.
+                    </Trans>
+                  </Hint>
+                </Show>
+                <ReadyLabel id="server-event-ready-covers">
+                  <Trans>Or a ready cover</Trans>
+                </ReadyLabel>
+                <Covers
+                  role="radiogroup"
+                  aria-labelledby="server-event-ready-covers"
+                >
+                  <For each={COVER_KINDS}>
+                    {(coverKind, index) => (
+                      <CoverChoice
+                        type="button"
+                        role="radio"
+                        aria-checked={readyCover() === coverKind}
+                        aria-label={t`Ready cover ${index() + 1}`}
+                        onClick={() => {
+                          if (readyCover() === coverKind)
+                            return setReadyCover(undefined);
+                          setReadyCover(coverKind);
+                          group.controls.cover.setValue(null);
+                        }}
+                        data-testid={`server-event-cover-${coverKind}`}
+                      >
+                        <DrawnCover kind={coverKind} />
+                      </CoverChoice>
+                    )}
+                  </For>
+                </Covers>
               </SettingsFormPanel>
             </SettingsSection>
-          </Show>
-
-          <SettingsSection title={<Trans>Seats</Trans>}>
-            <SettingsRow
-              title={<Trans>Seat limit</Trans>}
-              description={
-                <Trans>After it, people join a waiting list in order.</Trans>
-              }
-              onClick={() => setLimited(!limited())}
-              control={(ids) => (
-                <Toggle
-                  id="server-event-limited"
-                  aria-labelledby={ids.labelId}
-                  checked={limited()}
-                  onChange={setLimited}
-                />
-              )}
-            />
-            <Show when={limited()}>
+          </Part>
+          <Part hidden={step() !== 2}>
+            <SettingsSection>
               <SettingsFormPanel>
-                <TextField
-                  variant="outlined"
-                  type="number"
-                  min={1}
-                  max={MAX_SEATS}
-                  label={t`Seats`}
-                  value={seats()}
-                  onChange={(event) => setSeats(event.currentTarget.value)}
-                  data-testid="server-event-seats"
+                <DateTimeField
+                  label={t`Starts`}
+                  value={start()}
+                  min={existing?.status === "Active" ? undefined : new Date()}
+                  hour12={hour12()}
+                  testId="server-event-start"
+                  // a running event keeps its start (the server refuses it)
+                  disabled={existing?.status === "Active"}
+                  helper={
+                    existing?.status === "Active"
+                      ? t`It has started, so the start stays as it is.`
+                      : undefined
+                  }
+                  onChange={(value) => {
+                    // keep the length when the start moves
+                    const length =
+                      start() && end()
+                        ? end()!.getTime() - start()!.getTime()
+                        : 0;
+                    setStart(value);
+                    if (length > 0) setEnd(new Date(value.getTime() + length));
+                  }}
                 />
+                <Show when={hasEnd()}>
+                  <DateTimeField
+                    label={t({ message: "Ends", context: "scheduled events" })}
+                    value={end()}
+                    min={start()}
+                    hour12={hour12()}
+                    testId="server-event-end"
+                    onChange={setEnd}
+                  />
+                </Show>
+                <FloatingSelect
+                  id="server-event-repeat"
+                  label={t({ message: "Repeat", context: "scheduled events" })}
+                  value={repeat()}
+                  onChange={(event) =>
+                    setRepeat(event.currentTarget.value as Repeat)
+                  }
+                >
+                  <MenuItem value="None">{t`Does not repeat`}</MenuItem>
+                  <MenuItem value="Daily">{t`Every day`}</MenuItem>
+                  <MenuItem value="Weekly">{t`Every week`}</MenuItem>
+                  <MenuItem value="EveryTwoWeeks">{t`Every 2 weeks`}</MenuItem>
+                  <MenuItem value="Monthly">{t`Every month`}</MenuItem>
+                </FloatingSelect>
               </SettingsFormPanel>
               <SettingsRow
-                title={<Trans>Waiting list</Trans>}
-                onClick={() => setWaitlist(!waitlist())}
+                title={<Trans>Set an end time</Trans>}
+                description={
+                  hasEnd() ? undefined : (
+                    <Trans>
+                      Without an end time it ends 12 hours after it starts, or
+                      when a manager ends it.
+                    </Trans>
+                  )
+                }
+                onClick={() => setHasEnd(!hasEnd())}
                 control={(ids) => (
                   <Toggle
-                    id="server-event-waitlist"
+                    id="server-event-has-end"
                     aria-labelledby={ids.labelId}
-                    checked={waitlist()}
-                    onChange={setWaitlist}
+                    checked={hasEnd()}
+                    onChange={setHasEnd}
                   />
                 )}
               />
+            </SettingsSection>
+            <Show when={settled(clashes)?.length}>
+              <Warning role="status" data-testid="server-event-clash">
+                <Icon name="warning" size={16} />
+                <span>
+                  <Trans>
+                    At this time there is another event: {clashNames()}.
+                  </Trans>
+                </span>
+              </Warning>
             </Show>
-          </SettingsSection>
-
-          <SettingsSection
-            title={<Trans>Remind the people who are coming</Trans>}
-            description={
-              <Trans>
-                Up to 3. Each person can switch reminders off for themselves.
-              </Trans>
-            }
-          >
-            {/* one Settings row each: the words at the start, the switch at
-                the end, as the seat limit above (owner, 2026-11-20) */}
-            <For each={REMINDER_CHOICES}>
-              {(minutes) => {
-                const on = () => reminders().includes(minutes);
-                const full = () => !on() && reminders().length >= MAX_REMINDERS;
-                const set = (value: boolean) =>
-                  setReminders(
-                    value
-                      ? [
-                          ...reminders().filter((other) => other !== minutes),
-                          minutes,
-                        ]
-                      : reminders().filter((other) => other !== minutes),
-                  );
-                return (
-                  <SettingsRow
-                    data-testid={`server-event-reminder-${minutes}`}
-                    title={
-                      <Trans>
-                        {reminderSpan(minutes, i18n().locale ?? "en")} before
-                      </Trans>
-                    }
-                    disabled={full()}
-                    onClick={() => !full() && set(!on())}
-                    control={(ids) => (
-                      <Toggle
-                        aria-labelledby={ids.labelId}
-                        checked={on()}
-                        disabled={full()}
-                        onChange={set}
-                      />
-                    )}
+          </Part>
+          <Part hidden={step() !== 3}>
+            {/* the choices carry the title "Who sees it" themselves */}
+            <SettingsSection>
+              <SettingsFormPanel>
+                <Show
+                  when={!invitedOnly}
+                  fallback={
+                    <Hint>
+                      <Trans>Only the invited people see this event.</Trans>
+                    </Hint>
+                  }
+                >
+                  <SettingsChoices<Visibility>
+                    label={<Trans>Who sees it</Trans>}
+                    value={visibility()}
+                    onChange={setVisibility}
+                    options={[
+                      {
+                        value: "Place",
+                        title: <Trans>Everyone who sees its place</Trans>,
+                        description: (
+                          <Trans>Members who can open the channel.</Trans>
+                        ),
+                      },
+                      {
+                        value: "Roles",
+                        title: <Trans>Some roles</Trans>,
+                        description: (
+                          <Trans>
+                            The roles you choose, and the organisers.
+                          </Trans>
+                        ),
+                      },
+                      {
+                        value: "Invited",
+                        title: <Trans>Invited only</Trans>,
+                        description: (
+                          <Trans>
+                            Only they and the organisers see this event. Nobody
+                            else learns that it exists.
+                          </Trans>
+                        ),
+                      },
+                    ]}
                   />
-                );
-              }}
-            </For>
-          </SettingsSection>
+                  <Show when={visibility() === "Invited"}>
+                    <MemberPicker
+                      server={props.server}
+                      label={t`Invite people`}
+                      value={invited()}
+                      onChange={setInvited}
+                      max={MAX_INVITED}
+                      testId="server-event-invited"
+                    />
+                  </Show>
+                  <Show when={visibility() === "Roles"}>
+                    <RoleList data-testid="server-event-roles">
+                      <For each={props.server.orderedRoles}>
+                        {(role) => (
+                          <Checkbox
+                            checked={roles().includes(role.id)}
+                            onChange={(event) =>
+                              setRoles(
+                                event.currentTarget.checked
+                                  ? [...roles(), role.id]
+                                  : roles().filter((id) => id !== role.id),
+                              )
+                            }
+                          >
+                            {role.name}
+                          </Checkbox>
+                        )}
+                      </For>
+                    </RoleList>
+                  </Show>
+                </Show>
+                <FloatingSelect
+                  id="server-event-attendee-list"
+                  label={t`Who sees the names of the people coming`}
+                  value={attendeeList()}
+                  onChange={(event) =>
+                    setAttendeeList(event.currentTarget.value as AttendeeList)
+                  }
+                >
+                  <MenuItem value="Organisers">{t`Organisers only`}</MenuItem>
+                  <MenuItem value="Participants">{t`People taking part`}</MenuItem>
+                  <MenuItem value="Everyone">
+                    {t`Everyone who sees the event`}
+                  </MenuItem>
+                </FloatingSelect>
+              </SettingsFormPanel>
+            </SettingsSection>
+            <Show when={canManage()}>
+              <SettingsSection
+                title={<Trans>Helpers</Trans>}
+                description={
+                  <Trans>
+                    Helpers can change this event and manage who comes, without
+                    managing the server's other events.
+                  </Trans>
+                }
+              >
+                <SettingsFormPanel>
+                  <MemberPicker
+                    server={props.server}
+                    label={t`Add a helper`}
+                    value={helpers()}
+                    onChange={setHelpers}
+                    max={MAX_HELPERS}
+                    exclude={[existing?.creator ?? client().user?.id ?? ""]}
+                    testId="server-event-helpers"
+                  />
+                </SettingsFormPanel>
+              </SettingsSection>
+            </Show>
+          </Part>
+          <Part hidden={step() !== 4}>
+            <SettingsSection title={<Trans>Seats</Trans>}>
+              <SettingsRow
+                title={<Trans>Seat limit</Trans>}
+                description={
+                  <Trans>After it, people join a waiting list in order.</Trans>
+                }
+                onClick={() => setLimited(!limited())}
+                control={(ids) => (
+                  <Toggle
+                    id="server-event-limited"
+                    aria-labelledby={ids.labelId}
+                    checked={limited()}
+                    onChange={setLimited}
+                  />
+                )}
+              />
+              <Show when={limited()}>
+                <SettingsFormPanel>
+                  <TextField
+                    variant="outlined"
+                    type="number"
+                    min={1}
+                    max={MAX_SEATS}
+                    label={t`Seats`}
+                    value={seats()}
+                    onChange={(event) => setSeats(event.currentTarget.value)}
+                    data-testid="server-event-seats"
+                  />
+                </SettingsFormPanel>
+                <SettingsRow
+                  title={<Trans>Waiting list</Trans>}
+                  onClick={() => setWaitlist(!waitlist())}
+                  control={(ids) => (
+                    <Toggle
+                      id="server-event-waitlist"
+                      aria-labelledby={ids.labelId}
+                      checked={waitlist()}
+                      onChange={setWaitlist}
+                    />
+                  )}
+                />
+              </Show>
+            </SettingsSection>
+            <SettingsSection
+              title={<Trans>Remind the people who are coming</Trans>}
+              description={
+                <Trans>
+                  Up to 3. Each person can switch reminders off for themselves.
+                </Trans>
+              }
+            >
+              {/* one Settings row each: the words at the start, the switch at
+                the end, as the seat limit above (owner, 2026-11-20) */}
+              <For each={REMINDER_CHOICES}>
+                {(minutes) => {
+                  const on = () => reminders().includes(minutes);
+                  const full = () =>
+                    !on() && reminders().length >= MAX_REMINDERS;
+                  const set = (value: boolean) =>
+                    setReminders(
+                      value
+                        ? [
+                            ...reminders().filter((other) => other !== minutes),
+                            minutes,
+                          ]
+                        : reminders().filter((other) => other !== minutes),
+                    );
+                  return (
+                    <SettingsRow
+                      data-testid={`server-event-reminder-${minutes}`}
+                      title={
+                        <Trans>
+                          {reminderSpan(minutes, i18n().locale ?? "en")} before
+                        </Trans>
+                      }
+                      disabled={full()}
+                      onClick={() => !full() && set(!on())}
+                      control={(ids) => (
+                        <Toggle
+                          aria-labelledby={ids.labelId}
+                          checked={on()}
+                          disabled={full()}
+                          onChange={set}
+                        />
+                      )}
+                    />
+                  );
+                }}
+              </For>
+            </SettingsSection>
+          </Part>
+          <Part hidden={step() !== LAST_STEP}>
+            {/* how it shows in the list, as it is typed */}
+            <SettingsSection>
+              <div aria-hidden="true" data-testid="server-event-preview">
+                <SettingsRow
+                  icon={
+                    <DateMark>
+                      <b>{previewDay().day}</b>
+                      <small>{previewDay().month}</small>
+                    </DateMark>
+                  }
+                  title={
+                    <PreviewTitle dir="auto">
+                      {group.controls.title.value.trim() ||
+                        t({ message: "Title", context: "scheduled events" })}
+                    </PreviewTitle>
+                  }
+                  description={
+                    <PreviewMeta>
+                      <span>{previewWhen()}</span>
+                      <span aria-hidden="true">·</span>
+                      <bdi>{previewPlace()}</bdi>
+                    </PreviewMeta>
+                  }
+                />
+              </div>
+            </SettingsSection>
+          </Part>
 
           <Show when={problem()}>
             <Failure role="alert" data-testid="server-event-problem">
@@ -1242,6 +1365,30 @@ export function ServerEventEditorModal(
     </Dialog>
   );
 }
+
+/** One step: all of them stay in place, so nothing typed is lost */
+const Part = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "24px",
+    "&[hidden]": { display: "none" },
+  },
+  variants: {
+    // fields alone need no box of their own inside the card
+    plain: {
+      true: {
+        "& [data-settings-card]": {
+          border: "none",
+          background: "none",
+          boxShadow: "none",
+          overflow: "visible",
+        },
+        "& [data-settings-card] > *": { padding: 0 },
+      },
+    },
+  },
+});
 
 const Fields = styled("div", {
   base: {

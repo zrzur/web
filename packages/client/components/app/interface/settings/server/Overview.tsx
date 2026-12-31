@@ -210,13 +210,13 @@ export default function ServerOverview(
                   removeLabel={t`Remove server icon`}
                   imageJustify={false}
                   imageHeight={ICON_SIZE}
+                  imageRounded="server"
                   hideMaxSize
                   maxSize={instance.limits().file_upload_size_limits["icons"]}
                   process={cropProcess({
                     ratio: 1,
                     ratioLabel: t`Square`,
                     openModal,
-                    circularMask: true,
                     allowModeToggle: false,
                     dialogTitle: t`Crop server icon`,
                   })}

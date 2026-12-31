@@ -12,7 +12,7 @@ import {
   Form2,
   Toggle,
 } from "@revolt/ui";
-import { Icon } from "@revolt/ui/icons/Icon";
+import { StepsLine } from "@revolt/ui/components/design/StepCard";
 import type { Client, Server } from "@zrzur/sdk/solid";
 import { createFormControl, createFormGroup } from "solid-forms";
 import {
@@ -33,7 +33,6 @@ import { useModals } from "..";
 import {
   Failure,
   IconPicker,
-  PlusBadge,
   Progress,
   Row,
   Rows,
@@ -210,8 +209,14 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
     }
   }
 
+  const cancel = (): DialogAction => ({
+    variant: "text",
+    text: <Trans>Cancel</Trans>,
+    isDisabled: busy(),
+  });
   const backTo = (target: Step): DialogAction => ({
     variant: "text",
+    placement: "start",
     text: <Trans>Back</Trans>,
     isDisabled: busy(),
     onClick: () => {
@@ -220,9 +225,9 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
     },
   });
   const actions = (): DialogAction[] | undefined => {
-    if (step() === "start") return undefined;
+    if (step() === "start") return [cancel()];
     if (step() === "copy") return copying.actions();
-    if (step() === "audience") return [backTo("start")];
+    if (step() === "audience") return [backTo("start"), cancel()];
     const main: DialogAction = {
       text: busy() ? t`Setting up…` : t`Create`,
       isDisabled: !canCreate(),
@@ -231,7 +236,7 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
         return false;
       },
     };
-    return [backTo("audience"), main];
+    return [backTo("audience"), cancel(), main];
   };
 
   const title = (): JSX.Element =>
@@ -244,6 +249,32 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
     ) : (
       <Trans>Make it yours</Trans>
     );
+
+  const line = (): string | undefined => {
+    switch (step()) {
+      case "start":
+        return t`Start with a template, or with an empty server.`;
+      case "audience":
+        return t`So the channels and roles fit the people.`;
+      case "yours":
+        return t`Give it a name and a picture. Both can change later.`;
+    }
+  };
+
+  /** the steps along the top; copying a setup has its own */
+  const FLOW: Step[] = ["start", "audience", "yours"];
+  const steps = () => (
+    <Show when={step() !== "copy"}>
+      <StepsLine
+        steps={[t`Template`, t`Members`, t`Details`]}
+        now={FLOW.indexOf(step())}
+        reached={FLOW.indexOf(step())}
+        onStep={(to) => {
+          if (!busy()) setStep(FLOW[to]);
+        }}
+      />
+    </Show>
+  );
 
   function pick(id: ServerTemplateId) {
     setPicked(id);
@@ -267,11 +298,8 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
       phonePage
       isDisabled={working()}
       title={title()}
-      description={
-        // the start needs no words: the rows say it (owner, 2026-12-06:
-        // "too much text")
-        step() === "copy" ? copying.description() : undefined
-      }
+      description={step() === "copy" ? copying.description() : line()}
+      steps={steps()}
       actions={actions()}
     >
       <FlowBody ref={body}>
@@ -373,22 +401,17 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
                     removeLabel={t`Remove server icon`}
                     imageJustify={false}
                     imageHeight={80}
+                    imageRounded="server"
                     hideMaxSize
                     maxSize={instance.limits().file_upload_size_limits["icons"]}
                     process={cropProcess({
                       ratio: 1,
                       ratioLabel: t`Square`,
                       openModal,
-                      circularMask: true,
                       allowModeToggle: false,
                       dialogTitle: t`Crop server icon`,
                     })}
                   />
-                  <Show when={!group.controls.icon.value}>
-                    <PlusBadge aria-hidden="true">
-                      <Icon name="plus" size={14} />
-                    </PlusBadge>
-                  </Show>
                 </IconPicker>
                 <fieldset
                   disabled={busy()}

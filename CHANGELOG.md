@@ -14,6 +14,10 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - An invitation in a message is a full card: the banner, the icon, the name with the server's tag, who is online and how many members there are, since when, the description, keywords behind **Show details**, and one wide button. Up to five invitations in one message.
 - Cards of bots, gifts and events are equally wide.
 - Server lobby: no bar above the banner.
+- New channel, event, server, group and poll are made in steps, as in the desktop app: a line of steps on top, each choice with its sign and one line about it, and what was typed stays when going back.
+- A server's picture is chosen and cropped in the shape servers have, a rounded square.
+- The server's menu has **Create channel** and **Create category**, for who may do so.
+- Cancel is a filled button beside the main one in every dialog.
 - Polls: choose first, then vote; the results on request, after voting or when the poll is over. What won stands out in green.
 - Right to left: a card made from a link starts on the right, also when the link is all there is.
 - Bots' cards are up to 600 px wide, as in the desktop app.

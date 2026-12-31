@@ -86,22 +86,6 @@ export const IconPicker = styled("div", {
     minHeight: "80px",
   },
 });
-export const PlusBadge = styled("span", {
-  base: {
-    position: "absolute",
-    insetBlockStart: 0,
-    insetInlineStart: "56px",
-    width: "24px",
-    height: "24px",
-    display: "grid",
-    placeItems: "center",
-    borderRadius: "50%",
-    background: "var(--z-accent)",
-    color: "var(--z-on-accent)",
-    "--z-icon-color": "currentColor",
-    pointerEvents: "none",
-  },
-});
 export const Rules = styled("div", {
   base: {
     display: "flex",

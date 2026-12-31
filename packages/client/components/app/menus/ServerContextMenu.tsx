@@ -24,6 +24,7 @@ import {
   serverHasNews,
 } from "../../../src/interface/channels/forum/unread";
 import Breakpoint from "../../common/Breakpoint";
+import { CreateChannelMenuItems } from "./ServerSidebarContextMenu";
 import { QuickAction, QuickRow } from "./shared/QuickRow";
 
 import {
@@ -534,6 +535,7 @@ export function ServerContextMenu(props: {
           <Trans>Create invite</Trans>
         </ContextMenuButton>
       </Show>
+      <CreateChannelMenuItems server={props.server} />
       <Show when={permissionEditIdentity()}>
         <ContextMenuButton icon={MdFace} onClick={editIdentity}>
           <Trans>Edit your identity</Trans>

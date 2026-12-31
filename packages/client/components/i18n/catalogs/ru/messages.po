@@ -49998,3 +49998,78 @@ msgstr "ID приложения"
 #: components/ui/components/features/messaging/elements/InviteCards.tsx
 msgid "Show details"
 msgstr "Показать подробности"
+
+msgid "What kind of channel?"
+msgstr "Какой канал?"
+
+msgid "What is it called?"
+msgstr "Как он называется?"
+
+msgid "Where is your event?"
+msgstr "Где пройдёт событие?"
+
+msgid "So no one gets lost on where to go."
+msgstr "Чтобы никто не потерялся."
+
+msgid "Talk together with voice, video and screen sharing."
+msgstr "Общайтесь голосом, по видео и с показом экрана."
+
+msgid "Meet in the chat, for questions and announcements."
+msgstr "Встреча в чате: для вопросов и объявлений."
+
+msgid "A link, another app or a place in person."
+msgstr "Ссылка, другое приложение или место вживую."
+
+msgid "What's your event about?"
+msgstr "О чём ваше событие?"
+
+msgid "Fill out the details of your event."
+msgstr "Заполните сведения о событии."
+
+msgid "Here's a preview of your event."
+msgstr "Предпросмотр события"
+
+msgid "This is how members will see it."
+msgstr "Так его увидят участники."
+
+msgid "Location"
+msgstr "Место"
+
+msgid "Event info"
+msgstr "О событии"
+
+msgid "Seats and reminders"
+msgstr "Места и напоминания"
+
+msgid "Create event"
+msgstr "Создать событие"
+
+msgid "How does the poll run?"
+msgstr "Как проходит опрос?"
+
+msgid "Write the question and at least two answers."
+msgstr "Напишите вопрос и хотя бы два ответа."
+
+msgid "How long it stays open, and a look before you post it."
+msgstr "Сколько он открыт и как выглядит перед публикацией."
+
+msgid "Who is in the group?"
+msgstr "Кто в группе?"
+
+msgid "What is the group called?"
+msgstr "Как называется группа?"
+
+msgid "Pick your friends; more can join later."
+msgstr "Выберите друзей; других можно добавить позже."
+
+msgid "Everyone in it sees this name."
+msgstr "Это название видят все участники."
+
+msgid "Start with a template, or with an empty server."
+msgstr "Начните с шаблона или с пустого сервера."
+
+msgid "So the channels and roles fit the people."
+msgstr "Чтобы каналы и роли подходили людям."
+
+msgid "Give it a name and a picture. Both can change later."
+msgstr "Дайте ему название и картинку. Их можно изменить позже."

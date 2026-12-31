@@ -3,9 +3,10 @@ import { I18nProvider } from "@lingui/solid";
 import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// Our own invite and bot links show the server card and the bot card, in
-// every form the app hands out (zrzur.cc/{code} and zrzur.cc/b/{id} too), and
-// never fall through to the external-link warning.
+// Our own bot and event links show their card, an invite link stays a link
+// (its card stands under the message), in every form the app hands out
+// (zrzur.cc/{code} and zrzur.cc/b/{id} too), and none falls through to the
+// external-link warning.
 
 const openModal = vi.fn();
 /** The chat message around the link; undefined outside chat (bios, descriptions) */
@@ -30,11 +31,6 @@ vi.mock("@revolt/ui/icons/legacy", () => ({
   chat: () => null,
   chevron_right: () => null,
   people: () => null,
-}));
-vi.mock("@revolt/ui/components/features/messaging/elements/Invite", () => ({
-  Invite: (props: { code: string }) => (
-    <div data-card="invite" data-code={props.code} />
-  ),
 }));
 vi.mock("@revolt/ui/components/features/messaging/elements/BotInvite", () => ({
   BotInvite: (props: { id: string; permissions?: number }) => (
@@ -71,6 +67,8 @@ vi.mock("@revolt/app/interface/features", () => ({
 vi.mock("@revolt/app/interface/openBeside", () => ({
   useOpenBeside: () => watch.open,
 }));
+
+import { inviteCodes } from "@revolt/ui/components/features/messaging/elements/inviteCodes";
 
 import { RenderAnchor } from "./anchors";
 
@@ -118,12 +116,19 @@ describe("RenderAnchor with our own links", () => {
     ["https://app.zrzur.com/invite/Dm8w7T5p", "Dm8w7T5p"],
     ["https://beta.zrzur.com/invite/Dm8w7T5p", "Dm8w7T5p"],
     ["https://app.zrzur.com/i/app.zrzur.com/invite/Dm8w7T5p", "Dm8w7T5p"],
-  ])("%s shows the server card", (href, code) => {
-    const root = setup(href);
-    const card = root.querySelector('[data-card="invite"]');
-    expect(card?.getAttribute("data-code")).toBe(code);
-    expect(root.querySelector("a")).toBeNull();
-  });
+  ])(
+    "%s stays a link, its server card stands under the message",
+    (href, code) => {
+      const root = setup(href);
+      expect(root.querySelector("[data-card]")).toBeNull();
+      expect(new URL(root.querySelector("a")!.href).pathname).toBe(
+        `/invite/${code}`,
+      );
+      expect(
+        inviteCodes(href, { appOrigins: ["https://app.zrzur.com"] }),
+      ).toEqual([code]);
+    },
+  );
 
   it.each([
     [`https://zrzur.cc/b/${BOT}`, ""],
@@ -198,12 +203,11 @@ describe("RenderAnchor with our own links", () => {
     }
   });
 
-  it("a message that is only the link shows the card", () => {
+  it("a message that is only the link keeps the link too", () => {
     const href = "https://zrzur.cc/zrzur";
     const root = setup(href, href, undefined, `\n ${href} \n`);
-    expect(
-      root.querySelector('[data-card="invite"]')?.getAttribute("data-code"),
-    ).toBe("zrzur");
+    expect(root.querySelector("[data-card]")).toBeNull();
+    expect(inviteCodes(`\n ${href} \n`)).toEqual(["zrzur"]);
   });
 
   it("a disabled link (an edit preview) shows no card", () => {

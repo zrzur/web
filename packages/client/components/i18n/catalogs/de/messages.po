@@ -51679,3 +51679,78 @@ msgstr "Anwendungs-ID"
 #: components/ui/components/features/messaging/elements/InviteCards.tsx
 msgid "Show details"
 msgstr "Details anzeigen"
+
+msgid "What kind of channel?"
+msgstr "Was für ein Kanal?"
+
+msgid "What is it called?"
+msgstr "Wie heißt er?"
+
+msgid "Where is your event?"
+msgstr "Wo findet dein Event statt?"
+
+msgid "So no one gets lost on where to go."
+msgstr "Damit alle wissen, wohin sie müssen."
+
+msgid "Talk together with voice, video and screen sharing."
+msgstr "Sprecht miteinander, mit Video und Bildschirmübertragung."
+
+msgid "Meet in the chat, for questions and announcements."
+msgstr "Trefft euch im Chat, für Fragen und Ankündigungen."
+
+msgid "A link, another app or a place in person."
+msgstr "Ein Link, eine andere App oder ein Ort vor Ort."
+
+msgid "What's your event about?"
+msgstr "Worum geht es bei deinem Event?"
+
+msgid "Fill out the details of your event."
+msgstr "Trage die Details deines Events ein."
+
+msgid "Here's a preview of your event."
+msgstr "Hier ist eine Vorschau deines Events."
+
+msgid "This is how members will see it."
+msgstr "So sehen es die Mitglieder."
+
+msgid "Location"
+msgstr "Ort"
+
+msgid "Event info"
+msgstr "Event-Infos"
+
+msgid "Seats and reminders"
+msgstr "Plätze und Erinnerungen"
+
+msgid "Create event"
+msgstr "Event erstellen"
+
+msgid "How does the poll run?"
+msgstr "Wie läuft die Umfrage ab?"
+
+msgid "Write the question and at least two answers."
+msgstr "Schreib die Frage und mindestens zwei Antworten."
+
+msgid "How long it stays open, and a look before you post it."
+msgstr "Wie lange sie offen bleibt, und ein Blick vor dem Posten."
+
+msgid "Who is in the group?"
+msgstr "Wer ist in der Gruppe?"
+
+msgid "What is the group called?"
+msgstr "Wie heißt die Gruppe?"
+
+msgid "Pick your friends; more can join later."
+msgstr "Wähle deine Freunde; weitere können später dazukommen."
+
+msgid "Everyone in it sees this name."
+msgstr "Alle darin sehen diesen Namen."
+
+msgid "Start with a template, or with an empty server."
+msgstr "Beginne mit einer Vorlage oder mit einem leeren Server."
+
+msgid "So the channels and roles fit the people."
+msgstr "Damit Kanäle und Rollen zu den Leuten passen."
+
+msgid "Give it a name and a picture. Both can change later."
+msgstr "Gib ihm einen Namen und ein Bild. Beides lässt sich später ändern."

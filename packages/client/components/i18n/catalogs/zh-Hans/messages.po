@@ -49998,3 +49998,78 @@ msgstr "应用 ID"
 #: components/ui/components/features/messaging/elements/InviteCards.tsx
 msgid "Show details"
 msgstr "显示详情"
+
+msgid "What kind of channel?"
+msgstr "什么类型的频道？"
+
+msgid "What is it called?"
+msgstr "它叫什么？"
+
+msgid "Where is your event?"
+msgstr "你的活动在哪里举行？"
+
+msgid "So no one gets lost on where to go."
+msgstr "让大家都知道该去哪里。"
+
+msgid "Talk together with voice, video and screen sharing."
+msgstr "通过语音、视频和屏幕共享一起交流。"
+
+msgid "Meet in the chat, for questions and announcements."
+msgstr "在聊天中相聚，适合提问和公告。"
+
+msgid "A link, another app or a place in person."
+msgstr "链接、其他应用或线下地点。"
+
+msgid "What's your event about?"
+msgstr "你的活动是关于什么的？"
+
+msgid "Fill out the details of your event."
+msgstr "填写活动的详细信息。"
+
+msgid "Here's a preview of your event."
+msgstr "这是你的活动预览。"
+
+msgid "This is how members will see it."
+msgstr "成员将看到这样的内容。"
+
+msgid "Location"
+msgstr "地点"
+
+msgid "Event info"
+msgstr "活动信息"
+
+msgid "Seats and reminders"
+msgstr "名额和提醒"
+
+msgid "Create event"
+msgstr "创建活动"
+
+msgid "How does the poll run?"
+msgstr "投票如何进行？"
+
+msgid "Write the question and at least two answers."
+msgstr "写下问题和至少两个答案。"
+
+msgid "How long it stays open, and a look before you post it."
+msgstr "开放多久，以及发布前的预览。"
+
+msgid "Who is in the group?"
+msgstr "群组里有谁？"
+
+msgid "What is the group called?"
+msgstr "群组叫什么？"
+
+msgid "Pick your friends; more can join later."
+msgstr "选择你的好友，之后还可以添加更多人。"
+
+msgid "Everyone in it sees this name."
+msgstr "群组里的每个人都能看到这个名称。"
+
+msgid "Start with a template, or with an empty server."
+msgstr "从模板开始，或从空服务器开始。"
+
+msgid "So the channels and roles fit the people."
+msgstr "让频道和身份组适合这些人。"
+
+msgid "Give it a name and a picture. Both can change later."
+msgstr "给它起个名字、选张图片，之后都可以更改。"
