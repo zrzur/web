@@ -35,6 +35,7 @@ import { LiveProgressBar, TextProgressBar } from "./EmbedProgressBar";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./LazyMediaPlayer";
 import { SpecialEmbed } from "./SpecialEmbed";
+import { embedColour } from "./embedColour";
 import { isPlayerEmbed } from "./embedSettings";
 import { splitDescription } from "./progressBar";
 
@@ -72,7 +73,8 @@ const Base = styled("div", {
       insetBlock: 0,
       insetInlineStart: 0,
       width: "4px",
-      background: "var(--embed-colour, var(--z-border-strong))",
+      // never the shorthand: a colour only, no picture
+      backgroundColor: "var(--embed-colour, var(--z-border-strong))",
     },
   },
 });
@@ -315,6 +317,8 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
   /** The bot's live bar (proposal 0050): it moves by itself */
   const progress = createMemo(() => rich()?.progress);
 
+  const colour = () => embedColour(props.embed.colour);
+
   /** A large picture sets the card's width, unless fields need more */
   const large = () => {
     if (rows().length) return false;
@@ -332,11 +336,7 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
 
   return (
     <Base
-      style={
-        props.embed.colour
-          ? { "--embed-colour": props.embed.colour }
-          : undefined
-      }
+      style={colour() ? { "--embed-colour": colour() } : undefined}
       data-large={large() ? "" : undefined}
     >
       <Content gap="md" grow>
@@ -424,16 +424,14 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
           >
             <LongDescription
               text={props.embed.description!}
-              colour={props.embed.colour}
+              colour={colour()}
               hideBars={!!progress()}
             />
           </Show>
         </Show>
 
         <Show when={progress()}>
-          {(live) => (
-            <LiveProgressBar progress={live()} colour={props.embed.colour} />
-          )}
+          {(live) => <LiveProgressBar progress={live()} colour={colour()} />}
         </Show>
 
         <For each={rows()}>
