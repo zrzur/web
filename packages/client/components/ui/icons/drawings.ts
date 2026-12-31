@@ -63,13 +63,13 @@ const table = {
   calendar:
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M16 2v4M8 2v4"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M13 4h-2C7.229 4 5.343 4 4.172 5.172S3 8.229 3 12v2c0 3.771 0 5.657 1.172 6.828S7.229 22 11 22h2c3.771 0 5.657 0 6.828-1.172S21 17.771 21 14v-2c0-3.771 0-5.657-1.172-6.828S16.771 4 13 4" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M3 10h18M12.126 14H12m.125 4H12m-4.376-4H7.5m.125 4H7.5m9.125-4H16.5m-4.25 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m0 4a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m-4.5-4a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m0 4a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m9-4a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0"/>',
   "call-answer":
-    '<path fill=currentColor d="M8.712 15.688c2.934 2.935 6.293 4.526 9.157 4.49 1.379-.035 2.58-.954 3.217-2.298l.53-1.167a2.07 2.07 0 0 0-.742-2.58l-2.192-1.486c-.813-.53-1.874-.46-2.58.248l-1.097 1.096c-.919-.495-1.803-1.167-2.616-1.98s-1.485-1.697-1.98-2.616l1.096-1.096c.707-.707.778-1.768.248-2.581l-1.485-2.192a2.07 2.07 0 0 0-2.581-.743l-1.167.53c-1.344.637-2.263 1.84-2.298 3.218-.036 2.864 1.555 6.223 4.49 9.157"/>',
+    '<path fill=currentColor d="M7.712 16.248c2.934 2.935 6.293 4.526 9.157 4.49 1.379-.035 2.58-.954 3.217-2.298l.53-1.167a2.07 2.07 0 0 0-.742-2.58l-2.192-1.486c-.813-.53-1.874-.46-2.58.248l-1.097 1.096c-.919-.495-1.803-1.167-2.616-1.98s-1.485-1.697-1.98-2.616l1.096-1.096c.707-.707.778-1.768.248-2.581L9.268 4.086a2.07 2.07 0 0 0-2.581-.743l-1.167.53c-1.344.637-2.263 1.84-2.298 3.218-.036 2.864 1.555 6.223 4.49 9.157"/>',
   "call-camera-off":
     '<mask id=cut width=24 height=24 x=0 y=0 maskUnits=userSpaceOnUse><path fill=#fff d="M0 0h24v24H0z"/><path stroke=#000 stroke-width=2.6 d="m4.4 2.2 17.4 17.4"/></mask><g fill=currentColor mask="url(#cut)"><rect width=13.5 height=13.5 x=2 y=5.25 rx=3.75 /><path d="m17.25 10.1 2.9-2.05A1.15 1.15 0 0 1 22 9v6a1.15 1.15 0 0 1-1.85.95l-2.9-2.05z"/></g><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="m3.25 3.25 17.5 17.5"/>',
   "call-camera":
     '<rect width=13.5 height=13.5 x=2 y=5.25 fill=currentColor rx=3.75 /><path fill=currentColor d="m17.25 10.1 2.9-2.05A1.15 1.15 0 0 1 22 9v6a1.15 1.15 0 0 1-1.85.95l-2.9-2.05z"/>',
   "call-end":
-    '<path fill=currentColor d="M12 7.75c-4.15 0-7.65 1.25-9.65 3.3-.95 1-1.15 2.5-.65 3.9l.45 1.2c.35.95 1.35 1.5 2.35 1.3l2.6-.5c.95-.2 1.65-1 1.65-2V13.4c1-.3 2.1-.45 3.25-.45s2.25.15 3.25.45v1.55c0 1 .7 1.8 1.65 2l2.6.5c1 .2 2-.35 2.35-1.3l.45-1.2c.5-1.4.3-2.9-.65-3.9-2-2.05-5.5-3.3-9.65-3.3"/>',
+    '<path fill=currentColor d="M12 7.15c-4.15 0-7.65 1.25-9.65 3.3-.95 1-1.15 2.5-.65 3.9l.45 1.2c.35.95 1.35 1.5 2.35 1.3l2.6-.5c.95-.2 1.65-1 1.65-2V12.8c1-.3 2.1-.45 3.25-.45s2.25.15 3.25.45v1.55c0 1 .7 1.8 1.65 2l2.6.5c1 .2 2-.35 2.35-1.3l.45-1.2c.5-1.4.3-2.9-.65-3.9-2-2.05-5.5-3.3-9.65-3.3"/>',
   "call-headphones-off":
     '<mask id=cut width=24 height=24 x=0 y=0 maskUnits=userSpaceOnUse><path fill=#fff d="M0 0h24v24H0z"/><path stroke=#000 stroke-width=2.6 d="m4.4 2.2 17.4 17.4"/></mask><g mask="url(#cut)"><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M4 15.5v-3a8 8 0 0 1 16 0v3"/><rect width=5 height=8.25 x=3 y=13 fill=currentColor rx=2.25 /><rect width=5 height=8.25 x=16 y=13 fill=currentColor rx=2.25 /></g><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="m3.25 3.25 17.5 17.5"/>',
   "call-headphones":
@@ -83,7 +83,7 @@ const table = {
   "call-mic":
     '<rect width=7.5 height=12.5 x=8.25 y=2 fill=currentColor rx=3.75 /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M5 11.25a7 7 0 0 0 14 0m-7 7.25v3"/>',
   "call-share":
-    '<mask id=cut width=24 height=24 x=0 y=0 maskUnits=userSpaceOnUse><path fill=#fff d="M0 0h24v24H0z"/><path stroke=#000 stroke-linecap=round stroke-linejoin=round stroke-width=1.9 d="M12 14V7.25M8.9 10.1 12 7l3.1 3.1"/></mask><rect width=20 height=14.5 x=2 y=3 fill=currentColor mask="url(#cut)" rx=3.75 /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M8.5 21h7"/>',
+    '<g transform="translate(0 -.5)"><mask id=cut width=24 height=24 x=0 y=0 maskUnits=userSpaceOnUse><path fill=#fff d="M0 0h24v24H0z"/><path stroke=#000 stroke-linecap=round stroke-linejoin=round stroke-width=1.9 d="M12 14V7.25M8.9 10.1 12 7l3.1 3.1"/></mask><rect width=20 height=14.5 x=2 y=3 fill=currentColor mask="url(#cut)" rx=3.75 /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M8.5 21h7"/></g>',
   "caret-double-left":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M11.5 18s-6-4.419-6-6 6-6 6-6M18.5 18s-6-4.419-6-6 6-6 6-6"/>',
   "caret-double-right":
@@ -97,7 +97,7 @@ const table = {
   "caret-up":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M18 15s-4.42-6-6-6-6 6-6 6"/>',
   "cell-signal-full":
-    '<path stroke=currentColor stroke-linecap=round d="M5 10v9"/><path stroke=currentColor stroke-linecap=round d="M5.808 9.281c-.373.48-.56.719-.808.719-.249 0-.435-.24-.808-.719l-.746-.958c-1.073-1.378-1.61-2.068-1.402-2.635q.033-.086.078-.167C2.423 5 3.282 5 5 5s2.577 0 2.878.521q.045.081.078.167c.208.567-.329 1.257-1.402 2.635z" class=z-shape /><path stroke=currentColor stroke-linecap=round d="M9 14v5M13 11v8M17 10v9M21 7v12"/>',
+    '<g stroke=currentColor stroke-linecap=round><path d="M5.5 10v9"/><path d="M6.308 9.281c-.373.48-.56.719-.808.719-.249 0-.435-.24-.808-.719l-.746-.958c-1.073-1.378-1.61-2.068-1.402-2.635q.033-.086.078-.167C2.923 5 3.782 5 5.5 5s2.577 0 2.878.521q.045.081.078.167c.208.567-.329 1.257-1.402 2.635z" class=z-shape /><path d="M9.5 14v5M13.5 11v8M17.5 10v9M21.5 7v12"/></g>',
   "chart-bar":
     "<rect width=4.5 height=9 x=3 y=12 stroke=currentColor stroke-linejoin=round class=z-shape rx=1.75 /><rect width=4.5 height=18 x=9.75 y=3 stroke=currentColor stroke-linejoin=round class=z-shape rx=1.75 /><rect width=4.5 height=13 x=16.5 y=8 stroke=currentColor stroke-linejoin=round class=z-shape rx=1.75 />",
   "chat-centered-text":
@@ -119,7 +119,7 @@ const table = {
   circle:
     "<circle cx=12 cy=12 r=10 stroke=currentColor stroke-linejoin=round class=z-shape />",
   "clipboard-check":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M8.5 4.5h6.7c1.1 0 1.65 0 2.07.21.43.24.78.64.98 1.11.15.38.15.88.15 1.88v10.5c0 1.25 0 1.88-.25 2.36-.22.42-.57.77-.99.99-.48.25-1.11.25-2.36.25H9.6" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M5.6 3.2h6.5l4.3 4.3v10c0 1.25 0 1.88-.25 2.36-.22.42-.57.77-.99.99-.48.25-1.11.25-2.36.25H5.6c-1.25 0-1.88 0-2.36-.25-.42-.22-.77-.57-.99-.99C2 19.38 2 18.75 2 17.5V6.8c0-1.25 0-1.88.25-2.36.22-.42.57-.77.99-.99.48-.25 1.11-.25 2.36-.25" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M12.1 3.2v2.9c0 .7 0 1.05.14 1.31.12.24.31.43.55.55.26.14.61.14 1.31.14h2.3M6.4 13.1l2.15 2.15 4.3-4.85"/>',
+    '<g stroke=currentColor stroke-linecap=round stroke-linejoin=round><path d="M10.3 4H17c1.1 0 1.65 0 2.07.21.43.24.78.64.98 1.11.15.38.15.88.15 1.88v10.5c0 1.25 0 1.88-.25 2.36-.22.42-.57.77-.99.99-.48.25-1.11.25-2.36.25h-5.2" class=z-shape /><path d="M7.4 2.7h6.5L18.2 7v10c0 1.25 0 1.88-.25 2.36-.22.42-.57.77-.99.99-.48.25-1.11.25-2.36.25H7.4c-1.25 0-1.88 0-2.36-.25-.42-.22-.77-.57-.99-.99-.25-.48-.25-1.11-.25-2.36V6.3c0-1.25 0-1.88.25-2.36.22-.42.57-.77.99-.99.48-.25 1.11-.25 2.36-.25" class=z-shape /><path d="M13.9 2.7v2.9c0 .7 0 1.05.14 1.31.12.24.31.43.55.55.26.14.61.14 1.31.14h2.3M8.2 12.6l2.15 2.15 4.3-4.85"/></g>',
   "clock-counter-clockwise":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M8.77 2.5q-.41.146-.8.324M5.425 4.466a10 10 0 0 0-.652.624M3.032 7.565q-.28.56-.487 1.157m-.529 2.67c-.022.389-.021.786.002 1.175m.55 2.699q.2.56.464 1.09m1.659 2.387q.366.393.773.746m2.312 1.517A10 10 0 0 0 9 21.5"/><path stroke=currentColor stroke-linecap=round d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2"/><path stroke=currentColor stroke-linecap=round d="M12 13.5a1.5 1.5 0 0 0 0-3m0 3a1.5 1.5 0 0 1 0-3m0 3V16m0-5.5V6"/>',
   clock:
@@ -127,7 +127,7 @@ const table = {
   "cloud-arrow-down":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M17.478 9.011h.022c2.485 0 4.5 2.018 4.5 4.508 0 2.32-1.75 4.232-4 4.481m-.522-8.989q.021-.248.022-.5A5.505 5.505 0 0 0 12 3a5.505 5.505 0 0 0-5.48 5.032m10.958.98a5.5 5.5 0 0 1-1.235 3.005M6.52 8.032A5.006 5.006 0 0 0 2 13.018a5.01 5.01 0 0 0 4 4.91m.52-9.896q.237-.023.48-.023c1.126 0 2.165.373 3 1.002M12 21v-8m0 8c-.7 0-2.008-1.994-2.5-2.5M12 21c.7 0 2.008-1.994 2.5-2.5"/>',
   cloud:
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M17.478 10h.022a4.5 4.5 0 1 1 0 9H7a5 5 0 0 1-.48-9.977M17.478 10q.021-.247.022-.5a5.5 5.5 0 0 0-10.98-.477M17.478 10a5.48 5.48 0 0 1-1.235 3M6.52 9.023Q6.757 9 7 9c1.126 0 2.165.372 3 1"/>',
+    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M17.478 10.5h.022a4.5 4.5 0 1 1 0 9H7a5 5 0 0 1-.48-9.977m10.958.977q.021-.247.022-.5a5.5 5.5 0 0 0-10.98-.477m10.958.977a5.48 5.48 0 0 1-1.235 3M6.52 9.523Q6.757 9.5 7 9.5c1.126 0 2.165.372 3 1"/>',
   code: '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m17 8 1.84 1.85c.773.778 1.16 1.167 1.16 1.65s-.387.872-1.16 1.65L17 15M7 8 5.16 9.85C4.387 10.628 4 11.017 4 11.5s.387.872 1.16 1.65L7 15M14.5 4l-5 16"/>',
   coin: '<ellipse cx=15.5 cy=11 stroke=currentColor class=z-shape rx=6.5 ry=2 /><path stroke=currentColor d="M22 15.5c0 1.105-2.91 2-6.5 2s-6.5-.895-6.5-2"/><path stroke=currentColor d="M22 11v8.8c0 1.215-2.91 2.2-6.5 2.2S9 21.015 9 19.8V11"/><ellipse cx=8.5 cy=4 stroke=currentColor class=z-shape rx=6.5 ry=2 /><path stroke=currentColor stroke-linecap=round d="M6 11c-1.892-.23-3.63-.825-4-2m4 7c-1.892-.23-3.63-.825-4-2"/><path stroke=currentColor stroke-linecap=round d="M6 21c-1.892-.23-3.63-.826-4-2V4M15 6V4"/>',
   compass:
@@ -149,9 +149,9 @@ const table = {
   "dots-six":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M6 8a1 1 0 1 1 0 2 1 1 0 0 1 0-2M6 14a1 1 0 1 1 0 2 1 1 0 0 1 0-2M18 8a1 1 0 1 1 0 2 1 1 0 0 1 0-2M12 8a1 1 0 1 1 0 2 1 1 0 0 1 0-2M18 14a1 1 0 1 1 0 2 1 1 0 0 1 0-2M12 14a1 1 0 1 1 0 2 1 1 0 0 1 0-2" class=z-shape />',
   "dots-three-vertical":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M11.997 12.5V12m0-5.5V6m0 12.5V18m1-5.5a1 1 0 1 0-2 0 1 1 0 0 0 2 0m0-6a1 1 0 1 0-2 0 1 1 0 0 0 2 0m0 12a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/>',
+    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M11.997 12v-.5m0-5.5v-.5m0 12.5v-.5m1-5.5a1 1 0 1 0-2 0 1 1 0 0 0 2 0m0-6a1 1 0 1 0-2 0 1 1 0 0 0 2 0m0 12a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/>',
   "dots-three":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M6.004 12.5V12m12 .5V12m-6 .5V12m-5 .5a1 1 0 1 0-2 0 1 1 0 0 0 2 0m12 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m-6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/>',
+    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M6.004 12v-.5m12 .5v-.5m-6 .5v-.5m-5 .5a1 1 0 1 0-2 0 1 1 0 0 0 2 0m12 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m-6 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/>',
   "download-simple":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M16.95 12.182c.248.632-.442 1.39-1.823 2.908-1.457 1.6-2.207 2.4-3.127 2.41-.92-.01-1.67-.81-3.127-2.41-1.38-1.517-2.071-2.276-1.823-2.908l.03-.069c.27-.571 1.165-.61 2.92-.613V5c0-.465 0-.697.051-.888a1.5 1.5 0 0 1 1.06-1.06C11.303 3 11.536 3 12 3s.697 0 .888.051a1.5 1.5 0 0 1 1.06 1.06C14 4.304 14 4.536 14 5v6.5c1.755.003 2.65.042 2.92.614q.016.033.03.068" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M5 21h14"/>',
   envelope:
@@ -162,9 +162,9 @@ const table = {
   feather:
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M7.5 16.5c-1.1-6.3 3.5-11.9 13-13-.4 4.1-1.8 7.1-3.9 9.1l-2.2-.3.6 1.7c-2.3 1.7-4.8 2.6-7.5 2.5" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m3.5 20.5 4-4q5-4.9 9.5-9.5"/>',
   "file-clock":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M19 11V7.5l-5-5H8.5c-2.12 0-3.18 0-3.84.66S4 4.88 4 7v10c0 2.12 0 3.18.66 3.84s1.72.66 3.84.66h3" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M14 2.5v3c0 .94 0 1.41.29 1.71.3.29.77.29 1.71.29h3M8 12h4m-4 4h2M22 17.5c0 2.49-2.01 4.5-4.5 4.5S13 19.99 13 17.5s2.01-4.5 4.5-4.5 4.5 2.01 4.5 4.5"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M17.5 15.7v1.8l1.2 1.2"/>',
+    '<g stroke=currentColor stroke-linecap=round stroke-linejoin=round><path d="M18 10.75v-3.5l-5-5H7.5c-2.12 0-3.18 0-3.84.66S3 4.63 3 6.75v10c0 2.12 0 3.18.66 3.84s1.72.66 3.84.66h3" class=z-shape /><path d="M13 2.25v3c0 .94 0 1.41.29 1.71.3.29.77.29 1.71.29h3M7 11.75h4m-4 4h2M21 17.25c0 2.49-2.01 4.5-4.5 4.5s-4.5-2.01-4.5-4.5 2.01-4.5 4.5-4.5 4.5 2.01 4.5 4.5"/><path d="M16.5 15.45v1.8l1.2 1.2"/></g>',
   "file-pen":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M19 11V7.5l-5-5H8.5c-2.12 0-3.18 0-3.84.66S4 4.88 4 7v10c0 2.12 0 3.18.66 3.84s1.72.66 3.84.66H11" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M14 2.5v3c0 .94 0 1.41.29 1.71.3.29.77.29 1.71.29h3M8 12h6m-6 4h3M15.737 21.653 14 22l.347-1.737c.07-.352.244-.676.499-.93l4.065-4.066a.91.91 0 0 1 1.288 0l.534.534a.91.91 0 0 1 0 1.288l-4.065 4.065a1.82 1.82 0 0 1-.931.499"/>',
+    '<g stroke=currentColor stroke-linecap=round stroke-linejoin=round><path d="M18.5 10.75v-3.5l-5-5H8c-2.12 0-3.18 0-3.84.66S3.5 4.63 3.5 6.75v10c0 2.12 0 3.18.66 3.84s1.72.66 3.84.66h2.5" class=z-shape /><path d="M13.5 2.25v3c0 .94 0 1.41.29 1.71.3.29.77.29 1.71.29h3M7.5 11.75h6m-6 4h3M15.237 21.403l-1.737.347.347-1.737c.07-.352.244-.676.499-.93l4.065-4.066a.91.91 0 0 1 1.288 0l.534.534a.91.91 0 0 1 0 1.288l-4.065 4.065a1.82 1.82 0 0 1-.931.499"/></g>',
   "file-text":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M8 17h8M8 13h4M13 2.5V3c0 2.828 0 4.243.879 5.121C14.757 9 16.172 9 19 9h.5m.5 1.657V14c0 3.771 0 5.657-1.172 6.828S15.771 22 12 22s-5.657 0-6.828-1.172S4 17.771 4 14V9.456c0-3.245 0-4.868.886-5.967a4 4 0 0 1 .603-.603C6.59 2 8.211 2 11.456 2c.705 0 1.058 0 1.381.114q.1.036.197.082c.31.148.559.397 1.058.896l4.736 4.736c.579.578.867.868 1.02 1.235.152.368.152.776.152 1.594"/>',
   "file-user":
@@ -200,7 +200,7 @@ const table = {
   "grid-nine":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M9 3.5v17.031m6-17.5v17.5M20.5 15h-17m17-6h-17"/><path stroke=currentColor stroke-linejoin=round d="M4.318 19.682C5.636 21 7.758 21 12 21s6.364 0 7.682-1.318S21 16.242 21 12s0-6.364-1.318-7.682S16.242 3 12 3 5.636 3 4.318 4.318 3 7.758 3 12s0 6.364 1.318 7.682Z" class=z-shape />',
   "hand-waving":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M14.125 5.75a1.45 1.45 0 0 1 1.858-.864 1.443 1.443 0 0 1 .866 1.851l-.661 1.81M14.125 5.75l.66-1.81a1.443 1.443 0 0 0-.866-1.851 1.45 1.45 0 0 0-1.858.863l-.495 1.358m2.558 1.44-1.817 4.978m-.741-6.418a1.443 1.443 0 0 0-.867-1.852 1.45 1.45 0 0 0-1.858.864l-2.797 7.658-.934-2.005a1.63 1.63 0 0 0-2.326-.7 1.63 1.63 0 0 0-.714 1.865l1.749 5.347c.335 1.023.226 2.374-.143 3.385m7.89-14.562L9.913 8.834M12.303 22l.385-1.054a2.12 2.12 0 0 1 .989-1.116c.52-.285 1.192-.698 1.533-1.089.586-.674.945-1.657 1.664-3.624l2.038-5.581a1.443 1.443 0 0 0-.866-1.852 1.45 1.45 0 0 0-1.858.863M14.7 12.62l1.488-4.072"/><path stroke=currentColor stroke-linecap=round d="M20.83 13c.547 1.635-.273 3.426-1.83 4"/>',
+    '<g stroke=currentColor stroke-linecap=round><path stroke-linejoin=round d="M14.625 5.75a1.45 1.45 0 0 1 1.858-.864 1.443 1.443 0 0 1 .866 1.851l-.661 1.81M14.625 5.75l.66-1.81a1.443 1.443 0 0 0-.866-1.851 1.45 1.45 0 0 0-1.858.863l-.495 1.358m2.558 1.44-1.817 4.978m-.741-6.418a1.443 1.443 0 0 0-.867-1.852 1.45 1.45 0 0 0-1.858.864l-2.797 7.658-.934-2.005a1.63 1.63 0 0 0-2.326-.7 1.63 1.63 0 0 0-.714 1.865l1.749 5.347c.335 1.023.226 2.374-.143 3.385m7.89-14.562-1.653 4.525M12.803 22l.385-1.054a2.12 2.12 0 0 1 .989-1.116c.52-.285 1.192-.698 1.533-1.089.586-.674.945-1.657 1.664-3.624l2.038-5.581a1.443 1.443 0 0 0-.866-1.852 1.45 1.45 0 0 0-1.858.863M15.2 12.62l1.488-4.072"/><path d="M21.33 13c.547 1.635-.273 3.426-1.83 4"/></g>',
   hash: '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m14 21 4-18M6 21l4-18M5 8h16M3 16h16"/>',
   "headphones-slash":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m8.977 19.604-1.738-4.991c-.186-.466-.777-.7-1.264-.583a2.9 2.9 0 0 0-1.828 3.66l.438 1.326a2.88 2.88 0 0 0 3.643 1.836c.461-.196.876-.762.749-1.248" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m3 3 18 18M16.206 16.207l-1.182 3.398c-.128.485.287 1.051.748 1.247a2.877 2.877 0 0 0 3.53-1.549M3.915 17C3.415 15.5 3 13.437 3 12a8.97 8.97 0 0 1 2.636-6.364m2.321-1.679A9 9 0 0 1 21 12c0 1.224-.301 2.903-.7 4.3"/>',
@@ -231,7 +231,7 @@ const table = {
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m5.226 11.33 6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686" class=z-shape />',
   link: '<path stroke=currentColor stroke-linecap=round d="m9.143 10.691.207-.207a5.067 5.067 0 1 1 7.166 7.166l-2.866 2.866a5.067 5.067 0 1 1-7.166-7.166l.464-.464"/><path stroke=currentColor stroke-linecap=round d="m17.052 11.114.464-.464a5.067 5.067 0 1 0-7.166-7.166L7.484 6.35a5.067 5.067 0 1 0 7.166 7.166l.207-.207"/>',
   "list-bullets":
-    '<path stroke=currentColor stroke-linecap=round d="M8 5.5h12M8 12.5h12M8 19.5h12"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M4.375 5.5H4.25m.25 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0M4.375 12.5H4.25m.25 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0M4.375 19.5H4.25m.25 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0"/>',
+    '<g stroke=currentColor stroke-linecap=round><path d="M8 5h12M8 12h12M8 19h12"/><path stroke-linejoin=round d="M4.375 5H4.25m.25 0A.25.25 0 1 1 4 5a.25.25 0 0 1 .5 0M4.375 12H4.25m.25 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0M4.375 19H4.25m.25 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0"/></g>',
   "list-checks":
     '<path stroke=currentColor stroke-linecap=round d="M11 6h10M11 12h10M11 18h10"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M3 7.393S4 8.045 4.5 9C4.5 9 6 5.25 8 4M3 18.393S4 19.045 4.5 20c0 0 1.5-3.75 3.5-5"/>',
   "list-numbers":
@@ -244,7 +244,7 @@ const table = {
   "magnifying-glass-minus":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M18.502 18.5 21 21m-1-6.5a5.5 5.5 0 1 0-11 0 5.5 5.5 0 0 0 11 0M16.5 14.5h-4M10 3h4M3 10v4m3.5 7A3.5 3.5 0 0 1 3 17.5M17.5 3A3.5 3.5 0 0 1 21 6.5m-18 0A3.5 3.5 0 0 1 6.5 3"/>',
   "magnifying-glass-plus":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m18.502 19.122 2.498 2.5m-1-6.5a5.5 5.5 0 1 0-11 0 5.5 5.5 0 0 0 11 0M14.5 13.122v4m2-2h-4M10 3.622h4m-11 7v4m3.5 7a3.5 3.5 0 0 1-3.5-3.5m14.5-14.5a3.5 3.5 0 0 1 3.5 3.5m-18 0a3.5 3.5 0 0 1 3.5-3.5"/>',
+    '<g stroke=currentColor stroke-linecap=round stroke-linejoin=round><path d="m18.502 18.502 2.498 2.5m-1-6.5a5.5 5.5 0 1 0-11 0 5.5 5.5 0 0 0 11 0M14.5 12.502v4m2-2h-4M10 3.002h4m-11 7v4m3.5 7a3.5 3.5 0 0 1-3.5-3.5m14.5-14.5a3.5 3.5 0 0 1 3.5 3.5m-18 0a3.5 3.5 0 0 1 3.5-3.5"/></g>',
   "magnifying-glass":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m17 17 4 4"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M19 11a8 8 0 1 0-16 0 8 8 0 0 0 16 0" class=z-shape />',
   medal:
@@ -254,7 +254,7 @@ const table = {
   "microphone-slash":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M8.157 4.157A4.5 4.5 0 0 1 16.5 6.5v5q-.001.467-.092.908M7.5 7.5v4a4.5 4.5 0 0 0 7.422 3.422M2 2l20 20M12 19h-.417A7.18 7.18 0 0 1 4.5 13m7.5 6h.417a7.17 7.17 0 0 0 4.77-1.813M12 19v3m7.5-9a7.2 7.2 0 0 1-.597 1.903"/>',
   microphone:
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M7 6.5a4.5 4.5 0 0 1 9 0v5a4.5 4.5 0 1 1-9 0z" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M11.5 19h-.417A7.18 7.18 0 0 1 4 13m7.5 6h.417A7.18 7.18 0 0 0 19 13m-7.5 6v3"/>',
+    '<g stroke=currentColor stroke-linecap=round stroke-linejoin=round><path d="M7.5 6.5a4.5 4.5 0 0 1 9 0v5a4.5 4.5 0 1 1-9 0z" class=z-shape /><path d="M12 19h-.417A7.18 7.18 0 0 1 4.5 13m7.5 6h.417a7.18 7.18 0 0 0 7.083-6M12 19v3"/></g>',
   "minus-circle":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M16 12H8"/><circle cx=12 cy=12 r=10 stroke=currentColor class=z-shape />',
   minus:
@@ -370,7 +370,7 @@ const table = {
   "text-aa":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m14 19-2.893-8.252C9.763 6.916 9.092 5 8 5s-1.763 1.916-3.107 5.748L2 19m2.5-7h7M21.97 13.94v4.5m0-4.5c.046-.824.048-1.45-.05-1.963-.234-1.206-1.494-1.933-2.714-2.081-1.168-.142-2.104.159-3.052 1.54m5.815 2.503h-2.843c-.437 0-.878.021-1.299.138-2.573.716-2.384 4.323.196 4.768.287.05.58.07.87.058.677-.03 1.302-.358 1.84-.773.627-.486 1.236-1.165 1.236-2.19z"/>',
   "text-b":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M5 6c0-1.414 0-2.121.44-2.56C5.878 3 6.585 3 8 3h4.579C15.02 3 17 5.015 17 7.5S15.02 12 12.579 12H5z" class=z-shape clip-rule=evenodd /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M12.429 12h1.238C16.06 12 18 14.015 18 16.5S16.06 21 13.667 21H8c-1.414 0-2.121 0-2.56-.44C5 20.122 5 19.415 5 18v-6"/>',
+    '<g stroke=currentColor stroke-linecap=round stroke-linejoin=round><path d="M5.5 6c0-1.414 0-2.121.44-2.56C6.378 3 7.085 3 8.5 3h4.579C15.52 3 17.5 5.015 17.5 7.5S15.52 12 13.079 12H5.5z" class=z-shape clip-rule=evenodd /><path d="M12.929 12h1.238c2.393 0 4.333 2.015 4.333 4.5S16.56 21 14.167 21H8.5c-1.414 0-2.121 0-2.56-.44-.44-.439-.44-1.146-.44-2.56v-6"/></g>',
   "text-italic":
     '<path stroke=currentColor stroke-linecap=round d="M12 4h7M8 20l8-16M5 20h7"/>',
   "text-strikethrough":
