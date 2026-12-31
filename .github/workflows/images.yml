@@ -171,3 +171,89 @@ jobs:
           for tag in ${ZRZUR_TAGS}; do docker push "${IMAGE}:${tag}"; done
           digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "${IMAGE}:sha-${GITHUB_SHA}")
           echo "web: \`${digest}\`" >> "$GITHUB_STEP_SUMMARY"
+
+  # The same image for ARM servers, on an ARM machine (nothing is emulated). A
+  # problem here never holds back the image the servers run on.
+  image-arm:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    environment: release-images
+    runs-on: ubuntu-24.04-arm
+    continue-on-error: true
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/zrzur/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Submodules (sdk-js)
+        env:
+          SUBMODULE_TOKEN: ${{ secrets.SUBMODULE_TOKEN }}
+        run: |
+          git -c url."https://x-access-token:${SUBMODULE_TOKEN}@github.com/zrzur/sdk-js".insteadOf="https://github.com/zrzur/sdk-js" submodule update --init --recursive
+      - name: Build image
+        run: |
+          set -eu
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.version=$(node -p "require('./RELEASE.json').version")" \
+            --build-arg "ZRZUR_GIT_COMMIT=${GITHUB_SHA}" \
+            -t "${IMAGE}:sha-${GITHUB_SHA}-arm64" \
+            .
+      - name: It starts
+        run: |
+          set -eu
+          docker run -d --name smoke -p 127.0.0.1:5000:5000 -e VITE_API_URL=https://api.example.test "${IMAGE}:sha-${GITHUB_SHA}-arm64"
+          for _ in $(seq 30); do curl -fsS http://127.0.0.1:5000/ -o index.html && break; sleep 2; done
+          grep -q 'id="root"' index.html
+          docker rm -f smoke >/dev/null
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push image
+        run: docker push "${IMAGE}:sha-${GITHUB_SHA}-arm64"
+
+  # one name for both processors
+  join:
+    needs: [image, image-arm]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/zrzur/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Join the two images
+        run: |
+          set -eu
+          if ! docker buildx imagetools inspect "${IMAGE}:sha-${GITHUB_SHA}-arm64" > /dev/null; then
+            echo "::warning::No ARM image for this commit."; exit 0
+          fi
+          # the same tags as the image job
+          version=$(node -p "require('./RELEASE.json').version")
+          tags="main ${version}"
+          case "${version}" in
+            *-beta.*) tags="${tags} beta" ;;
+            *-*) ;;
+            *) tags="${tags} ${version%%.*} stable" ;;
+          esac
+          tag_args=(-t "${IMAGE}:sha-${GITHUB_SHA}")
+          for tag in ${tags}; do tag_args+=(-t "${IMAGE}:${tag}"); done
+          docker buildx imagetools create "${tag_args[@]}" "${IMAGE}:sha-${GITHUB_SHA}" "${IMAGE}:sha-${GITHUB_SHA}-arm64"
