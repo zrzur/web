@@ -211,7 +211,7 @@ describe("logo size (team_logo_size)", () => {
     expect(sizeLabel(1_048_576, "en")).toBe("1 MB");
     expect(sizeLabel(2_500_000, "en")).toBe("2.5 MB");
     expect(sizeLabel(2_500_000, "de")).toBe("2,5 MB");
-    expect(sizeLabel(2_000_000, "ar")).toBe("2 MB");
+    expect(sizeLabel(2_000_000, "ar")).toBe("2 م.ب");
     expect(sizeLabel(512_000, "en")).toBe("512 KB");
   });
 

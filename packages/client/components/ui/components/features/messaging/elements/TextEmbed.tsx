@@ -38,25 +38,42 @@ import { SpecialEmbed } from "./SpecialEmbed";
 import { isPlayerEmbed } from "./embedSettings";
 import { splitDescription } from "./progressBar";
 
+/**
+ * An embed: 16 all round, as wide as its large picture (432) or up to 516
+ * for words, the corners of a bot's card, and a 4 px stripe on the start
+ * edge (the side of the app's language, whatever the bot writes in; each
+ * text keeps its own reading order): straight inside, cut only by the card's corners (a thick border
+ * would thin out and curve along them). Grey when the embed has no colour.
+ */
 const Base = styled("div", {
   base: {
+    position: "relative",
+    overflow: "hidden",
     width: "fit-content",
 
     display: "flex",
-    maxWidth: "calc(min(100%, 420px))",
+    maxWidth: "calc(min(100%, 516px))",
     flexDirection: "row",
-    gap: "12px",
-    padding: "12px",
-    borderRadius: "var(--z-box-radius)",
+    gap: "16px",
+    padding: "16px",
+    paddingInlineStart: "17px",
+    borderRadius: "8px",
     color: "var(--z-fg-secondary)",
     background: "var(--z-box-bg)",
     border: "var(--z-box-border)",
-    // like every box (owner, 2026-11-20); an embed that sets its own colour
-    // shows it as a slim leading rule (style below)
+    // the stripe stands in the start border's place
+    borderInlineStart: "0 !important",
     fontSize: "13px",
     lineHeight: "20px",
-    // fields need room to sit side by side
-    "&[data-rich]": { maxWidth: "calc(min(100%, 520px))" },
+    "&[data-large]": { maxWidth: "calc(min(100%, 432px))" },
+    _before: {
+      content: '""',
+      position: "absolute",
+      insetBlock: 0,
+      insetInlineStart: 0,
+      width: "4px",
+      background: "var(--embed-colour, var(--z-border-strong))",
+    },
   },
 });
 
@@ -66,7 +83,7 @@ const Author = styled("div", {
     alignItems: "center",
     gap: "8px",
     minWidth: 0,
-    fontSize: "13px",
+    fontSize: "14px",
     fontWeight: 600,
     color: "var(--z-fg-primary)",
     "& a": { color: "inherit" },
@@ -101,7 +118,8 @@ const Field = styled("div", {
 
 const FieldName = styled("div", {
   base: {
-    fontSize: "13px",
+    fontSize: "14px",
+    lineHeight: "18px",
     fontWeight: 600,
     color: "var(--z-fg-primary)",
     wordWrap: "break-word",
@@ -161,7 +179,7 @@ const Title = styled("span", {
     minWidth: 0,
     flexShrink: 1,
 
-    fontSize: "15px",
+    fontSize: "16px",
     fontWeight: 600,
     color: "var(--z-fg-primary)",
     // only a title that is a link takes the link colour
@@ -297,36 +315,29 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
   /** The bot's live bar (proposal 0050): it moves by itself */
   const progress = createMemo(() => rich()?.progress);
 
-  // one direction for the whole card, from its own words (the author is
-  // often a Latin user name, so it does not decide)
-  const direction = createMemo(() => {
-    const text = [
-      props.embed.title,
-      ...(rich()?.fields ?? []).map((field) => field.name),
-      rich()?.footer?.text,
-      props.embed.description,
-    ]
-      .filter(Boolean)
-      .join(" ");
-    const first =
-      /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]|[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.exec(
-        text,
-      )?.[0];
-    if (!first) return undefined;
-    return /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(first)
-      ? "rtl"
-      : "ltr";
-  });
+  /** A large picture sets the card's width, unless fields need more */
+  const large = () => {
+    if (rows().length) return false;
+    const site =
+      props.embed.type === "Website"
+        ? (props.embed as WebsiteEmbed)
+        : undefined;
+    return !!(
+      rich()?.media ||
+      rich()?.proxiedImageURL ||
+      site?.video ||
+      site?.image?.size === "Large"
+    );
+  };
 
   return (
     <Base
-      dir={direction()}
       style={
         props.embed.colour
-          ? { "border-inline-start": `2px solid ${props.embed.colour}` }
+          ? { "--embed-colour": props.embed.colour }
           : undefined
       }
-      data-rich={rows().length ? "" : undefined}
+      data-large={large() ? "" : undefined}
     >
       <Content gap="md" grow>
         <Show when={rich()?.author}>
@@ -389,7 +400,7 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                 onError={(e) => (e.currentTarget.style.display = "none")}
               />
             </Show>
-            <Title data-link={props.embed.url ? "" : undefined}>
+            <Title dir="auto" data-link={props.embed.url ? "" : undefined}>
               <RenderAnchor href={props.embed.url}>
                 <OverflowingText>
                   {/* bot titles may hold emojis, custom ones as :id: */}
@@ -407,7 +418,9 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
         <Show when={props.embed.description}>
           <Show
             when={props.embed.type === "Text"}
-            fallback={<Description>{props.embed.description}</Description>}
+            fallback={
+              <Description dir="auto">{props.embed.description}</Description>
+            }
           >
             <LongDescription
               text={props.embed.description!}
@@ -433,7 +446,9 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
               <For each={row}>
                 {(field) => (
                   <Field>
-                    <FieldName>{renderSimpleMarkdown(field.name)}</FieldName>
+                    <FieldName dir="auto">
+                      {renderSimpleMarkdown(field.name)}
+                    </FieldName>
                     <Description data-message-text>
                       <Markdown content={field.value} />
                     </Description>
@@ -538,10 +553,10 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                 onError={(e) => (e.currentTarget.style.display = "none")}
               />
             </Show>
-            <span>
+            <span dir="auto">
               {rich()?.footer?.text}
               <Show when={rich()?.footer?.text && rich()?.timestamp}>
-                {" · "}
+                {" • "}
               </Show>
               <Show when={rich()?.timestamp}>
                 <Time format="calendar" value={rich()!.timestamp!} />

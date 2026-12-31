@@ -42252,6 +42252,10 @@ msgstr "عرض القنوات"
 #~ msgstr "اطّلع هنا على بلاغات الأخطاء المفتوحة حاليًا."
 
 #: src/interface/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "مهتم"
+
+#: src/interface/events/EventLinkCard.tsx
 msgid "View event"
 msgstr "عرض الفعالية"
 

@@ -4,6 +4,7 @@ import type {
 } from "@zrzur/sdk/solid";
 import { withoutNull } from "@zrzur/sdk/solid";
 import { createSignal } from "solid-js";
+import { sizeUnit } from "../common/lib/sizeUnit";
 
 import type { Client } from "@zrzur/sdk/solid";
 
@@ -579,5 +580,5 @@ export function formatPrice(minor: number, currency: string, locale?: string) {
 
 /** Format a byte size in MB, e.g. 25000000 → 25 MB */
 export function formatMegabytes(bytes: number, locale?: string) {
-  return `${new Intl.NumberFormat(locale).format(Math.round(bytes / 1_000_000))} MB`;
+  return `${new Intl.NumberFormat(locale).format(Math.round(bytes / 1_000_000))} ${sizeUnit("MB", locale)}`;
 }

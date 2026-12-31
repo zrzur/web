@@ -10,6 +10,9 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- Embeds and bots' cards: the coloured stripe is equally wide to its ends and cut only by the card's corners, instead of thinning out along them. More room inside, titles and field names a size larger, a grey stripe where an embed has no colour.
+- A link to an event is a full card: its picture, when it is, how many are interested, a few lines about it, the server and the place, and **Interested**, which answers right there.
+- File sizes are written in the units of your language (Mo, МБ, م.ب).
 - Your profile in the settings: the name, the pronouns and the text about you are written on the card itself, see-through and at the same place, so nothing changes its colour or moves when you click.
 - Lobby: the server's banner has its own shape again (3 to 1, up to 320 px high) instead of a strip that showed only its middle.
 - Encrypted chats: this browser remembers which chats are encrypted (until you sign out). Messages, edits, forwards and calls there go out encrypted or not at all. Polls, stickers and invites cannot be sent in them yet, and the app says so. After this update, encrypted messages ask to be unlocked once more.

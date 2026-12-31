@@ -40705,6 +40705,10 @@ msgstr "Voir les salons"
 #~ msgstr "Visionnez les rapports de bugs actifs ici."
 
 #: src/interface/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "Ça m’intéresse"
+
+#: src/interface/events/EventLinkCard.tsx
 msgid "View event"
 msgstr "Voir l’événement"
 
@@ -40821,7 +40825,7 @@ msgstr "VOCAL"
 #: components/app/interface/settings/user/voice/VoiceSettings.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Voice & Video"
-msgstr "Voix & vidéo"
+msgstr "Voix et vidéo"
 
 #: components/app/interface/settings/user/voice/PushToTalkOptions.tsx
 msgid "Voice activity"
