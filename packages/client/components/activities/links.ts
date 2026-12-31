@@ -44,7 +44,7 @@ export function anywhereLink(
   link?: string,
 ) {
   const more = (link ? `&link=${link}` : "") + writeCame(came);
-  return `${origin}/activities/${app}${more.replace("&", "?")}`;
+  return `${origin}/activities/${app}${more && `?${more.slice(1)}`}`;
 }
 
 const APPS = ["https://app.zrzur.com", "https://beta.zrzur.com"];
