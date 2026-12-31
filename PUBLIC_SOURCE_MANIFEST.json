@@ -40,8 +40,8 @@
     },
     {
       "path": ".github/workflows/images.yml",
-      "sha256": "816b5e55dd79e1db879ccbaa0e70673f3de132e19750fe889518f5c5ce9c15e6",
-      "bytes": 7783,
+      "sha256": "07b6228878bb0924b5e96cc49a6007ce9bf27fe5ce5299c6aa83bec2fa01f59c",
+      "bytes": 11224,
       "category": "reviewed-build-and-ci"
     },
     {
