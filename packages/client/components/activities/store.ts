@@ -270,7 +270,10 @@ export function fetchRoom(channel: string): Promise<void> {
       offers.set(channel, { own: info.available ?? [], apps: enabled });
     } else offers.set(channel, { own: [], apps: enabled });
     // no answer at all is asked again the next time
-    if (room.status === "rejected" && errorType(room.reason) === "Unknown")
+    if (
+      room.status === "rejected" &&
+      ["Unknown", "RateLimited"].includes(errorType(room.reason))
+    )
       asked.delete(channel);
   })();
   asked.set(channel, work);

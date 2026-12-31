@@ -13,6 +13,8 @@ export type Feature =
 
 /** What the server has; missing means off */
 export function hasFeature(client: Client | undefined, name: Feature) {
+  // the settings are a plain field: this is what tells a screen that they came
+  client?.configured?.();
   const features = client?.configuration?.features as
     | Partial<Record<Feature, unknown>>
     | undefined;

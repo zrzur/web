@@ -215,6 +215,9 @@ const InCall = styled("div", {
     display: "flex",
     paddingInline: "12px",
     paddingBlockEnd: "8px",
+    // it has the large place, the people one row of small tiles under it; a
+    // shared screen in focus keeps its half
+    "& ~ [data-call-tiles=grid]": { flex: "0 0 106px" },
   },
 });
 const InChat = styled("div", {

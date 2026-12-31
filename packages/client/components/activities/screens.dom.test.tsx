@@ -195,3 +195,21 @@ describe("the box before an address is opened", () => {
     vi.useRealTimers();
   }, 150_000);
 });
+
+describe("the server's settings", () => {
+  it("bring the activities when they arrive after the screen", async () => {
+    const [configured, setConfigured] = createSignal(false);
+    const late = { ...client(undefined), configured };
+    h.client = late;
+    const root = show(() => <Gate.ActivityInCall channel={VOICE as never} />);
+    await settle();
+    expect(root.querySelector("[data-place]")).toBeNull();
+    (late as { configuration?: unknown }).configuration = {
+      features: { room_activities: true },
+    };
+    setConfigured(true);
+    await vi.waitFor(() =>
+      expect(root.querySelector("[data-place]")).not.toBeNull(),
+    );
+  });
+});
