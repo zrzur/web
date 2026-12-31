@@ -428,11 +428,7 @@ function Lobby(props: { server: Server }) {
                   data-done={step.done ? "" : undefined}
                   onClick={step.run}
                 >
-                  <Check>
-                    <Show when={step.done}>
-                      <Icon name="check" size={14} />
-                    </Show>
-                  </Check>
+                  <StepDot aria-hidden="true" />
                   <span>{step.label}</span>
                   <Show when={!step.done}>
                     <Icon name="caret-right" size={16} data-chevron />
@@ -1086,16 +1082,14 @@ const Hero = styled("header", {
 });
 
 /**
- * The server's banner as a wide strip: more of it than the old 208 px crop
+ * The server's banner as a wide strip: 200 px high, as in the desktop app
  * showed, never the whole page (owner, 2026-11-27: whole was far too big).
  * A height chosen in the lobby design wins.
  */
 const BannerFrame = styled("div", {
   base: {
     position: "relative",
-    aspectRatio: "3 / 1",
-    maxHeight: "320px",
-    height: "var(--lobby-banner-height, auto)",
+    height: "var(--lobby-banner-height, 200px)",
     width: "100%",
     borderRadius: "var(--lobby-radius, 14px)",
     overflow: "hidden",
@@ -1125,7 +1119,7 @@ const BannerVeil = styled("div", {
 /** No banner: the lobby's colour running out into the page */
 const BannerArt = styled("div", {
   base: {
-    height: "var(--lobby-banner-height, 208px)",
+    height: "var(--lobby-banner-height, 200px)",
     borderRadius: "var(--lobby-radius, 14px)",
     position: "relative",
     overflow: "hidden",
@@ -1505,23 +1499,16 @@ const Step = styled("button", {
   },
 });
 
-const Check = styled("span", {
+/** A small dot: green once the step is done */
+const StepDot = styled("span", {
   base: {
-    display: "grid",
-    placeItems: "center",
-    width: "22px",
-    height: "22px",
-    borderRadius: "50%",
-    border:
-      "2px solid color-mix(in srgb, var(--z-fg-primary) 22%, transparent)",
     flexShrink: 0,
-    "[data-done] > &": {
-      border: "none",
-      background: "var(--z-status-success)",
-      "--z-icon-color": "#0D0E16",
-      boxShadow:
-        "0 0 0 3px color-mix(in srgb, var(--z-status-success) 22%, transparent)",
-    },
+    width: "8px",
+    height: "8px",
+    borderRadius: "999px",
+    background: "var(--z-border-strong)",
+    transition: "background-color 0.2s ease",
+    "[data-done] > &": { background: "var(--z-status-success)" },
   },
 });
 
