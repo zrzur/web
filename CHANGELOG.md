@@ -10,6 +10,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- Bots' cards are up to 600 px wide, as in the desktop app.
 - Embeds and bots' cards: the coloured stripe is equally wide to its ends and cut only by the card's corners, instead of thinning out along them. More room inside, titles and field names a size larger, a grey stripe where an embed has no colour.
 - A link to an event is a full card: its picture, when it is, how many are interested, a few lines about it, the server and the place, and **Interested**, which answers right there.
 - File sizes are written in the units of your language (Mo, МБ, م.ب).
