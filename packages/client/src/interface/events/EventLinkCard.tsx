@@ -305,7 +305,8 @@ export function EventLinkCard(props: {
 /** One line in a card: loading, or an event you can't see */
 const Plain = styled("div", {
   base: {
-    maxWidth: "432px",
+    width: "432px",
+    maxWidth: "100%",
     marginBlock: "4px",
     padding: "16px",
     borderRadius: "8px",
@@ -319,8 +320,9 @@ const Plain = styled("div", {
 
 const Base = styled("div", {
   base: {
-    width: "100%",
-    maxWidth: "432px",
+    // the width of every link card (event, gift, bot)
+    width: "432px",
+    maxWidth: "100%",
     marginBlock: "4px",
     overflow: "hidden",
     borderRadius: "8px",
@@ -361,9 +363,9 @@ const When = styled("div", {
     lineHeight: "20px",
     fontWeight: 600,
     color: "var(--z-fg-primary)",
-    "& .z-icon": { flexShrink: 0, color: "var(--z-accent)" },
+    "& .z-icon": { flexShrink: 0, "--z-icon-color": "var(--z-accent)" },
     "&[data-quiet]": { color: "var(--z-fg-muted)" },
-    "&[data-quiet] .z-icon": { color: "var(--z-fg-muted)" },
+    "&[data-quiet] .z-icon": { "--z-icon-color": "var(--z-fg-muted)" },
   },
 });
 

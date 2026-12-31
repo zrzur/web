@@ -37697,7 +37697,7 @@ msgstr "انتهى الاستطلاع «{0}» دون أي صوت."
 #. placeholder {3}: total()
 #: components/ui/components/features/messaging/elements/PollEnded.tsx
 msgid "The poll “{0}” ended: “{1}” won with {2} of {3}."
-msgstr "انتهى الاستطلاع «{0}»: فازت «{1}» بـ{2} من {3}."
+msgstr "انتهى الاستطلاع «{0}»: فازت «{1}» بعدد أصوات {2} (المجموع: {3})."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The possible answers"
@@ -52194,3 +52194,196 @@ msgstr "رابط يوتيوب، أو رابط فيديو أُرسل في رسا�
 #: components/activities/ActivityModal.tsx
 msgid "Zrzur never asks for your password in an activity."
 msgstr "لا يطلب زرزور كلمة مرورك أبدًا داخل نشاط."
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Search posts"
+msgstr "ابحث في المنشورات"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Recent activity"
+msgstr "آخر نشاط"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Date posted"
+msgstr "تاريخ النشر"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename thread"
+msgstr "إعادة تسمية الخيط"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename post"
+msgstr "إعادة تسمية المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Archive post"
+msgstr "أرشفة المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Reopen post"
+msgstr "إعادة فتح المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Lock post"
+msgstr "قفل المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unlock post"
+msgstr "فتح قفل المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Pin post"
+msgstr "تثبيت المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unpin post"
+msgstr "إلغاء تثبيت المنشور"
+
+#: components/app/interface/channels/forumPost.tsx
+msgctxt "forum post"
+msgid "Author"
+msgstr "صاحب المنشور"
+
+msgid "Delete post"
+msgstr "حذف المنشور"
+
+msgid "Delete thread"
+msgstr "حذف الخيط"
+
+msgid "The post and all of its messages"
+msgstr "المنشور وجميع رسائله"
+
+msgid "The thread and all of its messages"
+msgstr "الخيط وجميع رسائله"
+
+msgctxt "poll"
+msgid "{0} left"
+msgstr "بقي {0}"
+
+msgctxt "poll"
+msgid "Poll closed"
+msgstr "انتهى الاستطلاع"
+
+msgctxt "poll button"
+msgid "Vote"
+msgstr "تصويت"
+
+msgctxt "message label"
+msgid "Poll"
+msgstr "استطلاع"
+
+msgid "Remove vote"
+msgstr "إزالة صوتي"
+
+msgid "Back to voting"
+msgstr "العودة إلى التصويت"
+
+msgid "{n, plural, one {# hour} other {# hours}}"
+msgstr "{n, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتان} few {# ساعات} many {# ساعة} other {# ساعة}}"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute post"
+msgstr "كتم المنشور"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute post"
+msgstr "إلغاء كتم المنشور"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute thread"
+msgstr "كتم الخيط"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute thread"
+msgstr "إلغاء كتم الخيط"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report post"
+msgstr "الإبلاغ عن المنشور"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report thread"
+msgstr "الإبلاغ عن الخيط"
+
+#: src/interface/Developers.tsx
+msgid "Application ID"
+msgstr "معرّف التطبيق"
+
+#: components/ui/components/features/messaging/elements/InviteCards.tsx
+msgid "Show details"
+msgstr "إظهار التفاصيل"
+
+msgid "What kind of channel?"
+msgstr "ما نوع القناة؟"
+
+msgid "What is it called?"
+msgstr "ما اسمها؟"
+
+msgid "Where is your event?"
+msgstr "أين تقام فعاليتك؟"
+
+msgid "So no one gets lost on where to go."
+msgstr "حتى يعرف الجميع إلى أين يذهبون."
+
+msgid "Talk together with voice, video and screen sharing."
+msgstr "تحدّثوا معًا بالصوت والفيديو ومشاركة الشاشة."
+
+msgid "Meet in the chat, for questions and announcements."
+msgstr "التقوا في الدردشة، للأسئلة والإعلانات."
+
+msgid "A link, another app or a place in person."
+msgstr "رابط أو تطبيق آخر أو مكان على أرض الواقع."
+
+msgid "What's your event about?"
+msgstr "ما موضوع فعاليتك؟"
+
+msgid "Fill out the details of your event."
+msgstr "أدخل تفاصيل فعاليتك."
+
+msgid "Here's a preview of your event."
+msgstr "هذه معاينة لفعاليتك."
+
+msgid "This is how members will see it."
+msgstr "هكذا سيراها الأعضاء."
+
+msgid "Location"
+msgstr "المكان"
+
+msgid "Event info"
+msgstr "معلومات الفعالية"
+
+msgid "Seats and reminders"
+msgstr "المقاعد والتذكيرات"
+
+msgid "Create event"
+msgstr "إنشاء فعالية"
+
+msgid "How does the poll run?"
+msgstr "كيف يجري التصويت؟"
+
+msgid "Write the question and at least two answers."
+msgstr "اكتب السؤال وإجابتين على الأقل."
+
+msgid "How long it stays open, and a look before you post it."
+msgstr "مدة بقائه مفتوحًا، ومعاينة قبل نشره."
+
+msgid "Who is in the group?"
+msgstr "من في المجموعة؟"
+
+msgid "What is the group called?"
+msgstr "ما اسم المجموعة؟"
+
+msgid "Pick your friends; more can join later."
+msgstr "اختر أصدقاءك، ويمكن إضافة غيرهم لاحقًا."
+
+msgid "Everyone in it sees this name."
+msgstr "يرى كل من فيها هذا الاسم."
+
+msgid "Start with a template, or with an empty server."
+msgstr "ابدأ بقالب، أو بسيرفر فارغ."
+
+msgid "So the channels and roles fit the people."
+msgstr "لتناسب القنوات والأدوار من سيستخدمها."
+
+msgid "Give it a name and a picture. Both can change later."
+msgstr "أعطه اسمًا وصورة، ويمكن تغييرهما لاحقًا."

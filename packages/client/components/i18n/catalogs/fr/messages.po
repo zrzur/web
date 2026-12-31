@@ -50352,3 +50352,196 @@ msgstr "Lien YouTube, ou vidéo envoyée dans un message"
 #: components/activities/ActivityModal.tsx
 msgid "Zrzur never asks for your password in an activity."
 msgstr "Zrzur ne demande jamais ton mot de passe dans une activité."
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Search posts"
+msgstr "Rechercher des posts"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Recent activity"
+msgstr "Activité récente"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Date posted"
+msgstr "Date de publication"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename thread"
+msgstr "Renommer le fil"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename post"
+msgstr "Renommer le post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Archive post"
+msgstr "Archiver le post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Reopen post"
+msgstr "Rouvrir le post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Lock post"
+msgstr "Verrouiller le post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unlock post"
+msgstr "Déverrouiller le post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Pin post"
+msgstr "Épingler le post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unpin post"
+msgstr "Désépingler le post"
+
+#: components/app/interface/channels/forumPost.tsx
+msgctxt "forum post"
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Delete post"
+msgstr "Supprimer le post"
+
+msgid "Delete thread"
+msgstr "Supprimer le fil"
+
+msgid "The post and all of its messages"
+msgstr "Le post et tous ses messages"
+
+msgid "The thread and all of its messages"
+msgstr "Le fil et tous ses messages"
+
+msgctxt "poll"
+msgid "{0} left"
+msgstr "Il reste {0}"
+
+msgctxt "poll"
+msgid "Poll closed"
+msgstr "Sondage terminé"
+
+msgctxt "poll button"
+msgid "Vote"
+msgstr "Voter"
+
+msgctxt "message label"
+msgid "Poll"
+msgstr "Sondage"
+
+msgid "Remove vote"
+msgstr "Retirer mon vote"
+
+msgid "Back to voting"
+msgstr "Revenir au vote"
+
+msgid "{n, plural, one {# hour} other {# hours}}"
+msgstr "{n, plural, one {# heure} other {# heures}}"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute post"
+msgstr "Mettre le post en sourdine"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute post"
+msgstr "Réactiver le post"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute thread"
+msgstr "Mettre le fil en sourdine"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute thread"
+msgstr "Réactiver le fil"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report post"
+msgstr "Signaler le post"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report thread"
+msgstr "Signaler le fil"
+
+#: src/interface/Developers.tsx
+msgid "Application ID"
+msgstr "ID de l’application"
+
+#: components/ui/components/features/messaging/elements/InviteCards.tsx
+msgid "Show details"
+msgstr "Afficher les détails"
+
+msgid "What kind of channel?"
+msgstr "Quel type de salon ?"
+
+msgid "What is it called?"
+msgstr "Comment s’appelle-t-il ?"
+
+msgid "Where is your event?"
+msgstr "Où a lieu ton événement ?"
+
+msgid "So no one gets lost on where to go."
+msgstr "Pour que personne ne se perde."
+
+msgid "Talk together with voice, video and screen sharing."
+msgstr "Discute en vocal, en vidéo et avec le partage d’écran."
+
+msgid "Meet in the chat, for questions and announcements."
+msgstr "Retrouve les autres dans le chat, pour des questions et des annonces."
+
+msgid "A link, another app or a place in person."
+msgstr "Un lien, une autre appli ou un lieu réel."
+
+msgid "What's your event about?"
+msgstr "De quoi parle ton événement ?"
+
+msgid "Fill out the details of your event."
+msgstr "Remplis les détails de ton événement."
+
+msgid "Here's a preview of your event."
+msgstr "Voici un aperçu de ton événement."
+
+msgid "This is how members will see it."
+msgstr "Voilà comment les membres le verront."
+
+msgid "Location"
+msgstr "Lieu"
+
+msgid "Event info"
+msgstr "Infos de l’événement"
+
+msgid "Seats and reminders"
+msgstr "Places et rappels"
+
+msgid "Create event"
+msgstr "Créer un événement"
+
+msgid "How does the poll run?"
+msgstr "Comment se déroule le sondage ?"
+
+msgid "Write the question and at least two answers."
+msgstr "Écris la question et au moins deux réponses."
+
+msgid "How long it stays open, and a look before you post it."
+msgstr "Sa durée, et un aperçu avant de le publier."
+
+msgid "Who is in the group?"
+msgstr "Qui est dans le groupe ?"
+
+msgid "What is the group called?"
+msgstr "Comment s’appelle le groupe ?"
+
+msgid "Pick your friends; more can join later."
+msgstr "Choisis tes amis ; d’autres pourront venir plus tard."
+
+msgid "Everyone in it sees this name."
+msgstr "Tous ses membres voient ce nom."
+
+msgid "Start with a template, or with an empty server."
+msgstr "Commence avec un modèle ou avec un serveur vide."
+
+msgid "So the channels and roles fit the people."
+msgstr "Pour que les salons et les rôles conviennent aux gens."
+
+msgid "Give it a name and a picture. Both can change later."
+msgstr "Donne-lui un nom et une image. Tu pourras changer les deux plus tard."

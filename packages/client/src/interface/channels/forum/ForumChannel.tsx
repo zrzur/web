@@ -5,19 +5,21 @@ import {
   Switch,
   createEffect,
   createMemo,
-  createResource,
   createSignal,
   on,
+  onCleanup,
   untrack,
 } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
-import type { Channel } from "@zrzur/sdk/solid";
+import type { Channel, Message } from "@zrzur/sdk/solid";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { validTagEmoji } from "@revolt/app/interface/settings/channel/tagEmoji";
+import { ChannelContextMenu } from "@revolt/app/menus/ChannelContextMenu";
+import { ContextMenu, ContextMenuButton } from "@revolt/app/menus/ContextMenu";
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
 import { useTime } from "@revolt/i18n";
@@ -26,21 +28,34 @@ import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Button, Header } from "@revolt/ui";
+import { IconButton } from "@revolt/ui/components/design";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { PostTags } from "@revolt/app/interface/channels/forumPost";
 import { startAccess } from "@revolt/app/interface/channels/threadAccess";
 import { Tag } from "@revolt/modal/modals/ForumTag";
 
 import { ChannelHeader } from "../ChannelHeader";
 import { ChannelPageProps } from "../ChannelPage";
+import { SearchField } from "../text/SearchBox";
 
-import { activity, forumPosts } from "./posts";
+import { FirstLine, pictureOf, topReaction } from "./FirstLine";
+import {
+  type PostFilter,
+  type PostSort,
+  activity,
+  forumPosts,
+  pagesKnown,
+  setPagesKnown,
+} from "./posts";
 import { forumSeen, isPostUnread, postsOf } from "./unread";
 import { newestActivity } from "./unreadRules";
 
 /**
- * A forum: posts (threads with a title and tags), the most recently active
- * first. One primary action, New post; tags filter the list.
+ * A forum: posts (threads with a title and tags) with their first words and
+ * picture, pinned ones on top, by last activity or by date. One primary
+ * action, New post; search and tags filter the list, older posts come page
+ * by page.
  */
 export function ForumChannel(props: ChannelPageProps) {
   const { t } = useLingui();
@@ -50,18 +65,136 @@ export function ForumChannel(props: ChannelPageProps) {
   const navigate = useNavigate();
   const { openModal } = useModals();
   const [archived, setArchived] = createSignal(false);
-  const [tag, setTag] = createSignal<string>();
+  const [picked, setPicked] = createSignal<string[]>([]);
+  const [typed, setTyped] = createSignal("");
+  const [title, setTitle] = createSignal("");
+  const [sort, setSort] = createSignal<PostSort>("Activity");
+  // typing asks once it rests
+  createEffect(
+    on(typed, (words) => {
+      const later = setTimeout(() => setTitle(words.trim()), 250);
+      onCleanup(() => clearTimeout(later));
+    }),
+  );
+  // a tag deleted meanwhile filters nothing any more
+  const tags = createMemo(() =>
+    picked().filter((id) =>
+      props.channel.forum?.tags.some((entry) => entry.id === id),
+    ),
+  );
+  const toggleTag = (id: string) =>
+    setPicked(
+      tags().includes(id) ? tags().filter((t) => t !== id) : [...tags(), id],
+    );
 
-  const [loaded, { refetch }] = createResource(
-    () => [props.channel.id, archived()] as const,
-    ([, archived]) => props.channel.fetchThreads({ archived, limit: 100 }),
+  const [load, setLoad] = createSignal<"loading" | "ready" | "failed">(
+    "loading",
+  );
+  const [older, setOlder] = createSignal(false);
+  const [floor, setFloor] = createSignal<string>();
+  /** The first message of each post, by post */
+  const [first, setFirst] = createSignal<ReadonlyMap<string, Message>>(
+    new Map(),
+  );
+  /** Posts whose first message was asked for already (it may be deleted) */
+  const asked = new Set<string>();
+  let turn = 0;
+
+  const wanted = () => ({
+    archived: archived(),
+    sort: sort(),
+    tags: tags(),
+    query: title(),
+    limit: 25,
+  });
+  function keep(page: { posts: Channel[]; firstMessages: Message[] }) {
+    for (const post of page.posts) asked.add(post.id);
+    setFirst(
+      (known) =>
+        new Map([
+          ...known,
+          ...page.firstMessages.map((m) => [m.channelId, m] as const),
+        ]),
+    );
+  }
+
+  async function loadFirst() {
+    const mine = ++turn;
+    setOlder(false);
+    setFloor();
+    setLoad("loading");
+    try {
+      try {
+        const page = await props.channel.fetchPosts(wanted());
+        setPagesKnown(true);
+        if (mine !== turn) return;
+        keep(page);
+        setFloor(page.next);
+      } catch (error) {
+        // a server before 27.1: the last hundred, without first messages
+        if ((error as { status?: number }).status !== 404) throw error;
+        setPagesKnown(false);
+        if (mine !== turn) return;
+        await props.channel.fetchThreads({ archived: archived(), limit: 100 });
+      }
+      if (mine === turn) setLoad("ready");
+    } catch {
+      if (mine === turn) setLoad("failed");
+    }
+  }
+
+  async function loadOlder() {
+    const before = floor();
+    if (!before || older() || load() !== "ready") return;
+    const mine = turn;
+    setOlder(true);
+    try {
+      const page = await props.channel.fetchPosts({ ...wanted(), before });
+      if (mine !== turn) return;
+      keep(page);
+      setFloor(page.next);
+    } catch {
+      // the button stays for another try
+    } finally {
+      if (mine === turn) setOlder(false);
+    }
+  }
+
+  createEffect(
+    on([() => props.channel.id, archived, sort, tags, title], () => {
+      void loadFirst();
+    }),
+  );
+  onCleanup(() => turn++);
+
+  const filter = (): PostFilter => ({
+    archived: archived(),
+    tags: tags(),
+    title: typed(),
+    sort: sort(),
+    floor: floor(),
+  });
+  const posts = createMemo(() =>
+    forumPosts(client().channels.toList(), props.channel.id, filter()),
   );
 
-  const posts = () =>
-    forumPosts(client().channels.toList(), props.channel.id, {
-      archived: archived(),
-      tag: tag(),
-    });
+  // posts that come in while the page is open: their first messages
+  createEffect(() => {
+    if (load() !== "ready" || !pagesKnown()) return;
+    const fresh = posts().filter((post) => !asked.has(post.id));
+    if (!fresh.length) return;
+    for (const post of fresh) asked.add(post.id);
+    const mine = turn;
+    const forum = props.channel;
+    // the message is sent right after the post is made
+    setTimeout(() => {
+      if (mine === turn)
+        forum
+          .fetchPosts(untrack(wanted))
+          .then(keep)
+          .catch(() => undefined);
+    }, 900);
+  });
 
   // What was new when the forum opened stays marked during this visit;
   // the forum's own read mark then moves to its newest post, so a post
@@ -94,9 +227,6 @@ export function ForumChannel(props: ChannelPageProps) {
       props.channel.ack(newest, true).catch(() => undefined);
   });
 
-  const tagName = (id: string) =>
-    props.channel.forum?.tags.find((entry) => entry.id === id);
-
   const newPost = () =>
     openModal({ type: "create_thread", channel: props.channel });
   const { layout } = useDevice();
@@ -106,7 +236,13 @@ export function ForumChannel(props: ChannelPageProps) {
       <Header placement="primary" compact={layout() === "tablet"}>
         <ChannelHeader channel={props.channel} />
       </Header>
-      <Page>
+      <Page
+        onScroll={(e) => {
+          const page = e.currentTarget;
+          if (page.scrollHeight - page.scrollTop - page.clientHeight < 600)
+            void loadOlder();
+        }}
+      >
         <Toolbar>
           <Show when={startAccess(props.channel) === "allowed"}>
             <Button onPress={newPost}>
@@ -114,18 +250,84 @@ export function ForumChannel(props: ChannelPageProps) {
               <Trans>New post</Trans>
             </Button>
           </Show>
+          <SearchField
+            style={{ height: "36px", "margin-inline-start": 0 }}
+            data-testid="forum-search"
+          >
+            <Icon name="magnifying-glass" size={16} />
+            <input
+              type="search"
+              maxLength={100}
+              value={typed()}
+              placeholder={t`Search posts`}
+              aria-label={t`Search posts`}
+              onInput={(e) => setTyped(e.currentTarget.value)}
+              onKeyDown={(e) => e.key === "Escape" && setTyped("")}
+            />
+            <Show when={typed()}>
+              <IconButton
+                size="xs"
+                variant="standard"
+                aria-label={t`Clear search`}
+                onPress={() => setTyped("")}
+              >
+                <Icon name="x" size={14} />
+              </IconButton>
+            </Show>
+          </SearchField>
+          <div
+            use:floating={{
+              contextMenu: () => (
+                <ContextMenu>
+                  <For
+                    each={
+                      [
+                        ["Activity", t`Recent activity`],
+                        ["Created", t`Date posted`],
+                      ] as const
+                    }
+                  >
+                    {([value, label]) => (
+                      <ContextMenuButton
+                        role="menuitemradio"
+                        aria-checked={sort() === value}
+                        actionIcon={
+                          sort() === value ? (
+                            <Icon name="check" size={16} />
+                          ) : undefined
+                        }
+                        onClick={() => setSort(value)}
+                      >
+                        {label}
+                      </ContextMenuButton>
+                    )}
+                  </For>
+                </ContextMenu>
+              ),
+              contextMenuHandler: "click",
+            }}
+          >
+            <Button variant="tonal" aria-haspopup="menu">
+              {sort() === "Created" ? t`Date posted` : t`Recent activity`}
+              <Icon name="caret-down" size={14} />
+            </Button>
+          </div>
+        </Toolbar>
+        <Toolbar>
           <Filters role="toolbar" aria-label={t`Filter posts`}>
-            <Tag type="button" aria-pressed={!tag()} onClick={() => setTag()}>
+            <Tag
+              type="button"
+              aria-pressed={!tags().length}
+              onClick={() => setPicked([])}
+            >
               <Trans>All</Trans>
             </Tag>
             <For each={props.channel.forum?.tags ?? []}>
               {(entry) => (
                 <Tag
                   type="button"
-                  aria-pressed={tag() === entry.id}
-                  onClick={() =>
-                    setTag(tag() === entry.id ? undefined : entry.id)
-                  }
+                  aria-pressed={tags().includes(entry.id)}
+                  onClick={() => toggleTag(entry.id)}
                 >
                   <Show when={validTagEmoji(entry.emoji)}>
                     {(emoji) => <Emoji emoji={emoji()} />}
@@ -161,15 +363,15 @@ export function ForumChannel(props: ChannelPageProps) {
         </Switch>
 
         <Switch>
-          <Match when={loaded.loading && !posts().length}>
+          <Match when={load() === "loading" && !posts().length}>
             <Empty>
               <Trans>Loading…</Trans>
             </Empty>
           </Match>
-          <Match when={loaded.error}>
+          <Match when={load() === "failed"}>
             <Empty>
               <Trans>Posts couldn't be loaded.</Trans>
-              <Button variant="text" onPress={() => void refetch()}>
+              <Button variant="text" onPress={() => void loadFirst()}>
                 <Trans>Try again</Trans>
               </Button>
             </Empty>
@@ -178,7 +380,7 @@ export function ForumChannel(props: ChannelPageProps) {
             <Empty>
               <Icon name="note-pencil" size={32} />
               <Show
-                when={!archived() && !tag()}
+                when={!archived() && !tags().length && !typed().trim()}
                 fallback={<Trans>Nothing matches this filter.</Trans>}
               >
                 <Show
@@ -194,69 +396,93 @@ export function ForumChannel(props: ChannelPageProps) {
             <List>
               <For each={posts()}>
                 {(post) => (
-                  <Post
-                    type="button"
-                    data-unread={postIsNew(post) ? "" : undefined}
-                    data-mentions={postMentions(post) || undefined}
-                    onClick={() =>
-                      navigate(`/server/${post.serverId}/channel/${post.id}`)
-                    }
+                  <div
+                    use:floating={{
+                      contextMenu: () => <ChannelContextMenu channel={post} />,
+                    }}
                   >
-                    <PostTitle>
-                      <Show when={post.thread?.locked}>
-                        <Icon name="lock-simple" size={14} />
-                      </Show>
-                      {post.name}
-                    </PostTitle>
-                    <PostMeta>
-                      <Show when={postIsNew(post)}>
-                        <NewLabel data-testid="forum-post-new">
-                          <Trans context="forum post">New</Trans>
-                        </NewLabel>
-                      </Show>
-                      <Show when={seenBefore() && postMentions(post)}>
-                        {(count) => (
-                          <MentionCount>
-                            <span aria-hidden="true">@{count()}</span>
-                            <span class={srOnly}>
-                              {t`${plural(count(), {
-                                one: "# mention",
-                                other: "# mentions",
-                              })}`}
-                            </span>
-                          </MentionCount>
-                        )}
-                      </Show>
-                      <For each={post.thread?.tags ?? []}>
-                        {(id) => (
-                          <Show when={tagName(id)}>
-                            {(entry) => (
-                              <TagLabel>
-                                <Show when={validTagEmoji(entry().emoji)}>
-                                  {(emoji) => (
-                                    <>
-                                      <Emoji emoji={emoji()} />{" "}
-                                    </>
-                                  )}
-                                </Show>
-                                {entry().name}
-                              </TagLabel>
+                    <Post
+                      type="button"
+                      data-unread={postIsNew(post) ? "" : undefined}
+                      data-mentions={postMentions(post) || undefined}
+                      onClick={() =>
+                        navigate(`/server/${post.serverId}/channel/${post.id}`)
+                      }
+                    >
+                      <PostText>
+                        <PostTitle>
+                          <Show when={post.thread?.pinned}>
+                            <PinMark>
+                              <Icon name="push-pin" size={14} />
+                              <span class={srOnly}>
+                                <Trans>Pinned</Trans>
+                              </span>
+                            </PinMark>
+                          </Show>
+                          <Show when={post.thread?.locked}>
+                            <Icon name="lock-simple" size={14} />
+                          </Show>
+                          <PostName dir="auto">{post.name}</PostName>
+                        </PostTitle>
+                        <FirstLine post={post} message={first().get(post.id)} />
+                        <PostMeta>
+                          <Show when={postIsNew(post)}>
+                            <NewLabel data-testid="forum-post-new">
+                              <Trans context="forum post">New</Trans>
+                            </NewLabel>
+                          </Show>
+                          <Show when={seenBefore() && postMentions(post)}>
+                            {(count) => (
+                              <MentionCount>
+                                <span aria-hidden="true">@{count()}</span>
+                                <span class={srOnly}>
+                                  {t`${plural(count(), {
+                                    one: "# mention",
+                                    other: "# mentions",
+                                  })}`}
+                                </span>
+                              </MentionCount>
                             )}
                           </Show>
-                        )}
-                      </For>
-                      <span>
-                        {t`${plural(post.thread?.messageCount ?? 0, {
-                          one: "# message",
-                          other: "# messages",
-                        })}`}
-                      </span>
-                      <span>· {dayjs(activity(post)).fromNow()}</span>
-                    </PostMeta>
-                  </Post>
+                          <PostTags post={post} />
+                          <Show when={topReaction(first().get(post.id))}>
+                            {(top) => (
+                              <Chosen>
+                                <Emoji emoji={top().emoji} />
+                                {top().count}
+                              </Chosen>
+                            )}
+                          </Show>
+                          {/* one piece: a narrow phone never leaves the time alone */}
+                          <span style={{ "white-space": "nowrap" }}>
+                            {t`${plural(post.thread?.messageCount ?? 0, {
+                              one: "# message",
+                              other: "# messages",
+                            })}`}
+                            {" · "}
+                            {dayjs(activity(post)).fromNow()}
+                          </span>
+                        </PostMeta>
+                      </PostText>
+                      <Show when={pictureOf(first().get(post.id))}>
+                        {(src) => <Picture src={src()} alt="" loading="lazy" />}
+                      </Show>
+                    </Post>
+                  </div>
                 )}
               </For>
             </List>
+            <Show when={floor()}>
+              <More>
+                <Button
+                  variant="text"
+                  isDisabled={older()}
+                  onPress={() => void loadOlder()}
+                >
+                  {older() ? t`Loading…` : t`Load more`}
+                </Button>
+              </More>
+            </Show>
           </Match>
         </Switch>
       </Page>
@@ -266,6 +492,7 @@ export function ForumChannel(props: ChannelPageProps) {
 
 const Page = styled("div", {
   base: {
+    "--emoji-size": "14px",
     flexGrow: 1,
     minHeight: 0,
     overflowY: "auto",
@@ -319,12 +546,56 @@ const List = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "8px" },
 });
 
-const Post = styled("button", {
+const More = styled("div", {
+  base: { display: "flex", justifyContent: "center" },
+});
+
+const PostText = styled("span", {
   base: {
+    flex: 1,
+    minWidth: 0,
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
     gap: "6px",
+  },
+});
+
+const PostName = styled("span", {
+  base: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" },
+});
+
+const PinMark = styled("span", {
+  base: { display: "inline-flex", color: "var(--z-fg-secondary)" },
+});
+
+/** The first picture of the first message */
+const Picture = styled("img", {
+  base: {
+    flexShrink: 0,
+    width: "72px",
+    height: "72px",
+    objectFit: "cover",
+    borderRadius: "8px",
+  },
+});
+
+/** The reaction most people chose */
+const Chosen = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    fontVariantNumeric: "tabular-nums",
+  },
+});
+
+const Post = styled("button", {
+  base: {
+    width: "100%",
+    display: "flex",
+    alignItems: "center",
+    gap: "16px",
     padding: "12px 16px",
     borderRadius: "var(--z-box-radius)",
     border: "var(--z-box-border)",
@@ -362,15 +633,6 @@ const PostMeta = styled("span", {
     gap: "8px",
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
-  },
-});
-
-const TagLabel = styled("span", {
-  base: {
-    padding: "2px 8px",
-    borderRadius: "var(--z-radius-pill)",
-    background: "var(--z-accent-muted)",
-    color: "var(--z-fg-primary)",
   },
 });
 

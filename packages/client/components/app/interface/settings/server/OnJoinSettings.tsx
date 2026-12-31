@@ -319,7 +319,7 @@ export function OnJoinSettings(props: { server: Server }) {
                 disabled={!canMessage()}
                 onClick={() => insert(SERVER)}
               >
-                <Icon name="house" size={14} aria-hidden="true" />
+                <Icon name="hand-waving" size={14} aria-hidden="true" />
                 <Trans>The server's name</Trans>
               </Chip>
               <SelectWidth>

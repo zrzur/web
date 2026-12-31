@@ -1090,7 +1090,7 @@ const Standing = styled("span", {
     fontSize: "15px",
     fontWeight: 650,
     color: "var(--z-fg-primary)",
-    "&[data-tone=success]": { color: "var(--z-success, var(--z-fg-primary))" },
+    "&[data-tone=success]": { color: "var(--z-status-success, var(--z-fg-primary))" },
     "&[data-tone=warning]": { color: "var(--z-warning, var(--z-fg-primary))" },
     "&[data-tone=danger]": { color: "var(--z-danger)" },
     "&[data-tone=quiet]": { color: "var(--z-fg-secondary)" },

@@ -97,13 +97,30 @@ export function DeleteChannelModal(
         <Match when={!group() && !dm()}>
           <DialogSubject>
             <Icon
-              name={props.channel.isVoice ? "speaker-high" : "hash"}
+              name={
+                props.channel.isVoice
+                  ? "speaker-high"
+                  : props.channel.thread
+                    ? "chat-circle"
+                    : "hash"
+              }
               size={20}
             />
             <div>
               <strong>{props.channel.name}</strong>
               <small>
-                <Trans>The channel and all of its messages</Trans>
+                <Switch
+                  fallback={<Trans>The channel and all of its messages</Trans>}
+                >
+                  <Match
+                    when={props.channel.thread && props.channel.parent?.isForum}
+                  >
+                    <Trans>The post and all of its messages</Trans>
+                  </Match>
+                  <Match when={props.channel.thread}>
+                    <Trans>The thread and all of its messages</Trans>
+                  </Match>
+                </Switch>
               </small>
             </div>
           </DialogSubject>

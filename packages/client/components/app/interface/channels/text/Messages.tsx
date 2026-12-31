@@ -566,8 +566,11 @@ export function Messages(props: Props) {
           // every official message shows who sent it
           message.author?.official ||
           // next message in history has already been read
-          // so there will be a message divider present
-          (next.id.localeCompare(lastReadId) === -1 && !insertedUnreadDivider)
+          // so there will be a message divider present (it stands over the
+          // oldest unread message, not over a read one)
+          (next.id.localeCompare(lastReadId) === -1 &&
+            message.id.localeCompare(lastReadId) !== -1 &&
+            !insertedUnreadDivider)
         ) {
           tail = false;
         }

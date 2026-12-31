@@ -356,7 +356,7 @@ const Sent = styled("p", {
     gap: "8px",
     margin: 0,
     fontSize: "13px",
-    color: "var(--z-success, var(--z-fg-secondary))",
+    color: "var(--z-status-success, var(--z-fg-secondary))",
     "--z-icon-color": "currentColor",
   },
 });

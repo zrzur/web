@@ -7,16 +7,29 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 ### Added
 
 - Activities, where the server has them on: start or join one in a voice room or a chat, see who is in it, watch a video together, and leave it again. Pages run in a sandboxed frame on an address of their own (`VITE_SANDBOX_DOMAIN`), and boxes of the app ask before a page learns more, signs in or opens a link. Without that address only watching together is offered. A bot can answer a command or a button with its activity, commands that open one are in the list after `/`, and an address of an activity in a room, opened directly, shows what runs there with the way in.
+- Forums, as in the desktop app: every post shows who wrote it, its first line, its first picture and the reaction most people chose. Search in the titles, sort by last activity or by date, filter by several tags, load older posts, and pinned posts stay on top. A new post takes files. Right-click a post to rename it, change its tags, archive, lock or pin it. On a server before 27.1 the list works as before. Inside a post its tags stand at the top and whoever started it is marked "Author".
 - Message requests: a group at the top of the conversations holds first messages from people who are not friends.
 
 ### Changed
 
+- An invitation in a message is a full card: the banner, the icon, the name with the server's tag, who is online and how many members there are, since when, the description, keywords behind **Show details**, and one wide button. Up to five invitations in one message.
+- Cards of bots, gifts and events are equally wide.
+- Server lobby: no bar above the banner.
+- New channel, event, server, group and poll are made in steps, as in the desktop app: a line of steps on top, each choice with its sign and one line about it, and what was typed stays when going back.
+- Event cards have the width of the other link cards; messages of one person under the "New" line stay together; the sign for new members sits on the line of the name.
+- A server's picture is chosen and cropped in the shape servers have, a rounded square.
+- The server's menu has **Create channel** and **Create category**, for who may do so.
+- Cancel is a filled button beside the main one in every dialog.
+- Polls: choose first, then vote; the results on request, after voting or when the poll is over. What won stands out in green.
+- Right to left: a card made from a link starts on the right, also when the link is all there is.
+- Bots' cards are up to 600 px wide, as in the desktop app.
 - Embeds and bots' cards: the coloured stripe is equally wide to its ends and cut only by the card's corners, instead of thinning out along them. More room inside, titles and field names a size larger, a grey stripe where an embed has no colour.
 - A link to an event is a full card: its picture, when it is, how many are interested, a few lines about it, the server and the place, and **Interested**, which answers right there.
 - File sizes are written in the units of your language (Mo, МБ, م.ب).
 - Your profile in the settings: the name, the pronouns and the text about you are written on the card itself, see-through and at the same place, so nothing changes its colour or moves when you click.
 - Lobby: the server's banner has its own shape again (3 to 1, up to 320 px high) instead of a strip that showed only its middle.
 - Encrypted chats: this browser remembers which chats are encrypted (until you sign out). Messages, edits, forwards and calls there go out encrypted or not at all. Polls, stickers and invites cannot be sent in them yet, and the app says so. After this update, encrypted messages ask to be unlocked once more.
+- Icons: fifteen of them (microphone, three dots, the call icons, rules, clock and others) sat up to 2 pixels beside their middle; now every icon is in the middle of its button, and the microphone no longer jumps when it is muted.
 - Calls: a set of icons of our own for the call's buttons (microphone, headphones, camera, sharing, room lock, hang up, answer), solid and larger, the same in the call, the voice panel, direct calls and the small call window, and the same as in the desktop app. Home is a house with a door.
 - Voice settings: each device with its volume in one box, and the microphone test right under it.
 - The same look as the desktop app: flat colours, one design for every box, 36 px rows in the lists, the same icons in headers, menus and settings, icons without a circle behind them, and buttons that give a little when pressed.
@@ -35,6 +48,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- The red number of a mention goes away when the message it was in is deleted.
 - File sizes read the same everywhere, in the unit of the language; a limit of exactly one megabyte is "1 MB".
 - The stripe of an embed takes a plain colour only.
 - Wrong words in the translations: Spanish said "Default permissions" where it meant "Everyone", French used one word for Cancel and Discard, Russian mixed genders in the theme mode; words with two meanings have a translation for each place, and French uses one kind of apostrophe.

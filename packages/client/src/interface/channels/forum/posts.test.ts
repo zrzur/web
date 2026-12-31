@@ -34,10 +34,33 @@ describe("forumPosts", () => {
   });
 
   it("filters by tag and by archived", () => {
-    expect(forumPosts(all, "FORUM", { archived: false, tag: "bug" })).toEqual([
-      old,
-    ]);
+    expect(
+      forumPosts(all, "FORUM", { archived: false, tags: ["bug"] }),
+    ).toEqual([old]);
     expect(forumPosts(all, "FORUM", { archived: true })).toEqual([closed]);
+  });
+
+  it("puts pinned posts first, then follows the order asked for", () => {
+    const pinned = post(at(500));
+    pinned.thread!.pinned = true;
+    const list = [quiet, old, pinned, fresh];
+    const order = (sort?: "Activity" | "Created", floor?: string) =>
+      forumPosts(list, "FORUM", { archived: false, sort, floor });
+    expect(order()).toEqual([pinned, old, fresh, quiet]);
+    expect(order("Created")).toEqual([pinned, fresh, quiet, old]);
+    // the next page is not loaded yet
+    expect(order("Activity", fresh.id)).toEqual([pinned, old, fresh]);
+  });
+
+  it("finds words of the title and any of several tags", () => {
+    const crash = { ...old, name: "Crash on start" };
+    const list = [crash, fresh, quiet];
+    expect(
+      forumPosts(list, "FORUM", { archived: false, title: " CRASH " }),
+    ).toEqual([crash]);
+    expect(
+      forumPosts(list, "FORUM", { archived: false, tags: ["bug", "idea"] }),
+    ).toEqual([crash, fresh]);
   });
 
   it("leaves out channels that are not posts", () => {

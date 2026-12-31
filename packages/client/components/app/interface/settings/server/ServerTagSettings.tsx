@@ -687,7 +687,7 @@ const Problem = styled("p", {
 });
 
 const Saved = styled("p", {
-  base: { margin: 0, fontSize: "13px", color: "var(--z-success)" },
+  base: { margin: 0, fontSize: "13px", color: "var(--z-status-success)" },
 });
 
 /** The card before the tag is on: examples, what it is, the price */

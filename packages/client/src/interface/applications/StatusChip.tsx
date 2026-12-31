@@ -67,7 +67,7 @@ const Chip = styled("span", {
     },
     "&[data-status=Accepted]": {
       color: "var(--z-fg-primary)",
-      "--chip-mark": "var(--z-status-success, var(--z-success))",
+      "--chip-mark": "var(--z-status-success, var(--z-status-success))",
     },
     "&[data-status=Refused]": {
       color: "var(--z-fg-primary)",

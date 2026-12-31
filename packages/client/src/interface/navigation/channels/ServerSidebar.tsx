@@ -935,7 +935,13 @@ function Category(
           {(channel) => (
             <Entry
               channel={channel}
-              active={channel.id === props.channelId}
+              active={
+                // the forum of an open post stays marked
+                channel.id === props.channelId ||
+                (!!props.channelId &&
+                  client().channels.get(props.channelId)?.parentId ===
+                    channel.id)
+              }
               menuGenerator={props.menuGenerator}
             />
           )}
@@ -956,6 +962,7 @@ function PinnedChannels(
     channelId: string | undefined;
   } & Pick<Props, "menuGenerator">,
 ) {
+  const client = useClient();
   const state = useState();
   const channels = createMemo(() => {
     const own = new Map(
@@ -982,7 +989,13 @@ function PinnedChannels(
           {(channel) => (
             <Entry
               channel={channel}
-              active={channel.id === props.channelId}
+              active={
+                // the forum of an open post stays marked
+                channel.id === props.channelId ||
+                (!!props.channelId &&
+                  client().channels.get(props.channelId)?.parentId ===
+                    channel.id)
+              }
               menuGenerator={props.menuGenerator}
             />
           )}

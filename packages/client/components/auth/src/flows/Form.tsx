@@ -307,7 +307,7 @@ const Meter = styled("div", {
       background: "var(--z-warning, #e0a100)",
     },
     "&[data-level='3'] [data-on], &[data-level='4'] [data-on]": {
-      background: "var(--z-success, #2fb171)",
+      background: "var(--z-status-success, #2fb171)",
     },
     "& [data-word]": {
       minWidth: "56px",

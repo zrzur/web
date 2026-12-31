@@ -29,6 +29,7 @@ import { SuppressMentionsMenuItems } from "./SuppressMentionsMenuItems";
 
 export function NotificationContextMenu(props: { channel: Channel }) {
   const state = useState();
+  const post = () => !!props.channel.thread && !!props.channel.parent?.isForum;
 
   return (
     <>
@@ -43,7 +44,14 @@ export function NotificationContextMenu(props: { channel: Channel }) {
             _titleCase={false}
           >
             <Column gap="none">
-              <Trans>Unmute channel</Trans>
+              <Switch fallback={<Trans>Unmute channel</Trans>}>
+                <Match when={post()}>
+                  <Trans>Unmute post</Trans>
+                </Match>
+                <Match when={props.channel.thread}>
+                  <Trans>Unmute thread</Trans>
+                </Match>
+              </Switch>
               <Show
                 when={state.notifications.getChannelMute(props.channel)?.until}
               >
@@ -65,7 +73,16 @@ export function NotificationContextMenu(props: { channel: Channel }) {
       >
         <ContextMenuSubMenu
           onClick={() => state.notifications.setChannelMute(props.channel, {})}
-          buttonContent={<Trans>Mute channel</Trans>}
+          buttonContent={
+            <Switch fallback={<Trans>Mute channel</Trans>}>
+              <Match when={post()}>
+                <Trans>Mute post</Trans>
+              </Match>
+              <Match when={props.channel.thread}>
+                <Trans>Mute thread</Trans>
+              </Match>
+            </Switch>
+          }
           symbol={MdNotificationsOff}
         >
           <For
