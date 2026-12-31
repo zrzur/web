@@ -34,14 +34,14 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "eb89cab84f8c4ff4cb366dcc6c44b8c700f155e7be397de3fa843b3a42e368bf",
-      "bytes": 4149,
+      "sha256": "7998eefc4eab778924af0f10646a7d46a7932beb313a279a3b3fe48b67025ce6",
+      "bytes": 3972,
       "category": "reviewed-build-and-ci"
     },
     {
       "path": ".github/workflows/images.yml",
-      "sha256": "07b6228878bb0924b5e96cc49a6007ce9bf27fe5ce5299c6aa83bec2fa01f59c",
-      "bytes": 11224,
+      "sha256": "36b17d1f63acea5dd849030833205a3e7b670dbfe3a41410296806abf1a4a32c",
+      "bytes": 10615,
       "category": "reviewed-build-and-ci"
     },
     {
