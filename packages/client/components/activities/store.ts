@@ -32,6 +32,8 @@ export type Lent = {
   ask<V extends BoxView>(view: V): Promise<BoxAnswers[V["view"]] | undefined>;
   /** one of our boxes that nobody waits for */
   show(view: BoxView): void;
+  /** a line at the bottom of the window */
+  say(text: string): void;
   goTo(channel: string): void;
   /** join the call of this voice room */
   call(channel: string): void;

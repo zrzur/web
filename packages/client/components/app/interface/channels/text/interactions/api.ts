@@ -1,6 +1,8 @@
 import type { API, Client, WithoutNull } from "@zrzur/sdk/solid";
 import { ApiError, withoutNull } from "@zrzur/sdk/solid";
 
+import { hasFeature } from "../../../../../activities/mayRun";
+
 import type { CreateInteraction } from "./types";
 
 /**
@@ -18,9 +20,15 @@ export const interactionApi = {
     channelId?: string,
   ) =>
     withoutNull(
-      await client.api.get(
+      await client.api.raw<API.ServerCommands>(
+        "get",
         `/servers/${serverId}/commands`,
-        channelId ? { channel: channelId } : undefined,
+        {
+          channel: channelId,
+          // with the commands that open a bot's activity
+          room_apps:
+            (!!channelId && hasFeature(client, "room_apps")) || undefined,
+        },
       ),
     ),
 

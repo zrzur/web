@@ -2,8 +2,12 @@
  * From a press to an open activity: the box that says who made it comes
  * before anything opens, and nothing opens that the person did not press.
  */
+import { t } from "@lingui/core/macro";
+
 import { activityApi, answeredBefore, asksNew, errorType } from "./api";
 import type { Came } from "./known";
+import { hasFeature, mayRunIn } from "./mayRun";
+import { activityZone } from "./place";
 import {
   fail,
   fetchRoom,
@@ -22,6 +26,7 @@ import type {
   AppCard,
   RoomActivity,
 } from "./types";
+import { startProblem } from "./words";
 
 const api = () => activityApi(using()!.client);
 
@@ -114,6 +119,55 @@ export async function play(
     return { done: true };
   } catch (e) {
     return { error: errorType(e) };
+  }
+}
+
+let coming = false;
+/**
+ * The activity a bot answered with, or its own command: the start card, for
+ * the chat this was pressed in or else the voice room the person is in.
+ * Nothing opens before Play there.
+ */
+export async function launch(app: string, pressedIn: string) {
+  const by = using();
+  if (!by || coming) return;
+  const places = [pressedIn, by.callRoom()].filter(
+    (id, i, all): id is string =>
+      !!id &&
+      all.indexOf(id) === i &&
+      mayRunIn(by.client, by.client.channels.get(id)) &&
+      standsIn(id),
+  );
+  if (!places.length || !activityZone())
+    return by.say(
+      activityZone() && hasFeature(by.client, "room_activity_chats")
+        ? t`Open a chat or join a voice room where activities are switched on.`
+        : startProblem(activityZone() ? "NotConnected" : "NotFound"),
+    );
+  coming = true;
+  try {
+    let type = "NotFound";
+    for (const place of places) {
+      const list = await api()
+        .apps(place)
+        .catch((e) => void (type = errorType(e)));
+      if (using() !== by) return;
+      const card = list?.apps?.find((a) => a.app_id === app);
+      if (!list || !card) continue;
+      if (card.platforms && !card.platforms.includes("web")) continue;
+      const now = list.activity;
+      const same = now?.kind === "app" && now.app?.app_id === app;
+      // one of a chat that nobody is in does not stand in the way
+      if (now && !same && now.people.length) {
+        type = "AlreadyConnected";
+        continue;
+      }
+      await showStart(place, card, { join: same ? now._id : undefined });
+      return;
+    }
+    by.say(startProblem(type));
+  } finally {
+    coming = false;
   }
 }
 

@@ -32,6 +32,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { forwardChannels } from "../modal/modals/forwardTargets";
 
+import { RoomCard } from "./MessageCard";
 import { Shelf } from "./Shelf";
 import { allowedLink } from "./allowedLink";
 import { activityApi, answeredBefore, errorType } from "./api";
@@ -95,6 +96,20 @@ export function ActivityModal(props: DialogProps & BoxProps) {
             card={v().card}
             came={v().came}
           />
+        )}
+      </Match>
+      <Match when={box("room")}>
+        {(v) => (
+          <Dialog
+            show={!!props.show}
+            onClose={props.onClose}
+            title={<Trans>Activities</Trans>}
+            actions={[{ text: <Trans>Close</Trans> }]}
+          >
+            <span data-activity-box="room">
+              <RoomCard link={v().link} pressed={props.onClose} />
+            </span>
+          </Dialog>
         )}
       </Match>
       <Match when={box("start")}>{(v) => <Start {...common} v={v()} />}</Match>

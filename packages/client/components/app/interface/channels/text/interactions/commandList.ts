@@ -4,6 +4,10 @@ import type {
   ServerCommands,
 } from "./types";
 
+/** Listed after `/`: slash commands, and those that open an activity */
+export const isSlash = (command: ApplicationCommand) =>
+  ["ChatInput", "EntryPoint"].includes(command.type);
+
 /**
  * One entry per bot, kind and name. A bot can have a global command and a
  * command limited to this server with the same name (often a leftover from
@@ -40,8 +44,7 @@ export function typedCommand(
   if (!typed) return undefined;
   const found = commands.filter(
     (command) =>
-      command.type === "ChatInput" &&
-      (label(command) === typed || command.name === typed),
+      isSlash(command) && (label(command) === typed || command.name === typed),
   );
   return found.length === 1 ? found[0] : undefined;
 }

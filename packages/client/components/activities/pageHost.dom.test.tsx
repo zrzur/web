@@ -51,7 +51,8 @@ describe("the frame of a page", () => {
     ]);
     for (const no of ["top-navigation", "popups", "modals", "downloads"])
       expect(SANDBOX).not.toContain(no);
-    expect(frame.referrerPolicy).toBe("no-referrer");
+    // which app it is, never which room
+    expect(frame.referrerPolicy).toBe("origin");
   });
 
   it("has neither camera, microphone, screen, place nor clipboard", () => {

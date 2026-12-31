@@ -64,7 +64,9 @@ export class PageHost {
     // before the address: they hold for what is loaded after them
     frame.setAttribute("sandbox", SANDBOX);
     frame.setAttribute("allow", ALLOW);
-    frame.referrerPolicy = "no-referrer";
+    // the service lets itself be framed by the app alone and has to see which
+    // app it is: the origin, never the address of a room
+    frame.referrerPolicy = "origin";
     frame.title = title;
     frame.addEventListener("load", this.#load);
     frame.src = at.start;

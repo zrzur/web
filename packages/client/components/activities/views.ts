@@ -1,5 +1,6 @@
 /** The boxes of this part (modals/ActivityModal.tsx) and what they answer */
 import type { Came } from "./known";
+import type { InviteLink } from "./links";
 import type { ActivityPermission, AppCard } from "./types";
 
 export type BoxView =
@@ -7,6 +8,8 @@ export type BoxView =
   | { view: "shelf"; channel: string }
   /** one of them, from a link */
   | { view: "card"; channel?: string; card: AppCard; came: Came }
+  /** what runs in a room, from the address the app was opened with */
+  | { view: "room"; link: InviteLink }
   /** who made it, what it sees, what it asks for: before anything opens */
   | {
       view: "start";
@@ -51,6 +54,7 @@ export type BoxView =
 export type BoxAnswers = {
   shelf: never;
   card: never;
+  room: never;
   start: never;
   permissions: ActivityPermission[];
   sign_in: string;

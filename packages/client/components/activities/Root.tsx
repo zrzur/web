@@ -7,14 +7,19 @@ import { createEffect, on, onCleanup, onMount } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 
+import { setActivityLauncher } from "@revolt/app/interface/channels/text/interactions/store";
 import { useClient } from "@revolt/client";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { useVoice } from "@revolt/rtc";
+import { useSnackbar } from "@revolt/ui/components/design/Snackbar";
 
 import { ActivityHost } from "./ActivityLayer";
 import { friendsAgain } from "./doings";
+import { launch } from "./flow";
 import { type Facts, type VoiceFacts, noFacts, rightsOf } from "./known";
+import { mayRunIn } from "./mayRun";
+import { takeOpened } from "./opened";
 import { type Lent, attach, end, mine, session, tellPage } from "./store";
 
 export default function ActivitiesRoot() {
@@ -22,6 +27,7 @@ export default function ActivitiesRoot() {
   const voice = useVoice();
   const modals = useModals();
   const navigate = useNavigate();
+  const snackbar = useSnackbar();
   const { i18n } = useLingui();
 
   const callRoom = () =>
@@ -42,6 +48,7 @@ export default function ActivitiesRoot() {
           }),
         ),
       show: (view) => modals.openModal({ type: "activity", view }),
+      say: (message) => snackbar.show({ message, replaceActive: true }),
       goTo: (id) => {
         const ch = own.channels.get(id);
         if (ch && !location.pathname.includes(`/channel/${id}`))
@@ -57,6 +64,19 @@ export default function ActivitiesRoot() {
       },
     };
     onCleanup(attach(lent));
+    onCleanup(setActivityLauncher((app, room) => void launch(app, room)));
+    const link = takeOpened();
+    if (link && "room" in link) {
+      const { server, channel } = link.room;
+      const ch = own.channels.get(channel);
+      // a room this person does not see: nothing is said of it
+      if (ch?.serverId === server && mayRunIn(own, ch)) {
+        // opened once; a reload does not ask again
+        if (location.pathname.includes(`/channel/${channel}`))
+          navigate(location.pathname, { replace: true });
+        lent.show({ view: "room", link: link.room });
+      }
+    }
   });
 
   // the call ending ends its activity too; one of a chat goes on

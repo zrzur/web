@@ -1,3 +1,4 @@
+import { i18n } from "@lingui/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./place", async (real) => ({
@@ -6,6 +7,7 @@ vi.mock("./place", async (real) => ({
 }));
 
 import { hearPage } from "./doings";
+import { launch } from "./flow";
 import * as place from "./place";
 import {
   type Lent,
@@ -79,12 +81,13 @@ function setup() {
       },
       on: vi.fn(),
       off: vi.fn(),
-      configuration: { features: {} },
+      configuration: { features: { room_apps: true } },
     },
     callRoom: () => room,
     language: () => "en",
     ask: vi.fn(async () => undefined),
     show: vi.fn(),
+    say: vi.fn(),
     goTo: vi.fn(),
     call: vi.fn(),
     profile: vi.fn(),
@@ -99,7 +102,10 @@ function setup() {
   };
 }
 let s: ReturnType<typeof setup>;
-beforeEach(() => void (s = setup()));
+beforeEach(() => {
+  i18n.loadAndActivate({ locale: "en", messages: {} });
+  s = setup();
+});
 afterEach(() => {
   speakThrough(undefined);
   s.stop();
@@ -233,5 +239,47 @@ describe("what a page is told", () => {
     expect(s.lent.ask).not.toHaveBeenCalled();
     hearPage(link, look(true, true));
     expect(s.lent.ask).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("the start card from a bot's answer", () => {
+  const offers = (list: object) =>
+    s.raw.mockImplementation(async (_, path) =>
+      path.endsWith("/room_apps") ? list : [],
+    );
+  it("comes for the room of the call, and starts nothing", async () => {
+    offers({ enabled: true, apps: [card] });
+    await launch(APP, "ROOM");
+    expect(s.lent.show).toHaveBeenCalledWith(
+      expect.objectContaining({ view: "start", channel: "ROOM", card }),
+    );
+    expect(s.raw.mock.calls.every(([m]) => m.toUpperCase() === "GET")).toBe(
+      true,
+    );
+  });
+  it("joins the same one, and says when another is in the way", async () => {
+    offers({ enabled: true, apps: [card], activity: activity() });
+    await launch(APP, "ROOM");
+    expect(s.lent.show).toHaveBeenCalledWith(
+      expect.objectContaining({ join: "S1" }),
+    );
+    s.lent.show.mockClear();
+    offers({
+      enabled: true,
+      apps: [card],
+      activity: activity({ kind: "watch", app: undefined }),
+    });
+    await launch(APP, "ROOM");
+    expect(s.lent.show).not.toHaveBeenCalled();
+    expect(s.lent.say).toHaveBeenCalledTimes(1);
+  });
+  it("is not shown outside a call, nor where it is not offered", async () => {
+    offers({ enabled: true, apps: [] });
+    await launch(APP, "ROOM");
+    s.hangUp();
+    offers({ enabled: true, apps: [card] });
+    await launch(APP, "ROOM");
+    expect(s.lent.show).not.toHaveBeenCalled();
+    expect(s.lent.say).toHaveBeenCalledTimes(2);
   });
 });

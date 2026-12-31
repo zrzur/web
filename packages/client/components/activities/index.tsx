@@ -14,6 +14,8 @@ import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 
 import { readActivityLink } from "./links";
 import { activitiesOn, mayRunIn } from "./mayRun";
+// here, so that it sees the address before anything changes it
+import "./opened";
 
 const nothing = () => null;
 const Root = lazyRetry(() => import("./Root"), nothing);

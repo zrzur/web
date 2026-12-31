@@ -11,6 +11,7 @@ import type {
   AppCard,
   AppShelf,
   LinkCard,
+  RoomActivity,
   RoomActivityInfo,
   StartData,
   Started,
@@ -57,7 +58,11 @@ export const activityApi = (client: Client) => {
         "/users/@me/activities",
       ),
     apps: (id: string) =>
-      api.raw<{ enabled?: boolean }>("get", `/channels/${at(id)}/room_apps`),
+      api.raw<{
+        enabled?: boolean;
+        apps?: AppCard[];
+        activity?: RoomActivity | null;
+      }>("get", `/channels/${at(id)}/room_apps`),
     shelf: (channel: string | undefined, lang: string) =>
       api.raw<AppShelf>("get", "/room_apps/shelf", {
         channel,

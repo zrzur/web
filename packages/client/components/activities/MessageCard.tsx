@@ -66,7 +66,11 @@ export default function ActivityMessageCard(props: {
   );
 }
 
-function RoomCard(props: { link: InviteLink }) {
+export function RoomCard(props: {
+  link: InviteLink;
+  /** the box this stands in closes with the press */
+  pressed?: () => void;
+}) {
   const client = useClient();
   // only a room this person sees; the link may name any
   const channel = () => {
@@ -151,14 +155,15 @@ function RoomCard(props: { link: InviteLink }) {
               size="sm"
               variant="filled"
               data-activity="invite-join"
-              onPress={() =>
+              onPress={() => {
                 void goInto({
                   channel: props.link.channel,
                   kind: props.link.kind,
                   app: props.link.app,
                   came: props.link.came,
-                })
-              }
+                });
+                props.pressed?.();
+              }}
             >
               <Trans>Join</Trans>
             </Button>
