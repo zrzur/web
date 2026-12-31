@@ -176,7 +176,7 @@ export function DateTimeField(props: Props) {
       aria-describedby={props.helper || props.error ? `${id}-help` : undefined}
       data-invalid={props.error ? "" : undefined}
     >
-      <Legend>{props.label}</Legend>
+      <Legend data-field-label>{props.label}</Legend>
       <Row>
         <Control data-open={open()}>
           <DayButton

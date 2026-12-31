@@ -75,6 +75,7 @@ import {
 } from "./user/safety";
 import { SaveDataSettings } from "./user/SaveData";
 import { Sessions } from "./user/Sessions";
+import { StreamerModeSection } from "./user/StreamerMode";
 import { PlusPage, Subscriptions } from "./user/subscriptions";
 import {
   ContactSupport,
@@ -93,9 +94,6 @@ const Config: SettingsConfiguration<{ server: Server }> = {
   title(ctx, key) {
     // reached from Advanced, not listed in the sidebar
     if (key === "plugins") return (<Trans>Plugins</Trans>) as unknown as string;
-    // reached from Appearance, not listed in the sidebar
-    if (key === "screen-layout")
-      return (<Trans>Screen layout</Trans>) as unknown as string;
     // a page under Feedback & reports: its name in the path above it
     if (key === "feedback/report")
       return (<Trans>Report a bug</Trans>) as unknown as string;
@@ -153,6 +151,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         );
       case "appearance":
         return <AppearanceMenu />;
+      case "streaming":
+        return <StreamerModeSection />;
       case "screen-layout":
         return <ScreenLayoutSettings />;
       case "accessibility":
@@ -640,6 +640,18 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               hidden: !window.native,
               icon: <Symbol size={20}>desktop_windows</Symbol>,
               title: <Trans>Desktop</Trans>,
+            },
+            {
+              // what a stream must not show
+              id: "streaming",
+              icon: <Icon name="eye-slash" size={20} />,
+              title: <Trans>Streamer mode</Trans>,
+            },
+            {
+              // the window in parts, for a tall screen (0038)
+              id: "screen-layout",
+              icon: <Icon name="device-mobile" size={20} />,
+              title: <Trans>Screen layout</Trans>,
             },
             {
               id: "advanced",

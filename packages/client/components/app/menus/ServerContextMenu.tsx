@@ -45,8 +45,6 @@ import {
 } from "@revolt/ui/icons/legacy";
 
 import {
-  do_not_disturb_off as MdDoNotDisturbOff,
-  do_not_disturb_on as MdDoNotDisturbOn,
   notification_settings as MdNotificationSettings,
   radio_button_checked as MdRadioButtonChecked,
   radio_button_unchecked as MdRadioButtonUnchecked,
@@ -349,7 +347,7 @@ export function ServerContextMenu(props: {
             onClick={() =>
               state.notifications.setServerMute(props.server, undefined)
             }
-            symbol={MdDoNotDisturbOff}
+            symbol={MdNotificationsActive}
             _titleCase={false}
           >
             <Column gap="none">
@@ -376,7 +374,7 @@ export function ServerContextMenu(props: {
         <ContextMenuSubMenu
           onClick={() => state.notifications.setServerMute(props.server, {})}
           buttonContent={<Trans>Mute server</Trans>}
-          symbol={MdDoNotDisturbOn}
+          symbol={MdNotificationsOff}
         >
           <For
             each={

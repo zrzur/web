@@ -1325,35 +1325,31 @@ export function MessageComposition(props: Props) {
           updateDraftSelection={(start, end) =>
             state.draft.setSelection(props.channel.id, start, end)
           }
-          hasActionsAppend={
-            state.settings.getValue("appearance:show_send_button") || false
-          }
+          hasActionsAppend
           onCompact={phone ? undefined : setCompact}
           crowded={
             (draft().files?.length ?? 0) > 0 ||
             (draft().replies?.length ?? 0) > 0
           }
           actionsAppend={
-            <Show when={state.settings.getValue("appearance:show_send_button")}>
-              <MessageBox.InlineIcon ready={canSend()}>
-                <IconButton
-                  aria-label={t`Send message`}
-                  onPress={() => {
-                    if (!canSend()) return;
-                    flySend(sendArrow);
-                    sendMessage();
-                  }}
-                >
-                  {/* the arrow flies on a wrapper: the icon's own transform
+            <MessageBox.InlineIcon ready={canSend()}>
+              <IconButton
+                aria-label={t`Send message`}
+                onPress={() => {
+                  if (!canSend()) return;
+                  flySend(sendArrow);
+                  sendMessage();
+                }}
+              >
+                {/* the arrow flies on a wrapper: the icon's own transform
                     mirrors it in Arabic */}
-                  <span ref={sendArrow} style={{ display: "inline-flex" }}>
-                    <Symbol type="outlined" size={22}>
-                      send
-                    </Symbol>
-                  </span>
-                </IconButton>
-              </MessageBox.InlineIcon>
-            </Show>
+                <span ref={sendArrow} style={{ display: "inline-flex" }}>
+                  <Symbol type="outlined" size={22}>
+                    send
+                  </Symbol>
+                </span>
+              </IconButton>
+            </MessageBox.InlineIcon>
           }
         />
       </div>

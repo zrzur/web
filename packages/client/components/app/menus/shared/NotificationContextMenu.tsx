@@ -1,8 +1,8 @@
 import { For, Match, Show, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import dayjs from "dayjs";
 import { Channel } from "@zrzur/sdk/solid";
+import dayjs from "dayjs";
 
 import { useState } from "@revolt/state";
 import { Column, Text, Time } from "@revolt/ui";
@@ -14,8 +14,6 @@ import {
 } from "@revolt/ui/icons/legacy";
 
 import {
-  do_not_disturb_off as MdDoNotDisturbOff,
-  do_not_disturb_on as MdDoNotDisturbOn,
   notification_settings as MdNotificationSettings,
   radio_button_checked as MdRadioButtonChecked,
   radio_button_unchecked as MdRadioButtonUnchecked,
@@ -41,7 +39,7 @@ export function NotificationContextMenu(props: { channel: Channel }) {
             onClick={() =>
               state.notifications.setChannelMute(props.channel, undefined)
             }
-            symbol={MdDoNotDisturbOff}
+            symbol={MdNotificationsActive}
             _titleCase={false}
           >
             <Column gap="none">
@@ -68,7 +66,7 @@ export function NotificationContextMenu(props: { channel: Channel }) {
         <ContextMenuSubMenu
           onClick={() => state.notifications.setChannelMute(props.channel, {})}
           buttonContent={<Trans>Mute channel</Trans>}
-          symbol={MdDoNotDisturbOn}
+          symbol={MdNotificationsOff}
         >
           <For
             each={

@@ -1397,8 +1397,7 @@ const layer = css({
     "var(--z-float-sheen, none), var(--z-popover-bg, var(--z-bg-raised))",
   "--wp-box-border":
     "1px solid var(--z-popover-border, color-mix(in srgb, var(--z-fg-primary) 11%, transparent))",
-  "--wp-box-shadow":
-    "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25)",
+  "--wp-box-shadow": "var(--z-popover-lift, 0 12px 32px rgb(0 0 0 / 0.45))",
   "--wp-line-strong": "color-mix(in srgb, var(--z-wings) 55%, transparent)",
   "--wp-text": "var(--z-fg-primary)",
   "--wp-text-2": "var(--z-fg-secondary)",

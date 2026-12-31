@@ -217,8 +217,6 @@ const Add = styled("button", {
       placeItems: "center",
       width: "36px",
       height: "36px",
-      borderRadius: "50%",
-      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
       "--z-icon-color": "currentColor",
     },
     "&:hover": {

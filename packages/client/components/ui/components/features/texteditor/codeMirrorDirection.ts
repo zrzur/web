@@ -29,10 +29,10 @@ function decorate(view: EditorView) {
 }
 
 /**
- * Each line reads and sits in the direction of its first letter (mentions
- * and emoji codes do not count), whatever the interface language: Arabic
- * typed in the English app starts on the right, `/command name:` stays left
- * to right in the Arabic one. A line with no letter yet (an empty box) keeps
+ * Each line reads in the direction of its first letter (mentions and emoji
+ * codes do not count), whatever the interface language: `/command name:`
+ * stays left to right in the Arabic one. Every line starts on the
+ * interface's side (owner, 2026-12-18; styles.css). A line with no letter yet (an empty box) keeps
  * the interface's direction, like the box around it. Set as `dir` on each
  * line rather than `dir="auto"` on the whole text, which took the first
  * letter of everything (placeholder included) for every line.

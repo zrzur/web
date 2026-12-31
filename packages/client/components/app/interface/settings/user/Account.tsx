@@ -35,7 +35,6 @@ import { useSettingsNavigation } from "../Settings";
 
 import { AgeSettings, ChangeRequests, UserSummary } from "./account/index";
 import { type RawApi, fetchDataExport } from "./myData/api";
-import { StreamerModeSection } from "./StreamerMode";
 
 /**
  * Account Page
@@ -55,7 +54,6 @@ export function MyAccount() {
       />
       <ChangeRequests />
       <EditAccount />
-      <StreamerModeSection />
       <Security />
       <ManageAccount />
     </Column>

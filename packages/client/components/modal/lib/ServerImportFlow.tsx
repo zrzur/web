@@ -857,7 +857,7 @@ export function createServerImport(options: {
         >
           {(invite) => (
             <>
-              <FieldLabel>
+              <FieldLabel data-field-label>
                 <Trans>Invite link</Trans>
               </FieldLabel>
               <CopyRow>

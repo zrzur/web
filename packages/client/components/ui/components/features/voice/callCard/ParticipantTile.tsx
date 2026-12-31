@@ -40,6 +40,7 @@ import {
 
 import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 import { VoiceStatefulUserIcons } from "../VoiceStatefulUserIcons";
+import { hideOwnCamera } from "./callView";
 import { keepVideoPlaying } from "./keepVideoPlaying";
 import {
   toggleScreenFullscreen,
@@ -115,7 +116,9 @@ export function ParticipantTile(props: TileProps) {
     source: Track.Source.Camera,
   });
 
-  const isVideo = () => !isVideoMuted();
+  const isVideo = () =>
+    // "More": your own camera hidden from yourself
+    !isVideoMuted() && !(participant.isLocal && hideOwnCamera());
   const isScreenShare = () => track.source === Track.Source.ScreenShare;
   const isSpeaking = useSpeaking(participant);
   const { t } = useLingui();
@@ -430,14 +433,13 @@ export const tile = cva({
     // the speaking ring lights at once and fades slowly when they stop
     transition:
       "opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow .3s ease, outline-color .3s ease",
-    borderRadius: "var(--borderRadius-lg)",
+    borderRadius: "12px",
     width: "var(--vc-tile-width)",
     maxWidth: "calc(var(--vc-h) * 16 / 9)",
     cursor: "pointer",
 
     color: "var(--z-fg-primary)",
-    // same surface as the channel list beside the call (owner, 2026-11-09)
-    background: "var(--z-bg-nav, var(--z-bg-sidebar))",
+    background: "var(--z-bg-raised)",
     border: "1px solid var(--z-border-subtle)",
 
     overflow: "hidden",
@@ -484,7 +486,7 @@ export const tile = cva({
     },
     fullscreen: {
       true: {
-        minWidth: "20%",
+        _phone: { minWidth: "20%" },
       },
     },
   },
@@ -535,7 +537,7 @@ const WatchButton = styled("button", {
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-raised)",
     border: "1px solid var(--z-border-strong)",
-    borderRadius: "999px",
+    borderRadius: "10px",
     "& span": {
       minWidth: 0,
       overflow: "hidden",
@@ -651,6 +653,8 @@ const OverlayInner = styled("div", {
     // no backdrop blur: over a playing video it is redone on every frame
     background: "rgba(0, 0, 0, .65)",
     "--z-icon-color": "currentColor",
+    // no icons: no gap after the name either
+    "& > :empty": { display: "none" },
   },
 });
 
@@ -665,7 +669,7 @@ const StreamSoundButton = styled("button", {
     marginBlock: "-4px",
     marginInlineEnd: "-6px",
     border: "none",
-    borderRadius: "var(--borderRadius-full, 999px)",
+    borderRadius: "8px",
     background: "transparent",
     color: "inherit",
     cursor: "pointer",

@@ -1005,6 +1005,12 @@ const PinnedTitle = styled("div", {
     ...typography.raw({ class: "label", size: "small" }),
     fontSize: "12px",
     fontWeight: 600,
+    "@media (min-width: 601px)": {
+      paddingInlineStart: "18px",
+      fontSize: "14px",
+      lineHeight: "18px",
+      fontWeight: 500,
+    },
   },
 });
 
@@ -1021,7 +1027,11 @@ const CategorySection = styled("div", {
     // on from the links above them, one row gap, like rows inside a
     // category (owner, 2026-12-07: a hole between Tournaments and the rules);
     // every titled category keeps its 16 px of air
-    "&[data-headless]": { paddingTop: "2px" },
+    "&[data-headless]": {
+      paddingTop: "2px",
+      // the rows on top (events, lobby) stand together, over the rooms
+      "@media (min-width: 601px)": { paddingTop: "12px" },
+    },
 
     // pinned channels end with a hairline, so rooms without a heading
     // below them do not read as pinned too
@@ -1075,6 +1085,15 @@ const CategoryBase = styled("button", {
     ...typography.raw({ class: "label", size: "small" }),
     fontSize: "12px",
     fontWeight: 600,
+    // as in the desktop app: the name first, the chevron after it
+    "@media (min-width: 601px)": {
+      gap: "4px",
+      paddingInlineStart: "18px",
+      fontSize: "14px",
+      lineHeight: "18px",
+      fontWeight: 500,
+      "& > :first-child": { order: 1 },
+    },
 
     "&:hover": {
       "--color": "var(--z-fg-primary, var(--md-sys-color-on-surface))",
@@ -1298,7 +1317,7 @@ function Entry(
             }
           }}
           use:floating={props.menuGenerator(props.channel)}
-          size="normal"
+          size="list"
           data-unread={unread() ? "" : undefined}
           data-mentions={mentionCount() || undefined}
           alert={alertState()}
@@ -1445,7 +1464,7 @@ const lockBadge = css({
   height: "13px",
   display: "grid",
   placeItems: "center",
-  borderRadius: "50%",
+  borderRadius: "4px",
   // cut out of the list background so it reads as part of the icon
   background: "var(--z-bg-sidebar, var(--z-bg-nav))",
   color: "var(--z-fg-muted)",
@@ -1479,7 +1498,9 @@ const SectionHeader = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "4px",
-    paddingInlineEnd: "8px",
+    // the plus stands over the channels' gears
+    paddingInlineEnd: "12px",
+    _phone: { paddingInlineEnd: "8px" },
     "& > div": { flex: 1, minWidth: 0 },
     // the category's tools sit side by side and show when the pointer is on
     // the row or the keyboard is in it, like a channel's own (owner,
@@ -1534,8 +1555,8 @@ const ChannelRow = styled("div", {
     "& > :is(a, [aria-disabled])": {
       margin: 0,
       borderRadius: "var(--z-shape-chip, var(--z-radius-sm, 6px))",
-      minHeight: "var(--z-row-height, 34px)",
-      paddingInline: "8px",
+      minHeight: "var(--z-list-row-height, 36px)",
+      paddingInline: "10px",
     },
     "& [data-channel-tools]": { opacity: 0, pointerEvents: "none" },
     "&:hover [data-channel-tools], &:focus-within [data-channel-tools], &[data-active='true'] [data-channel-tools]":

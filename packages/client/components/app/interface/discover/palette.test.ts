@@ -75,15 +75,8 @@ describe("Discover palette", () => {
       expect(contrast(PALETTE.onAction, fill)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("has no glass, and one soft glow at the top only (owner, 2026-11-04)", () => {
-    const {
-      "--dz-glow": glow,
-      "--dz-glow-fade": fade,
-      ...rest
-    } = paletteTokens;
-    expect(glow).toContain("radial-gradient");
-    expect(fade).toContain("linear-gradient");
-    const values = Object.values(rest).join(" ");
+  it("has no glass, no glow and no gradient, as in the desktop app", () => {
+    const values = Object.values(paletteTokens).join(" ");
     expect(values).not.toMatch(/blur\(|gradient\(|rgb\(255 255 255/);
     expect(paletteTokens["--dz-glass-blur"]).toBe("none");
   });

@@ -29,14 +29,12 @@ const Base = styled("div", {
     maxWidth: "280px",
     overflow: "hidden",
     borderRadius: "var(--z-shape-menu, 12px)",
-    // the same layered surface as dialogs and buttons: a soft two-shade
-    // fill, a light top edge, a fine border and a deep, soft shadow
+    // the same flat surface as dialogs, a fine border and one soft shadow
     border:
       "1px solid var(--z-popover-border, color-mix(in srgb, var(--z-fg-primary) 11%, transparent))",
     background:
       "var(--z-float-sheen, none), var(--z-popover-bg, var(--z-bg-raised, var(--md-sys-color-surface-container)))",
-    boxShadow:
-      "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25)",
+    boxShadow: "var(--z-popover-lift, 0 12px 32px rgb(0 0 0 / 0.45))",
     color: "var(--z-fg-primary, var(--md-sys-color-on-surface))",
     fill: "var(--z-fg-primary, var(--md-sys-color-on-surface))",
     outline: "none",
@@ -152,7 +150,7 @@ export const ContextMenuItem = styled("a", {
     // that read clearly, one icon size, a softly rounded row
     borderRadius: "var(--z-shape-row, 8px)",
     fontSize: "15px",
-    fontWeight: 500,
+    fontWeight: 400,
     lineHeight: "20px",
     color: "color-mix(in srgb, var(--z-fg-primary) 86%, var(--z-fg-secondary))",
     "--z-icon-color": "var(--z-icon-muted)",

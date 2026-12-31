@@ -13,6 +13,7 @@ import {
 import { useLingui } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
 import { Track } from "livekit-client";
+import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { callVideoHeld, saveData } from "@revolt/common/lib/saveData";
@@ -23,13 +24,22 @@ import { Avatar } from "@revolt/ui/components/design";
 import { Row } from "@revolt/ui/components/layout";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { lazyRetry } from "../../../utils/lazyRetry";
+
 import { reopenPhoneCall } from "../dmCall/dmCallView";
+import { cardSize } from "./callView";
 import { isPill } from "./floatingDrag";
 import { VoiceCallCardActions } from "./VoiceCallCardActions";
 
+const CallCardMenu = lazyRetry(
+  () => import("./CallCardMenu"),
+  () => null,
+);
+
 /**
  * The call while you look at another page: who is in it (tap to go back to
- * the call), microphone and hang up. No status or error text here; the call
+ * the call) and the call's small buttons; a right click offers its three
+ * sizes, as in the desktop app. No status or error text here; the call
  * page shows those (owner, 2026-11-09).
  */
 export function VoiceCallCardPiP() {
@@ -74,11 +84,20 @@ export function VoiceCallCardPiP() {
 
   // a phone-sized screen: the pill, the faces only (VoiceCallCardFloat.tsx)
   const pill = () => isPill(window.innerWidth);
+  const face = () =>
+    pill() ? 32 : { small: 24, medium: 28, large: 32 }[cardSize()];
 
   return (
-    <MiniCard
+    <div
       data-voice-pip
-      pill={pill()}
+      class={miniCard({
+        pill: pill(),
+        small: !pill() && cardSize() === "small",
+      })}
+      use:floating={{
+        // the card's sizes; a phone's pill has one
+        contextMenu: pill() ? undefined : () => <CallCardMenu />,
+      }}
       // the desktop app: the card can lie over the title bar, which would
       // take the press to move the window instead
       style={{ "-webkit-app-region": "no-drag" }}
@@ -98,17 +117,19 @@ export function VoiceCallCardPiP() {
           when={pill() || !hasFocusVideo() || voice.voiceOnly()}
           fallback={<MiniVideoTile />}
         >
-          <Row align justify grow wrap>
-            <TrackLoop tracks={audTracks}>{() => <ConnectedUser />}</TrackLoop>
+          <Row align justify grow wrap gap={face() === 24 ? "sm" : "md"}>
+            <TrackLoop tracks={audTracks}>
+              {() => <ConnectedUser size={face()} />}
+            </TrackLoop>
           </Row>
         </Show>
       </Back>
-      <VoiceCallCardActions size="xs" />
-    </MiniCard>
+      <VoiceCallCardActions size="xs" card={pill() ? undefined : cardSize()} />
+    </div>
   );
 }
 
-function ConnectedUser() {
+function ConnectedUser(props: { size: number }) {
   const { t } = useLingui();
   const participant = useEnsureParticipant();
 
@@ -121,12 +142,19 @@ function ConnectedUser() {
   const user = useUser(participant.identity);
 
   return (
-    <UserIcon speaking={isSpeaking()}>
-      <Avatar size={32} src={user().avatar} fallback={user().username} />
+    <UserIcon
+      speaking={isSpeaking()}
+      style={{ width: `${props.size}px`, height: `${props.size}px` }}
+    >
+      <Avatar
+        size={props.size}
+        src={user().avatar}
+        fallback={user().username}
+      />
       {/* a small mark in the corner: the face stays visible */}
       <Show when={isMuted()}>
         <MutedMark role="img" aria-label={t`Muted`}>
-          <Icon name="call-mic-off" size={12} />
+          <Icon name="call-mic-off" size={10} />
         </MutedMark>
       </Show>
     </UserIcon>
@@ -195,11 +223,11 @@ const MutedMark = styled("span", {
     bottom: "-3px",
     display: "grid",
     placeItems: "center",
-    width: "16px",
-    height: "16px",
-    borderRadius: "999px",
-    background: "var(--z-danger, #e5484d)",
-    boxShadow: "0 0 0 2px var(--z-card-solid, var(--z-bg-raised))",
+    width: "14px",
+    height: "14px",
+    borderRadius: "5px",
+    background: "var(--z-danger-strong, #e5484d)",
+    boxShadow: "0 0 0 2px var(--z-bg-raised)",
     color: "#fff",
     "--z-icon-color": "#fff",
   },
@@ -215,8 +243,8 @@ const Back = styled("button", {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    minHeight: "44px",
-    borderRadius: "var(--borderRadius-md)",
+    minHeight: 0,
+    borderRadius: "8px",
     cursor: "inherit",
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
@@ -225,7 +253,7 @@ const Back = styled("button", {
   },
 });
 
-const MiniCard = styled("div", {
+const miniCard = cva({
   base: {
     userSelect: "none",
     // a finger on the card moves it, it does not scroll or zoom the page
@@ -240,15 +268,19 @@ const MiniCard = styled("div", {
     flexDirection: "column",
     justifyContent: "end",
 
-    gap: "var(--gap-md)",
-    padding: "var(--gap-md)",
+    gap: "8px",
+    padding: "8px",
 
-    borderRadius: "var(--borderRadius-lg)",
-    background: "var(--z-card-bg)",
-    border: "1px solid var(--z-btn-surface-border)",
-    boxShadow: "var(--z-card-lift)",
+    borderRadius: "16px",
+    // solid: the page under it never shows through
+    background: "var(--z-bg-raised)",
+    border: "1px solid var(--z-border-subtle)",
+    boxShadow: "0 8px 24px -6px rgb(0 0 0 / .35)",
   },
   variants: {
+    small: {
+      true: { gap: "6px", padding: "6px", borderRadius: "14px" },
+    },
     pill: {
       // one row: the faces, then the microphone and hang up
       true: {
@@ -256,16 +288,6 @@ const MiniCard = styled("div", {
         justifyContent: "space-between",
         gap: "6px",
         padding: "6px 6px 6px 10px",
-        borderRadius: "999px",
-        // solid: the page under it never shows through
-        background: "var(--z-card-solid, var(--z-bg-raised))",
-        // the buttons sit in the pill itself, not in a second one
-        "& [data-voice-controls]": {
-          background: "transparent",
-          border: "none",
-          boxShadow: "none",
-          padding: 0,
-        },
         "& [data-pip-back]": {
           minHeight: "40px",
           justifyContent: "flex-start",

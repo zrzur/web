@@ -352,6 +352,8 @@ const Body = styled("div", {
 const Content = styled("div", {
   base: {
     minWidth: 0,
+    // no longer lines than one reads well, on a wide screen (desktop app)
+    maxWidth: "800px",
     display: "flex",
     gap: "4px",
     flexDirection: "column",
@@ -360,14 +362,6 @@ const Content = styled("div", {
     // Arabic gets two more pixels of leading (design direction §4)
     lineHeight: "1.5",
     _rtl: { lineHeight: "1.625" },
-
-    // each paragraph, list and heading follows its own language, whatever
-    // the app's language (owner, 2026-11-20): English starts at the left,
-    // Arabic at the right. "start" is resolved from the element's own
-    // direction (dir="auto"), so a list's numbers sit on its text's side
-    "& [dir='auto']": { textAlign: "start" },
-    "& p[dir='auto'], & li[dir='auto'], & blockquote[dir='auto'], & h1[dir='auto'], & h2[dir='auto'], & h3[dir='auto']":
-      { unicodeBidi: "plaintext" },
   },
 });
 
