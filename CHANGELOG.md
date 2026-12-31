@@ -4,10 +4,20 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Message requests: a group at the top of the conversations holds first messages from people who are not friends.
+
 ### Changed
 
 - Calls: a set of icons of our own for the call's buttons (microphone, headphones, camera, sharing, room lock, hang up, answer), solid and larger, the same in the call, the voice panel, direct calls and the small call window, and the same as in the desktop app. Home is a house with a door.
 - Voice settings: each device with its volume in one box, and the microphone test right under it.
+- The same look as the desktop app: flat colours, one design for every box, 36 px rows in the lists, the same icons in headers, menus and settings, icons without a circle behind them, and buttons that give a little when pressed.
+- Calls on a computer: the call's buttons sit under the call, with Invite at one end and More and Full screen at the other; tiles use the grid that makes them largest; under a large picture, four people in a row, two rows, then scrolling. More hides your own camera or people without video. The floating call card has three sizes (right-click it).
+- Someone who shares their screen has a small red "Live" label.
+- Text starts on the side of the app's language everywhere, in messages too; each line keeps its own word order. Messages are at most 800 px wide, and the send button is always there.
+- Streamer mode and Screen layout have their own rows in the settings, under This device.
+- Server lobby: a small bar for the first steps, and a plain banner in the lobby's colour when there is no picture.
 
 ### Fixed
 
