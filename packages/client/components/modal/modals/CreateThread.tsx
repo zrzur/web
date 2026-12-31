@@ -141,9 +141,6 @@ export function CreateThreadModal(
               label={forum ? t`Post text` : t`First message (optional)`}
             />
           </Show>
-          <Show when={takesFiles()}>
-            <PostFiles files={files()} set={setFiles} busy={group.isPending} />
-          </Show>
           <Show when={forum?.tags.length}>
             <fieldset>
               <legend>
@@ -171,6 +168,9 @@ export function CreateThreadModal(
               </Tags>
             </fieldset>
           </Show>
+          <Show when={takesFiles()}>
+            <PostFiles files={files()} set={setFiles} busy={group.isPending} />
+          </Show>
           <Show when={error()}>
             <Failure role="alert">
               <TranslatedError error={error()} />
@@ -189,9 +189,10 @@ const Fields = styled("div", {
     gap: "16px",
     "& fieldset": { border: "none", padding: 0, margin: 0 },
     "& legend": {
-      fontSize: "13px",
+      // like the labels of the fields above
+      fontSize: "15px",
       fontWeight: 600,
-      color: "var(--z-fg-secondary)",
+      color: "var(--z-fg-primary)",
       marginBottom: "8px",
     },
   },

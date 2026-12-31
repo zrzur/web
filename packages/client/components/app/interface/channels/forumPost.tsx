@@ -66,5 +66,6 @@ const TagLabel = styled("span", {
     border: "var(--z-box-border)",
     background: "var(--z-card-bg-hover)",
     color: "var(--z-fg-secondary)",
+    "--emoji-size": "14px",
   },
 });

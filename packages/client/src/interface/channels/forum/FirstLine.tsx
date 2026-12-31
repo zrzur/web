@@ -75,7 +75,7 @@ export function FirstLine(props: { post: Channel; message?: Message }) {
                 }
               >
                 {(text) => (
-                  <Words>
+                  <Words dir="auto">
                     {renderSimpleMarkdown(text().replace(/\n/g, " "))}
                   </Words>
                 )}

@@ -422,7 +422,7 @@ export function ForumChannel(props: ChannelPageProps) {
                           <Show when={post.thread?.locked}>
                             <Icon name="lock-simple" size={14} />
                           </Show>
-                          <PostName>{post.name}</PostName>
+                          <PostName dir="auto">{post.name}</PostName>
                         </PostTitle>
                         <FirstLine post={post} message={first().get(post.id)} />
                         <PostMeta>
@@ -490,6 +490,7 @@ export function ForumChannel(props: ChannelPageProps) {
 
 const Page = styled("div", {
   base: {
+    "--emoji-size": "14px",
     flexGrow: 1,
     minHeight: 0,
     overflowY: "auto",
