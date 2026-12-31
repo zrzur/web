@@ -27,6 +27,13 @@
 
 This repository is the web app of [Zrzur](https://zrzur.com), an open-source chat platform for friends and communities. It runs at [app.zrzur.com](https://app.zrzur.com) and talks to the [backend](https://github.com/zrzur/backend) over HTTP and WebSocket through [`@zrzur/sdk`](https://github.com/zrzur/sdk-js). The [desktop app](https://github.com/zrzur/native) for Windows, macOS and Linux is an app of its own; the phone app lives in [mobile](https://github.com/zrzur/mobile).
 
+## Read this before you star
+
+- Zrzur is a fork of [Stoat](https://github.com/stoatchat) (earlier Revolt), independent since autumn 2026. See [NOTICE](./NOTICE).
+- It is a volunteer project and still small. Some things are rough; tell us in an [issue](https://github.com/zrzur/web/issues).
+- End-to-end encrypted calls are tested in Chrome only.
+- New features come to the [desktop app](https://github.com/zrzur/native) first, then here.
+
 ## Features
 
 - Servers with text and voice channels, roles, permissions, threads and forums
