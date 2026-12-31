@@ -63,6 +63,8 @@ export function ChannelContextMenu(props: { channel: Channel }) {
     (props.channel.isForum &&
       forumUnread(client(), props.channel, isMuted).mentions > 0);
 
+  const post = () => !!props.channel.thread && !!props.channel.parent?.isForum;
+
   /**
    * Create a new invite
    */
@@ -158,7 +160,10 @@ export function ChannelContextMenu(props: { channel: Channel }) {
 
   return (
     <ContextMenu>
-      <PinContextMenuButton channel={props.channel} />
+      {/* a post is pinned in its forum, not in the channel list */}
+      <Show when={!post() || state.pins.isPinned(props.channel.id)}>
+        <PinContextMenuButton channel={props.channel} />
+      </Show>
       <Show when={hasNews() || props.channel.havePermission("InviteOthers")}>
         <Show when={hasNews()}>
           <ContextMenuButton icon={MdMarkChatRead} onClick={markAsRead}>
@@ -202,7 +207,13 @@ export function ChannelContextMenu(props: { channel: Channel }) {
         <ContextMenuDivider />
       </Show>
 
-      <Show when={props.channel.server?.havePermission("ManageChannel")}>
+      {/* new channels and categories are made in the channel list */}
+      <Show
+        when={
+          !props.channel.thread &&
+          props.channel.server?.havePermission("ManageChannel")
+        }
+      >
         <ContextMenuButton icon={MdAdd} onClick={createChannel}>
           <Trans>Create channel</Trans>
         </ContextMenuButton>
@@ -230,6 +241,12 @@ export function ChannelContextMenu(props: { channel: Channel }) {
           <Switch fallback={<Trans>Delete channel</Trans>}>
             <Match when={props.channel.type === "Group"}>
               <Trans>Leave group</Trans>
+            </Match>
+            <Match when={post()}>
+              <Trans>Delete post</Trans>
+            </Match>
+            <Match when={props.channel.thread}>
+              <Trans>Delete thread</Trans>
             </Match>
           </Switch>
         </ContextMenuButton>
