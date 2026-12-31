@@ -1082,14 +1082,16 @@ const Hero = styled("header", {
 });
 
 /**
- * The server's banner as a wide strip: 200 px high, as in the desktop app
- * showed, never the whole page (owner, 2026-11-27: whole was far too big).
- * A height chosen in the lobby design wins.
+ * The server's banner as a wide strip in its own shape, up to 320 px high:
+ * a strip of 200 showed only its middle (owner, 2026-12-31). Never the whole
+ * page (owner, 2026-11-27). A height chosen in the lobby design wins.
  */
 const BannerFrame = styled("div", {
   base: {
     position: "relative",
-    height: "var(--lobby-banner-height, 200px)",
+    aspectRatio: "3 / 1",
+    maxHeight: "320px",
+    height: "var(--lobby-banner-height, auto)",
     width: "100%",
     borderRadius: "var(--lobby-radius, 14px)",
     overflow: "hidden",
@@ -1116,15 +1118,35 @@ const BannerVeil = styled("div", {
   },
 });
 
-/** No banner: the lobby's colour running out into the page */
+/** No banner: ink field with violet + soft pink atmosphere */
 const BannerArt = styled("div", {
   base: {
-    height: "var(--lobby-banner-height, 200px)",
+    height: "var(--lobby-banner-height, 208px)",
     borderRadius: "var(--lobby-radius, 14px)",
     position: "relative",
     overflow: "hidden",
     background:
-      "var(--lobby-banner-paint, linear-gradient(135deg, color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 55%, transparent), var(--z-bg-chat)))",
+      "var(--lobby-banner-paint, radial-gradient(ellipse at 85% 10%, color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 65%, transparent), transparent 65%), linear-gradient(120deg, var(--z-bg-raised), color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 28%, var(--z-bg-chat))))",
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      width: "360px",
+      height: "360px",
+      border: "1px solid rgb(255 255 255 / 0.12)",
+      borderRadius: "50%",
+      insetInlineEnd: "-30px",
+      top: "-220px",
+    },
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      width: "360px",
+      height: "360px",
+      border: "1px solid rgb(255 255 255 / 0.08)",
+      borderRadius: "50%",
+      insetInlineEnd: "40px",
+      top: "-175px",
+    },
     _phone: { height: "clamp(100px, var(--lobby-banner-height), 180px)" },
   },
 });

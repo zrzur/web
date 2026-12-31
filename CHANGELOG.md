@@ -10,6 +10,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- Your profile in the settings: the name, the pronouns and the text about you are written on the card itself, see-through and at the same place, so nothing changes its colour or moves when you click.
+- Lobby: the server's banner has its own shape again (3 to 1, up to 320 px high) instead of a strip that showed only its middle.
 - Encrypted chats: this browser remembers which chats are encrypted (until you sign out). Messages, edits, forwards and calls there go out encrypted or not at all. Polls, stickers and invites cannot be sent in them yet, and the app says so. After this update, encrypted messages ask to be unlocked once more.
 - Calls: a set of icons of our own for the call's buttons (microphone, headphones, camera, sharing, room lock, hang up, answer), solid and larger, the same in the call, the voice panel, direct calls and the small call window, and the same as in the desktop app. Home is a house with a door.
 - Voice settings: each device with its volume in one box, and the microphone test right under it.
