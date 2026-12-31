@@ -43332,7 +43332,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "4a4df24f6ec724f9e7122902f770e6420ac8c5e9"
+      "commit": "7c6a233d7f6845fb774ed408c7c5598ffe9f3cf1"
     }
   ]
 }
