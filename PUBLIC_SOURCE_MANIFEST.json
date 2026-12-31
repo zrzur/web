@@ -6484,8 +6484,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/CreatePoll.tsx",
-      "sha256": "7cd366084370739611618203138690f644e54fa294de998c2ba9868fb2ce8420",
-      "bytes": 17301,
+      "sha256": "bac3c8085c2f0b0aeadd419830a2a5872770d8199a86a22924d9dc2edcee62e4",
+      "bytes": 17439,
       "category": "product-source-or-build-manifest"
     },
     {
