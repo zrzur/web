@@ -5,6 +5,7 @@ import { API, File as StoatFile } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
+import { humanFileSize } from "@revolt/ui/components/utils/files/humanFileSize";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 /**
@@ -29,7 +30,7 @@ const PICTURE_TYPES = [
   "image/avif",
 ];
 export function AnswerFiles(props: { files: API.File[] }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const [open, setOpen] = createSignal<{ name: string; src: string }>();
 
@@ -60,15 +61,6 @@ export function AnswerFiles(props: { files: API.File[] }) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
   }
-  const size = (bytes: number) =>
-    new Intl.NumberFormat(i18n().locale, {
-      style: "unit",
-      unit: bytes >= 1024 * 1024 ? "megabyte" : "kilobyte",
-      unitDisplay: "short",
-      maximumFractionDigits: 1,
-    }).format(
-      bytes >= 1024 * 1024 ? bytes / (1024 * 1024) : Math.max(1, bytes / 1024),
-    );
   const icon = (file: API.File): IconName => {
     if (file.content_type.startsWith("video/")) return "video-camera";
     if (file.content_type.startsWith("audio/")) return "music-note";
@@ -104,7 +96,7 @@ export function AnswerFiles(props: { files: API.File[] }) {
             </FileIcon>
             <span>
               <strong dir="auto">{file.filename}</strong>
-              <small>{size(file.size)}</small>
+              <small>{humanFileSize(file.size)}</small>
             </span>
             <Icon name="download-simple" size={16} />
           </FileLine>
