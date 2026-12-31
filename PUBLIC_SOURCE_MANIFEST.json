@@ -562,8 +562,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/forumPost.tsx",
-      "sha256": "e95dff410892390ba35613339211d3f7a197e8cccdfdb0d7d469d74f05ec150e",
-      "bytes": 1800,
+      "sha256": "cd67cabbbc4107e6e2bad39d5b6c6cbb680309a557f68fb6c376bb6a9ac84c5f",
+      "bytes": 1828,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6496,8 +6496,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/CreateThread.tsx",
-      "sha256": "235db7c0ca1501bbec2b5182502bb486553e5d77407ee4370ec56b703a4e0ca3",
-      "bytes": 6785,
+      "sha256": "3f0f9bf850fb26334a90f5b8d630eb51c539d4704f09619baa89a0517c3e7e9a",
+      "bytes": 6828,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6616,8 +6616,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/ForumTag.ts",
-      "sha256": "a69d15305232d1de71dc6414da49515a0a8f59e4682bb4ef84b957a08aea9b38",
-      "bytes": 946,
+      "sha256": "c9bd99bccc115be38b154e9c160f242d33ac11b4b9c7ebc7459031b9a8be9845",
+      "bytes": 974,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39910,8 +39910,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/ChannelHeader.tsx",
-      "sha256": "6f62dd9cef18bbae6c706616fead422c5da9434016d8d97086615596a9973d19",
-      "bytes": 34069,
+      "sha256": "cde90a7ae5bfa68319d82cfb2cd480de672b9e04428d19c75f6010bf9739466b",
+      "bytes": 34068,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39928,8 +39928,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/forum/FirstLine.tsx",
-      "sha256": "d1d950a3a63b41af0d8aa15bf8c3f30e44421937201170d799eaae013e100a72",
-      "bytes": 3712,
+      "sha256": "0ab5004a959a2bb1f7642f564f1ddf8543e20d5393e58bccf0f5900f856efb1a",
+      "bytes": 3723,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39940,8 +39940,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/forum/ForumChannel.tsx",
-      "sha256": "a28f749ee3f9cab3aa464ab72097bf6947d23ea88a045face4bfece22766f2fa",
-      "bytes": 20957,
+      "sha256": "77021743de01f5286155680c202b4759251d45b7ce1988bcf9feeace7fb23a30",
+      "bytes": 20996,
       "category": "product-source-or-build-manifest"
     },
     {
