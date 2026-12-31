@@ -46,8 +46,8 @@
     },
     {
       "path": ".github/workflows/source-check.yml",
-      "sha256": "dbf90591a8fcf1b504b0a72f3999272f51dc1635d79b8d3d69375e87bd8a4b74",
-      "bytes": 957,
+      "sha256": "726258b9efced17822d1b345b477296aa770ee0985d6c9c2fe6be94047840b45",
+      "bytes": 1096,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -280,8 +280,8 @@
     },
     {
       "path": "RELEASE.json",
-      "sha256": "315570e454cdf4930403d0891e3e587b2d4f486145d6db174105f789606fcf96",
-      "bytes": 281,
+      "sha256": "1c6036a2020bb47d439bc360413cd72583111f1697d10637203b848302c2bd03",
+      "bytes": 308,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -502,8 +502,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "00dc3ac3fee9a69fe56ae80940334de4081b43ebe6fef4feacae248c534f1694",
-      "bytes": 728,
+      "sha256": "33709e62a107175a395779a40deed1dc1981f1afdb88efadde04d5566438942a",
+      "bytes": 732,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39160,8 +39160,8 @@
     },
     {
       "path": "packages/client/scripts/release-integrity.test.mjs",
-      "sha256": "01c93abecd73e14aa8089a59b18f118d05a6a6aaa00a74ecd8efde5a92cda119",
-      "bytes": 8070,
+      "sha256": "016f23dec574a558cd82ef949cd93e64917661565dade135c542e3c0f27f1482",
+      "bytes": 8075,
       "category": "synthetic-test-source-or-fixture"
     },
     {
