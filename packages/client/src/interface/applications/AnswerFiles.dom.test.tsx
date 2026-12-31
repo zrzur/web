@@ -111,7 +111,7 @@ describe("the files sent as an answer", () => {
       () => (
         <I18nProvider i18n={i18n}>
           <AnswerFiles
-            files={[file("D1", "cv.pdf", "application/pdf", 3 * 1024 * 1024)]}
+            files={[file("D1", "cv.pdf", "application/pdf", 3_000_000)]}
           />
         </I18nProvider>
       ),

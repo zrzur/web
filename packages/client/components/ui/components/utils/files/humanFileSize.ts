@@ -14,9 +14,9 @@ export function humanFileSize(size: number) {
       numberingSystem: "latn",
     }).format(value);
 
-  if (size > 1e6) {
+  if (size >= 1e6) {
     return `${number(size / 1e6)} ${sizeUnit("MB")}`;
-  } else if (size > 1e3) {
+  } else if (size >= 1e3) {
     return `${number(size / 1e3)} ${sizeUnit("KB")}`;
   }
 

@@ -5,6 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
 import { MenuItem } from "@revolt/ui/components/design/Menu";
+import { humanFileSize } from "@revolt/ui/components/utils/files/humanFileSize";
 import { errorType } from "./adminApi";
 import {
   type SectionProps,
@@ -250,10 +251,7 @@ function Queue(props: SectionProps) {
                           ),
                         ],
                         [t`Kind`, item.release.entrypoint],
-                        [
-                          t`Size`,
-                          `${num(Math.ceil(item.release.size / 1024))} KB`,
-                        ],
+                        [t`Size`, humanFileSize(item.release.size)],
                         [t`Changes`, item.release.changelog],
                       ]}
                     />
