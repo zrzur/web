@@ -104,7 +104,7 @@ export function ActivityModal(props: DialogProps & BoxProps) {
             show={!!props.show}
             onClose={props.onClose}
             title={<Trans>Activities</Trans>}
-            actions={[{ text: <Trans>Close</Trans> }]}
+            actions={[{ text: <Trans>Close</Trans>, variant: "secondary" }]}
           >
             <span data-activity-box="room">
               <RoomCard link={v().link} pressed={props.onClose} />

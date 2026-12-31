@@ -50,6 +50,23 @@ describe("links to activities", () => {
   });
 });
 
+describe("the address the app was opened with", () => {
+  it("is read before anything changes it, and only once", async () => {
+    const id = "01JZZZZZZZZZZZZZZZZZZZZZZZ";
+    history.replaceState(
+      null,
+      "",
+      `/server/${id}/channel/${id}?activity=app&app=${id}`,
+    );
+    const { takeOpened } = await import("./opened");
+    history.replaceState(null, "", "/app");
+    expect(takeOpened()).toMatchObject({
+      room: { server: id, channel: id, kind: "app", app: id },
+    });
+    expect(takeOpened()).toBeUndefined();
+  });
+});
+
 describe("watch together", () => {
   it("plays only files of the file server and plain video ids", () => {
     for (const bad of [

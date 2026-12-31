@@ -108,7 +108,7 @@ export function RoomCard(props: {
   return (
     <Show when={channel()}>
       {(ch) => (
-        <Card data-activity-invite={how() ?? "unknown"}>
+        <Card data-activity-invite={how() ?? "unknown"} boxed={!!props.pressed}>
           <ActivitySign
             kind={props.link.kind}
             name={name()}
@@ -275,6 +275,8 @@ const Card = styled("div", {
   },
   variants: {
     tall: { true: { flexDirection: "column", alignItems: "stretch" } },
+    // as wide as the box it stands in
+    boxed: { true: { marginBlockStart: "0", maxWidth: "none" } },
   },
 });
 const Lines = styled("div", {

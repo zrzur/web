@@ -3,7 +3,7 @@
  * follows the server, draws the running activity and tells its page what it
  * may know.
  */
-import { createEffect, on, onCleanup, onMount } from "solid-js";
+import { createEffect, createSignal, on, onCleanup, onMount } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 
@@ -20,7 +20,15 @@ import { launch } from "./flow";
 import { type Facts, type VoiceFacts, noFacts, rightsOf } from "./known";
 import { mayRunIn } from "./mayRun";
 import { takeOpened } from "./opened";
-import { type Lent, attach, end, mine, session, tellPage } from "./store";
+import {
+  type Lent,
+  attach,
+  end,
+  mine,
+  session,
+  tellPage,
+  using,
+} from "./store";
 
 export default function ActivitiesRoot() {
   const client = useClient();
@@ -65,18 +73,26 @@ export default function ActivitiesRoot() {
     };
     onCleanup(attach(lent));
     onCleanup(setActivityLauncher((app, room) => void launch(app, room)));
-    const link = takeOpened();
-    if (link && "room" in link) {
-      const { server, channel } = link.room;
-      const ch = own.channels.get(channel);
-      // a room this person does not see: nothing is said of it
-      if (ch?.serverId === server && mayRunIn(own, ch)) {
-        // opened once; a reload does not ask again
-        if (location.pathname.includes(`/channel/${channel}`))
-          navigate(location.pathname, { replace: true });
-        lent.show({ view: "room", link: link.room });
-      }
-    }
+  });
+
+  // the address the app was opened with, once the room it names is here; a
+  // room this person does not see never comes, and nothing is said of it
+  const link = takeOpened();
+  const [named, setNamed] = createSignal(
+    link && "room" in link ? link.room : undefined,
+  );
+  const late = setTimeout(() => setNamed(undefined), 30_000);
+  onCleanup(() => clearTimeout(late));
+  createEffect(() => {
+    const room = named();
+    if (!room || !using()) return;
+    const ch = client().channels.get(room.channel);
+    if (ch?.serverId !== room.server || !mayRunIn(client(), ch)) return;
+    setNamed(undefined);
+    // opened once; a reload does not ask again
+    if (location.pathname.includes(`/channel/${room.channel}`))
+      navigate(location.pathname, { replace: true });
+    using()!.show({ view: "room", link: room });
   });
 
   // the call ending ends its activity too; one of a chat goes on
