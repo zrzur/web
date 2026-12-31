@@ -793,7 +793,7 @@ const row = cva({
 
     "&:hover, &:focus-visible": {
       outline: "none",
-      background: "var(--z-nav-hover)",
+      background: "var(--z-card-bg-hover)",
     },
     "&:active": { background: "var(--z-nav-selected)" },
     "&:focus-visible": { boxShadow: "inset 0 0 0 2px var(--z-focus)" },
@@ -891,17 +891,19 @@ const Actions = styled("div", {
 const SpamToggle = styled("button", {
   base: {
     alignSelf: "flex-start",
-    marginBlock: "var(--gap-md)",
-    paddingBlock: "var(--gap-sm)",
-    paddingInline: "var(--gap-md)",
+    marginBlock: "8px",
+    minHeight: "32px",
+    paddingInline: "12px",
     border: "none",
-    borderRadius: "var(--borderRadius-md)",
+    borderRadius: "var(--z-shape-button, 10px)",
     background: "transparent",
-    color: "var(--md-sys-color-primary)",
+    color: "var(--z-fg-secondary)",
     cursor: "pointer",
     font: "inherit",
-    fontSize: "14px",
-    _hover: { textDecoration: "underline" },
+    fontSize: "13px",
+    transition: "background-color 0.12s ease, color 0.12s ease",
+    _hover: { background: "var(--z-nav-hover)", color: "var(--z-fg-primary)" },
+    _phone: { minHeight: "44px" },
     _focusVisible: {
       outline: "2px solid var(--md-sys-color-primary)",
       outlineOffset: "2px",

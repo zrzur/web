@@ -266,7 +266,7 @@ const Track = styled("div", {
   base: {
     height: "6px",
     borderRadius: "999px",
-    background: "var(--z-selected, var(--z-bg-input))",
+    background: "var(--z-bg-input)",
     overflow: "hidden",
     "--fill": "var(--z-status-success)",
     "&[data-full]": { "--fill": "var(--z-status-warning)" },
