@@ -5224,8 +5224,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/es/messages.po",
-      "sha256": "8dedbf144f58118438fb8f07e7f7068eb3894032016e8593d4d975bd1feb25cd",
-      "bytes": 1838307,
+      "sha256": "aee5171115f89bbf8efce26a3c35f9e8318ed2d7f6aa641fd3fd17d1fc96b11c",
+      "bytes": 1838309,
       "category": "product-source-or-build-manifest"
     },
     {
