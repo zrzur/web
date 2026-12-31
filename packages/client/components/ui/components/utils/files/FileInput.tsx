@@ -47,7 +47,7 @@ interface Props {
   accept?: "image/*";
 
   imageAspect?: string;
-  imageRounded?: boolean;
+  imageRounded?: boolean | "server";
   imageJustify?: boolean;
   /** Preview height in px (default 96) */
   imageHeight?: number;
@@ -310,6 +310,10 @@ const ImagePreview = styled("div", {
       },
       false: {
         borderRadius: "10px",
+      },
+      // a server's rounded square: 14 of 48, as in the rail
+      server: {
+        borderRadius: "29.17%",
       },
     },
   },

@@ -4,6 +4,10 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { Channel } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import {
+  PostTags,
+  isForumPost,
+} from "@revolt/app/interface/channels/forumPost";
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
 import { useClient } from "@revolt/client";
 import { encryptedChats } from "@revolt/client/e2ee/registry";
@@ -44,21 +48,31 @@ export function ConversationStart(props: Props) {
             </Show>
           </ChannelName>
         </Show>
-        <Description>
-          <Switch
-            fallback={<Trans>This is the start of your conversation.</Trans>}
-          >
-            <Match when={props.channel.type === "SavedMessages"}>
-              <Trans>This is the start of your notes.</Trans>
-            </Match>
-            <Match when={official()}>
-              <Trans>
-                Official messages from the Zrzur team: answers from support and
-                decisions about your account.
-              </Trans>
-            </Match>
-          </Switch>
-        </Description>
+        <Show
+          when={!isForumPost(props.channel)}
+          fallback={
+            // a post begins with its tags, then its first message
+            <Tags>
+              <PostTags post={props.channel} />
+            </Tags>
+          }
+        >
+          <Description>
+            <Switch
+              fallback={<Trans>This is the start of your conversation.</Trans>}
+            >
+              <Match when={props.channel.type === "SavedMessages"}>
+                <Trans>This is the start of your notes.</Trans>
+              </Match>
+              <Match when={official()}>
+                <Trans>
+                  Official messages from the Zrzur team: answers from support
+                  and decisions about your account.
+                </Trans>
+              </Match>
+            </Switch>
+          </Description>
+        </Show>
         <E2eeStart channel={props.channel} />
       </Base>
     </Show>
@@ -198,6 +212,16 @@ const Base = styled("div", {
     gap: "4px",
 
     color: "var(--md-sys-color-on-surface)",
+  },
+});
+
+const Tags = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "6px",
+    fontSize: "13px",
+    lineHeight: "20px",
   },
 });
 

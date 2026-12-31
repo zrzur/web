@@ -723,7 +723,7 @@ const Item = styled("div", {
   base: {
     borderBlockStart: "1px solid var(--z-border-subtle)",
     "--kind": "var(--z-accent)",
-    "&[data-kind=create]": { "--kind": "var(--z-success, #55DCC8)" },
+    "&[data-kind=create]": { "--kind": "var(--z-status-success, #55DCC8)" },
     "&[data-kind=delete]": { "--kind": "var(--z-danger)" },
   },
 });
@@ -814,7 +814,7 @@ const Changes = styled("ul", {
     },
     "& li > span": { minWidth: "120px", color: "var(--z-fg-muted)" },
     "& del": { color: "var(--z-danger)", textDecoration: "line-through" },
-    "& ins": { color: "var(--z-success, #55DCC8)", textDecoration: "none" },
+    "& ins": { color: "var(--z-status-success, #55DCC8)", textDecoration: "none" },
     mdDown: { paddingInlineStart: "12px" },
   },
 });

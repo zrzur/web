@@ -844,7 +844,7 @@ const Form = styled("span", {
       borderRadius: "999px",
       background: "var(--z-fg-muted)",
     },
-    "& i[data-result=W]": { background: "var(--z-success, var(--z-accent))" },
+    "& i[data-result=W]": { background: "var(--z-status-success, var(--z-accent))" },
     "& i[data-result=L]": { background: "var(--md-sys-color-error)" },
   },
 });

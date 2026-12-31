@@ -13,9 +13,10 @@ import {
 import { ContextMenu, ContextMenuButton } from "./ContextMenu";
 
 /**
- * Context menu for server sidebar
+ * "Create channel" and "Create category", for who may; the server's own menu
+ * shows them too
  */
-export function ServerSidebarContextMenu(props: { server: Server }) {
+export function CreateChannelMenuItems(props: { server: Server }) {
   const { openModal } = useModals();
 
   /**
@@ -39,15 +40,24 @@ export function ServerSidebarContextMenu(props: { server: Server }) {
   }
 
   return (
+    <Show when={props.server?.havePermission("ManageChannel")}>
+      <ContextMenuButton icon={MdAdd} onClick={createChannel}>
+        <Trans>Create channel</Trans>
+      </ContextMenuButton>
+      <ContextMenuButton icon={MdCreateNewFolder} onClick={createCategory}>
+        <Trans>Create category</Trans>
+      </ContextMenuButton>
+    </Show>
+  );
+}
+
+/**
+ * Context menu for server sidebar
+ */
+export function ServerSidebarContextMenu(props: { server: Server }) {
+  return (
     <ContextMenu>
-      <Show when={props.server?.havePermission("ManageChannel")}>
-        <ContextMenuButton icon={MdAdd} onClick={createChannel}>
-          <Trans>Create channel</Trans>
-        </ContextMenuButton>
-        <ContextMenuButton icon={MdCreateNewFolder} onClick={createCategory}>
-          <Trans>Create category</Trans>
-        </ContextMenuButton>
-      </Show>
+      <CreateChannelMenuItems server={props.server} />
     </ContextMenu>
   );
 }

@@ -1,6 +1,6 @@
-import { Match, Switch, createSignal } from "solid-js";
+import { For, Match, Show, Switch, createMemo, createSignal } from "solid-js";
 
-import { Plural, Trans } from "@lingui/solid/macro";
+import { Trans } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
 import { useMutation, useQuery } from "@tanstack/solid-query";
 import {
@@ -8,16 +8,60 @@ import {
   PublicChannelInvite,
   ServerPublicInvite,
 } from "@zrzur/sdk/solid";
-import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
+import { visuallyHidden } from "styled-system/patterns";
 
 import { useClient } from "@revolt/client";
+import { serverFileUrl } from "@revolt/client/serverTags";
+import { interfaceDirection } from "@revolt/i18n/bidi";
+import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
-import { Avatar, Button, CircularProgress } from "@revolt/ui/components/design";
+import { Button } from "@revolt/ui/components/design";
+
+import { type ServerLook, ServerFace } from "../../profiles/ServerFace";
+
+import { inviteCodes } from "./inviteCodes";
 
 interface Props {
   code: string;
 }
+
+/** What the answer says beyond the library's class (servers from 27.1) */
+type Seen = Partial<
+  Record<"server_icon" | "server_banner", Parameters<typeof serverFileUrl>[1]>
+> & {
+  server_description?: string;
+  server_tags?: string[];
+  server_tag?: ServerLook["tag"];
+  online_count?: number;
+};
+
+/** The invitations of a message, a card for each, under its text */
+export function InviteCards(props: { content: string | undefined }) {
+  const instance = useInstance();
+  const codes = createMemo(() =>
+    inviteCodes(props.content, {
+      appOrigins: [instance.origin, window.location.origin],
+    }),
+  );
+  return (
+    <Show when={codes().length}>
+      <Stack>
+        <For each={codes()}>{(code) => <Invite code={code} />}</For>
+      </Stack>
+    </Show>
+  );
+}
+
+const Stack = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "8px",
+    marginBlock: "4px",
+  },
+});
 
 /**
  * Card for a server invite link posted in chat: the server, its members and
@@ -29,11 +73,15 @@ export function Invite(props: Props) {
   const { showError } = useModals();
 
   const query = useQuery(() => ({
-    queryKey: ["invite", props.code],
+    // apart from other readers of the invite: this one keeps the answer too
+    queryKey: ["invite-card", props.code],
     queryFn: () =>
       client()
         .api.get(`/invites/${props.code as ""}`)
-        .then((invite) => PublicChannelInvite.from(client(), invite)),
+        .then((answer) => ({
+          invite: PublicChannelInvite.from(client(), answer),
+          seen: answer as unknown as Seen,
+        })),
 
     retry: false,
     refetchInterval: false,
@@ -42,8 +90,11 @@ export function Invite(props: Props) {
     refetchOnWindowFocus: false,
   }));
 
-  const server = () =>
-    query.data instanceof ServerPublicInvite ? query.data : undefined;
+  const server = () => {
+    const invite = query.data?.invite;
+    return invite instanceof ServerPublicInvite ? invite : undefined;
+  };
+  const seen = () => query.data?.seen;
   const member = () => {
     const invite = server();
     return !!invite && !!client().servers?.has(invite.serverId);
@@ -64,113 +115,111 @@ export function Invite(props: Props) {
     },
   }));
 
+  const media = () => client().configuration?.features.autumn.url;
+
   return (
-    <Base data-invite-card data-state={state(query, server, member)}>
+    <Base
+      data-invite-card
+      data-state={state(query, server, member)}
+      dir={interfaceDirection()}
+    >
       <Switch
         fallback={
-          <>
-            <CircularProgress />
-            <Line>
+          // the card's own shape, so that nothing below it moves far
+          <Waiting role="status">
+            <Band />
+            <Mark />
+            <Bar style={{ width: "150px", height: "20px" }} />
+            <Bar style={{ width: "190px" }} />
+            <Bar style={{ width: "90px" }} />
+            <Bar data-button />
+            <span class={visuallyHidden()}>
               <Trans>Loading…</Trans>
-            </Line>
-          </>
+            </span>
+          </Waiting>
         }
       >
         <Match when={query.isError}>
-          <Info>
-            <Name>
-              <span>
-                <Trans>Invalid invite</Trans>
-              </span>
-            </Name>
-            <Line>
+          <Words>
+            <strong>
+              <Trans>Invalid invite</Trans>
+            </strong>
+            <span>
               <Trans>This invite has expired or doesn't exist.</Trans>
-            </Line>
-          </Info>
+            </span>
+          </Words>
         </Match>
         <Match when={server()}>
           {(invite) => (
-            <>
-              <Avatar
-                size={48}
-                src={invite().serverIcon?.previewUrl}
-                fallback={invite().serverName}
-              />
-              <Info>
-                <Name>
-                  <span>{invite().serverName}</span>
-                </Name>
-                <Line>
-                  <Switch
-                    fallback={
-                      <Plural
-                        value={invite().memberCount}
-                        one="# member"
-                        other="# members"
-                      />
+            <ServerFace
+              details
+              look={{
+                id: invite().serverId,
+                name: invite().serverName,
+                icon: serverFileUrl(media(), seen()?.server_icon, "icons"),
+                banner: serverFileUrl(
+                  media(),
+                  seen()?.server_banner,
+                  "banners",
+                ),
+                tag: seen()?.server_tag,
+                online: seen()?.online_count,
+                members: invite().memberCount,
+                description: seen()?.server_description,
+                tags: seen()?.server_tags,
+              }}
+            >
+              <Switch
+                fallback={
+                  <Button
+                    size="md"
+                    isDisabled={join.isPending}
+                    onPress={() => join.mutate()}
+                  >
+                    {needsApproval() ? (
+                      <Trans>Request to join</Trans>
+                    ) : (
+                      <Trans>Join</Trans>
+                    )}
+                  </Button>
+                }
+              >
+                <Match when={member()}>
+                  <Button
+                    size="md"
+                    onPress={() =>
+                      navigate(client().servers.get(invite().serverId)!.path)
                     }
                   >
-                    <Match when={member()}>
-                      <Trans>You're a member</Trans>
-                    </Match>
-                  </Switch>
-                </Line>
-              </Info>
-              <div class={action}>
-                <Switch
-                  fallback={
-                    <Button
-                      isDisabled={join.isPending}
-                      onPress={() => join.mutate()}
-                    >
-                      {needsApproval() ? (
-                        <Trans>Request to join</Trans>
-                      ) : (
-                        <Trans>Join</Trans>
-                      )}
-                    </Button>
-                  }
-                >
-                  <Match when={member()}>
-                    <Button
-                      variant="tonal"
-                      onPress={() =>
-                        navigate(client().servers.get(invite().serverId)!.path)
-                      }
-                    >
-                      <Trans>Open server</Trans>
-                    </Button>
-                  </Match>
-                  <Match when={requested()}>
-                    <Button isDisabled>
-                      <Trans>Requested</Trans>
-                    </Button>
-                  </Match>
-                </Switch>
-              </div>
-            </>
+                    <Trans>Go to server</Trans>
+                  </Button>
+                </Match>
+                <Match when={requested()}>
+                  <Button size="md" variant="tonal" isDisabled>
+                    <Trans>Requested</Trans>
+                  </Button>
+                </Match>
+              </Switch>
+            </ServerFace>
           )}
         </Match>
         <Match when={query.data}>
           {/* an invite of another kind: the invite page shows it */}
-          <Info>
-            <Name>
-              <span>
-                <Trans>Invite link</Trans>
-              </span>
-            </Name>
-            <Line>
+          <Words>
+            <strong>
+              <Trans>Invite link</Trans>
+            </strong>
+            <span>
               <Trans>Open this invite to see where it leads.</Trans>
-            </Line>
-          </Info>
-          <div class={action}>
+            </span>
             <Button
+              size="md"
               variant="tonal"
               onPress={() => navigate(`/invite/${props.code}`)}
             >
               <Trans>Open invite</Trans>
             </Button>
-          </div>
+          </Words>
         </Match>
       </Switch>
     </Base>
@@ -188,68 +237,84 @@ function state(
   return query.data ? "other" : "loading";
 }
 
+/** One width with the card of a server's tag */
 const Base = styled("div", {
   base: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: "12px",
-
-    maxWidth: "420px",
-    minHeight: "72px",
-    marginBlock: "4px",
-    padding: "12px 16px",
+    "--server-card-bg": "var(--z-box-bg)",
+    position: "relative",
+    width: "320px",
+    maxWidth: "100%",
+    overflow: "hidden",
     borderRadius: "var(--z-box-radius)",
-    _phone: { maxWidth: "100%", padding: "12px", rowGap: "12px" },
-
     background: "var(--z-box-bg)",
     border: "var(--z-box-border)",
+    color: "var(--z-fg-primary)",
+    _phone: { width: "100%" },
   },
 });
 
-const action = css({
-  flexShrink: 0,
-  marginInlineStart: "auto",
-  // phones: the button takes the card's whole width under the name, so the
-  // card reads as one block, not a name with a button left over
-  _phone: {
-    flexBasis: "100%",
-    marginInlineStart: 0,
-    "& > button": { width: "100%", minHeight: "44px" },
-  },
-});
-
-const Info = styled("div", {
+/** A card that has only words to say */
+const Words = styled("div", {
   base: {
-    // narrow chats: the button moves below instead of squeezing the text
-    flex: "1 1 160px",
-    minWidth: 0,
     display: "flex",
     flexDirection: "column",
     gap: "4px",
-  },
-});
-
-const Name = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    fontWeight: 600,
-    color: "var(--z-fg-primary)",
-
-    "& > span": {
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-  },
-});
-
-const Line = styled("div", {
-  base: {
+    padding: "16px",
     fontSize: "13px",
     lineHeight: "18px",
-    color: "var(--z-fg-muted)",
-    lineClamp: 2,
+    color: "var(--z-fg-secondary)",
+    "& strong": {
+      fontSize: "16px",
+      lineHeight: "22px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+    "& button": { marginBlockStart: "10px", width: "100%" },
+  },
+});
+
+const tint = "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)";
+
+const Waiting = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    padding: "0 16px 16px",
+  },
+});
+
+const Band = styled("div", {
+  base: {
+    height: "112px",
+    marginInline: "-16px",
+    marginBlockEnd: "36px",
+    background: tint,
+  },
+});
+
+const Mark = styled("div", {
+  base: {
+    position: "absolute",
+    top: "73px",
+    insetInlineStart: "19px",
+    width: "72px",
+    height: "72px",
+    borderRadius: "22px",
+    background: `linear-gradient(${tint}, ${tint}), var(--z-box-bg)`,
+    boxShadow: "0 0 0 5px var(--z-box-bg)",
+  },
+});
+
+const Bar = styled("div", {
+  base: {
+    height: "14px",
+    borderRadius: "6px",
+    background: tint,
+    "&[data-button]": {
+      height: "40px",
+      borderRadius: "10px",
+      marginBlockStart: "8px",
+    },
   },
 });

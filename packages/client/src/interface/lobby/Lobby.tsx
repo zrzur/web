@@ -608,7 +608,7 @@ function Lobby(props: { server: Server }) {
                       src={member.avatarURL ?? member.user?.avatarURL}
                       fallback={name()}
                     />
-                    <span>{name()}</span>
+                    <span dir="auto">{name()}</span>
                   </Arrival>
                 );
               }}
@@ -678,12 +678,16 @@ function Lobby(props: { server: Server }) {
       data-banner={appearance().banner_mode ?? "Server"}
       data-custom-surface={!!appearance().surface}
     >
-      <Header placement="primary">
-        <LobbyTitle>
-          <Icon name="house" size={20} />
-          {t`Lobby`}
-        </LobbyTitle>
-      </Header>
+      {/* the page begins with the banner; only phones have the bar, which
+          stands clear of their status bar */}
+      <PhoneBar>
+        <Header placement="primary">
+          <LobbyTitle>
+            <Icon name="house" size={20} />
+            {t`Lobby`}
+          </LobbyTitle>
+        </Header>
+      </PhoneBar>
       <Hero>
         <Show
           when={
@@ -1057,6 +1061,10 @@ const Page = styled("div", {
       "& *, & *::before, & *::after": { transition: "none !important" },
     },
   },
+});
+
+const PhoneBar = styled("div", {
+  base: { display: "none", _phone: { display: "block" } },
 });
 
 /** Title in the shared Header so its bottom edge lines up with the server bar */

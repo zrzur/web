@@ -36,7 +36,7 @@ import {
 } from "solid-js";
 import { styled } from "styled-system/jsx";
 import { useModals } from "..";
-import { Failure, IconPicker, PlusBadge, Progress } from "./ServerFlowParts";
+import { Failure, IconPicker, Progress } from "./ServerFlowParts";
 import {
   type EmojiSkip,
   type ImportFailure,
@@ -751,22 +751,17 @@ export function createServerImport(options: {
                   removeLabel={t`Remove server icon`}
                   imageJustify={false}
                   imageHeight={80}
+                  imageRounded="server"
                   hideMaxSize
                   maxSize={instance.limits().file_upload_size_limits["icons"]}
                   process={cropProcess({
                     ratio: 1,
                     ratioLabel: t`Square`,
                     openModal,
-                    circularMask: true,
                     allowModeToggle: false,
                     dialogTitle: t`Crop server icon`,
                   })}
                 />
-                <Show when={!group.controls.icon.value}>
-                  <PlusBadge aria-hidden="true">
-                    <Icon name="plus" size={14} />
-                  </PlusBadge>
-                </Show>
               </IconPicker>
               <fieldset
                 disabled={busy()}

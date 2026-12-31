@@ -79,7 +79,11 @@ export function postRead(
     readUpTo: entry?.lastMessageId,
     mentions: entry?.messageMentionIds.size ?? 0,
     ownLastMessage:
-      !!client.user && post.lastMessage?.authorId === client.user.id,
+      !!client.user &&
+      // nobody wrote in the post yet: its newest activity is its making
+      ((post.lastMessageId ?? post.id) === post.id
+        ? post.thread?.ownerId
+        : post.lastMessage?.authorId) === client.user.id,
     muted: isMuted(post),
   };
 }

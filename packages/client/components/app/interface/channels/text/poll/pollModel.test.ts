@@ -4,6 +4,7 @@ import {
   ANSWERS_MAX,
   POLL_DURATIONS,
   canEndPoll,
+  choose,
   draftProblem,
   moveItem,
   pollPercents,
@@ -11,8 +12,9 @@ import {
   pollTotal,
   pollWinners,
   pollsEnabled,
+  showsResults,
+  timeLeft,
   toDataPoll,
-  voteAction,
 } from "./pollModel";
 
 const answers = (...texts: string[]) =>
@@ -130,11 +132,36 @@ describe("results", () => {
   });
 });
 
-describe("voteAction", () => {
-  it("chooses an answer you did not choose and takes back one you did", () => {
-    expect(voteAction({ me: [2] }, 1)).toBe("vote");
-    expect(voteAction({ me: [2] }, 2)).toBe("unvote");
-    expect(voteAction({}, 2)).toBe("vote");
+describe("choose", () => {
+  it("keeps one answer, or as many as allowed", () => {
+    expect(choose([1], 2, false)).toEqual([2]);
+    expect(choose([2], 2, false)).toEqual([]);
+    expect(choose([1], 2, true)).toEqual([1, 2]);
+    expect(choose([1, 2], 1, true)).toEqual([2]);
+  });
+});
+
+describe("showsResults", () => {
+  it("covers the shares until somebody voted or asked", () => {
+    expect(showsResults(false, false, false, true)).toBe(false);
+    expect(showsResults(false, true, false, true)).toBe(true);
+    expect(showsResults(false, false, true, true)).toBe(true);
+    expect(showsResults(true, false, false, false)).toBe(true);
+    expect(showsResults(false, false, false, false)).toBe(true);
+  });
+});
+
+describe("timeLeft", () => {
+  const now = new Date("2026-12-31T12:00:00Z");
+  const at = (seconds: number) =>
+    timeLeft(new Date(+now + seconds * 1000).toISOString(), now);
+  it("says the largest whole unit", () => {
+    expect(at(7 * 86_400 - 5)).toEqual({ unit: "day", n: 7 });
+    expect(at(86_400 - 5)).toEqual({ unit: "day", n: 1 });
+    expect(at(5 * 3600 + 100)).toEqual({ unit: "hour", n: 5 });
+    expect(at(3600 - 5)).toEqual({ unit: "hour", n: 1 });
+    expect(at(90)).toEqual({ unit: "minute", n: 2 });
+    expect(at(-5)).toEqual({ unit: "minute", n: 1 });
   });
 });
 

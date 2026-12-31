@@ -13,23 +13,31 @@ import { type Message, pollClosed } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
-import { useTime } from "@revolt/i18n";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { Emoji } from "@revolt/markdown/emoji";
 import { useModals } from "@revolt/modal";
+import { Button } from "@revolt/ui/components/design";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { pollPercents, pollTotal, pollWinners, voteAction } from "./pollModel";
+import {
+  choose,
+  pollPercents,
+  pollTotal,
+  pollWinners,
+  showsResults,
+  timeLeft,
+} from "./pollModel";
 
 /**
- * A poll in the message list: each answer is a large row people press to
- * vote, with a bar, the share and the count; your own choice is marked.
- * Single-choice polls behave as radio buttons, multiple-choice ones as
- * checkboxes (arrow keys move between answers). Counts update live.
+ * A poll in the message list, working like the ones people know from
+ * Discord: first the answers with their marks at the end of the row, "Show
+ * results" and "Vote"; the bars, shares and counts come after voting, on
+ * "Show results", or when the poll is over. Single-choice polls behave as
+ * radio buttons, multiple-choice ones as checkboxes (arrow keys move between
+ * answers). Counts update live.
  */
 export function PollCard(props: { message: Message }) {
   const { t } = useLingui();
-  const dayjs = useTime();
   const { openModal } = useModals();
 
   const [now, setNow] = createSignal(new Date());
@@ -38,7 +46,10 @@ export function PollCard(props: { message: Message }) {
     onCleanup(() => clearInterval(timer));
   });
 
-  const [busy, setBusy] = createSignal<number>();
+  const [busy, setBusy] = createSignal(false);
+  // chosen but not sent yet, and whether the shares were asked for
+  const [chosen, setChosen] = createSignal<number[]>([]);
+  const [asked, setAsked] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
 
   const poll = () => props.message.poll!;
@@ -51,6 +62,9 @@ export function PollCard(props: { message: Message }) {
     !closed() &&
     !!props.message.channel?.havePermission("React") &&
     !(props.message.channel && threadIsReadOnly(props.message.channel));
+
+  const voted = () => !!poll().me?.length;
+  const results = () => showsResults(closed(), voted(), asked(), canVote());
 
   // Rows are keyed by answer id, not by the answer objects: every vote or
   // event brings a new poll object, and rebuilding the rows would drop the
@@ -70,20 +84,31 @@ export function PollCard(props: { message: Message }) {
     active() ?? poll().me?.find((id) => ids().includes(id)) ?? ids()[0];
   const rows = new Map<number, HTMLButtonElement>();
 
-  async function press(answer: number) {
+  function press(answer: number) {
+    if (results() || busy()) return;
+    setError(undefined);
+    setChosen(choose(chosen(), answer, !!poll().allow_multiselect));
+  }
+
+  /** "Vote" sends the chosen answers, "Remove vote" takes them all back */
+  async function send() {
     if (!canVote() || busy()) return;
-    setBusy(answer);
+    const mine = poll().me ?? [];
+    const vote = !mine.length;
+    setBusy(true);
     setError(undefined);
     try {
-      if (voteAction(poll(), answer) === "vote") {
-        await props.message.votePoll(answer);
-      } else {
-        await props.message.unvotePoll(answer);
+      // one request for each answer; what the server took before an error stays
+      for (const answer of vote ? chosen() : [...mine]) {
+        if (vote) await props.message.votePoll(answer);
+        else await props.message.unvotePoll(answer);
       }
+      setChosen([]);
+      setAsked(false);
     } catch (err) {
       setError(err);
     } finally {
-      setBusy(undefined);
+      setBusy(false);
     }
   }
 
@@ -108,21 +133,32 @@ export function PollCard(props: { message: Message }) {
 
   const votes = () =>
     t`${plural(total(), { one: "# vote", other: "# votes" })}`;
-  const ends = () => dayjs(poll().expires_at).fromNow();
+  const time = () => {
+    const { unit, n } = timeLeft(poll().expires_at, now());
+    const days = n;
+    if (unit === "day")
+      return t`${plural(days, { one: "# day", other: "# days" })}`;
+    if (unit === "hour")
+      return t`${plural(n, { one: "# hour", other: "# hours" })}`;
+    return t`${plural(n, { one: "# minute", other: "# minutes" })}`;
+  };
+  const left = () => t({ context: "poll", message: `${time()} left` });
 
   return (
     <Card data-testid="poll-card" aria-labelledby={`poll-${props.message.id}`}>
       <Question id={`poll-${props.message.id}`} dir="auto">
         {poll().question}
       </Question>
-      <Hint>
-        <Show
-          when={poll().allow_multiselect}
-          fallback={<Trans>Choose one answer</Trans>}
-        >
-          <Trans>Choose one or more answers</Trans>
-        </Show>
-      </Hint>
+      <Show when={!closed()}>
+        <Hint>
+          <Show
+            when={poll().allow_multiselect}
+            fallback={<Trans>Choose one answer</Trans>}
+          >
+            <Trans>Choose one or more answers</Trans>
+          </Show>
+        </Hint>
+      </Show>
       <Answers
         role={poll().allow_multiselect ? "group" : "radiogroup"}
         aria-labelledby={`poll-${props.message.id}`}
@@ -131,53 +167,65 @@ export function PollCard(props: { message: Message }) {
           {(id) => {
             const answer = () => answerOf(id);
             const mine = () => !!poll().me?.includes(id);
+            const won = () => winners().includes(id);
+            const picked = () => !results() && chosen().includes(id);
             return (
               <Row
                 ref={(el) => rows.set(id, el)}
                 type="button"
                 role={poll().allow_multiselect ? "checkbox" : "radio"}
-                aria-checked={mine()}
-                aria-disabled={!canVote()}
-                aria-busy={busy() === id}
+                aria-checked={mine() || picked()}
+                aria-disabled={results()}
+                aria-busy={busy()}
                 tabIndex={tabStop() === id ? 0 : -1}
-                data-mine={mine()}
-                data-winner={winners().includes(id) || undefined}
+                data-mine={mine() || picked()}
+                data-winner={won() || undefined}
                 data-testid="poll-answer"
                 onFocus={() => setActive(id)}
-                onClick={() => void press(id)}
+                onClick={() => press(id)}
                 onKeyDown={(event) => onKeyDown(event, id)}
               >
-                <Bar
-                  aria-hidden="true"
-                  data-mine={mine()}
-                  style={{ "inline-size": `${shareOf(id)}%` }}
-                />
-                <Mark
-                  aria-hidden="true"
-                  data-mine={mine()}
-                  data-multiple={!!poll().allow_multiselect}
-                >
-                  <Show when={mine()}>
-                    <Icon name="check" size={14} />
-                  </Show>
-                </Mark>
+                <Show when={results()}>
+                  <Bar
+                    aria-hidden="true"
+                    data-mine={mine()}
+                    data-winner={won() || undefined}
+                    style={{ "inline-size": `${shareOf(id)}%` }}
+                  />
+                </Show>
                 <Show when={answer().emoji}>
                   <AnswerEmoji aria-hidden="true">
                     <Emoji emoji={answer().emoji!} />
                   </AnswerEmoji>
                 </Show>
                 <AnswerText dir="auto">{answer().text}</AnswerText>
-                <Show when={winners().includes(id)}>
-                  <Winner aria-label={t`Most votes`}>
-                    <Icon name="medal" size={16} />
-                  </Winner>
-                </Show>
-                <Share>
-                  <span>{shareOf(id)}%</span>
+                <Show
+                  when={results()}
+                  fallback={
+                    <Mark
+                      aria-hidden="true"
+                      data-mine={picked()}
+                      data-multiple={!!poll().allow_multiselect}
+                    >
+                      <Show when={picked() && poll().allow_multiselect}>
+                        <Icon name="check" size={16} />
+                      </Show>
+                    </Mark>
+                  }
+                >
                   <Count>
                     {t`${plural(answer().count ?? 0, { one: "# vote", other: "# votes" })}`}
                   </Count>
-                </Share>
+                  <Share>{shareOf(id)}%</Share>
+                  <Show when={won() || mine()}>
+                    <Winner
+                      data-winner={won() || undefined}
+                      aria-label={won() ? t`Most votes` : undefined}
+                    >
+                      <Icon name={won() ? "medal" : "check"} size={20} />
+                    </Winner>
+                  </Show>
+                </Show>
               </Row>
             );
           }}
@@ -185,32 +233,73 @@ export function PollCard(props: { message: Message }) {
       </Answers>
       <Footer>
         <Status data-testid="poll-status">
-          <Show
-            when={closed()}
-            fallback={
-              <>
-                {votes()} · {t`Ends ${ends()}`}
-              </>
-            }
-          >
-            {votes()} · <Trans>Final results</Trans>
+          <Show when={total() > 0} fallback={<span>{votes()}</span>}>
+            <Voters
+              type="button"
+              data-testid="poll-voters"
+              title={t`See who voted`}
+              onClick={() =>
+                openModal({ type: "poll_voters", message: props.message })
+              }
+            >
+              {votes()}
+            </Voters>
           </Show>
+          <span aria-hidden="true">·</span>
+          <span>
+            <Show when={closed()} fallback={left()}>
+              <Trans context="poll">Poll closed</Trans>
+            </Show>
+          </span>
           {/* why the answers don't press, while the poll is open */}
           <Show when={!closed() && !canVote()}>
-            {" · "}
-            <Trans>You can't vote in this channel</Trans>
+            <span aria-hidden="true">·</span>
+            <span>
+              <Trans>You can't vote in this channel</Trans>
+            </span>
           </Show>
         </Status>
-        <Show when={total() > 0}>
-          <Link
-            type="button"
-            data-testid="poll-voters"
-            onClick={() =>
-              openModal({ type: "poll_voters", message: props.message })
-            }
-          >
-            <Trans>See who voted</Trans>
-          </Link>
+        <Show when={canVote()}>
+          <Actions>
+            <Show
+              when={!voted()}
+              fallback={
+                <Button
+                  size="sm"
+                  variant="text"
+                  isDisabled={busy()}
+                  onPress={() => void send()}
+                >
+                  <Trans>Remove vote</Trans>
+                </Button>
+              }
+            >
+              <Show
+                when={!asked()}
+                fallback={
+                  <Button
+                    size="sm"
+                    variant="text"
+                    onPress={() => setAsked(false)}
+                  >
+                    <Trans>Back to voting</Trans>
+                  </Button>
+                }
+              >
+                <Button size="sm" variant="text" onPress={() => setAsked(true)}>
+                  <Trans>Show results</Trans>
+                </Button>
+                <Button
+                  size="sm"
+                  variant="filled"
+                  isDisabled={busy() || !chosen().length}
+                  onPress={() => void send()}
+                >
+                  <Trans context="poll button">Vote</Trans>
+                </Button>
+              </Show>
+            </Show>
+          </Actions>
         </Show>
       </Footer>
       <Show when={error()}>
@@ -228,10 +317,10 @@ const Card = styled("section", {
     flexDirection: "column",
     gap: "8px",
     inlineSize: "100%",
-    maxInlineSize: "480px",
+    maxInlineSize: "440px",
     marginBlock: "4px",
-    padding: "12px",
-    borderRadius: "var(--z-box-radius)",
+    padding: "16px",
+    borderRadius: "8px",
     border: "var(--z-box-border)",
     background: "var(--z-box-bg)",
     minWidth: 0,
@@ -241,8 +330,8 @@ const Card = styled("section", {
 const Question = styled("h3", {
   base: {
     margin: 0,
-    fontSize: "15px",
-    lineHeight: "22px",
+    fontSize: "16px",
+    lineHeight: "20px",
     fontWeight: 600,
     color: "var(--z-fg-primary)",
     wordBreak: "break-word",
@@ -252,7 +341,8 @@ const Question = styled("h3", {
 const Hint = styled("p", {
   base: {
     margin: 0,
-    fontSize: "12px",
+    fontSize: "14px",
+    lineHeight: "18px",
     color: "var(--z-fg-muted)",
   },
 });
@@ -273,15 +363,17 @@ const Row = styled("button", {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    minHeight: "44px",
-    paddingBlock: "12px",
-    paddingInline: "12px",
-    borderRadius: "var(--z-radius-sm)",
+    minHeight: "50px",
+    paddingBlock: "8px",
+    paddingInline: "16px",
+    borderRadius: "8px",
     border: "1px solid var(--z-border-subtle)",
     background: "var(--z-bg-input)",
     color: "var(--z-fg-primary)",
     textAlign: "start",
     fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: 600,
     cursor: "pointer",
     transition: "border-color var(--z-motion-fast) var(--z-ease-standard)",
     "&:hover:not([aria-disabled='true'])": {
@@ -297,7 +389,7 @@ const Row = styled("button", {
     "&[aria-disabled='true']": { cursor: "default" },
     "&[aria-busy='true']": { opacity: 0.7 },
     "&[data-mine='true']": { borderColor: "var(--z-accent)" },
-    "&[data-winner] span[dir]": { fontWeight: 600 },
+    "&[data-winner]": { borderColor: "var(--z-status-success)" },
   },
 });
 
@@ -305,7 +397,8 @@ const Winner = styled("span", {
   base: {
     flexShrink: 0,
     display: "inline-flex",
-    "--z-icon-color": "var(--z-status-warning, var(--z-accent))",
+    "--z-icon-color": "var(--z-accent)",
+    "&[data-winner]": { "--z-icon-color": "var(--z-status-success)" },
   },
 });
 
@@ -318,24 +411,36 @@ const Bar = styled("span", {
     background: "var(--z-hover)",
     transition: "inline-size var(--z-motion-base) var(--z-ease-standard)",
     "&[data-mine='true']": { background: "var(--z-accent-muted)" },
+    "&[data-winner]": {
+      background: "color-mix(in srgb, var(--z-status-success) 22%, transparent)",
+    },
     "@media (prefers-reduced-motion: reduce)": { transition: "none" },
   },
 });
 
+/** What stands at the end of an answer while choosing: a ring with a dot, or
+ * a box with a tick where more than one may be chosen */
 const Mark = styled("span", {
   base: {
     flexShrink: 0,
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    inlineSize: "20px",
-    blockSize: "20px",
+    inlineSize: "24px",
+    blockSize: "24px",
     borderRadius: "var(--z-radius-pill)",
     border: "2px solid var(--z-border-strong)",
     "--z-icon-color": "var(--z-on-accent)",
-    "&[data-multiple='true']": { borderRadius: "var(--z-radius-xs)" },
-    "&[data-mine='true']": {
-      borderColor: "var(--z-accent)",
+    "&[data-mine='true']": { borderColor: "var(--z-accent)" },
+    "&[data-mine='true'][data-multiple='false']::after": {
+      content: '""',
+      inlineSize: "12px",
+      blockSize: "12px",
+      borderRadius: "var(--z-radius-pill)",
+      background: "var(--z-accent)",
+    },
+    "&[data-multiple='true']": { borderRadius: "6px" },
+    "&[data-mine='true'][data-multiple='true']": {
       background: "var(--z-accent)",
     },
   },
@@ -345,8 +450,12 @@ const AnswerEmoji = styled("span", {
   base: {
     flexShrink: 0,
     display: "inline-flex",
-    fontSize: "20px",
-    "& img": { inlineSize: "20px", blockSize: "20px" },
+    alignItems: "center",
+    justifyContent: "center",
+    inlineSize: "24px",
+    blockSize: "24px",
+    "--emoji-size": "24px",
+    "& img": { margin: 0 },
   },
 });
 
@@ -361,20 +470,20 @@ const AnswerText = styled("span", {
 const Share = styled("span", {
   base: {
     flexShrink: 0,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-end",
-    fontSize: "13px",
-    fontWeight: 600,
+    fontSize: "16px",
+    fontWeight: 700,
     fontVariantNumeric: "tabular-nums",
   },
 });
 
 const Count = styled("span", {
   base: {
+    flexShrink: 0,
     fontSize: "12px",
-    fontWeight: 400,
-    color: "var(--z-fg-muted)",
+    lineHeight: "16px",
+    fontWeight: 500,
+    color: "var(--z-fg-secondary)",
+    fontVariantNumeric: "tabular-nums",
   },
 });
 
@@ -385,25 +494,35 @@ const Footer = styled("div", {
     alignItems: "center",
     justifyContent: "space-between",
     gap: "8px",
+    minHeight: "32px",
   },
 });
 
 const Status = styled("span", {
   base: {
-    fontSize: "12px",
+    flex: "1 1 120px",
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "6px",
+    fontSize: "14px",
+    lineHeight: "20px",
     color: "var(--z-fg-muted)",
   },
 });
 
-const Link = styled("button", {
+const Actions = styled("div", {
+  base: { flexShrink: 0, display: "flex", alignItems: "center", gap: "8px" },
+});
+
+/** The number of votes: a press shows who voted */
+const Voters = styled("button", {
   base: {
-    minHeight: "24px",
-    padding: "0 4px",
+    padding: 0,
     border: "none",
     background: "transparent",
-    color: "var(--z-accent-text)",
-    fontSize: "12px",
-    fontWeight: 600,
+    color: "inherit",
+    font: "inherit",
     cursor: "pointer",
     borderRadius: "var(--z-radius-xs)",
     "&:hover": { textDecoration: "underline" },

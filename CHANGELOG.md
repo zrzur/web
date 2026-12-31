@@ -6,10 +6,21 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- Forums, as in the desktop app: every post shows who wrote it, its first line, its first picture and the reaction most people chose. Search in the titles, sort by last activity or by date, filter by several tags, load older posts, and pinned posts stay on top. A new post takes files. Right-click a post to rename it, change its tags, archive, lock or pin it. On a server before 27.1 the list works as before. Inside a post its tags stand at the top and whoever started it is marked "Author".
 - Message requests: a group at the top of the conversations holds first messages from people who are not friends.
 
 ### Changed
 
+- An invitation in a message is a full card: the banner, the icon, the name with the server's tag, who is online and how many members there are, since when, the description, keywords behind **Show details**, and one wide button. Up to five invitations in one message.
+- Cards of bots, gifts and events are equally wide.
+- Server lobby: no bar above the banner.
+- New channel, event, server, group and poll are made in steps, as in the desktop app: a line of steps on top, each choice with its sign and one line about it, and what was typed stays when going back.
+- Event cards have the width of the other link cards; messages of one person under the "New" line stay together; the sign for new members sits on the line of the name.
+- A server's picture is chosen and cropped in the shape servers have, a rounded square.
+- The server's menu has **Create channel** and **Create category**, for who may do so.
+- Cancel is a filled button beside the main one in every dialog.
+- Polls: choose first, then vote; the results on request, after voting or when the poll is over. What won stands out in green.
+- Right to left: a card made from a link starts on the right, also when the link is all there is.
 - Bots' cards are up to 600 px wide, as in the desktop app.
 - Embeds and bots' cards: the coloured stripe is equally wide to its ends and cut only by the card's corners, instead of thinning out along them. More room inside, titles and field names a size larger, a grey stripe where an embed has no colour.
 - A link to an event is a full card: its picture, when it is, how many are interested, a few lines about it, the server and the place, and **Interested**, which answers right there.
@@ -36,6 +47,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- The red number of a mention goes away when the message it was in is deleted.
 - File sizes read the same everywhere, in the unit of the language; a limit of exactly one megabyte is "1 MB".
 - The stripe of an embed takes a plain colour only.
 - Wrong words in the translations: Spanish said "Default permissions" where it meant "Everyone", French used one word for Cancel and Discard, Russian mixed genders in the theme mode; words with two meanings have a translation for each place, and French uses one kind of apostrophe.

@@ -74,6 +74,7 @@ vi.mock("@revolt/ui", () => {
         role="dialog"
         data-actions-at-end={props.actionsAtEnd ? "" : undefined}
       >
+        {props.steps}
         {props.children}
         <For each={props.actions}>
           {(action: any) => (
@@ -122,12 +123,22 @@ vi.mock("@revolt/ui", () => {
     ),
     FloatingSelect: (props: any) => <div>{props.children}</div>,
     MenuItem: (props: any) => <span>{props.children}</span>,
-    ChoiceCards: (props: any) => (
+    StepsLine: (props: any) => (
+      <p data-testid="steps">{`${props.now + 1}/${props.steps.length}`}</p>
+    ),
+    StepChoices: (props: any) => (
       <For each={props.options}>
         {(option: any) => (
-          <button type="button" onClick={() => props.onChange(option.value)}>
-            {option.label}
-          </button>
+          <>
+            <button
+              type="button"
+              data-chosen={props.value === option.value ? "" : undefined}
+              onClick={() => props.onChange(option.value)}
+            >
+              {option.label}
+            </button>
+            {props.value === option.value ? option.below : null}
+          </>
         )}
       </For>
     ),
@@ -193,6 +204,19 @@ afterEach(() => {
 });
 
 const flush = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
+/** Next, until the review or a step that has something missing */
+const toReview = () => {
+  // a new event has no place yet
+  if (atStep() === "1/6" && !document.querySelector("[data-chosen]"))
+    [...document.querySelectorAll("button")]
+      .find((button) => button.textContent === "Voice channel")!
+      .click();
+  for (let i = 0; i < 6; i++)
+    [...document.querySelectorAll("button")]
+      .find((button) => button.textContent === "Next")
+      ?.click();
+};
+const atStep = () => document.querySelector("[data-testid=steps]")!.textContent;
 
 describe("ServerEventEditor", () => {
   it("schedules one event however often Publish is pressed", async () => {
@@ -214,8 +238,10 @@ describe("ServerEventEditor", () => {
     )!;
     title.value = "Game night";
     title.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    toReview();
+    expect(atStep()).toBe("6/6");
     const schedule = [...document.querySelectorAll("button")].find(
-      (button) => button.textContent === "Publish",
+      (button) => button.textContent === "Create event",
     )!;
     schedule.click();
     schedule.click();
@@ -255,7 +281,8 @@ describe("ServerEventEditor", () => {
     title.dispatchEvent(new InputEvent("input", { bubbles: true }));
     press("Invited only");
     await flush();
-    press("Publish");
+    toReview();
+    expect(atStep()).toBe("4/6");
     await flush(50);
     expect(create).not.toHaveBeenCalled();
     expect(
@@ -278,14 +305,15 @@ describe("ServerEventEditor", () => {
       document.querySelector("[data-testid=server-event-invited-chosen]")!
         .textContent,
     ).toContain("Sara");
-    press("Publish");
+    toReview();
+    press("Create event");
     await flush(50);
     expect(create).toHaveBeenCalledTimes(1);
     expect(create.mock.calls[0][1].visibility).toBe("Invited");
     expect(create.mock.calls[0][1].invited).toEqual(["sara"]);
   });
 
-  it("puts the buttons at the end of the form, in the order Cancel, Save as draft, Publish", () => {
+  it("goes through the steps: Cancel and Next first, then Back, Save draft and Create event", () => {
     dispose = render(
       () => (
         <I18nProvider i18n={i18n}>
@@ -299,12 +327,24 @@ describe("ServerEventEditor", () => {
       ),
       document.getElementById("root")!,
     );
-    const dialog = document.querySelector("[role=dialog]")!;
-    expect(dialog.hasAttribute("data-actions-at-end")).toBe(true);
-    const labels = [...dialog.querySelectorAll(":scope > button")].map(
-      (button) => button.textContent,
-    );
-    expect(labels).toEqual(["Cancel", "Save draft", "Publish"]);
+    const labels = () =>
+      [...document.querySelectorAll("[role=dialog] > button")].map(
+        (button) => button.textContent,
+      );
+    expect(labels()).toEqual(["Cancel", "Next"]);
+    const title = document.querySelector<HTMLInputElement>(
+      "input[aria-label=Title]",
+    )!;
+    title.value = "Film night";
+    title.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    toReview();
+    expect(labels()).toEqual(["Back", "Save draft", "Create event"]);
+    // one step back: what was typed is still there
+    document
+      .querySelector<HTMLButtonElement>("[role=dialog] > button")!
+      .click();
+    expect(atStep()).toBe("5/6");
+    expect(title.value).toBe("Film night");
   });
 
   it("takes an own picture as the cover and uploads it with the event", async () => {
@@ -356,8 +396,9 @@ describe("ServerEventEditor", () => {
       document.querySelector("[data-testid=server-event-cover-own]"),
     ).not.toBeNull();
 
+    toReview();
     [...document.querySelectorAll("button")]
-      .find((button) => button.textContent === "Publish")!
+      .find((button) => button.textContent === "Create event")!
       .click();
     await flush(50);
     expect(fake.uploadFile).toHaveBeenCalledWith("banners", picture, "");
@@ -408,8 +449,9 @@ describe("ServerEventEditor", () => {
     )!;
     title.value = "   ";
     title.dispatchEvent(new InputEvent("input", { bubbles: true }));
-    pressButton("Publish");
+    toReview();
     await flush(50);
+    expect(atStep()).toBe("2/6");
     expect(create).not.toHaveBeenCalled();
     expect(problemText()).toContain("Write a title.");
   });
@@ -422,6 +464,7 @@ describe("ServerEventEditor", () => {
       event: draft(),
     });
     expect(document.body.textContent).not.toContain("Helpers");
+    toReview();
     pressButton("Save");
     await flush(50);
     expect(fake.serverEvents.edit).toHaveBeenCalledTimes(1);
@@ -433,7 +476,7 @@ describe("ServerEventEditor", () => {
   it("an event whose channel is gone asks where, instead of moving it", async () => {
     fake.serverEvents.edit.mockReset();
     open({ event: draft({ place: { type: "Voice", channel: "gone" } }) });
-    pressButton("Save");
+    toReview();
     await flush(50);
     expect(fake.serverEvents.edit).not.toHaveBeenCalled();
     expect(problemText()).toContain("Choose where it takes place.");

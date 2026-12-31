@@ -89,6 +89,8 @@ type Props = DialogProps & {
   /** @deprecated buttons show no icon any more */
   iconName?: IconName;
   title?: JSX.Element;
+  /** the line of steps above the title (`StepsLine`) */
+  steps?: JSX.Element;
   /** Short supporting copy under the title */
   description?: JSX.Element;
   /** Compact creation form layout, using the current Zrzur theme. */
@@ -323,6 +325,9 @@ export function Dialog(props: Props) {
 
   const actions = () => props.actions ?? [];
   const actionVariant = (action: DialogAction, index: number) => {
+    // Cancel is a filled button beside the main one, in every box
+    if (action.variant === "text" && action.placement !== "start")
+      return "secondary";
     if (action.variant) return action.variant;
     const list = actions();
     if (index === list.length - 1)
@@ -447,6 +452,7 @@ export function Dialog(props: Props) {
               onClick={(e) => e.stopPropagation()}
             >
               <Grabber data-sheet-drag aria-hidden="true" />
+              {props.steps}
               <Show when={props.title || props.description}>
                 <Header
                   data-dialog-header

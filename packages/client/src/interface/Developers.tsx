@@ -286,7 +286,7 @@ export function Developers() {
                         {" · "}
                         {/* the one place of the ID: it is also the OAuth2
                             client ID, so every tab shows it here */}
-                        <IdCopy id={bot().id} />
+                        <Trans>Application ID</Trans> <IdCopy id={bot().id} />
                       </Muted>
                     </div>
                   </AppHeader>

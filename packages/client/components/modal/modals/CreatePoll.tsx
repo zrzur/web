@@ -30,6 +30,7 @@ import {
   TextField,
   Toggle,
 } from "@revolt/ui";
+import { StepsLine } from "@revolt/ui/components/design/StepCard";
 import { CompositionMediaPicker } from "@revolt/ui/components/features/messaging/composition/picker/CompositionMediaPicker";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -63,6 +64,19 @@ export function CreatePollModal(
   let idempotencyKey = ulid();
 
   const problem = () => draftProblem(question(), answers);
+
+  // the question first, then how the poll runs (as in the desktop app)
+  const [step, setStep] = createSignal(0);
+  const [reached, setReached] = createSignal(0);
+  function go(to: number) {
+    if (to > 0 && problem()) {
+      setTried(true);
+      return;
+    }
+    setTried(false);
+    setStep(to);
+    setReached(Math.max(reached(), to));
+  }
   const phone = window.matchMedia(Breakpoint.phone).matches;
 
   const durationLabel = (hours: number) => {
@@ -126,8 +140,12 @@ export function CreatePollModal(
   }
 
   async function send() {
-    setTried(true);
-    if (problem() || sending()) return;
+    if (sending()) return;
+    if (problem()) {
+      setTried(true);
+      setStep(0);
+      return;
+    }
     setSending(true);
     setError(undefined);
     try {
@@ -150,25 +168,60 @@ export function CreatePollModal(
     <Dialog
       tone="create"
       iconName="poll"
-      size="md"
+      appearance="creation"
+      size="sm"
       show={props.show}
       onClose={props.onClose}
       persistent={!!question() || answers.some((a) => a.text)}
-      title={<Trans>Create poll</Trans>}
-      description={
-        <Trans>Ask a question and let people vote. Results update live.</Trans>
+      title={
+        step() === 0 ? t`What do you want to ask?` : t`How does the poll run?`
       }
-      actions={[
-        { variant: "text", text: <Trans>Cancel</Trans> },
-        {
-          text: <Trans>Post poll</Trans>,
-          onClick: () => {
-            void send();
-            return false;
-          },
-          isLoading: sending(),
-        },
-      ]}
+      description={
+        step() === 0
+          ? t`Write the question and at least two answers.`
+          : t`How long it stays open, and a look before you post it.`
+      }
+      steps={
+        <StepsLine
+          steps={[t`Question`, t`Settings`]}
+          now={step()}
+          reached={reached()}
+          onStep={go}
+        />
+      }
+      actions={
+        step() === 0
+          ? [
+              { variant: "text", text: <Trans>Cancel</Trans> },
+              {
+                text: <Trans>Next</Trans>,
+                onClick: () => {
+                  go(1);
+                  return false;
+                },
+              },
+            ]
+          : [
+              {
+                variant: "text",
+                placement: "start",
+                text: <Trans>Back</Trans>,
+                onClick: () => {
+                  go(0);
+                  return false;
+                },
+              },
+              { variant: "text", text: <Trans>Cancel</Trans> },
+              {
+                text: <Trans>Post poll</Trans>,
+                onClick: () => {
+                  void send();
+                  return false;
+                },
+                isLoading: sending(),
+              },
+            ]
+      }
       isDisabled={sending()}
       // the banner shows whenever this is set: only a real message, or nothing
       error={
@@ -179,7 +232,7 @@ export function CreatePollModal(
         ) : undefined
       }
     >
-      <Fields data-testid="create-poll">
+      <Fields data-testid="create-poll" hidden={step() !== 0}>
         <TextField
           variant="filled"
           autoFocus
@@ -334,7 +387,9 @@ export function CreatePollModal(
             </div>
           </Show>
         </Group>
+      </Fields>
 
+      <Fields data-testid="create-poll-settings" hidden={step() !== 1}>
         <FloatingSelect
           label={t`Open for`}
           value={String(duration())}
@@ -380,11 +435,12 @@ export function CreatePollModal(
           <For each={answers.filter((a) => a.text.trim())}>
             {(answer) => (
               <PreviewRow>
-                <PreviewMark data-multiple={multiple()} aria-hidden="true" />
                 <Show when={answer.emoji}>
                   <Emoji emoji={answer.emoji!} />
                 </Show>
                 <span>{answer.text}</span>
+                {/* at the row's end, as in the poll itself */}
+                <PreviewMark data-multiple={multiple()} aria-hidden="true" />
               </PreviewRow>
             )}
           </For>
@@ -397,6 +453,7 @@ export function CreatePollModal(
 
 const Fields = styled("div", {
   base: {
+    "&[hidden]": { display: "none" },
     display: "flex",
     flexDirection: "column",
     gap: "16px",
@@ -530,27 +587,31 @@ const PreviewRow = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    minHeight: "44px",
-    paddingBlock: "12px",
-    paddingInline: "12px",
-    borderRadius: "var(--z-radius-sm)",
+    minHeight: "50px",
+    paddingBlock: "8px",
+    paddingInline: "16px",
+    borderRadius: "8px",
     border: "1px solid var(--z-border-subtle)",
     background: "var(--z-bg-input)",
     fontSize: "14px",
+    lineHeight: "20px",
+    fontWeight: 600,
+    "--emoji-size": "24px",
     color: "var(--z-fg-primary)",
     wordBreak: "break-word",
-    "& img": { inlineSize: "20px", blockSize: "20px" },
+    "& > span:last-of-type": { marginInlineStart: "auto" },
+    "& img": { margin: 0 },
   },
 });
 
 const PreviewMark = styled("span", {
   base: {
     flexShrink: 0,
-    inlineSize: "16px",
-    blockSize: "16px",
+    inlineSize: "24px",
+    blockSize: "24px",
     borderRadius: "var(--z-radius-pill)",
     border: "2px solid var(--z-border-strong)",
-    "&[data-multiple='true']": { borderRadius: "var(--z-radius-xs)" },
+    "&[data-multiple='true']": { borderRadius: "6px" },
   },
 });
 

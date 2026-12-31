@@ -154,7 +154,7 @@ const SaveButton = styled("button", {
       color: "#fff",
     },
     "&[data-state='saved']": {
-      color: "var(--z-success, #3ba55c)",
+      color: "var(--z-status-success, #3ba55c)",
       background: "var(--z-bg-raised)",
       borderColor: "var(--z-border-subtle)",
     },

@@ -513,6 +513,10 @@ export type Modals =
       type: "import_theme";
     }
   | {
+      type: "rename_thread";
+      channel: Channel;
+    }
+  | {
       type: "create_thread";
       channel: Channel;
       /** start the thread from this message */

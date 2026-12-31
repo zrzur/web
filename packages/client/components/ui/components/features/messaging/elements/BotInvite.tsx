@@ -104,7 +104,9 @@ const Base = styled("div", {
     alignItems: "center",
     gap: "12px",
 
-    maxWidth: "420px",
+    // the width of every link card (event, gift, bot)
+    width: "432px",
+    maxWidth: "100%",
     marginBlock: "4px",
     padding: "12px 16px",
     borderRadius: "var(--z-box-radius)",

@@ -37,6 +37,7 @@ import {
 
 import { NotificationContextMenu } from "./shared/NotificationContextMenu";
 import { PinContextMenuButton } from "./shared/PinContextMenuButton";
+import { ThreadMenuEntries } from "./shared/ThreadMenuEntries";
 
 /**
  * Context menu for channels
@@ -61,6 +62,8 @@ export function ChannelContextMenu(props: { channel: Channel }) {
     !!props.channel.mentions?.size ||
     (props.channel.isForum &&
       forumUnread(client(), props.channel, isMuted).mentions > 0);
+
+  const post = () => !!props.channel.thread && !!props.channel.parent?.isForum;
 
   /**
    * Create a new invite
@@ -157,7 +160,10 @@ export function ChannelContextMenu(props: { channel: Channel }) {
 
   return (
     <ContextMenu>
-      <PinContextMenuButton channel={props.channel} />
+      {/* a post is pinned in its forum, not in the channel list */}
+      <Show when={!post() || state.pins.isPinned(props.channel.id)}>
+        <PinContextMenuButton channel={props.channel} />
+      </Show>
       <Show when={hasNews() || props.channel.havePermission("InviteOthers")}>
         <Show when={hasNews()}>
           <ContextMenuButton icon={MdMarkChatRead} onClick={markAsRead}>
@@ -170,6 +176,10 @@ export function ChannelContextMenu(props: { channel: Channel }) {
           </ContextMenuButton>
         </Show>
         <ContextMenuDivider />
+      </Show>
+
+      <Show when={props.channel.thread}>
+        <ThreadMenuEntries channel={props.channel} />
       </Show>
 
       <NotificationContextMenu channel={props.channel} />
@@ -197,7 +207,13 @@ export function ChannelContextMenu(props: { channel: Channel }) {
         <ContextMenuDivider />
       </Show>
 
-      <Show when={props.channel.server?.havePermission("ManageChannel")}>
+      {/* new channels and categories are made in the channel list */}
+      <Show
+        when={
+          !props.channel.thread &&
+          props.channel.server?.havePermission("ManageChannel")
+        }
+      >
         <ContextMenuButton icon={MdAdd} onClick={createChannel}>
           <Trans>Create channel</Trans>
         </ContextMenuButton>
@@ -226,6 +242,12 @@ export function ChannelContextMenu(props: { channel: Channel }) {
             <Match when={props.channel.type === "Group"}>
               <Trans>Leave group</Trans>
             </Match>
+            <Match when={post()}>
+              <Trans>Delete post</Trans>
+            </Match>
+            <Match when={props.channel.thread}>
+              <Trans>Delete thread</Trans>
+            </Match>
           </Switch>
         </ContextMenuButton>
       </Show>
@@ -251,7 +273,14 @@ export function ChannelContextMenu(props: { channel: Channel }) {
       <Show when={props.channel.server && !props.channel.server.owner?.self}>
         <ContextMenuDivider />
         <ContextMenuButton icon={MdReport} onClick={report} destructive>
-          <Trans>Report channel</Trans>
+          <Switch fallback={<Trans>Report channel</Trans>}>
+            <Match when={post()}>
+              <Trans>Report post</Trans>
+            </Match>
+            <Match when={props.channel.thread}>
+              <Trans>Report thread</Trans>
+            </Match>
+          </Switch>
         </ContextMenuButton>
       </Show>
     </ContextMenu>

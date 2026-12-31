@@ -5,6 +5,7 @@ import { styled } from "styled-system/jsx";
 /** A forum tag that can be switched on and off */
 export const Tag = styled("button", {
   base: {
+    "--emoji-size": "14px",
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
