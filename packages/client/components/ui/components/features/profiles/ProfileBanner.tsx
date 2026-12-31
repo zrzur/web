@@ -117,13 +117,16 @@ export function ProfileBanner(props: {
         <StatusSlot>
           <Show when={status()}>
             {/* the tooltip is the text: a custom emoji's code means nothing */}
-            <Bubble
-              dir="auto"
-              data-testid="profile-status-bubble"
-              title={props.user.status?.text ?? undefined}
-            >
-              <TextWithEmoji content={status()} />
-            </Bubble>
+            <Thought>
+              <Puff />
+              <Puff data-large />
+              <Bubble
+                data-testid="profile-status-bubble"
+                title={props.user.status?.text ?? undefined}
+              >
+                <TextWithEmoji content={status()} />
+              </Bubble>
+            </Thought>
           </Show>
         </StatusSlot>
         <Show when={props.edge}>
@@ -163,10 +166,10 @@ const Banner = styled("div", {
   base: {
     height: "var(--banner-height)",
     backgroundColor: "var(--profile-banner-bg, var(--z-bg-raised))",
-    // no banner: a quiet wash of the accent (or, on a themed profile, the
-    // profile's own colours show through)
+    // no banner: a wash of the accent, not grey (or, on a themed profile,
+    // the profile's own colours show through)
     backgroundImage:
-      "var(--profile-banner-fallback, var(--profile-avatar-banner, linear-gradient(135deg, var(--z-box-solid, var(--z-bg-raised)), var(--z-bg-app))))",
+      "var(--profile-banner-fallback, var(--profile-avatar-banner, linear-gradient(135deg, color-mix(in srgb, var(--z-accent) 55%, var(--z-bg-raised)), color-mix(in srgb, var(--z-accent) 18%, var(--z-bg-app)))))",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
@@ -228,25 +231,57 @@ const StatusSlot = styled("div", {
   },
 });
 
-/** Sits across the banner's edge, in a solid colour that reads over both */
-const Bubble = styled("p", {
+/**
+ * The status as a thought (owner, 2026-12-18): two dots rise from the picture
+ * to a round cloud, the small one lowest, across the banner's edge.
+ */
+const Thought = styled("div", {
   base: {
-    whiteSpace: "nowrap",
-    textOverflow: "ellipsis",
-    position: "relative",
+    display: "flex",
+    alignItems: "flex-end",
     width: "fit-content",
     maxWidth: "100%",
-    margin: 0,
     marginBlockStart: "-24px",
-    paddingBlock: "4px",
-    paddingInline: "12px",
+  },
+});
+
+/** The dark glass of the status and its dots; 56 % reads on any banner */
+const Puff = styled("i", {
+  base: {
+    flexShrink: 0,
+    width: "6px",
+    height: "6px",
+    marginInlineEnd: "3px",
+    borderRadius: "50%",
+    border: "1px solid rgb(255 255 255 / 18%)",
+    background: "color-mix(in srgb, #000 56%, transparent)",
+    "&[data-large]": {
+      width: "10px",
+      height: "10px",
+      marginInlineEnd: "4px",
+      marginBlockEnd: "7px",
+    },
+  },
+});
+
+const Bubble = styled("p", {
+  base: {
+    minWidth: 0,
+    whiteSpace: "nowrap",
+    textOverflow: "ellipsis",
+    margin: 0,
+    marginBlockEnd: "12px",
+    paddingBlock: "5px",
+    paddingInline: "14px",
     overflow: "hidden",
-    borderRadius: "var(--z-radius, 10px)",
+    // a cloud: round ends, tighter toward the dots
+    borderRadius: "14px",
+    borderEndStartRadius: "8px",
     // dark glass over the banner's edge: the banner and the card show
     // through, frosted, instead of a block of another colour (owner,
     // 2026-11-29); dark enough that white text reads on a pale banner
     border: "1px solid rgb(255 255 255 / 18%)",
-    background: "color-mix(in srgb, #000 42%, transparent)",
+    background: "color-mix(in srgb, #000 56%, transparent)",
     backdropFilter: "blur(12px) saturate(1.4)",
     fontSize: "12px",
     lineHeight: "16px",

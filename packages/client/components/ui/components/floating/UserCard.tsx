@@ -9,11 +9,11 @@ import { loaded } from "@revolt/common/lib/loaded";
 import { insertMention, isMentionClick } from "@revolt/keybinds/mention";
 import { useModals } from "@revolt/modal";
 
+import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 import {
   themeColours,
   userStyleOf,
 } from "@revolt/ui/components/features/profiles/userStyle";
-import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 
 import { Profile } from "../features";
 import { ProfileEffect } from "../features/profiles/effects/ProfileEffect";
@@ -143,22 +143,13 @@ export function UserCard(
                 size="card"
                 locked={locked()}
               />
-              {/* a bot's main action: under the name */}
-              <Show when={props.user.bot && !props.user.self}>
-                <Profile.Actions
-                  user={props.user}
-                  member={props.member}
-                  onClose={props.onClose}
-                  compact
-                />
-              </Show>
-
               <Profile.Body
                 user={props.user}
                 member={props.member}
                 profile={profile()}
                 loading={query.isLoading}
                 failed={query.isError}
+                onRetry={() => void query.refetch()}
                 bot={props.bot}
                 onClose={props.onClose}
               />

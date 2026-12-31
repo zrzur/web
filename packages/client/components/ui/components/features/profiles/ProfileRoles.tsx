@@ -78,11 +78,11 @@ export function ProfileRoles(props: {
               <button
                 type="button"
                 class={chip({ press: true })}
-                aria-label={t`Add role`}
-                title={t`Add role`}
                 onClick={openPicker}
               >
-                <Icon name="plus" size={14} />
+                <span>
+                  <Trans>Add role</Trans>
+                </span>
               </button>
             ) : undefined
           }

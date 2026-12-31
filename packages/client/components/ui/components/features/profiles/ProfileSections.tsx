@@ -17,6 +17,7 @@ import { styled } from "styled-system/jsx";
 
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { Button } from "../../design";
 import { ProfileActivity } from "../activity/ProfileActivity";
 
 import { ProfileBio } from "./ProfileBio";
@@ -72,6 +73,8 @@ export function ProfileBody(props: {
   profile?: UserProfile;
   loading?: boolean;
   failed?: boolean;
+  /** Loads the profile again after it failed */
+  onRetry?: () => void;
   /** Open the long text and show more of what is listed */
   full?: boolean;
   bot?: { owner?: string };
@@ -109,6 +112,19 @@ export function ProfileBody(props: {
                 <LoadError>
                   <Trans>Couldn't load this profile.</Trans>
                 </LoadError>
+                <Show when={props.onRetry}>
+                  <Retry>
+                    <Button
+                      size="sm"
+                      shape="square"
+                      variant="tonal"
+                      onPress={() => props.onRetry!()}
+                    >
+                      <Icon name="arrow-clockwise" size={16} />
+                      <Trans>Try again</Trans>
+                    </Button>
+                  </Retry>
+                </Show>
               </section>
             </Show>
             <Show when={!locked() && closed()}>
@@ -209,6 +225,10 @@ const PrivateNotice = styled("p", {
     "& span": { display: "flex", flexDirection: "column", gap: "2px" },
     "& strong": { color: "var(--z-fg-primary)", fontWeight: 600 },
   },
+});
+
+const Retry = styled("div", {
+  base: { display: "flex", marginBlockStart: "8px" },
 });
 
 const LoadError = styled("p", {
