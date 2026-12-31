@@ -544,8 +544,8 @@
     },
     {
       "path": "packages/client/components/activities/ActivityModal.tsx",
-      "sha256": "78ecc005f7dcbbea58c41cae90cadb4b39cac0cf95be5096e5191f3094a0900a",
-      "bytes": 27143,
+      "sha256": "773fb717569ad9e896b056c3b6ab4497e2d95a460092dfe8acdd425c994a21ad",
+      "bytes": 27165,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -556,8 +556,8 @@
     },
     {
       "path": "packages/client/components/activities/MessageCard.tsx",
-      "sha256": "dec7ee932b93c52783d8cf7f6ada660d739c3dfc132b99fd64bdaf569d227433",
-      "bytes": 8648,
+      "sha256": "4372cb4ea8da8b6b24e64034ab8eb38cbbe4c04c48cf39bc005edcf12c5a736a",
+      "bytes": 8777,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -574,8 +574,8 @@
     },
     {
       "path": "packages/client/components/activities/Root.tsx",
-      "sha256": "b6e85e590f4eb43579689bef228efd66db6866addbefc77a4bf4123cf762264a",
-      "bytes": 6017,
+      "sha256": "70319e6ca716f5ccd771e157d4f51fdbeacbf1815affd7039ec12e49d351f761",
+      "bytes": 6371,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -646,8 +646,8 @@
     },
     {
       "path": "packages/client/components/activities/links.dom.test.tsx",
-      "sha256": "a05aa0f0212b5e40bb3f953f3504376fe12790bec4839638ba362065020da830",
-      "bytes": 3944,
+      "sha256": "793890fe1ad28cfee8f7e01ae27a530a9a5046d0375d5c6291234863c12b7f8b",
+      "bytes": 4494,
       "category": "synthetic-test-source-or-fixture"
     },
     {
