@@ -562,8 +562,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/forumPost.tsx",
-      "sha256": "7599555180c3807966b1ddd5d7890d2b6eac81c6a0c0993e75253398ef5ddb88",
-      "bytes": 1762,
+      "sha256": "e95dff410892390ba35613339211d3f7a197e8cccdfdb0d7d469d74f05ec150e",
+      "bytes": 1800,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39910,8 +39910,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/ChannelHeader.tsx",
-      "sha256": "cde90a7ae5bfa68319d82cfb2cd480de672b9e04428d19c75f6010bf9739466b",
-      "bytes": 34068,
+      "sha256": "6f62dd9cef18bbae6c706616fead422c5da9434016d8d97086615596a9973d19",
+      "bytes": 34069,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39964,8 +39964,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/forum/unread.ts",
-      "sha256": "9ad1a9796ca21a75dd2da7460c0517ce858afb629a76854402d713bf38c5a59c",
-      "bytes": 6530,
+      "sha256": "13231c6afc795c928c87f617cce0942e9c0cdfc79872f620bab45dc7ed7710c4",
+      "bytes": 6696,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41710,8 +41710,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/ServerSidebar.tsx",
-      "sha256": "547d6685b69f6664b7e12dc664b014eea983f55b6d6d3a3c9e91b1b76c5e3659",
-      "bytes": 50600,
+      "sha256": "9d14f0784d7208fc83719259c7d67d7d05924bc36230700056f1974dc799cffc",
+      "bytes": 51098,
       "category": "product-source-or-build-manifest"
     },
     {
