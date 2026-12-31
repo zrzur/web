@@ -12753,66 +12753,6 @@
       "category": "product-source-or-build-manifest"
     },
     {
-      "path": "packages/client/likeapp/dbg.mjs",
-      "sha256": "4891381742003d3d6ef7d6e07254cfab45ee5155895217a5686214d18d187cca",
-      "bytes": 1506,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/index.html",
-      "sha256": "33228533e81060cb99b97f689ccf53484736dae1bcaa418fcf97cc90cde0e0ec",
-      "bytes": 334,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/main.tsx",
-      "sha256": "391495cf6bfec9527e0ffcb8b4d01514299f02462886557af215efc9e6a40c6f",
-      "bytes": 1690,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/parts.tsx",
-      "sha256": "adcb7915c64ca3fc0c61079b0f51f2f677c0519d01ce5b9b6beea95905948d25",
-      "bytes": 2555,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/pip.tsx",
-      "sha256": "10a7c8975e037d239d7428c545c301be9d21ba933a446f0693417083263af0c8",
-      "bytes": 412,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/shoot.mjs",
-      "sha256": "b368f019e1aad5b6e2bec5803691bbecada06e2a83c03f69488c8fb33fb229c8",
-      "bytes": 2148,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/stub/livekit.tsx",
-      "sha256": "c140c67412022abe8a4e0a0be25760aedf07f4356373de773de1d9e72d75f0f1",
-      "bytes": 1276,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/stub/misc.tsx",
-      "sha256": "b18baf8dd2583ef15e05943a90b34a02086e4dd948703b07f4d9657cfb63844f",
-      "bytes": 3176,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/stub/rtc.tsx",
-      "sha256": "14b4a588ae617a2af164868f3fc8e332f2cedc0e1d42e154116d2df2527a6cc3",
-      "bytes": 2529,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/likeapp/vite.config.ts",
-      "sha256": "5f17f3687b5ea16924dbf57fe395cea7e346009b72ac3f161be43353ae3772c3",
-      "bytes": 1876,
-      "category": "product-source-or-build-manifest"
-    },
-    {
       "path": "packages/client/lingui.config.ts",
       "sha256": "7ab79db744a97172de10d9ae269bacd00dd3e774c1aa5049b15954de22718ba9",
       "bytes": 723,
