@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "b528f9398488962e2bf43458b3daacc3eacf901058d4597c7510fc5c4d8ce59d",
-      "bytes": 310068,
+      "sha256": "4946ac59bc3905ed51426904fc410246262c620af1ae8b611eafad04e1a84def",
+      "bytes": 310128,
       "category": "public-documentation"
     },
     {
@@ -838,7 +838,7 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/interactions/MessageComponents.tsx",
-      "sha256": "3c0383995716700c5dd06f27e30a983c655b3c8fa43f4a205b06ea59030ebd86",
+      "sha256": "e3ab03257f78366d18bba47b6dca041b0790a85d3c4d844dbe35257b7921d173",
       "bytes": 46609,
       "category": "product-source-or-build-manifest"
     },
