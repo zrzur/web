@@ -49990,3 +49990,15 @@ msgstr "举报帖子"
 #: components/app/menus/ChannelContextMenu.tsx
 msgid "Report thread"
 msgstr "举报子区"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID"
+msgstr "应用 ID"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID copied"
+msgstr "已复制应用 ID"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The ID couldn't be copied. Try again."
+msgstr "无法复制 ID。请重试。"

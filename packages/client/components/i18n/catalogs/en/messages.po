@@ -51669,3 +51669,15 @@ msgstr "Report post"
 #: components/app/menus/ChannelContextMenu.tsx
 msgid "Report thread"
 msgstr "Report thread"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID"
+msgstr "Application ID"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID copied"
+msgstr "Application ID copied"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The ID couldn't be copied. Try again."
+msgstr "The ID couldn't be copied. Try again."

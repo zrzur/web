@@ -49990,3 +49990,15 @@ msgstr "Пожаловаться на публикацию"
 #: components/app/menus/ChannelContextMenu.tsx
 msgid "Report thread"
 msgstr "Пожаловаться на ветку"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID"
+msgstr "ID приложения"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID copied"
+msgstr "ID приложения скопирован"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The ID couldn't be copied. Try again."
+msgstr "Не удалось скопировать ID. Попробуйте ещё раз."

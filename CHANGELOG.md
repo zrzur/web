@@ -6,6 +6,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- Developers: the page of a bot or an activity shows its **Application ID**, with a button to copy it.
 - Forums, as in the desktop app: every post shows who wrote it, its first line, its first picture and the reaction most people chose. Search in the titles, sort by last activity or by date, filter by several tags, load older posts, and pinned posts stay on top. A new post takes files. Right-click a post to rename it, change its tags, archive, lock or pin it. On a server before 27.1 the list works as before. Inside a post its tags stand at the top and whoever started it is marked "Author".
 - Message requests: a group at the top of the conversations holds first messages from people who are not friends.
 

@@ -49990,3 +49990,15 @@ msgstr "Signaler le post"
 #: components/app/menus/ChannelContextMenu.tsx
 msgid "Report thread"
 msgstr "Signaler le fil"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID"
+msgstr "ID de l’application"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Application ID copied"
+msgstr "ID de l’application copié"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The ID couldn't be copied. Try again."
+msgstr "L’ID n’a pas pu être copié. Réessaie."
