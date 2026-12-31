@@ -12,10 +12,8 @@ import { SOURCE_CODE_URL } from "@revolt/common/lib/buildInfo";
 import { Language, Languages, OFFERED_LANGUAGES } from "@revolt/i18n/Languages";
 import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
-import { FloatingSelect, IconButton, MenuItem, iconSize } from "@revolt/ui";
+import { FloatingSelect, MenuItem } from "@revolt/ui";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
-
-import { dark_mode as MdDarkMode } from "@revolt/ui/icons/legacy";
 
 import { BrandName } from "@revolt/ui/components/design/BrandName";
 import { FlowBase } from "./flows/Flow";
@@ -942,16 +940,6 @@ export function AuthPage(props: { children?: JSX.Element }) {
 
               <TopbarActions>
                 <LanguagePicker />
-                <IconButton
-                  aria-label={t`Toggle colour theme`}
-                  onPress={() =>
-                    state.theme.setMode(
-                      state.theme.activeTheme.darkMode ? "light" : "dark",
-                    )
-                  }
-                >
-                  <MdDarkMode {...iconSize("20px")} />
-                </IconButton>
               </TopbarActions>
             </Topbar>
 
