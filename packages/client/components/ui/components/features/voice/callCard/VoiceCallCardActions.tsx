@@ -1,4 +1,4 @@
-import { JSX, Show, splitProps } from "solid-js";
+import { JSX, Show, createEffect, createSignal, splitProps } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import { cva } from "styled-system/css";
@@ -43,7 +43,13 @@ export function VoiceCallCardActions(props: {
   soundboard?: boolean;
   /** the floating card on a computer, in one of its sizes */
   card?: CardSize;
+  /** a shared screen in focus: the camera and the rest wait behind "More" */
+  essentials?: boolean;
+  /** those are open: the row stays */
+  onMore?: (open: boolean) => void;
 }) {
+  const [more, setMore] = createSignal(false);
+  createEffect(() => !props.essentials && setMore(false));
   const voice = useVoice();
   const state = useState();
   const { t } = useLingui();
@@ -56,7 +62,8 @@ export function VoiceCallCardActions(props: {
     props.size === "sm" ? 24 : props.card === "small" ? 16 : 18;
   /** camera, screen and more: not on a phone's pill nor on the small card */
   const every = () =>
-    props.size === "sm" || (!!props.card && props.card !== "small");
+    (props.size === "sm" || (!!props.card && props.card !== "small")) &&
+    (!props.essentials || more());
 
   return (
     <Actions
@@ -211,6 +218,18 @@ export function VoiceCallCardActions(props: {
           </ControlButton>
         </Show>
       </Show>
+      <Show when={props.essentials}>
+        <ControlButton
+          size={props.size}
+          tone={more() ? "on" : "neutral"}
+          label={t`More`}
+          aria-expanded={more()}
+          data-voice-control="more"
+          onClick={() => props.onMore?.(setMore((open) => !open))}
+        >
+          <Icon name="dots-three" size={iconSize()} />
+        </ControlButton>
+      </Show>
       <Show when={props.card === "small"}>
         {/* what the small card has no room for, and the sizes */}
         <span
@@ -252,6 +271,7 @@ type ControlProps = {
   onClick: () => void;
   children: JSX.Element;
   "aria-pressed"?: boolean;
+  "aria-expanded"?: boolean;
   "aria-haspopup"?: "menu";
   [data: `data-${string}`]: unknown;
 };
