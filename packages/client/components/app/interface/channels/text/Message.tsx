@@ -14,7 +14,7 @@ import {
 } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
-import { ActivityCard } from "@revolt/activities";
+import { ActivityCard, useActivityAlone } from "@revolt/activities";
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
@@ -191,6 +191,7 @@ export function Message(props: Props) {
    * Determine whether this message is only a GIF or a direct media link,
    * in which case the link text is hidden and just the media shows
    */
+  const activityAlone = useActivityAlone();
   const isOnlyGIF = () =>
     isOnlyGifLink(props.message.content, props.message.embeds) ||
     isOnlyMediaLink(props.message.content, props.message.embeds);
@@ -600,7 +601,13 @@ export function Message(props: Props) {
             >
               <EncryptedPlaceholder message={props.message} />
             </Match>
-            <Match when={props.message.content && !isOnlyGIF()}>
+            <Match
+              when={
+                props.message.content &&
+                !isOnlyGIF() &&
+                !activityAlone(props.message)
+              }
+            >
               <BreakText data-message-text>
                 <Markdown content={props.message.content!} />
               </BreakText>

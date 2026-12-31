@@ -236,13 +236,15 @@ let going = 0;
 
 /**
  * To the room, into its call, and into what runs there. An invitation never
- * opens anything new.
+ * opens anything new, unless `start` was pressed.
  */
 export async function goInto(to: {
   channel: string;
   kind: ActivityKind;
   app?: string;
   came: Came;
+  /** nothing runs there any more: ask whether to open this */
+  start?: AppCard;
 }) {
   const by = using();
   if (!by) return;
@@ -259,6 +261,9 @@ export async function goInto(to: {
   if (turn !== going || using() !== by || session()?.channel === to.channel)
     return;
   const all = runningIn(to.channel);
+  // they pressed "Start" on an invitation that was over
+  if (to.start && !all.length)
+    return showStart(to.channel, to.start, { came: to.came });
   if (compare(to.kind, to.app, all) === "runs") {
     const a = all.find(
       (a) =>

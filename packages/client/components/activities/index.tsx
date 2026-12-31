@@ -145,6 +145,23 @@ export function ActivityInList(props: { channel: Channel }) {
   );
 }
 
+/**
+ * Whether a message is nothing but a link to an activity in a room this
+ * person sees: its card stands in place of the link.
+ */
+export function useActivityAlone() {
+  const client = useClient();
+  return (message: Message) => {
+    if (!activitiesOn(client())) return false;
+    const link = readActivityLink(message.content);
+    if (!link || !("room" in link)) return false;
+    const channel = client().channels.get(link.room.channel);
+    return (
+      channel?.serverId === link.room.server && mayRunIn(client(), channel)
+    );
+  };
+}
+
 export function ActivityCard(props: { message: Message }) {
   const client = useClient();
   const link = () =>

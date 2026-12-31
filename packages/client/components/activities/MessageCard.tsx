@@ -168,6 +168,34 @@ export function RoomCard(props: {
               <Trans>Join</Trans>
             </Button>
           </Show>
+          <Show
+            when={
+              how() === "nothing" &&
+              props.link.kind === "app" &&
+              mayJoin() &&
+              card()
+            }
+          >
+            {(app) => (
+              <Button
+                size="sm"
+                variant="filled"
+                data-activity="invite-start"
+                onPress={() => {
+                  void goInto({
+                    channel: props.link.channel,
+                    kind: "app",
+                    app: props.link.app,
+                    came: props.link.came,
+                    start: app(),
+                  });
+                  props.pressed?.();
+                }}
+              >
+                <Trans>Start</Trans>
+              </Button>
+            )}
+          </Show>
         </Card>
       )}
     </Show>
