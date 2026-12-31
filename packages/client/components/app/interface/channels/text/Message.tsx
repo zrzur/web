@@ -92,6 +92,11 @@ const MessageSelectOverlay = lazy(() =>
     default: m.MessageSelectOverlay,
   })),
 );
+const InviteCards = lazy(() =>
+  import("@revolt/ui/components/features/messaging/elements/Invite").then(
+    (m) => ({ default: m.InviteCards }),
+  ),
+);
 const PollCard = lazy(() =>
   import("./poll/PollCard").then((m) => ({ default: m.PollCard })),
 );
@@ -651,6 +656,9 @@ export function Message(props: Props) {
             )}
           </For>
           <MessageEmbeds message={props.message} embeds={media().embeds} />
+          <Show when={props.message.content?.includes("://")}>
+            <InviteCards content={props.message.content} />
+          </Show>
         </ForwardedFrame>
         <Show when={props.message.poll}>
           <PollCard message={props.message} />

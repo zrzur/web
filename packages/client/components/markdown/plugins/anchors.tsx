@@ -25,7 +25,6 @@ import {
 import { Avatar, iconSize } from "@revolt/ui";
 import { BotInvite } from "@revolt/ui/components/features/messaging/elements/BotInvite";
 import { GiftLink } from "@revolt/ui/components/features/messaging/elements/GiftLink";
-import { Invite } from "@revolt/ui/components/features/messaging/elements/Invite";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
 import { EventLinkCard } from "../../../src/interface/events/EventLinkCard";
@@ -175,13 +174,8 @@ export function RenderAnchor(
         Array.isArray(remoteProps.children) &&
         remoteProps.children[0] === localProps.href &&
         !localProps.disabled;
-      if (plain && own.kind === "invite") {
-        return (
-          <CardSide>
-            <Invite code={own.code} />
-          </CardSide>
-        );
-      }
+      // an invite link stays a link: its card stands under the message
+      // (`InviteCards`), so that several links get a card each
       if (plain && own.kind === "gift") {
         return (
           <CardSide>

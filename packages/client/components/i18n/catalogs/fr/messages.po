@@ -49994,3 +49994,7 @@ msgstr "Signaler le fil"
 #: src/interface/Developers.tsx
 msgid "Application ID"
 msgstr "ID de l’application"
+
+#: components/ui/components/features/messaging/elements/InviteCards.tsx
+msgid "Show details"
+msgstr "Afficher les détails"

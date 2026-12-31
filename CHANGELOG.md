@@ -11,6 +11,9 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- An invitation in a message is a full card: the banner, the icon, the name with the server's tag, who is online and how many members there are, since when, the description, keywords behind **Show details**, and one wide button. Up to five invitations in one message.
+- Cards of bots, gifts and events are equally wide.
+- Server lobby: no bar above the banner.
 - Polls: choose first, then vote; the results on request, after voting or when the poll is over. What won stands out in green.
 - Right to left: a card made from a link starts on the right, also when the link is all there is.
 - Bots' cards are up to 600 px wide, as in the desktop app.
@@ -39,6 +42,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- The red number of a mention goes away when the message it was in is deleted.
 - File sizes read the same everywhere, in the unit of the language; a limit of exactly one megabyte is "1 MB".
 - The stripe of an embed takes a plain colour only.
 - Wrong words in the translations: Spanish said "Default permissions" where it meant "Everyone", French used one word for Cancel and Discard, Russian mixed genders in the theme mode; words with two meanings have a translation for each place, and French uses one kind of apostrophe.

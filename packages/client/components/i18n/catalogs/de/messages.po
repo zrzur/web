@@ -51675,3 +51675,7 @@ msgstr "Thread melden"
 #: src/interface/Developers.tsx
 msgid "Application ID"
 msgstr "Anwendungs-ID"
+
+#: components/ui/components/features/messaging/elements/InviteCards.tsx
+msgid "Show details"
+msgstr "Details anzeigen"

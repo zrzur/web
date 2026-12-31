@@ -51836,3 +51836,7 @@ msgstr "الإبلاغ عن الخيط"
 #: src/interface/Developers.tsx
 msgid "Application ID"
 msgstr "معرّف التطبيق"
+
+#: components/ui/components/features/messaging/elements/InviteCards.tsx
+msgid "Show details"
+msgstr "إظهار التفاصيل"

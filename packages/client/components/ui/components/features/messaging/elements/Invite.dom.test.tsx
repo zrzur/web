@@ -13,7 +13,19 @@ const servers = new Map<string, { path: string }>();
 
 vi.mock("@solidjs/router", () => ({ useNavigate: () => navigate }));
 vi.mock("@revolt/client", () => ({
-  useClient: () => () => ({ api, servers }),
+  useClient: () => () => ({ api, servers, configuration: undefined }),
+}));
+vi.mock("@revolt/i18n/bidi", () => ({ interfaceDirection: () => "ltr" }));
+vi.mock("@revolt/i18n/errors", () => ({ TranslatedError: () => <span /> }));
+vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <i /> }));
+vi.mock("@revolt/instance", () => ({
+  useInstance: () => ({ origin: "https://app.zrzur.com" }),
+}));
+vi.mock("@revolt/client/serverTags", () => ({
+  serverFileUrl: (_: unknown, file?: { _id: string }) => file?._id,
+}));
+vi.mock("../../profiles/ServerTag", () => ({
+  ServerTag: (props: { look: { tag: string } }) => <b>{props.look.tag}</b>,
 }));
 vi.mock("@revolt/modal", () => ({ useModals: () => ({ showError: vi.fn() }) }));
 vi.mock("@revolt/ui/components/design", () => ({
@@ -60,7 +72,8 @@ vi.mock("@zrzur/sdk/solid", () => {
   return { PublicChannelInvite, ServerPublicInvite, JoinRequestCreated };
 });
 
-import { Invite } from "./Invite";
+import { Invite, InviteCards } from "./Invite";
+import { inviteCodes } from "./inviteCodes";
 
 let dispose: (() => void) | undefined;
 
@@ -120,9 +133,8 @@ describe("Invite card", () => {
     servers.set("S1", { path: "/server/S1" });
     const card = await settled(setup());
     expect(card.dataset.state).toBe("member");
-    expect(card.textContent).toContain("You're a member");
     const button = card.querySelector("button")!;
-    expect(button.textContent).toBe("Open server");
+    expect(button.textContent).toBe("Go to server");
     button.click();
     expect(navigate).toHaveBeenCalledWith("/server/S1");
   });
@@ -144,5 +156,77 @@ describe("Invite card", () => {
     expect(card.dataset.state).toBe("other");
     card.querySelector("button")!.click();
     expect(navigate).toHaveBeenCalledWith("/invite/Dm8w7T5p");
+  });
+
+  it("says who is online, what the server is about, and opens the rest", async () => {
+    api.get.mockResolvedValue({
+      ...server,
+      server_id: "01KZ0000000000000000000000",
+      online_count: 5,
+      server_description: "Races and quiz nights. ".repeat(12),
+      server_tags: ["games"],
+      server_tag: { tag: "ARG", badge: "bee", colour: "#e0195f" },
+    });
+    const card = await settled(setup());
+    expect(card.textContent).toContain("5 online");
+    expect(card.textContent).toContain("Races and quiz nights");
+    expect(card.textContent).toContain("ARG");
+    expect(card.textContent).toMatch(/Since /);
+    // the keywords wait for the switch
+    expect(card.textContent).not.toContain("games");
+    const more = card.querySelector<HTMLElement>(
+      '[data-testid="server-card-more"]',
+    )!;
+    more.click();
+    expect(card.textContent).toContain("games");
+    expect(more.textContent).toBe("Hide details");
+  });
+
+  it("a message with two links has two cards", () => {
+    document.body.innerHTML = '<div id="root"></div>';
+    api.get.mockResolvedValue(server);
+    dispose = render(
+      () => (
+        <QueryClientProvider client={new QueryClient()}>
+          <I18nProvider i18n={i18n}>
+            <InviteCards content="https://zrzur.cc/lounge and https://zrzur.cc/arab" />
+          </I18nProvider>
+        </QueryClientProvider>
+      ),
+      document.getElementById("root")!,
+    );
+    expect(document.querySelectorAll("[data-invite-card]")).toHaveLength(2);
+  });
+});
+
+describe("inviteCodes", () => {
+  it("finds every invite link once", () => {
+    expect(inviteCodes("https://zrzur.cc/lounge")).toEqual(["lounge"]);
+    expect(
+      inviteCodes(
+        "تعالوا: https://zrzur.cc/lounge، و https://app.zrzur.com/invite/AbCd1234.",
+      ),
+    ).toEqual(["lounge", "AbCd1234"]);
+    expect(
+      inviteCodes("https://zrzur.cc/lounge\nhttps://zrzur.cc/lounge"),
+    ).toEqual(["lounge"]);
+    expect(inviteCodes("[join us](https://zrzur.cc/lounge)")).toEqual([
+      "lounge",
+    ]);
+    expect(inviteCodes("it`s https://zrzur.cc/lounge")).toEqual(["lounge"]);
+  });
+
+  it("makes no card where none was asked for", () => {
+    for (const text of [
+      "<https://zrzur.cc/lounge>",
+      "`https://zrzur.cc/lounge`",
+      "```\nhttps://zrzur.cc/lounge\n```",
+      "||https://zrzur.cc/lounge||",
+      "https://example.com/lounge",
+      "https://zrzur.cc.example.com/lounge",
+      "lounge",
+      "",
+    ])
+      expect(inviteCodes(text)).toEqual([]);
   });
 });

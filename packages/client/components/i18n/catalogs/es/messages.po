@@ -49994,3 +49994,7 @@ msgstr "Denunciar hilo"
 #: src/interface/Developers.tsx
 msgid "Application ID"
 msgstr "ID de la aplicación"
+
+#: components/ui/components/features/messaging/elements/InviteCards.tsx
+msgid "Show details"
+msgstr "Mostrar detalles"

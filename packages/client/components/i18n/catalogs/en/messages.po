@@ -51673,3 +51673,7 @@ msgstr "Report thread"
 #: src/interface/Developers.tsx
 msgid "Application ID"
 msgstr "Application ID"
+
+#: components/ui/components/features/messaging/elements/InviteCards.tsx
+msgid "Show details"
+msgstr "Show details"
