@@ -63,7 +63,8 @@ const TagLabel = styled("span", {
     gap: "4px",
     padding: "2px 8px",
     borderRadius: "var(--z-radius-pill)",
-    background: "var(--z-accent-muted)",
-    color: "var(--z-fg-primary)",
+    border: "var(--z-box-border)",
+    background: "var(--z-card-bg-hover)",
+    color: "var(--z-fg-secondary)",
   },
 });

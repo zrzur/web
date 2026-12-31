@@ -306,7 +306,7 @@ export function ChannelHeader(props: Props) {
                     props.channel.isForum
                   }
                 >
-                  <Icon name="note-pencil" size={22} />
+                  <Icon name="chats-circle" size={22} />
                 </Match>
                 <Match
                   when={
