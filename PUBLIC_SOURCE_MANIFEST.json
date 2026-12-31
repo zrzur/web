@@ -43198,14 +43198,14 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "sha256": "5e43b908e5a3303688b85f353179961427fcba61d45fb3e012390445eb8f1fda",
-      "bytes": 502522,
+      "sha256": "9f93246131764ab21364fe77198d3a18206cc90661b5cce32b7abf7e5d78a8cc",
+      "bytes": 501462,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "pnpm-workspace.yaml",
-      "sha256": "9723b874ef1313160e641eef86ba3a0b790805bd7b783e9ea6532c04b86e0643",
-      "bytes": 2562,
+      "sha256": "deb3510f122816eb6fa534f06e32c3d88bd9aeaa6b425cc5654af05409f2c7c4",
+      "bytes": 2666,
       "category": "product-source-or-build-manifest"
     },
     {
