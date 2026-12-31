@@ -50,8 +50,13 @@ function useOn() {
 
 export function Activities() {
   const client = useClient();
+  const me = () => {
+    // the person is a plain field: this is what tells that they came
+    client()?.ready?.();
+    return client()?.user?.id;
+  };
   return (
-    <Show when={activitiesOn(client()) && client()?.user?.id} keyed>
+    <Show when={activitiesOn(client()) && me()} keyed>
       <Root />
     </Show>
   );
@@ -62,7 +67,15 @@ export function ActivityLinkPage() {
   const client = useClient();
   const address = location.href;
   return (
-    <Show when={activitiesOn(client())} fallback={<Navigate href="/app" />}>
+    <Show
+      when={activitiesOn(client())}
+      fallback={
+        // not before the server has said what it has
+        <Show when={client()?.configured?.() ?? true}>
+          <Navigate href="/app" />
+        </Show>
+      }
+    >
       <OpenLink address={address} />
     </Show>
   );

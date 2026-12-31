@@ -212,4 +212,33 @@ describe("the server's settings", () => {
       expect(root.querySelector("[data-place]")).not.toBeNull(),
     );
   });
+
+  it("and the person after them", async () => {
+    const [ready, setReady] = createSignal(false);
+    const late = {
+      ...client({ room_activities: true }),
+      user: undefined as unknown,
+      ready,
+    };
+    h.client = late;
+    const root = show(() => <Gate.Activities />);
+    await settle();
+    expect(root.querySelector("[data-root]")).toBeNull();
+    late.user = { id: "ME" };
+    setReady(true);
+    await vi.waitFor(() =>
+      expect(root.querySelector("[data-root]")).not.toBeNull(),
+    );
+  });
+
+  it("a link stays open until they are there", async () => {
+    const [configured, setConfigured] = createSignal(false);
+    h.client = { ...client(undefined), configured };
+    const root = show(() => <Gate.ActivityLinkPage />);
+    await settle();
+    expect(root.querySelector("[data-to]")).toBeNull();
+    setConfigured(true);
+    await settle();
+    expect(root.querySelector("[data-to]")).not.toBeNull();
+  });
 });
