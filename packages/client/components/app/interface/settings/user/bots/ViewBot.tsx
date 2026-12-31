@@ -128,7 +128,6 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
   // eslint-disable-next-line solid/reactivity
   const profile = createProfileResource(props.bot.user!);
   const { openModal } = useModals();
-  const copy = useCopy();
   // eslint-disable-next-line solid/reactivity
   const [record] = useBotRecord(props.bot);
 
@@ -246,28 +245,6 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
           return (
             <>
               <SettingsSection title={<Trans>Account</Trans>}>
-                {/* what a game or bot names itself by, as "Application ID"
-                    elsewhere: `/activities/<id>`, `/applications/<id>/…` */}
-                <SettingsRow
-                  icon={<Icon name="hash" size={20} />}
-                  title={<Trans>Application ID</Trans>}
-                  description={<bdi dir="ltr">{props.bot.id}</bdi>}
-                  control={() => (
-                    <Button
-                      size="sm"
-                      variant="tonal"
-                      onPress={() =>
-                        void copy(
-                          props.bot.id,
-                          t`Application ID copied`,
-                          t`The ID couldn't be copied. Try again.`,
-                        )
-                      }
-                    >
-                      <Trans>Copy</Trans>
-                    </Button>
-                  )}
-                />
                 <SettingsRow
                   icon={<Icon name="at" size={20} />}
                   title={<Trans>Username</Trans>}

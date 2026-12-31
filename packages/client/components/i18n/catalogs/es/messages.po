@@ -49991,14 +49991,6 @@ msgstr "Denunciar publicación"
 msgid "Report thread"
 msgstr "Denunciar hilo"
 
-#: components/app/interface/settings/user/bots/ViewBot.tsx
+#: src/interface/Developers.tsx
 msgid "Application ID"
 msgstr "ID de la aplicación"
-
-#: components/app/interface/settings/user/bots/ViewBot.tsx
-msgid "Application ID copied"
-msgstr "ID de la aplicación copiado"
-
-#: components/app/interface/settings/user/bots/ViewBot.tsx
-msgid "The ID couldn't be copied. Try again."
-msgstr "No se ha podido copiar el ID. Inténtalo de nuevo."

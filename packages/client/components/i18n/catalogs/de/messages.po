@@ -51672,14 +51672,6 @@ msgstr "Beitrag melden"
 msgid "Report thread"
 msgstr "Thread melden"
 
-#: components/app/interface/settings/user/bots/ViewBot.tsx
+#: src/interface/Developers.tsx
 msgid "Application ID"
 msgstr "Anwendungs-ID"
-
-#: components/app/interface/settings/user/bots/ViewBot.tsx
-msgid "Application ID copied"
-msgstr "Anwendungs-ID kopiert"
-
-#: components/app/interface/settings/user/bots/ViewBot.tsx
-msgid "The ID couldn't be copied. Try again."
-msgstr "Die ID konnte nicht kopiert werden. Versuch es noch einmal."
