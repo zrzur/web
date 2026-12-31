@@ -71,6 +71,19 @@ mdui-circular-progress {
   }
 }
 
+/* the mark while the app starts: a calm breath, as in the desktop app */
+@keyframes zMarkBreath {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
 @keyframes zSpin {
   to {
     transform: rotate(360deg);

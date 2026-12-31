@@ -225,7 +225,7 @@ const Files = styled("div", {
     alignItems: "center",
     gap: "6px",
     minWidth: 0,
-    marginBlockStart: "4px",
+    _phone: { marginBlockStart: "4px" },
     fontSize: "13px",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "var(--z-icon-neutral)",
@@ -248,9 +248,18 @@ const Actions = styled("div", {
     display: "flex",
     alignItems: "center",
     flexShrink: 0,
-    marginBlock: "-8px",
-    marginInlineEnd: "-8px",
-    _phone: { marginBlock: "-10px", marginInlineEnd: "-10px" },
+    gap: "4px",
+    marginInlineEnd: 0,
+    // a small quiet button, 28 px (a finger keeps its larger one)
+    "@media (min-width: 601px)": {
+      "& > button": {
+        width: "28px !important",
+        minWidth: "28px !important",
+        height: "28px !important",
+        borderRadius: "8px !important",
+      },
+    },
+    _phone: { gap: 0, marginBlock: "-10px", marginInlineEnd: "-10px" },
   },
 });
 
@@ -267,11 +276,12 @@ export const TitleRow = styled("div", {
 /** Small heading over a group of entries */
 export const Section = styled("h3", {
   base: {
-    margin: "8px 4px 0",
-    fontSize: "13px",
+    margin: 0,
+    padding: "6px 12px 4px",
+    fontSize: "12px",
     fontWeight: 600,
     color: "var(--z-fg-muted)",
     // as the day titles of the mentions page
-    _phone: { margin: 0, padding: "10px 12px 4px" },
+    _phone: { fontSize: "13px", padding: "10px 12px 4px" },
   },
 });
