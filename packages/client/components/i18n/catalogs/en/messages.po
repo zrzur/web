@@ -51559,3 +51559,47 @@ msgstr "Large card"
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Invite to voice"
 msgstr "Invite to voice"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Search posts"
+msgstr "Search posts"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Recent activity"
+msgstr "Recent activity"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Date posted"
+msgstr "Date posted"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename thread"
+msgstr "Rename thread"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename post"
+msgstr "Rename post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Archive post"
+msgstr "Archive post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Reopen post"
+msgstr "Reopen post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Lock post"
+msgstr "Lock post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unlock post"
+msgstr "Unlock post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Pin post"
+msgstr "Pin post"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unpin post"
+msgstr "Unpin post"

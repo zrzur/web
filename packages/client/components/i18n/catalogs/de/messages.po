@@ -51561,3 +51561,47 @@ msgstr "Große Karte"
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Invite to voice"
 msgstr "Zum Sprachkanal einladen"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Search posts"
+msgstr "Beiträge suchen"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Recent activity"
+msgstr "Letzte Aktivität"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Date posted"
+msgstr "Erstellungsdatum"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename thread"
+msgstr "Thread umbenennen"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename post"
+msgstr "Beitrag umbenennen"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Archive post"
+msgstr "Beitrag archivieren"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Reopen post"
+msgstr "Beitrag wieder öffnen"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Lock post"
+msgstr "Beitrag sperren"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unlock post"
+msgstr "Beitrag entsperren"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Pin post"
+msgstr "Beitrag anheften"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unpin post"
+msgstr "Beitrag lösen"

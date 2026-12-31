@@ -51722,3 +51722,47 @@ msgstr "بطاقة كبيرة"
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Invite to voice"
 msgstr "دعوة إلى المحادثة الصوتية"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Search posts"
+msgstr "ابحث في المنشورات"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Recent activity"
+msgstr "آخر نشاط"
+
+#: src/interface/channels/forum/ForumChannel.tsx
+msgid "Date posted"
+msgstr "تاريخ النشر"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename thread"
+msgstr "إعادة تسمية الخيط"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Rename post"
+msgstr "إعادة تسمية المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Archive post"
+msgstr "أرشفة المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Reopen post"
+msgstr "إعادة فتح المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Lock post"
+msgstr "قفل المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unlock post"
+msgstr "فتح قفل المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Pin post"
+msgstr "تثبيت المنشور"
+
+#: components/app/menus/shared/ThreadMenuEntries.tsx
+msgid "Unpin post"
+msgstr "إلغاء تثبيت المنشور"

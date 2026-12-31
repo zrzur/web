@@ -37,6 +37,7 @@ import {
 
 import { NotificationContextMenu } from "./shared/NotificationContextMenu";
 import { PinContextMenuButton } from "./shared/PinContextMenuButton";
+import { ThreadMenuEntries } from "./shared/ThreadMenuEntries";
 
 /**
  * Context menu for channels
@@ -170,6 +171,10 @@ export function ChannelContextMenu(props: { channel: Channel }) {
           </ContextMenuButton>
         </Show>
         <ContextMenuDivider />
+      </Show>
+
+      <Show when={props.channel.thread}>
+        <ThreadMenuEntries channel={props.channel} />
       </Show>
 
       <NotificationContextMenu channel={props.channel} />

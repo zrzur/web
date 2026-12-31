@@ -190,6 +190,11 @@ const EditBotUsernameModal = windowPart(() =>
     default: m.EditBotUsernameModal,
   })),
 );
+const RenameThreadModal = windowPart(() =>
+  import("./modals/RenameThread").then((m) => ({
+    default: m.RenameThreadModal,
+  })),
+);
 const CreateThreadModal = windowPart(() =>
   import("./modals/CreateThread").then((m) => ({
     default: m.CreateThreadModal,
@@ -612,6 +617,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <InteractionsEndpointModal {...modalProps} />;
     case "create_thread":
       return <CreateThreadModal {...modalProps} />;
+    case "rename_thread":
+      return <RenameThreadModal {...modalProps} />;
     case "edit_server_folder":
       return <EditServerFolderModal {...modalProps} />;
     case "remove_member":

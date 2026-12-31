@@ -5,15 +5,20 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { validTagEmoji } from "@revolt/app/interface/settings/channel/tagEmoji";
+import { useClient } from "@revolt/client";
 import { showThread } from "@revolt/client/threadPanel";
 import { useDevice } from "@revolt/common";
 import { TranslatedError } from "@revolt/i18n/errors";
+import { useInstance } from "@revolt/instance";
 import { Emoji } from "@revolt/markdown/emoji";
 import { useNavigate, useSmartParams } from "@revolt/routing";
 import { Dialog, DialogProps, Form2 } from "@revolt/ui";
 
+import { pagesKnown } from "../../../src/interface/channels/forum/posts";
+
 import { Modals } from "../types";
 import { Tag } from "./ForumTag";
+import { PostFiles } from "./PostFiles";
 
 /**
  * Start a thread in a channel (from a message, or with a first message), or
@@ -26,6 +31,9 @@ export function CreateThreadModal(
   const navigate = useNavigate();
   const params = useSmartParams();
   const { layout } = useDevice();
+  const client = useClient();
+  const instance = useInstance();
+  const [files, setFiles] = createSignal<File[]>([]);
   // shown in this dialog, under the fields, so nothing typed is lost
   const [error, setError] = createSignal<unknown>();
 
@@ -33,13 +41,19 @@ export function CreateThreadModal(
   const forum = props.channel.forum;
   const group = createFormGroup({
     name: createFormControl(props.name ?? "", { required: true }),
-    content: createFormControl("", { required: !!forum }),
+    content: createFormControl(""),
     tags: createFormControl<string[]>([]),
   });
   /* eslint-enable solid/reactivity */
 
   const tagsMissing = () =>
     !!forum?.requireTag && group.controls.tags.value.length === 0;
+
+  /** A post starts with words or files */
+  const empty = () =>
+    !!forum && !group.controls.content.value.trim() && !files().length;
+  const takesFiles = () =>
+    !!forum && pagesKnown() && props.channel.havePermission("UploadFiles");
 
   function toggleTag(id: string) {
     const tags = group.controls.tags.value;
@@ -49,14 +63,20 @@ export function CreateThreadModal(
   }
 
   async function onSubmit() {
-    if (tagsMissing()) return;
+    if (tagsMissing() || empty()) return;
     setError(undefined);
     try {
       const content = group.controls.content.value.trim();
+      const attachments: string[] = [];
+      for (const file of files())
+        attachments.push(
+          await client().uploadFile("attachments", file, instance.mediaUrl),
+        );
       const thread = await props.channel.createThread({
         name: group.controls.name.value.trim(),
         message: props.message?.id,
         content: content || undefined,
+        attachments: attachments.length ? attachments : undefined,
         tags: forum ? group.controls.tags.value : undefined,
       });
       props.onClose();
@@ -97,7 +117,7 @@ export function CreateThreadModal(
             void onSubmit();
             return false;
           },
-          isDisabled: !Form2.canSubmit(group) || tagsMissing(),
+          isDisabled: !Form2.canSubmit(group) || tagsMissing() || empty(),
         },
       ]}
       isDisabled={group.isPending}
@@ -120,6 +140,9 @@ export function CreateThreadModal(
               control={group.controls.content}
               label={forum ? t`Post text` : t`First message (optional)`}
             />
+          </Show>
+          <Show when={takesFiles()}>
+            <PostFiles files={files()} set={setFiles} busy={group.isPending} />
           </Show>
           <Show when={forum?.tags.length}>
             <fieldset>
