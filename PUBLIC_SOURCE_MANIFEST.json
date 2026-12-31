@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "60aec24409fe4c88d931d0d87e3920e0dcfdca5510eec0a5681aaecdca43bdc0",
-      "bytes": 311960,
+      "sha256": "c1f3c9cafb7cba7a0e39b94b34f4028c1f48f06ab69f181c9ad04bf2d5f5e8b5",
+      "bytes": 312128,
       "category": "public-documentation"
     },
     {
@@ -622,8 +622,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Message.tsx",
-      "sha256": "940351858c73f81ad8c5ba9884d16af20b5210eeb0b5d4d17980cbcd039d5e14",
-      "bytes": 25187,
+      "sha256": "78911880a492b4b3577dfeed915528f6e46dbf60e533897360d001e40e457adf",
+      "bytes": 25292,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -676,8 +676,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Messages.tsx",
-      "sha256": "fdc9e38d1691d73702fcef8ef8189e990f3636599c8f2fcc24b984c370586bbb",
-      "bytes": 29230,
+      "sha256": "f7bcd5354eef6adb9cbfff832af68f990302e085feed550d115b773c8103ca2a",
+      "bytes": 29378,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41422,8 +41422,8 @@
     },
     {
       "path": "packages/client/src/interface/events/EventLinkCard.tsx",
-      "sha256": "26950c08f29e03ff6e88aa29504ecc22f77ca326823dc0d62f3c38d953f4615b",
-      "bytes": 14071,
+      "sha256": "cffb7f428b9e7bb089d5931d600649dd850636d2c5e37b25f3f2360c300f18fc",
+      "bytes": 14167,
       "category": "product-source-or-build-manifest"
     },
     {
