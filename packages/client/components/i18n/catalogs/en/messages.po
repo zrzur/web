@@ -51620,3 +51620,52 @@ msgstr "The post and all of its messages"
 
 msgid "The thread and all of its messages"
 msgstr "The thread and all of its messages"
+
+msgctxt "poll"
+msgid "{0} left"
+msgstr "{0} left"
+
+msgctxt "poll"
+msgid "Poll closed"
+msgstr "Poll closed"
+
+msgctxt "poll button"
+msgid "Vote"
+msgstr "Vote"
+
+msgctxt "message label"
+msgid "Poll"
+msgstr "Poll"
+
+msgid "Remove vote"
+msgstr "Remove vote"
+
+msgid "Back to voting"
+msgstr "Back to voting"
+
+msgid "{n, plural, one {# hour} other {# hours}}"
+msgstr "{n, plural, one {# hour} other {# hours}}"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute post"
+msgstr "Mute post"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute post"
+msgstr "Unmute post"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute thread"
+msgstr "Mute thread"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute thread"
+msgstr "Unmute thread"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report post"
+msgstr "Report post"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report thread"
+msgstr "Report thread"

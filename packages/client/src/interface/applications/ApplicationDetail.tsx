@@ -768,10 +768,10 @@ const VoteButton = styled("button", {
     },
     "&[data-vote=yes][aria-pressed=true]": {
       borderColor:
-        "color-mix(in srgb, var(--z-status-success, var(--z-success)) 55%, transparent)",
+        "color-mix(in srgb, var(--z-status-success, var(--z-status-success)) 55%, transparent)",
       background:
-        "color-mix(in srgb, var(--z-status-success, var(--z-success)) 14%, transparent)",
-      "--z-icon-color": "var(--z-status-success, var(--z-success))",
+        "color-mix(in srgb, var(--z-status-success, var(--z-status-success)) 14%, transparent)",
+      "--z-icon-color": "var(--z-status-success, var(--z-status-success))",
     },
     "&[data-vote=no][aria-pressed=true]": {
       borderColor: "color-mix(in srgb, var(--z-danger) 55%, transparent)",

@@ -80,6 +80,7 @@ import {
   MessageComponents,
   placedAttachments,
 } from "./interactions/MessageComponents";
+import { PollLabel } from "./poll/PollLabel";
 
 import { MessageEmbeds } from "./MessageEmbeds";
 import { isSelecting } from "./messageSelection";
@@ -397,6 +398,11 @@ export function Message(props: Props) {
               }}
             </For>
           </>
+        }
+        label={
+          <Show when={props.message.poll}>
+            <PollLabel />
+          </Show>
         }
         info={
           <>

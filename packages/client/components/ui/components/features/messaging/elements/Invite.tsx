@@ -93,6 +93,7 @@ export function Invite(props: Props) {
             <>
               <Avatar
                 size={48}
+                shape="rounded-square"
                 src={invite().serverIcon?.previewUrl}
                 fallback={invite().serverName}
               />

@@ -49941,3 +49941,52 @@ msgstr "该帖子及其所有消息"
 
 msgid "The thread and all of its messages"
 msgstr "该子区及其所有消息"
+
+msgctxt "poll"
+msgid "{0} left"
+msgstr "还剩 {0}"
+
+msgctxt "poll"
+msgid "Poll closed"
+msgstr "投票已结束"
+
+msgctxt "poll button"
+msgid "Vote"
+msgstr "投票"
+
+msgctxt "message label"
+msgid "Poll"
+msgstr "投票"
+
+msgid "Remove vote"
+msgstr "撤回投票"
+
+msgid "Back to voting"
+msgstr "返回投票"
+
+msgid "{n, plural, one {# hour} other {# hours}}"
+msgstr "{n, plural, other {# 小时}}"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute post"
+msgstr "将帖子静音"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute post"
+msgstr "取消帖子静音"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute thread"
+msgstr "将子区静音"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute thread"
+msgstr "取消子区静音"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report post"
+msgstr "举报帖子"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report thread"
+msgstr "举报子区"

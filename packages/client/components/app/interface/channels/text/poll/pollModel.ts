@@ -126,12 +126,44 @@ export function pollPercents(poll: Counted): number[] {
   return floors;
 }
 
-/** Pressing an answer chooses it, or takes it back if it is yours */
-export function voteAction(
-  poll: { me?: number[] | null },
+/**
+ * The answers chosen so far, after pressing `answer`: one at a time, or any
+ * number where the poll allows it. Pressing a chosen one takes it back.
+ */
+export function choose(
+  chosen: number[],
   answer: number,
-): "vote" | "unvote" {
-  return poll.me?.includes(answer) ? "unvote" : "vote";
+  multiple: boolean,
+): number[] {
+  if (chosen.includes(answer)) return chosen.filter((id) => id !== answer);
+  return multiple ? [...chosen, answer] : [answer];
+}
+
+/**
+ * Whether the card shows the shares: after voting, when asked for, when the
+ * poll is over, and to people who can't vote
+ */
+export const showsResults = (
+  closed: boolean,
+  voted: boolean,
+  asked: boolean,
+  canVote: boolean,
+) => closed || voted || asked || !canVote;
+
+/**
+ * How long a poll still runs, in its largest whole unit; a minute of slack,
+ * so a poll just posted for 24 hours says a day, not 23 hours
+ */
+export function timeLeft(
+  end: string,
+  now: Date,
+): { unit: "day" | "hour" | "minute"; n: number } {
+  const left = Math.max(0, Math.floor((+new Date(end) - +now) / 1000));
+  if (left >= 86_400 - 60)
+    return { unit: "day", n: Math.max(1, Math.floor((left + 60) / 86_400)) };
+  if (left >= 3600 - 60)
+    return { unit: "hour", n: Math.max(1, Math.floor((left + 60) / 3600)) };
+  return { unit: "minute", n: Math.max(1, Math.ceil(left / 60)) };
 }
 
 /** The author ends their own open poll; Manage Messages ends anyone's */

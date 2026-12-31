@@ -87,6 +87,11 @@ type Props = CommonProps & {
   timestamp: Date | JSX.Element;
 
   /**
+   * A mark after the time (what kind of message it is)
+   */
+  label?: JSX.Element;
+
+  /**
    * Date message was edited at
    */
   edited?: Date;
@@ -730,6 +735,7 @@ export function MessageContainer(props: Props) {
                     </span>
                   </Show>
                 </NonBreakingText>
+                {props.label}
               </Row>
             </Show>
             <Content>{props.children}</Content>

@@ -273,7 +273,14 @@ export function ChannelContextMenu(props: { channel: Channel }) {
       <Show when={props.channel.server && !props.channel.server.owner?.self}>
         <ContextMenuDivider />
         <ContextMenuButton icon={MdReport} onClick={report} destructive>
-          <Trans>Report channel</Trans>
+          <Switch fallback={<Trans>Report channel</Trans>}>
+            <Match when={post()}>
+              <Trans>Report post</Trans>
+            </Match>
+            <Match when={props.channel.thread}>
+              <Trans>Report thread</Trans>
+            </Match>
+          </Switch>
         </ContextMenuButton>
       </Show>
     </ContextMenu>

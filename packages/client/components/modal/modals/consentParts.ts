@@ -113,7 +113,7 @@ export const Allow = styled("ul", {
       gap: "10px",
       fontSize: "14px",
       color: "var(--z-fg-primary)",
-      "--z-icon-color": "var(--z-success, var(--z-accent))",
+      "--z-icon-color": "var(--z-status-success, var(--z-accent))",
     },
   },
 });

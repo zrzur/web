@@ -7,6 +7,7 @@ import { MessageContextMenu, useMessage } from "@revolt/app";
 import { useInAppBrowser } from "@revolt/app/interface/features";
 import { useOpenBeside } from "@revolt/app/interface/openBeside";
 import { useClient } from "@revolt/client";
+import { interfaceDirection } from "@revolt/i18n/bidi";
 import { DefaultHost, useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import {
@@ -119,6 +120,14 @@ function inAppScope(link: URL, root: string): boolean {
   );
 }
 
+/**
+ * A card stands on the interface's side. The paragraph around it takes its
+ * direction from its words, and a link is always written left to right.
+ */
+function CardSide(props: { children: JSX.Element }) {
+  return <div dir={interfaceDirection()}>{props.children}</div>;
+}
+
 export function RenderAnchor(
   props: { disabled?: boolean } & JSX.AnchorHTMLAttributes<HTMLAnchorElement>,
 ) {
@@ -166,19 +175,37 @@ export function RenderAnchor(
         Array.isArray(remoteProps.children) &&
         remoteProps.children[0] === localProps.href &&
         !localProps.disabled;
-      if (plain && own.kind === "invite") return <Invite code={own.code} />;
-      if (plain && own.kind === "gift") return <GiftLink code={own.code} />;
+      if (plain && own.kind === "invite") {
+        return (
+          <CardSide>
+            <Invite code={own.code} />
+          </CardSide>
+        );
+      }
+      if (plain && own.kind === "gift") {
+        return (
+          <CardSide>
+            <GiftLink code={own.code} />
+          </CardSide>
+        );
+      }
       if (plain && own.kind === "bot") {
-        return <BotInvite id={own.id} permissions={own.permissions} />;
+        return (
+          <CardSide>
+            <BotInvite id={own.id} permissions={own.permissions} />
+          </CardSide>
+        );
       }
       if (plain && own.kind === "event") {
         return (
-          <EventLinkCard
-            server={own.server}
-            id={own.id}
-            share={own.share}
-            path={own.path}
-          />
+          <CardSide>
+            <EventLinkCard
+              server={own.server}
+              id={own.id}
+              share={own.share}
+              path={own.path}
+            />
+          </CardSide>
         );
       }
       return (

@@ -795,7 +795,7 @@ const PanelState = styled("span", {
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "currentColor",
-    "&[data-posted]": { "--z-icon-color": "var(--z-success, #3BA55D)" },
+    "&[data-posted]": { "--z-icon-color": "var(--z-status-success, #3BA55D)" },
   },
 });
 

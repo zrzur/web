@@ -51622,3 +51622,52 @@ msgstr "Der Beitrag und alle seine Nachrichten"
 
 msgid "The thread and all of its messages"
 msgstr "Der Thread und alle seine Nachrichten"
+
+msgctxt "poll"
+msgid "{0} left"
+msgstr "Noch {0}"
+
+msgctxt "poll"
+msgid "Poll closed"
+msgstr "Umfrage beendet"
+
+msgctxt "poll button"
+msgid "Vote"
+msgstr "Abstimmen"
+
+msgctxt "message label"
+msgid "Poll"
+msgstr "Umfrage"
+
+msgid "Remove vote"
+msgstr "Stimme zurückziehen"
+
+msgid "Back to voting"
+msgstr "Zurück zur Abstimmung"
+
+msgid "{n, plural, one {# hour} other {# hours}}"
+msgstr "{n, plural, one {# Stunde} other {# Stunden}}"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute post"
+msgstr "Beitrag stummschalten"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute post"
+msgstr "Beitragsstummschaltung aufheben"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute thread"
+msgstr "Thread stummschalten"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute thread"
+msgstr "Thread-Stummschaltung aufheben"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report post"
+msgstr "Beitrag melden"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report thread"
+msgstr "Thread melden"

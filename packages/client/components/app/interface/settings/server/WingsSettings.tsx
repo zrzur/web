@@ -366,7 +366,7 @@ const PerkState = styled("span", {
     flexWrap: "wrap",
     alignItems: "center",
     gap: "4px",
-    "& [data-tone=active]": { color: "var(--z-success, var(--z-fg-primary))" },
+    "& [data-tone=active]": { color: "var(--z-status-success, var(--z-fg-primary))" },
     "& [data-tone=inactive]": {
       color: "var(--z-warning, var(--z-fg-secondary))",
     },

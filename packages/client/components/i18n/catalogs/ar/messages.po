@@ -37697,7 +37697,7 @@ msgstr "انتهى الاستطلاع «{0}» دون أي صوت."
 #. placeholder {3}: total()
 #: components/ui/components/features/messaging/elements/PollEnded.tsx
 msgid "The poll “{0}” ended: “{1}” won with {2} of {3}."
-msgstr "انتهى الاستطلاع «{0}»: فازت «{1}» بـ{2} من {3}."
+msgstr "انتهى الاستطلاع «{0}»: فازت «{1}» بعدد أصوات {2} (المجموع: {3})."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The possible answers"
@@ -51783,3 +51783,52 @@ msgstr "المنشور وجميع رسائله"
 
 msgid "The thread and all of its messages"
 msgstr "الخيط وجميع رسائله"
+
+msgctxt "poll"
+msgid "{0} left"
+msgstr "بقي {0}"
+
+msgctxt "poll"
+msgid "Poll closed"
+msgstr "انتهى الاستطلاع"
+
+msgctxt "poll button"
+msgid "Vote"
+msgstr "تصويت"
+
+msgctxt "message label"
+msgid "Poll"
+msgstr "استطلاع"
+
+msgid "Remove vote"
+msgstr "إزالة صوتي"
+
+msgid "Back to voting"
+msgstr "العودة إلى التصويت"
+
+msgid "{n, plural, one {# hour} other {# hours}}"
+msgstr "{n, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتان} few {# ساعات} many {# ساعة} other {# ساعة}}"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute post"
+msgstr "كتم المنشور"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute post"
+msgstr "إلغاء كتم المنشور"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute thread"
+msgstr "كتم الخيط"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute thread"
+msgstr "إلغاء كتم الخيط"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report post"
+msgstr "الإبلاغ عن المنشور"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report thread"
+msgstr "الإبلاغ عن الخيط"

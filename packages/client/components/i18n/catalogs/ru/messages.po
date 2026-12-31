@@ -49941,3 +49941,52 @@ msgstr "Публикация и все её сообщения"
 
 msgid "The thread and all of its messages"
 msgstr "Ветка и все её сообщения"
+
+msgctxt "poll"
+msgid "{0} left"
+msgstr "Осталось {0}"
+
+msgctxt "poll"
+msgid "Poll closed"
+msgstr "Опрос завершён"
+
+msgctxt "poll button"
+msgid "Vote"
+msgstr "Голосовать"
+
+msgctxt "message label"
+msgid "Poll"
+msgstr "Опрос"
+
+msgid "Remove vote"
+msgstr "Отозвать голос"
+
+msgid "Back to voting"
+msgstr "Вернуться к голосованию"
+
+msgid "{n, plural, one {# hour} other {# hours}}"
+msgstr "{n, plural, one {# час} few {# часа} many {# часов} other {# часа}}"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute post"
+msgstr "Отключить уведомления публикации"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute post"
+msgstr "Включить уведомления публикации"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Mute thread"
+msgstr "Отключить уведомления ветки"
+
+#: components/app/menus/shared/NotificationContextMenu.tsx
+msgid "Unmute thread"
+msgstr "Включить уведомления ветки"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report post"
+msgstr "Пожаловаться на публикацию"
+
+#: components/app/menus/ChannelContextMenu.tsx
+msgid "Report thread"
+msgstr "Пожаловаться на ветку"
