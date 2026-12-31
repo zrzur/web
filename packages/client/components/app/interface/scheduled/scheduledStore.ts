@@ -7,6 +7,9 @@ import { createSignal } from "solid-js";
 
 import type { Client } from "@zrzur/sdk/solid";
 
+import { knowsEncrypted } from "../../../client/e2ee/registry";
+import { E2eeSendError } from "../../../client/e2ee/sendError";
+
 import type { ScheduledMessage } from "./scheduledModel";
 
 type RawApi = {
@@ -82,6 +85,11 @@ export async function editScheduled(
   id: string,
   data: { content?: string; send_at?: number; silent?: boolean },
 ) {
+  // the server keeps it readable until its time (0023); the other calls
+  // name their chat and are checked at the client's door
+  const channel = all().find((m) => m._id === id)?.channel;
+  if (data.content && channel && knowsEncrypted(client, channel))
+    throw new E2eeSendError("text_only");
   const edited = (await raw(client).patch(
     `/users/@me/scheduled_messages/${id}`,
     data,

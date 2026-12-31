@@ -21,6 +21,14 @@ const PREFIX = "zrzur-e2ee-resume:";
 /** How long a reload stays unlocked after the unlock it came from */
 export const RESUME_FOR_MS = 12 * 60 * 60 * 1000;
 
+/**
+ * The name one unlock is kept under: another server, or another account,
+ * never finds it, even with the same session id
+ */
+export function resumeName(server: string, account: string, session: string) {
+  return JSON.stringify([server.replace(/\/+$/, ""), account, session]);
+}
+
 /** Marks the local wrap; never a real passkey's credential id */
 export const RESUME_ID = new TextEncoder().encode("zrzur-tab-resume");
 
@@ -70,7 +78,7 @@ const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const unb64 = (text: string) =>
   Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 
-/** Keep the local wrap for this session's tab */
+/** Keep the local wrap for this session's tab (`session`: `resumeName`) */
 export async function saveResume(
   session: string,
   wrap: Uint8Array,

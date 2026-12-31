@@ -46,6 +46,7 @@ import { forgetCreators } from "../common/lib/creatorCache";
 import { stillFileUrlsWhenSaving } from "../common/lib/saveData";
 import Instance from "../instance/Instance";
 import { forgetRecentPlaces } from "../keybinds/recentPlaces";
+import { signOutE2ee } from "./e2ee";
 import { attachIgnored, forgetIgnored, isIgnoredConversation } from "./ignored";
 import { type MfaLoginOutcome, MfaLoginStep } from "./mfaLogin";
 import {
@@ -921,6 +922,8 @@ export default class ClientController {
     forgetStoredEphemeral(ephemeralStorage());
     this.state.settings.resetNotificationsState();
     killServiceWorkerSubscription(this.instance.client, true);
+    // its keys leave the memory, and this tab does not stay unlocked
+    signOutE2ee(this.instance.client);
     // what this account kept for reading offline, and what it was writing
     void forgetOfflineData(this.state.auth.getSession()?.userId);
     this.state.draft.forgetAccount();

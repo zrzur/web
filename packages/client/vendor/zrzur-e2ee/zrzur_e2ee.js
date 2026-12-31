@@ -324,16 +324,20 @@ export class Device {
         }
     }
     /**
+     * `group_id`: the chat the GroupInfo was asked for.
      * Returns [group id, commit, GroupInfo of the new epoch | undefined]
+     * @param {Uint8Array} group_id
      * @param {Uint8Array} group_info
      * @returns {Array<any>}
      */
-    joinExternal(group_info) {
+    joinExternal(group_id, group_info) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArray8ToWasm0(group_info, wasm.__wbindgen_export);
+            const ptr0 = passArray8ToWasm0(group_id, wasm.__wbindgen_export);
             const len0 = WASM_VECTOR_LEN;
-            wasm.device_joinExternal(retptr, this.__wbg_ptr, ptr0, len0);
+            const ptr1 = passArray8ToWasm0(group_info, wasm.__wbindgen_export);
+            const len1 = WASM_VECTOR_LEN;
+            wasm.device_joinExternal(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
             var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
             var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
@@ -389,15 +393,19 @@ export class Device {
         }
     }
     /**
+     * `group_id`: the chat the Welcome was delivered for
+     * @param {Uint8Array} group_id
      * @param {Uint8Array} welcome
      * @returns {Uint8Array}
      */
-    join(welcome) {
+    join(group_id, welcome) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArray8ToWasm0(welcome, wasm.__wbindgen_export);
+            const ptr0 = passArray8ToWasm0(group_id, wasm.__wbindgen_export);
             const len0 = WASM_VECTOR_LEN;
-            wasm.device_join(retptr, this.__wbg_ptr, ptr0, len0);
+            const ptr1 = passArray8ToWasm0(welcome, wasm.__wbindgen_export);
+            const len1 = WASM_VECTOR_LEN;
+            wasm.device_join(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
             var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
             var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
@@ -405,9 +413,9 @@ export class Device {
             if (r3) {
                 throw takeObject(r2);
             }
-            var v2 = getArrayU8FromWasm0(r0, r1).slice();
+            var v3 = getArrayU8FromWasm0(r0, r1).slice();
             wasm.__wbindgen_export4(r0, r1 * 1, 1);
-            return v2;
+            return v3;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
         }

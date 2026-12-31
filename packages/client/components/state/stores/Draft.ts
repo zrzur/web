@@ -6,7 +6,8 @@ import { ulid } from "ulid";
 import { insecureUniqueId } from "@revolt/common";
 import { useInstance } from "@revolt/instance";
 
-import { encryptedChats } from "@revolt/client/e2ee/registry";
+import { encryptedChats, knowsEncrypted } from "@revolt/client/e2ee/registry";
+import { E2eeSendError } from "@revolt/client/e2ee/sendError";
 import { AbstractStore } from ".";
 import { State } from "..";
 import {
@@ -386,7 +387,10 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
 
     // Add any files if attached
     let uploadFailure: unknown;
-    if (files?.length) {
+    if (files?.length && knowsEncrypted(client, channel.id)) {
+      // files cannot be encrypted yet: not even uploaded
+      uploadFailure = new E2eeSendError("files");
+    } else if (files?.length) {
       // TODO: keep track of % upload progress
       // we could visually show this in chat like
       // on Discord mobile and allow individual

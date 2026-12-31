@@ -8,7 +8,7 @@ const ops = {
   keyPackage: () => device.keyPackage(),
   createGroup: ({ group }) => device.createGroup(enc.encode(group)),
   add: ({ group, keyPackage }) => { const [commit, welcome] = device.change(enc.encode(group), [keyPackage], []); device.confirm(enc.encode(group)); return { commit, welcome }; },
-  join: ({ welcome }) => dec.decode(device.join(welcome)),
+  join: ({ group, welcome }) => dec.decode(device.join(enc.encode(group), welcome)),
   encrypt: ({ group, text }) => device.encrypt(enc.encode(group), enc.encode(text)),
   read: ({ group, message }) => { const out = device.read(enc.encode(group), message); return out.kind === "text" ? dec.decode(out.text) : null; },
   callKey: ({ group }) => Array.from(device.callKey(enc.encode(group))).map(b => b.toString(16).padStart(2, "0")).join(""),

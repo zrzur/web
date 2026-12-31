@@ -9,12 +9,16 @@ export class Device {
   safetyCode(group_id: Uint8Array): Uint8Array;
   createGroup(group_id: Uint8Array): void;
   /**
+   * `group_id`: the chat the GroupInfo was asked for.
    * Returns [group id, commit, GroupInfo of the new epoch | undefined]
    */
-  joinExternal(group_info: Uint8Array): Array<any>;
+  joinExternal(group_id: Uint8Array, group_info: Uint8Array): Array<any>;
   lastResortKeyPackage(): Uint8Array;
   constructor(identity: Uint8Array);
-  join(welcome: Uint8Array): Uint8Array;
+  /**
+   * `group_id`: the chat the Welcome was delivered for
+   */
+  join(group_id: Uint8Array, welcome: Uint8Array): Uint8Array;
   /**
    * `{ kind: "text", sender, text }`, `{ kind: "changed" }` or
    * `{ kind: "removed" }`
@@ -110,8 +114,8 @@ export interface InitOutput {
   readonly device_groupInfo: (a: number, b: number, c: number, d: number) => void;
   readonly device_hasGroup: (a: number, b: number, c: number) => number;
   readonly device_identity: (a: number, b: number) => void;
-  readonly device_join: (a: number, b: number, c: number, d: number) => void;
-  readonly device_joinExternal: (a: number, b: number, c: number, d: number) => void;
+  readonly device_join: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+  readonly device_joinExternal: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
   readonly device_keyPackage: (a: number, b: number) => void;
   readonly device_lastResortKeyPackage: (a: number, b: number) => void;
   readonly device_members: (a: number, b: number, c: number, d: number) => void;

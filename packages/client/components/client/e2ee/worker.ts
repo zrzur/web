@@ -139,14 +139,14 @@ const ops: WorkerOps = {
     return true;
   },
   groupInfo: ({ group }) => needDevice().groupInfo(bytes(group)),
-  join: ({ welcome }) => decoder.decode(needDevice().join(welcome)),
-  joinExternal({ groupInfo }) {
-    const [group, commit, info] = needDevice().joinExternal(groupInfo) as [
-      Uint8Array,
-      Uint8Array,
-      Uint8Array | undefined,
-    ];
-    return { group: decoder.decode(group), commit, groupInfo: info };
+  join: ({ group, welcome }) =>
+    decoder.decode(needDevice().join(bytes(group), welcome)),
+  joinExternal({ group, groupInfo }) {
+    const [joined, commit, info] = needDevice().joinExternal(
+      bytes(group),
+      groupInfo,
+    ) as [Uint8Array, Uint8Array, Uint8Array | undefined];
+    return { group: decoder.decode(joined), commit, groupInfo: info };
   },
   encrypt: ({ group, text }) => needDevice().encrypt(bytes(group), bytes(text)),
   read({ group, message }) {
