@@ -34,7 +34,7 @@ try {
   await layla.call("newDevice", { identity: "01LAYLA:s1" }); await omar.call("newDevice", { identity: "01OMAR:s1" });
   await layla.call("createGroup", { group: GROUP });
   const { welcome } = await layla.call("add", { group: GROUP, keyPackage: await omar.call("keyPackage") });
-  check(await omar.call("join", { welcome }) === GROUP, "omar joins the chat");
+  check(await omar.call("join", { group: GROUP, welcome }) === GROUP, "omar joins the chat");
   const m1 = await layla.call("encrypt", { group: GROUP, text: "أهلين عمر 👋" });
   check(await omar.call("read", { group: GROUP, message: m1 }) === "أهلين عمر 👋", "omar reads layla in the browser");
   const key1 = await layla.call("callKey", { group: GROUP });

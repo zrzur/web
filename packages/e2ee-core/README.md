@@ -22,7 +22,7 @@ The web client loads the built files from `packages/client/vendor/zrzur-e2ee/`
 ## Tests
 
 ```bash
-cargo test --release                 # 15 native tests
+cargo test --release                 # 21 native tests
 ./build-wasm.sh && node js-test/exchange.mjs
 node browser-test/run.mjs            # headless Chrome, virtual passkey with PRF
 ```

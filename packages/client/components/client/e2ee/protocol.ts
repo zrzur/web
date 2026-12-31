@@ -53,9 +53,10 @@ export interface WorkerOps {
   discard: Op<{ group: string }, boolean>;
   forget: Op<{ group: string }, boolean>;
   groupInfo: Op<{ group: string }, Uint8Array>;
-  join: Op<{ welcome: Uint8Array }, string>;
+  /** `group`: the chat the Welcome was delivered for; any other is refused */
+  join: Op<{ group: string; welcome: Uint8Array }, string>;
   joinExternal: Op<
-    { groupInfo: Uint8Array },
+    { group: string; groupInfo: Uint8Array },
     { group: string; commit: Uint8Array; groupInfo?: Uint8Array }
   >;
   encrypt: Op<{ group: string; text: string }, Uint8Array>;

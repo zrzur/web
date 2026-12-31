@@ -50335,6 +50335,10 @@ msgstr "هذه المحادثة مشفّرة من طرف إلى طرف. افتح
 msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
 msgstr "هذه المحادثة مشفّرة من طرف إلى طرف. افتح قفل التشفير على هذا الجهاز لترسل هنا."
 
+#: components/i18n/errors.tsx
+msgid "This chat is end-to-end encrypted. Only text can be sent here."
+msgstr "هذه المحادثة مشفّرة من طرف إلى طرف. يمكن إرسال النصوص فقط هنا."
+
 #: components/client/e2ee
 msgid "This device cannot read this message."
 msgstr "لا يستطيع هذا الجهاز قراءة هذه الرسالة."
@@ -50414,6 +50418,10 @@ msgstr "ابدأ من جديد"
 #: components/rtc/messages.ts
 msgid "This call is end-to-end encrypted. Unlock encryption to join it."
 msgstr "هذه المكالمة مشفّرة من طرف إلى طرف. افتح قفل التشفير لتنضم إليها."
+
+#: components/rtc/messages.ts
+msgid "This chat is end-to-end encrypted, but the server did not encrypt the call. Nothing was sent."
+msgstr "هذه المحادثة مشفّرة من طرف إلى طرف، لكن السيرفر لم يشفّر المكالمة. لم يُرسَل أي شيء."
 
 #: components/rtc/messages.ts
 msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."

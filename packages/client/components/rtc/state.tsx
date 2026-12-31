@@ -74,11 +74,6 @@ import {
 } from "../keybinds/shortcuts";
 import { ALONE_CALL_MS, endsWhenAlone } from "./aloneCall";
 import {
-  type BackgroundEffect,
-  CAMERA_EFFECT_NAME,
-  chosenBackgroundEffect,
-} from "./cameraBackground";
-import {
   audioCaptureFor,
   audioPublishFor,
   callBitrate,
@@ -86,13 +81,21 @@ import {
 } from "./audioQuality";
 import {
   type CallEncryption,
+  type OwnSide,
   callEncryptionOf,
   canEncryptFrames,
   e2eeFlagOf,
   encryptedCallsOffered,
+  keepSendingEncrypted,
+  takeDownPlainTracks,
 } from "./callE2ee";
 import { createCallTracks } from "./callFocus";
 import { deviceFallback } from "./callHealth";
+import {
+  type BackgroundEffect,
+  CAMERA_EFFECT_NAME,
+  chosenBackgroundEffect,
+} from "./cameraBackground";
 import {
   type CarriedShare,
   dropShare,
@@ -755,6 +758,19 @@ class Voice {
 
     void this.device.setWakeLocked().catch(() => undefined);
 
+    const isPrivate =
+      channel.type === "DirectMessage" || channel.type === "Group";
+    /** The chat's group was seen here: no plain call, whatever the server says */
+    const mustEncrypt = () =>
+      isPrivate && e2eeOf(this.#client()).knowsEncrypted(channel.id);
+    if (
+      !encryptedCallsOffered(this.#client(), channel) &&
+      (mustEncrypt() || keptE2ee)
+    ) {
+      this.#refuseE2eeCall("E2eeCallPlain");
+      return;
+    }
+
     // a chat known here to be encrypted (0029): refuse before the server is
     // asked, so nobody is rung for a call this device cannot encrypt. The
     // join answer is checked again below (a chat encrypted elsewhere).
@@ -805,6 +821,11 @@ class Voice {
     if (encryptedCallsOffered(this.#client(), channel)) {
       try {
         e2eeCall = e2eeFlagOf(await authRequest) ?? keptE2ee;
+        if (attempt !== this.#connectionAttempt) return;
+        if (!e2eeCall && mustEncrypt()) {
+          this.#refuseE2eeCall("E2eeCallPlain");
+          return;
+        }
       } catch {
         // the join answer failed: reported below, where it is awaited again
       }
@@ -828,13 +849,15 @@ class Voice {
       }
     }
 
+    const encryptionWorker = keys && lk.newE2eeWorker();
     /** The voice node's address, once the join token came */
     let joinedUrl: string | undefined;
     const room = new lk.Room({
       // frames encrypted on this device, decrypted on the listener's (0029)
-      e2ee: keys
-        ? { keyProvider: keys, worker: lk.newE2eeWorker() }
-        : undefined,
+      e2ee:
+        keys && encryptionWorker
+          ? { keyProvider: keys, worker: encryptionWorker }
+          : undefined,
       // one peer connection for sending and receiving (/rtc/v1): fewer round
       // trips to join. The voice server (LiveKit 1.13) serves it; an older
       // server answers 404 and the client falls back to two connections.
@@ -1073,12 +1096,20 @@ class Voice {
       const flag = videoFlagOf(auth);
       this.#setVoiceOnly(flag === undefined ? keptVoiceOnly : !flag);
       assertAllowedServiceUrl(auth.url, "livekit joinCall url");
+      // the chat was encrypted while the call was being joined: never in plain
+      if (!keys && mustEncrypt())
+        throw JSON.stringify({ type: "E2eeCallPlain" });
       joinedUrl = auth.url;
       if (keys && firstKey) {
         // the key before anything is published; then every new epoch's
         // (someone joined or left the chat, a call started)
         keys.use(firstKey.key, firstKey.epoch);
         await room.setE2EEEnabled(true);
+        if (encryptionWorker)
+          keepSendingEncrypted(room as unknown as OwnSide, encryptionWorker);
+        takeDownPlainTracks(room as unknown as OwnSide, (source) =>
+          this.#plainTrackTaken(room, source),
+        );
         this.#stopCallKey?.();
         this.#stopCallKey = e2eeOf(this.#client()).watchCallKey(
           channel.id,
@@ -1214,8 +1245,8 @@ class Voice {
   }
 
   /**
-   * Keep callEncryption() current: whether everyone else's tracks arrive
-   * encrypted, and whether someone's keep failing to decrypt (0029)
+   * Keep callEncryption() current: whether everyone's tracks, your own
+   * included, are encrypted, and whether someone's keep failing to decrypt (0029)
    */
   #watchCallEncryption(room: Room) {
     const update = () => {
@@ -1223,7 +1254,7 @@ class Voice {
       this.#setCallEncryption(
         callEncryptionOf(
           true,
-          [...room.remoteParticipants.values()],
+          [room.localParticipant, ...room.remoteParticipants.values()],
           !!this.#decryptFailingSince &&
             Date.now() - this.#decryptFailingSince > DECRYPT_FAILING_MS,
         ),
@@ -1236,6 +1267,8 @@ class Voice {
       "participantDisconnected",
       "trackPublished",
       "trackUnpublished",
+      "localTrackPublished",
+      "localTrackUnpublished",
     ] as const)
       room.on(event, update);
     room.on("encryptionError", () => {
@@ -1252,6 +1285,15 @@ class Voice {
         update();
       }, 1000);
     });
+  }
+
+  /** The server would not take a track of ours encrypted: it is out */
+  #plainTrackTaken(room: Room, source: string | undefined) {
+    if (this.room() !== room) return;
+    if (source === TrackSource.Microphone) this.#settings.micOn = false;
+    this.#setVideo(room.localParticipant.isCameraEnabled);
+    this.#setScreenshare(room.localParticipant.isScreenShareEnabled);
+    this.onErr({ type: "E2eeCallPlain" });
   }
 
   /** Start the caller's side of ringing when nobody else is in the call */

@@ -48493,6 +48493,10 @@ msgstr "Cette discussion est chiffrée de bout en bout. Déverrouille le chiffre
 msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
 msgstr "Cette discussion est chiffrée de bout en bout. Déverrouille le chiffrement sur cet appareil pour envoyer ici."
 
+#: components/i18n/errors.tsx
+msgid "This chat is end-to-end encrypted. Only text can be sent here."
+msgstr "Cette discussion est chiffrée de bout en bout. Seul du texte peut être envoyé ici."
+
 #: components/client/e2ee
 msgid "This device cannot read this message."
 msgstr "Cet appareil ne peut pas lire ce message."
@@ -48572,6 +48576,10 @@ msgstr "Recommencer"
 #: components/rtc/messages.ts
 msgid "This call is end-to-end encrypted. Unlock encryption to join it."
 msgstr "Cet appel est chiffré de bout en bout. Déverrouille le chiffrement pour le rejoindre."
+
+#: components/rtc/messages.ts
+msgid "This chat is end-to-end encrypted, but the server did not encrypt the call. Nothing was sent."
+msgstr "Cette discussion est chiffrée de bout en bout, mais le serveur n'a pas chiffré l'appel. Rien n'a été envoyé."
 
 #: components/rtc/messages.ts
 msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."

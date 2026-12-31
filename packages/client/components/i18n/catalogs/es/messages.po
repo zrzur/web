@@ -48493,6 +48493,10 @@ msgstr "Este chat está cifrado de extremo a extremo. Desbloquea el cifrado en e
 msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
 msgstr "Este chat está cifrado de extremo a extremo. Desbloquea el cifrado en este dispositivo para enviar aquí."
 
+#: components/i18n/errors.tsx
+msgid "This chat is end-to-end encrypted. Only text can be sent here."
+msgstr "Este chat está cifrado de extremo a extremo. Aquí solo se puede enviar texto."
+
 #: components/client/e2ee
 msgid "This device cannot read this message."
 msgstr "Este dispositivo no puede leer este mensaje."
@@ -48572,6 +48576,10 @@ msgstr "Empezar de nuevo"
 #: components/rtc/messages.ts
 msgid "This call is end-to-end encrypted. Unlock encryption to join it."
 msgstr "Esta llamada está cifrada de extremo a extremo. Desbloquea el cifrado para unirte."
+
+#: components/rtc/messages.ts
+msgid "This chat is end-to-end encrypted, but the server did not encrypt the call. Nothing was sent."
+msgstr "Este chat está cifrado de extremo a extremo, pero el servidor no cifró la llamada. No se envió nada."
 
 #: components/rtc/messages.ts
 msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."

@@ -58,18 +58,98 @@ export function e2eeFlagOf(answer: unknown): boolean | undefined {
 }
 
 /**
- * The call's encryption as the person sees it. Someone with no tracks yet
- * (just joined, muted with nothing published) does not make it partial.
+ * The call's encryption as the person sees it, your own tracks included.
+ * Someone with no tracks yet (just joined, muted with nothing published)
+ * does not make it partial.
  */
 export function callEncryptionOf(
   encrypting: boolean,
-  others: { isEncrypted: boolean; trackPublications: { size: number } }[],
+  people: { isEncrypted: boolean; trackPublications: { size: number } }[],
   failing: boolean,
 ): CallEncryption {
   if (!encrypting) return "off";
   if (failing) return "failing";
-  const plain = others.some(
-    (other) => other.trackPublications.size > 0 && !other.isEncrypted,
+  const plain = people.some(
+    (person) => person.trackPublications.size > 0 && !person.isEncrypted,
   );
   return plain ? "partial" : "on";
+}
+
+type OwnPublication = {
+  isEncrypted: boolean;
+  source?: string;
+  track?: unknown;
+};
+
+/** The parts of LiveKit's Room used below */
+export type OwnSide = {
+  on(
+    event: "localTrackPublished",
+    listener: (publication: OwnPublication) => void,
+  ): unknown;
+  localParticipant: {
+    identity: string;
+    on(event: "localSenderCreated", listener: () => void): unknown;
+    unpublishTrack(track: never, stop?: boolean): Promise<unknown>;
+  };
+};
+
+type EnableMessage = {
+  kind?: string;
+  data?: { enabled?: boolean; participantIdentity?: string };
+};
+
+/**
+ * Everything this device sends in an encrypted call stays encrypted: what
+ * the call server says about a participant can switch LiveKit's encryption
+ * off for that name, and it must never do so for our own.
+ */
+export function keepSendingEncrypted(
+  room: OwnSide,
+  worker: Pick<Worker, "postMessage">,
+) {
+  const post = worker.postMessage.bind(worker) as (
+    message: unknown,
+    transfer?: unknown,
+  ) => void;
+  worker.postMessage = ((message: EnableMessage, transfer?: unknown) => {
+    if (
+      message?.kind === "enable" &&
+      !message.data?.enabled &&
+      message.data?.participantIdentity === room.localParticipant.identity
+    )
+      return;
+    if (transfer === undefined) post(message);
+    else post(message, transfer);
+  }) as Worker["postMessage"];
+  // before a track's first frame, under the name it is sent by
+  room.localParticipant.on("localSenderCreated", () =>
+    post({
+      kind: "enable",
+      data: {
+        enabled: true,
+        participantIdentity: room.localParticipant.identity,
+      },
+    }),
+  );
+}
+
+/**
+ * A track of ours that the server lists as not encrypted leaves an encrypted
+ * call: microphone, camera, screen or its sound.
+ * @param taken Told once it is out
+ */
+export function takeDownPlainTracks(
+  room: OwnSide,
+  taken: (source: string | undefined) => void,
+) {
+  room.on("localTrackPublished", (publication) => {
+    if (publication.isEncrypted) return;
+    void Promise.resolve(
+      publication.track &&
+        room.localParticipant.unpublishTrack(publication.track as never, true),
+    )
+      .catch((error) => console.warn("[rtc] plain track not removed", error))
+      .finally(() => taken(publication.source));
+  });
 }
