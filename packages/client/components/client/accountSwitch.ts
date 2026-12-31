@@ -17,6 +17,7 @@ import {
 } from "../state/stores/accountSettings";
 import type ClientController from "./Controller";
 import { killServiceWorkerSubscription } from "./NotificationsController";
+import { forgetKnownOf } from "./e2ee/registry";
 
 /**
  * Switching accounts (Switch accounts, Add an account, Back to…): loaded
@@ -37,6 +38,7 @@ const forgetOfflineData = (userId: string) =>
 
 /** Forget the drafts and settings kept here for an account */
 export async function forgetKept(userId: string) {
+  forgetKnownOf(userId);
   await diskSet(accountDraftsKey(userId), null).catch(() => undefined);
   await diskSet(accountSettingsKey(userId), null).catch(() => undefined);
 }

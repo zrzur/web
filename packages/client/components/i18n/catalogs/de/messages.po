@@ -50174,6 +50174,10 @@ msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt. Entsperre die Verschlüssel
 msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
 msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt. Entsperre die Verschlüsselung auf diesem Gerät, um hier zu senden."
 
+#: components/i18n/errors.tsx
+msgid "This chat is end-to-end encrypted. Only text can be sent here."
+msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt. Hier kann nur Text gesendet werden."
+
 #: components/client/e2ee
 msgid "This device cannot read this message."
 msgstr "Dieses Gerät kann diese Nachricht nicht lesen."
@@ -50253,6 +50257,10 @@ msgstr "Neu beginnen"
 #: components/rtc/messages.ts
 msgid "This call is end-to-end encrypted. Unlock encryption to join it."
 msgstr "Dieser Anruf ist Ende-zu-Ende-verschlüsselt. Entsperre die Verschlüsselung, um beizutreten."
+
+#: components/rtc/messages.ts
+msgid "This chat is end-to-end encrypted, but the server did not encrypt the call. Nothing was sent."
+msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt, aber der Server hat den Anruf nicht verschlüsselt. Es wurde nichts gesendet."
 
 #: components/rtc/messages.ts
 msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."

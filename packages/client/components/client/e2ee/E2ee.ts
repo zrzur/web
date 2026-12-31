@@ -28,17 +28,22 @@ import type {
 
 import { fromBase64, fromBase64Url, toBase64, toBase64Url } from "./base64";
 import { newDeviceId } from "./deviceId";
+import { guardApi, hasExtras } from "./door";
 import { KeyWorker } from "./keyWorker";
 import { createPasskey, passkeySecret } from "./passkey";
-import { encryptedChats, markEncryptedChat } from "./registry";
+import { KnownEncrypted, encryptedChats, markEncryptedChat } from "./registry";
 import {
   RESUME_ID,
   clearResume,
   forgetResumeKey,
   hasResume,
   loadResume,
+  resumeName,
   saveResume,
 } from "./resume";
+import { E2eeSendError } from "./sendError";
+
+export { E2eeSendError } from "./sendError";
 
 /** Where encryption stands on this device */
 export type E2eeStatus =
@@ -72,17 +77,6 @@ const SYNC_EVERY_MS = 30 * 1000;
 /** Plaintext format inside the ciphertext */
 const FORMAT = 1;
 
-/** A message that this device cannot send encrypted */
-export class E2eeSendError extends Error {
-  /** As an API error's type, so the outbox and the error texts know it */
-  readonly type: string;
-  constructor(readonly reason: "files" | "locked" | "not_ready") {
-    super(`e2ee: ${reason}`);
-    // files cannot be encrypted yet (phase 3): said as a refused file
-    this.type = reason === "files" ? "FileTypeNotAllowed" : "E2eeRequired";
-  }
-}
-
 /** The key of an encrypted call (0029) at one epoch of the chat */
 export type CallKey = { key: CryptoKey; epoch: number };
 
@@ -95,6 +89,8 @@ export class E2ee implements MessageCodec {
   #setStatus: Setter<E2eeStatus>;
 
   #client: Client;
+  /** Chats whose group was seen: nothing readable goes there again */
+  #known: KnownEncrypted;
   #worker: KeyWorker | undefined;
   /** Serialises every MLS step: one at a time, in order */
   #queue: Promise<unknown> = Promise.resolve();
@@ -135,6 +131,13 @@ export class E2ee implements MessageCodec {
     this.encodeEdit = this.encodeEdit.bind(this);
     this.decode = this.decode.bind(this);
     this.sent = this.sent.bind(this);
+    this.#known = new KnownEncrypted(client, () =>
+      client.user ? `${client.options.baseURL}|${client.user.id}` : undefined,
+    );
+    // from the first moment, whether or not encryption is on or answers:
+    // it keeps readable text out of a chat known to be encrypted
+    client.messageCodec = this;
+    guardApi(client.api, (channel) => this.#known.has(channel));
   }
 
   get #account() {
@@ -143,6 +146,15 @@ export class E2ee implements MessageCodec {
 
   get #session() {
     return this.#client.sessionId!;
+  }
+
+  /** Whose "stay unlocked" this is: one server's session of one account */
+  get #resumeName() {
+    return resumeName(
+      this.#client.options.baseURL,
+      this.#account,
+      this.#session,
+    );
   }
 
   /**
@@ -168,21 +180,18 @@ export class E2ee implements MessageCodec {
   /** Find out whether this account switched encryption on */
   async refresh(): Promise<void> {
     if (this.status() === "unlocked") return;
+    this.#known.load();
     if (!E2ee.available(this.#client))
       return void this.#setStatus("unavailable");
     // a reload of a tab that was unlocked: open at once from its local
     // wrap, without waiting for the bundle check (owner, 2026-12-11: the
     // messages showed locked for a moment first)
-    if (hasResume(this.#session)) {
-      this.#client.messageCodec = this;
+    if (hasResume(this.#resumeName)) {
       if (await this.#resume()) return;
     }
     try {
       await this.#client.api.get("/e2ee/bundle" as never);
       this.#setStatus("locked");
-      // even locked, the codec stays: it keeps this device from sending
-      // readable text into a chat that is (or can be) encrypted
-      this.#client.messageCodec = this;
     } catch (error) {
       this.#setStatus(
         error instanceof ApiError && error.status === 404 ? "off" : "locked",
@@ -398,7 +407,7 @@ export class E2ee implements MessageCodec {
 
   /** Unlock again after a reload of this tab, from its local wrap */
   async #resume(): Promise<boolean> {
-    const session = this.#session;
+    const session = this.#resumeName;
     try {
       const kept = await loadResume(session);
       if (!kept) return false;
@@ -437,7 +446,7 @@ export class E2ee implements MessageCodec {
         credentialId: RESUME_ID,
         prf: secret,
       });
-      await saveResume(this.#session, wrap, secret);
+      await saveResume(this.#resumeName, wrap, secret);
     } catch {
       // nothing kept: the next reload asks again
     } finally {
@@ -528,7 +537,6 @@ export class E2ee implements MessageCodec {
   async #afterUnlock() {
     this.#setStatus("unlocked");
     void this.#keepForReload();
-    this.#client.messageCodec = this;
     this.#listen();
     this.#touch();
     // what loaded while locked is read now, before the slower upkeep
@@ -552,7 +560,11 @@ export class E2ee implements MessageCodec {
    */
   lock() {
     // a lock (by hand, idle or sign-out) also ends staying unlocked on reload
-    clearResume(this.#client.sessionId);
+    clearResume(
+      this.#client.user && this.#client.sessionId
+        ? this.#resumeName
+        : undefined,
+    );
     void forgetResumeKey();
     if (this.status() !== "unlocked" && !this.#worker) return;
     clearTimeout(this.#saveTimer);
@@ -600,7 +612,7 @@ export class E2ee implements MessageCodec {
           this.#retryChannel(event.channel),
         );
       } else if (event.type === "E2eeCommit") {
-        markEncryptedChat(event.channel);
+        this.#known.mark(event.channel);
         if (event.device === this.#device) return;
         void this.#run(() => this.#catchUp(event.channel)).catch(
           () => undefined,
@@ -718,9 +730,11 @@ export class E2ee implements MessageCodec {
     for (const welcome of welcomes) {
       try {
         const group = await this.#w().call("join", {
+          // one for another chat, or for one this device is in, is refused
+          group: welcome.channel,
           welcome: fromBase64(welcome.data),
         });
-        markEncryptedChat(group);
+        this.#known.mark(group);
       } catch {
         // not for this device's KeyPackages any more: it joins from outside
       }
@@ -780,6 +794,7 @@ export class E2ee implements MessageCodec {
       )) as { epoch: number; group_info?: string };
       if (!info.group_info) return false;
       const joined = await this.#w().call("joinExternal", {
+        group: channel,
         groupInfo: fromBase64(info.group_info),
       });
       try {
@@ -799,7 +814,7 @@ export class E2ee implements MessageCodec {
       }
       await this.#w().call("confirm", { group: channel });
       await this.#saveState();
-      markEncryptedChat(channel);
+      this.#known.mark(channel);
       // a leaf of this session from before (its keys lost) goes at the next sync
       this.#lastSync.delete(channel);
       return true;
@@ -827,7 +842,7 @@ export class E2ee implements MessageCodec {
         `/channels/${id}/e2ee/group_info` as never,
       )) as { epoch: number; group_info?: string };
       if (info.epoch > 0) {
-        markEncryptedChat(id);
+        this.#known.mark(id);
         if (
           !(await this.#welcomedSince(id)) &&
           !(await this.#joinFromOutside(id))
@@ -840,7 +855,11 @@ export class E2ee implements MessageCodec {
           { users: people, dry_run: true } as never,
         )) as { devices: { user: string }[] };
         const ready = new Set(dry.devices.map((d) => d.user));
-        if (people.some((person) => !ready.has(person))) return false;
+        if (people.some((person) => !ready.has(person))) {
+          // the server says this chat has no group: not where one was seen
+          if (this.#known.has(id)) throw new E2eeSendError("not_ready");
+          return false;
+        }
         await worker.call("createGroup", { group: id });
         this.#lastSync.delete(id);
       }
@@ -925,7 +944,7 @@ export class E2ee implements MessageCodec {
       }
       await worker.call("confirm", { group: id });
       await this.#saveState();
-      markEncryptedChat(id);
+      this.#known.mark(id);
       this.#lastSync.set(id, Date.now());
       return;
     }
@@ -936,8 +955,13 @@ export class E2ee implements MessageCodec {
 
   async encode(channel: Channel, data: Parameters<MessageCodec["encode"]>[1]) {
     if (this.status() !== "unlocked") {
-      // locked here: never readable text where the chat is encrypted
-      if (this.status() !== "off" && (await this.#chatEncryptable(channel))) {
+      // never readable text where the chat is encrypted: known here, or
+      // (where this account uses encryption) as the server says
+      if (
+        this.#known.has(channel.id) ||
+        (!["off", "unavailable"].includes(this.status()) &&
+          (await this.#chatEncryptable(channel)))
+      ) {
         throw new E2eeSendError("locked");
       }
       return { data };
@@ -947,6 +971,8 @@ export class E2ee implements MessageCodec {
     const result = await this.#run(async () => {
       if (!(await this.#prepare(channel))) return undefined;
       if (data.attachments?.length) throw new E2eeSendError("files");
+      // a poll, a sticker or an invite would travel readable beside the text
+      if (hasExtras(data)) throw new E2eeSendError("text_only");
       const ciphertext = await this.#w().call("encrypt", {
         group: channel.id,
         text: JSON.stringify({ v: FORMAT, c: text }),
@@ -1001,12 +1027,12 @@ export class E2ee implements MessageCodec {
   }
 
   sent(message: Message, text: string) {
-    markEncryptedChat(message.channelId);
+    this.#known.mark(message.channelId);
     this.#archive(message.id, text);
   }
 
   decode(message: Message) {
-    markEncryptedChat(message.channelId);
+    this.#known.mark(message.channelId);
     const known = message.e2ee && this.#outgoing.get(message.e2ee.data);
     if (known !== undefined) {
       message.setDecrypted(known);
@@ -1187,8 +1213,10 @@ export class E2ee implements MessageCodec {
       const info = (await this.#client.api.get(
         `/channels/${channel.id}/e2ee/group_info` as never,
       )) as { epoch: number };
-      if (info.epoch > 0) yes = true;
-      else {
+      if (info.epoch > 0) {
+        yes = true;
+        this.#known.mark(channel.id);
+      } else {
         const people = [...channel.recipientIds];
         const dry = (await this.#client.api.post(
           "/e2ee/key_packages/claim" as never,
@@ -1348,16 +1376,20 @@ export class E2ee implements MessageCodec {
     });
   }
 
-  /** Whether a chat is known here to be encrypted */
+  /** Whether a chat is shown here as encrypted (it is, or it would be) */
   isEncrypted(channel: string): boolean {
-    return encryptedChats.has(channel);
+    return encryptedChats.has(channel) || this.#known.has(channel);
+  }
+
+  /** Whether a chat is known here to be encrypted: its group was seen */
+  knowsEncrypted(channel: string): boolean {
+    return this.#known.has(channel);
   }
 
   /** The client is going away (sign-out): lock and forget */
   dispose() {
     this.lock();
-    if (this.#client.messageCodec === this)
-      this.#client.messageCodec = undefined;
+    this.#known.forget();
     this.#encryptable.clear();
     this.#setStatus("unavailable");
   }

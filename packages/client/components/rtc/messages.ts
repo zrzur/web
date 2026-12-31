@@ -36,6 +36,8 @@ export function useVoiceError() {
         return t`This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app.`;
       case "E2eeCallNotReady":
         return t`This call is end-to-end encrypted, and this device can't join its encryption yet. Try again in a moment.`;
+      case "E2eeCallPlain":
+        return t`This chat is end-to-end encrypted, but the server did not encrypt the call. Nothing was sent.`;
       case "ScreenCaptureBlocked":
         return t`Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it.`;
       case "NotAllowedError":

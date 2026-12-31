@@ -48493,6 +48493,10 @@ msgstr "Этот чат защищён сквозным шифрованием. 
 msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
 msgstr "Этот чат защищён сквозным шифрованием. Разблокируйте шифрование на этом устройстве, чтобы отправлять сюда."
 
+#: components/i18n/errors.tsx
+msgid "This chat is end-to-end encrypted. Only text can be sent here."
+msgstr "Этот чат защищён сквозным шифрованием. Здесь можно отправлять только текст."
+
 #: components/client/e2ee
 msgid "This device cannot read this message."
 msgstr "Это устройство не может прочитать это сообщение."
@@ -48572,6 +48576,10 @@ msgstr "Начать заново"
 #: components/rtc/messages.ts
 msgid "This call is end-to-end encrypted. Unlock encryption to join it."
 msgstr "Этот звонок защищён сквозным шифрованием. Разблокируйте шифрование, чтобы присоединиться."
+
+#: components/rtc/messages.ts
+msgid "This chat is end-to-end encrypted, but the server did not encrypt the call. Nothing was sent."
+msgstr "Этот чат защищён сквозным шифрованием, но сервер не зашифровал звонок. Ничего не отправлено."
 
 #: components/rtc/messages.ts
 msgid "This browser can't encrypt calls. Use a recent Chrome, Edge, Firefox or Safari, or the desktop app."

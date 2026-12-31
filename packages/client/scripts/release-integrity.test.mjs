@@ -177,7 +177,7 @@ test("one version: RELEASE.json (what the app shows) equals package.json (the im
   const root = new URL("../../../", import.meta.url);
   const release = JSON.parse(readFileSync(new URL("RELEASE.json", root), "utf8"));
   const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
-  assert.match(release.version, /^\d+\.\d+\.\d+(-(alpha|beta|rc)\.\d+)?$/);
+  assert.match(release.version, /^\d+\.\d+\.\d+(-dev|-(alpha|beta|rc)\.\d+)?$/);
   assert.equal(release.version, pkg.version, "RELEASE.json and package.json disagree");
   assert.equal(release.targetVersion, release.version, "RELEASE.json targetVersion");
 });
