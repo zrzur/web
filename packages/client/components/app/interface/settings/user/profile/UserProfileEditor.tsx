@@ -9,6 +9,7 @@ import {
   on,
   onCleanup,
   Show,
+  untrack,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -858,7 +859,13 @@ export function UserProfileEditor(props: Props) {
                   maxlength={32}
                   aria-label={t`Display name`}
                   placeholder={props.user.username}
-                  value={editGroup.controls.displayName.value ?? ""}
+                  // the name the card shows is the one to change: never an
+                  // empty field. Read once, so that it can be cleared
+                  value={untrack(
+                    () =>
+                      editGroup.controls.displayName.value ||
+                      props.user.username,
+                  )}
                   onInput={(event) =>
                     write(
                       editGroup.controls.displayName,
