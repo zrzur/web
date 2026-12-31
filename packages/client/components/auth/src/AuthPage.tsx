@@ -12,10 +12,8 @@ import { SOURCE_CODE_URL } from "@revolt/common/lib/buildInfo";
 import { Language, Languages, OFFERED_LANGUAGES } from "@revolt/i18n/Languages";
 import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
-import { FloatingSelect, IconButton, MenuItem, iconSize } from "@revolt/ui";
+import { FloatingSelect, MenuItem } from "@revolt/ui";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
-
-import { dark_mode as MdDarkMode } from "@revolt/ui/icons/legacy";
 
 import { BrandName } from "@revolt/ui/components/design/BrandName";
 import { FlowBase } from "./flows/Flow";
@@ -304,7 +302,7 @@ const Showcase = styled("aside", {
       minHeight: 0,
       overflow: "hidden",
       borderRadius: "28px",
-      color: "#F4F4FB",
+      color: "var(--z-fg-primary, #F4F4FB)",
       alignItems: "center",
       textAlign: "center",
       // as the Zrzur Lounge banner (owner, 2026-12-09): the app's own
@@ -402,7 +400,7 @@ const ShowcasePattern = styled("div", {
   },
 });
 
-/** Our logo, large and white in the middle, lit by the accent */
+/** Our logo, large in the middle (white on dark, ink on light), lit by the accent */
 const ShowcaseLogo = styled("svg", {
   base: {
     width: "clamp(180px, 28%, 300px)",
@@ -434,7 +432,7 @@ const ShowcaseText = styled("div", {
     "& p": {
       margin: "14px auto 0",
       maxWidth: "440px",
-      color: "rgb(236 236 248 / 0.74)",
+      color: "var(--z-fg-secondary, rgb(236 236 248 / 0.74))",
       fontSize: "16px",
       lineHeight: "26px",
       textWrap: "pretty",
@@ -942,16 +940,6 @@ export function AuthPage(props: { children?: JSX.Element }) {
 
               <TopbarActions>
                 <LanguagePicker />
-                <IconButton
-                  aria-label={t`Toggle colour theme`}
-                  onPress={() =>
-                    state.theme.setMode(
-                      state.theme.activeTheme.darkMode ? "light" : "dark",
-                    )
-                  }
-                >
-                  <MdDarkMode {...iconSize("20px")} />
-                </IconButton>
               </TopbarActions>
             </Topbar>
 
@@ -1050,7 +1038,7 @@ export function AuthPage(props: { children?: JSX.Element }) {
               </For>
             </ShowcasePattern>
             <ShowcaseLogo viewBox="20 76 216 112" aria-hidden="true">
-              <path fill="#FFFFFF" fill-rule="evenodd" d={MARK_PATH} />
+              <path fill="currentColor" fill-rule="evenodd" d={MARK_PATH} />
             </ShowcaseLogo>
             <ShowcaseText>
               <h2>

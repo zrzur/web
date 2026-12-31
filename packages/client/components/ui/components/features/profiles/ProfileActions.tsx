@@ -149,11 +149,11 @@ export function ProfileAddFriend(props: Props) {
  * action), add friend or the answer to a request, then "..." with the rest.
  * For yourself: Edit profile. A public bot adds Add bot.
  */
-export function ProfilePrimaryActions(props: Props & { compact?: boolean }) {
+export function ProfilePrimaryActions(props: Props) {
   const actions = useProfileActions(props);
 
   return (
-    <Row data-compact={props.compact || undefined}>
+    <Row>
       <Show when={props.user.self}>
         <Button size="sm" shape="square" onPress={actions.openEdit}>
           <Icon name="pencil-simple" size={16} />
@@ -166,7 +166,7 @@ export function ProfilePrimaryActions(props: Props & { compact?: boolean }) {
           <Trans>Add bot</Trans>
         </Button>
       </Show>
-      <Show when={!props.user.self && !props.compact}>
+      <Show when={!props.user.self}>
         <Show when={props.user.relationship !== "Blocked"}>
           <Button
             size="sm"
@@ -340,8 +340,6 @@ const Row = styled("div", {
       // (a request to answer has buttons with words only: those may wrap)
       "&:has(> button:nth-of-type(4))": { flexWrap: "wrap" },
     },
-    // in the small card the buttons share the width equally
-    "&[data-compact] > button": { flex: "1 1 0", justifyContent: "center" },
   },
 });
 
@@ -369,10 +367,10 @@ const cornerButton = cva({
     color: "white",
     // the same dark glass as the status on the banner's edge
     border: "1px solid rgb(255 255 255 / 18%)",
-    background: "color-mix(in srgb, #000 42%, transparent)",
+    background: "color-mix(in srgb, #000 56%, transparent)",
     backdropFilter: "blur(12px) saturate(1.4)",
-    _hover: { background: "color-mix(in srgb, #000 58%, transparent)" },
-    _active: { background: "color-mix(in srgb, #000 70%, transparent)" },
+    _hover: { background: "color-mix(in srgb, #000 68%, transparent)" },
+    _active: { background: "color-mix(in srgb, #000 78%, transparent)" },
     _phone: { width: "44px", height: "44px" },
   },
 });
@@ -405,6 +403,13 @@ export function ProfileFooter(props: Props & { onOpenFull: () => void }) {
   return (
     <Show when={!props.user.self && props.user.relationship !== "Blocked"}>
       <Foot data-testid="profile-footer">
+        {/* a bot's main action (owner, 2026-12-18): full width over the rest */}
+        <Show when={actions.publicBot()}>
+          <Button size="sm" shape="square" onPress={actions.addBot}>
+            <Icon name="plus" size={16} />
+            <Trans>Add bot</Trans>
+          </Button>
+        </Show>
         {/* a bot is started in its conversation, not with a first line here */}
         <Show
           when={botDms() && props.user.bot}
@@ -413,6 +418,8 @@ export function ProfileFooter(props: Props & { onOpenFull: () => void }) {
           <Button
             size="sm"
             shape="square"
+            // beside Add bot the bot's own action leads
+            variant={actions.publicBot() ? "tonal" : "filled"}
             data-profile-message
             onPress={actions.openDm}
           >
@@ -432,7 +439,17 @@ const Foot = styled("div", {
     flexDirection: "column",
     gap: "8px",
     padding: "12px 16px 16px",
-    borderBlockStart: "1px solid var(--profile-line, var(--z-border-subtle))",
+    // the line over the foot fades out at both ends, as in the desktop app
+    position: "relative",
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      top: 0,
+      insetInline: "16px",
+      height: "1px",
+      background:
+        "linear-gradient(90deg, transparent, var(--profile-line, var(--z-border-subtle)) 30%, var(--profile-line, var(--z-border-subtle)) 70%, transparent)",
+    },
     "& > button": {
       width: "100%",
       justifyContent: "center",

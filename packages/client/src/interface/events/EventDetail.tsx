@@ -1204,10 +1204,15 @@ const Side = styled("aside", {
 const CoverBox = styled("div", {
   base: {
     position: "relative",
-    aspectRatio: "16 / 5",
-    minHeight: "140px",
+    height: "240px",
     overflow: "hidden",
-    borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
+    borderRadius: "16px",
+    _phone: {
+      height: "auto",
+      aspectRatio: "16 / 5",
+      minHeight: "140px",
+      borderRadius: "var(--z-shape-card, 14px)",
+    },
     background: "var(--z-bg-input)",
   },
 });

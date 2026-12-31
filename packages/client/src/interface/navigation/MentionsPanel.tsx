@@ -422,10 +422,14 @@ function MentionKind(props: { message: Message }) {
     <Show when={!byName()}>
       <Switch>
         <Match when={props.message.mentionsEveryone}>
-          <Kind>@everyone</Kind>
+          <Kind>
+            <bdi>@everyone</bdi>
+          </Kind>
         </Match>
         <Match when={props.message.mentionsOnline}>
-          <Kind>@here</Kind>
+          <Kind>
+            <bdi>@here</bdi>
+          </Kind>
         </Match>
         <Match when={role()}>
           {(r) => (
@@ -520,11 +524,8 @@ const Scrim = styled("div", {
     inset: 0,
     bottom: "var(--z-screen-bottom, 0px)",
     zIndex: 998,
-    // the computer: opened from a button like a menu, so the page keeps its
-    // colours (owner, 2026-12-07: the page changed colour when it opened);
-    // the layer only catches the click that closes it. Phones dim, as every
-    // sheet does there.
-    background: "transparent",
+    // a box like every other one, over a dimmed page, as in the desktop app
+    background: "var(--z-scrim, rgb(6 8 12 / 0.7))",
     _phone: { background: "var(--z-scrim, rgb(6 8 12 / 0.6))" },
   },
 });
@@ -560,7 +561,7 @@ export const Panel = styled("div", {
     display: "flex",
     flexDirection: "column",
     width: "min(480px, calc(100vw - 24px))",
-    maxHeight: "min(560px, calc(100dvh - 120px))",
+    maxHeight: "min(560px, calc(100dvh - 80px))",
     padding: "16px 12px 12px",
     // the same window as every dialog and menu: its ground, sheen, border
     // and lift, so its boxes are the same colour as theirs
@@ -574,7 +575,7 @@ export const Panel = styled("div", {
     // with the tabs the box keeps one height, so it does not jump in the
     // middle of the window when a shorter list is chosen
     "&:has([role='tablist'])": {
-      height: "min(560px, calc(100dvh - 120px))",
+      height: "min(560px, calc(100dvh - 80px))",
     },
     // phones: the sheet is the frame
     _phone: {
@@ -594,10 +595,16 @@ export const Head = styled("div", {
   base: {
     paddingInline: "4px",
     paddingBlockEnd: "12px",
-    "& h2": { margin: 0, fontSize: "20px", fontWeight: 700 },
+    "& h2": {
+      margin: 0,
+      fontSize: "20px",
+      lineHeight: "28px",
+      fontWeight: 700,
+    },
     "& p": {
       margin: "4px 0 0",
       fontSize: "13px",
+      lineHeight: "18px",
       color: "var(--z-fg-muted)",
     },
     // the tabs in place of the title: the line under them leaves room
@@ -699,7 +706,7 @@ export const Where = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
+    gap: "6px",
     minWidth: 0,
     fontSize: "12px",
     color: "var(--z-fg-muted)",
@@ -714,7 +721,8 @@ export const Where = styled("div", {
 
 export const Preview = styled("div", {
   base: {
-    margin: "4px 0 0",
+    margin: 0,
+    _phone: { marginBlockStart: "4px" },
     fontSize: "14px",
     lineHeight: "20px",
     color: "var(--z-fg-secondary)",
@@ -733,9 +741,7 @@ const Bundle = styled("div", {
     flexDirection: "column",
     borderRadius: "var(--z-radius-md, 12px)",
     background: "var(--z-box-bg)",
-    overflow: "hidden",
-    // the line under the pointer lights up, inside the box
-    "& > button": { borderRadius: 0 },
+    // the line under the pointer lights up, with the box's own corners
   },
 });
 
@@ -745,7 +751,8 @@ const Day = styled("section", {
     display: "flex",
     flexDirection: "column",
     gap: "6px",
-    "& + &": { marginBlockStart: "12px" },
+    // (the list's own 6 px between the days on a computer)
+    _phone: { "& + &": { marginBlockStart: "12px" } },
   },
 });
 
@@ -775,7 +782,7 @@ const Kind = styled("span", {
     color: "var(--z-fg-secondary)",
     fontSize: "11px",
     fontWeight: 600,
-    lineHeight: "18px",
+    lineHeight: "16px",
   },
 });
 
@@ -784,10 +791,11 @@ export const Center = styled("div", {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: "10px",
+    gap: "8px",
     padding: "36px 16px",
     textAlign: "center",
     fontSize: "14px",
+    lineHeight: "20px",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "var(--z-icon-neutral)",
   },

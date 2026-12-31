@@ -10,8 +10,8 @@ import {
   Toggle,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
-import { For, Index, Show, createSignal } from "solid-js";
 import type { LobbyAppearance, ServerLobby } from "@zrzur/sdk/solid";
+import { For, Index, Show, createSignal } from "solid-js";
 import { styled } from "styled-system/jsx";
 import { lobbyColour } from "./lobbyAppearance";
 
@@ -84,7 +84,7 @@ export function LobbyAppearanceEditor(props: {
         label: t`Banner height`,
         min: 100,
         max: 360,
-        fallback: 208,
+        fallback: 200,
         format: (n: number) => `${n}px`,
       },
       {
@@ -516,7 +516,10 @@ const SwatchButton = styled("button", {
     cursor: "pointer",
     flexShrink: 0,
     padding: 0,
-    _focusVisible: { outline: "2px solid var(--z-focus)", outlineOffset: "2px" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
     _phone: { width: "44px", height: "44px" },
   },
 });

@@ -432,8 +432,6 @@ const RepoIcon = styled("span", {
     flexShrink: 0,
     width: "24px",
     height: "24px",
-    borderRadius: "var(--z-radius-sm)",
-    background: "var(--profile-chip, var(--z-float-tile, var(--z-bg-raised)))",
     color: "var(--profile-ink-2, var(--z-fg-secondary))",
   },
 });
@@ -465,9 +463,7 @@ const Badge = styled("span", {
     flexShrink: 0,
     width: "36px",
     height: "36px",
-    borderRadius: "var(--z-radius-sm)",
-    background: "var(--profile-chip, var(--z-float-tile, var(--z-bg-raised)))",
-    color: "var(--profile-ink, var(--z-fg-primary))",
+    color: "var(--profile-ink-2, var(--z-fg-secondary))",
   },
 });
 

@@ -90,20 +90,11 @@ const box = (x: number, y: number, w: number, h: number): Stroke =>
     [x, y + h],
   ]);
 
-const plus = (x: number, y: number, arm: number, w: number): Stroke =>
+/** A game controller's outline: two round ends and the lines between them */
+const controller = (x: number, y: number, halfW: number, r: number): Stroke =>
   closed([
-    [x - w, y - arm],
-    [x + w, y - arm],
-    [x + w, y - w],
-    [x + arm, y - w],
-    [x + arm, y + w],
-    [x + w, y + w],
-    [x + w, y + arm],
-    [x - w, y + arm],
-    [x - w, y + w],
-    [x - arm, y + w],
-    [x - arm, y - w],
-    [x - w, y - w],
+    ...arc(x - halfW + r, y, r, r, 0.25, 0.75),
+    ...arc(x + halfW - r, y, r, r, 0.75, 1.25),
   ]);
 
 /** Two lips of a speech bubble around a box, the tail at one corner */
@@ -120,11 +111,11 @@ const bubble = (x: number, y: number, w: number, h: number): Stroke =>
 
 const SHAPES: Record<string, () => Stroke[]> = {
   gaming: () => [
-    plus(CX - 58, CY, 38, 13),
-    arc(CX + 58, CY - 26, 11),
-    arc(CX + 58, CY + 26, 11),
-    arc(CX + 32, CY, 11),
-    arc(CX + 84, CY, 11),
+    // a stick and two buttons: no crosses in Zrzur art
+    controller(CX, CY, 104, 44),
+    arc(CX - 54, CY - 2, 16),
+    arc(CX + 40, CY + 12, 10),
+    arc(CX + 66, CY - 12, 10),
   ],
   community: () => [
     arc(CX, CY - 28, 22),

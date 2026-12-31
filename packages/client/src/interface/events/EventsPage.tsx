@@ -344,10 +344,15 @@ function Events(props: { server: Server; focus?: string }) {
               }}
               data-testid="events-back"
             >
+              <span data-back>
+                <Icon name="caret-left" size={16} />
+              </span>
               <span>
                 {t({ message: "Events", context: "scheduled events" })}
               </span>
-              <Icon name="caret-right" size={16} />
+              <span data-crumb>
+                <Icon name="caret-right" size={16} />
+              </span>
             </BackLink>
           </Show>
           <h1>
@@ -364,7 +369,7 @@ function Events(props: { server: Server; focus?: string }) {
         <Show when={canManage() && !props.focus}>
           <Button
             size="sm"
-            variant={live().length ? "tonal" : "filled"}
+            variant="filled"
             onPress={schedule}
             aria-keyshortcuts="N"
             aria-label={t`New event`}
@@ -875,7 +880,7 @@ const PanelLabel = styled("div", {
  */
 const WideLabel = styled("span", {
   base: {
-    "@media (min-width: 768px) and (max-width: 1499px)": { display: "none" },
+    "@media (min-width: 768px)": { display: "none" },
   },
 });
 
@@ -933,6 +938,16 @@ const Title = styled("div", {
     flex: "0 0 auto",
     minWidth: 0,
     "&[data-grow]": { flex: "1 1 auto" },
+    // the event's name stands large on its page: up here only the way back
+    // (kept for screen readers; a phone shows both)
+    "@media (min-width: 601px)": {
+      "&[data-grow] h1": {
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        clipPath: "inset(50%)",
+      },
+    },
     "--z-icon-color": "var(--z-fg-secondary)",
     "& h1": {
       margin: 0,
@@ -973,12 +988,18 @@ const BackLink = styled("a", {
     fontSize: "15px",
     textDecoration: "none",
     borderRadius: "var(--z-radius-sm, 6px)",
+    "& [data-back], & [data-crumb]": { display: "inline-flex" },
+    "& [data-crumb]": { display: "none" },
     "&:hover": { color: "var(--z-fg-primary)" },
     "&:focus-visible": {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
     },
-    _phone: { minHeight: "44px" },
+    _phone: {
+      minHeight: "44px",
+      "& [data-back]": { display: "none" },
+      "& [data-crumb]": { display: "inline-flex" },
+    },
   },
 });
 

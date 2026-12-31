@@ -35,6 +35,7 @@ import { FocusedParticipant, OthersToggle, watchCallSize } from "./CallFocus";
 import { hideWithoutVideo } from "./callView";
 import { IosShareNote } from "./IosShareNote";
 import { ParticipantTile, tile } from "./ParticipantTile";
+import { createRowFade } from "./rowFade";
 import { bestGrid, othersRows, RING_ROOM } from "./tileGrid";
 import { VoiceCallCardActions } from "./VoiceCallCardActions";
 import { VoiceCallCardStatus } from "./VoiceCallCardStatus";
@@ -82,6 +83,17 @@ export function VoiceCallCardActiveRoom() {
   // screen: on a phone, and under a call in full screen
   const noVoiceCard = () =>
     layout() === "phone" || voice.layout() === "fullscreen";
+  // a shared screen in focus on a computer: only the essential buttons,
+  // fading in while the pointer moves
+  const screenFocus = () =>
+    layout() !== "phone" &&
+    !collapsed() &&
+    voice.focusTrack()?.source === "screen_share";
+  const [moreOpen, setMoreOpen] = createSignal(false);
+  const fade = createRowFade(screenFocus);
+  const faded = () => !fade.shown() && !moreOpen();
+  createEffect(() => !screenFocus() && setMoreOpen(false));
+
   // a new call starts with the soundboard closed
   createEffect(
     on(
@@ -91,7 +103,11 @@ export function VoiceCallCardActiveRoom() {
   );
 
   return (
-    <View collapsed={collapsed()}>
+    <View
+      collapsed={collapsed()}
+      onPointerMove={fade.touch}
+      onPointerDown={fade.touch}
+    >
       <Show when={!collapsed() && voice.channel()?.isStage && voice.channel()}>
         {(channel) => <StagePanel channel={channel()} />}
       </Show>
@@ -156,13 +172,24 @@ export function VoiceCallCardActiveRoom() {
         >
           {/* the voice card already says "Connected" on desktop: here only
               the notices (reconnected, a device unplugged, rejoin) */}
-          <InviteButton />
+          <Fading faded={faded()}>
+            <InviteButton />
+          </Fading>
           <VoiceCallCardStatus noticesOnly={!noVoiceCard()} />
         </VoiceCallControlHolder>
-        <VoiceCallCardActions size="sm" soundboard={noVoiceCard()} />
+        <Fading faded={faded()} data-call-row>
+          <VoiceCallCardActions
+            size="sm"
+            soundboard={noVoiceCard()}
+            essentials={screenFocus()}
+            onMore={setMoreOpen}
+          />
+        </Fading>
         <VoiceCallControlHolder right collapsed={collapsed()}>
-          <MoreButton />
-          <LayoutButtons />
+          <Fading faded={faded()}>
+            <MoreButton />
+            <LayoutButtons />
+          </Fading>
         </VoiceCallControlHolder>
       </VoiceCallControls>
     </View>
@@ -184,6 +211,31 @@ const statusChip = css({
     background:
       "color-mix(in srgb, var(--z-fg-primary) 10%, var(--z-bg-raised))",
     color: "var(--z-fg-secondary)",
+  },
+});
+
+/**
+ * What fades away over a shared screen. It keeps its room, so the picture
+ * does not jump, and comes back when the keyboard reaches a button in it.
+ */
+const Fading = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    alignSelf: "center",
+    gap: "var(--gap-md)",
+    minWidth: 0,
+    transition: "opacity 150ms ease-out",
+    _motionReduce: { transition: "none" },
+    "[data-reduce-motion] &": { transition: "none" },
+    "&:empty": { display: "none" },
+  },
+  variants: {
+    faded: {
+      true: {
+        "&:not(:has(:focus-visible))": { opacity: 0, pointerEvents: "none" },
+      },
+    },
   },
 });
 

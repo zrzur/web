@@ -8,13 +8,13 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { loaded } from "@revolt/common/lib/loaded";
 import { Dialog, DialogProps, Profile } from "@revolt/ui";
-import { ProfileId } from "@revolt/ui/components/features/profiles/ProfileId";
-import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 import { ProfileEffect } from "@revolt/ui/components/features/profiles/effects/ProfileEffect";
 import { FramedCard } from "@revolt/ui/components/features/profiles/frames/ProfileFrame";
 import { fetchFullProfile } from "@revolt/ui/components/features/profiles/linkedGames";
 import { profileLocked } from "@revolt/ui/components/features/profiles/privateProfile";
+import { ProfileId } from "@revolt/ui/components/features/profiles/ProfileId";
 import { createProfileTheme } from "@revolt/ui/components/features/profiles/profileTheme";
+import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 import {
   themeColours,
   userStyleOf,
@@ -128,6 +128,7 @@ export function UserProfileModal(
                 profile={profile()}
                 loading={query.isLoading}
                 failed={query.isError}
+                onRetry={() => void query.refetch()}
                 full
                 bot={
                   props.user.bot ? { owner: props.user.bot.owner } : undefined
@@ -258,7 +259,17 @@ const Foot = styled("div", {
     flexDirection: "column",
     gap: "8px",
     padding: "12px 16px 16px",
-    borderBlockStart: "1px solid var(--profile-line, var(--z-border-subtle))",
+    // the line over the foot fades out at both ends, as in the desktop app
+    position: "relative",
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      top: 0,
+      insetInline: "16px",
+      height: "1px",
+      background:
+        "linear-gradient(90deg, transparent, var(--profile-line, var(--z-border-subtle)) 30%, var(--profile-line, var(--z-border-subtle)) 70%, transparent)",
+    },
   },
 });
 
@@ -279,10 +290,10 @@ const Close = styled("button", {
     // buttons and the status on the banner's edge
     color: "white",
     border: "1px solid rgb(255 255 255 / 18%)",
-    background: "color-mix(in srgb, #000 42%, transparent)",
+    background: "color-mix(in srgb, #000 56%, transparent)",
     backdropFilter: "blur(12px) saturate(1.4)",
     "--z-icon-color": "currentColor",
-    _hover: { background: "color-mix(in srgb, #000 58%, transparent)" },
+    _hover: { background: "color-mix(in srgb, #000 68%, transparent)" },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",

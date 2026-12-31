@@ -46,6 +46,8 @@ export const designsTokens = {
   "--z-designs-art-light": "#F5F6FB",
   "--z-designs-on-light": "#171925",
   "--z-designs-on-art-muted": "rgb(247 248 252 / 0.72)",
+  // a tile of the wall stands on the theme's own card surface
+  "--z-designs-tile": z("box-bg", PALETTE.nav),
   "--z-designs-on-art-edge": "rgb(255 255 255 / 0.14)",
   "--z-designs-status-online": z("presence-online", "#55DCC8"),
   "--z-designs-glass-blur": "none",

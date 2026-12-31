@@ -118,15 +118,15 @@ export function LoadingScreen(props: { isOfficial?: boolean }) {
 
   return (
     <Base>
-      {/* the approved B mark glides while connecting (still under reduced motion) */}
-      <Spinner role="progressbar" aria-label={t`Loading`}>
-        <img
-          src={`${import.meta.env.BASE_URL}assets/web/loader-glide.svg`}
-          alt=""
-          width={72}
-          height={72}
-        />
-      </Spinner>
+      {/* the mark alone, breathing calmly, as the desktop app starts (still
+          under reduced motion) */}
+      <Spinner
+        role="progressbar"
+        aria-label={t`Loading`}
+        style={{
+          "--mark": `url("${import.meta.env.BASE_URL}brand/mark-white.svg")`,
+        }}
+      />
 
       <Show when={notice()} keyed>
         {(current) =>
@@ -217,7 +217,14 @@ const Spinner = styled("div", {
     flexShrink: 0,
     width: "72px",
     height: "72px",
-    "& > img": { width: "100%", height: "100%", display: "block" },
+    background: "var(--z-header-primary, #fff)",
+    maskImage: "var(--mark)",
+    maskRepeat: "no-repeat",
+    maskPosition: "center",
+    maskSize: "contain",
+    animation: "zMarkBreath 2200ms ease-in-out infinite",
+    _motionReduce: { animation: "none" },
+    "[data-reduce-motion] &": { animation: "none" },
   },
 });
 
