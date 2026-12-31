@@ -40705,6 +40705,10 @@ msgstr "Ver canales"
 #~ msgstr "Ver informes de errores activos actualmente."
 
 #: src/interface/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "Me interesa"
+
+#: src/interface/events/EventLinkCard.tsx
 msgid "View event"
 msgstr "Ver evento"
 

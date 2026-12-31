@@ -1,3 +1,4 @@
+import { sizeUnit } from "@revolt/common/lib/sizeUnit";
 import { For, Match, Show, Switch, createMemo, onCleanup } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
@@ -54,12 +55,12 @@ interface Props {
  */
 export function determineFileSize(size: number) {
   if (size > 1e6) {
-    return `${(size / 1e6).toFixed(2)} MB`;
+    return `${(size / 1e6).toFixed(2)} ${sizeUnit("MB")}`;
   } else if (size > 1e3) {
-    return `${(size / 1e3).toFixed(2)} KB`;
+    return `${(size / 1e3).toFixed(2)} ${sizeUnit("KB")}`;
   }
 
-  return `${size} B`;
+  return `${size} ${sizeUnit("B")}`;
 }
 
 /** Icon for files we can't preview */

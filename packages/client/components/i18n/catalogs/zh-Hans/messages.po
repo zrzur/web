@@ -40705,6 +40705,10 @@ msgstr "查看频道"
 #~ msgstr "在此处查看当前活跃的错误报告。"
 
 #: src/interface/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "感兴趣"
+
+#: src/interface/events/EventLinkCard.tsx
 msgid "View event"
 msgstr "查看活动"
 

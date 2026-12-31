@@ -42099,6 +42099,10 @@ msgstr "Kanäle ansehen"
 #~ msgstr "Aktuelle Fehlerberichte werden hier aufgelistet."
 
 #: src/interface/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "Interessiert"
+
+#: src/interface/events/EventLinkCard.tsx
 msgid "View event"
 msgstr "Event ansehen"
 

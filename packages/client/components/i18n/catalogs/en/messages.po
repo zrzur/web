@@ -42100,6 +42100,10 @@ msgstr "View channels"
 #~ msgstr "View currently active bug reports here."
 
 #: src/interface/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "Interested"
+
+#: src/interface/events/EventLinkCard.tsx
 msgid "View event"
 msgstr "View event"
 

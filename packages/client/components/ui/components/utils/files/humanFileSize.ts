@@ -1,3 +1,5 @@
+import { sizeUnit } from "@revolt/common/lib/sizeUnit";
+
 /**
  * Print human-readable file size
  */
@@ -13,10 +15,10 @@ export function humanFileSize(size: number) {
     }).format(value);
 
   if (size > 1e6) {
-    return `${number(size / 1e6)} MB`;
+    return `${number(size / 1e6)} ${sizeUnit("MB")}`;
   } else if (size > 1e3) {
-    return `${number(size / 1e3)} KB`;
+    return `${number(size / 1e3)} ${sizeUnit("KB")}`;
   }
 
-  return `${size} B`;
+  return `${size} ${sizeUnit("B")}`;
 }
