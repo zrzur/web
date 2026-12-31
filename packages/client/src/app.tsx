@@ -2,6 +2,7 @@
 /**
  * The app: every page of the signed-in app, plus sign-in
  */
+import { ActivityLinkPage } from "@revolt/activities";
 import { lazy } from "@revolt/common/lib/lazyPart";
 
 import { Route } from "@solidjs/router";
@@ -214,6 +215,7 @@ const appRoutes = () => (
       <Route path="/invite-dialog/:code" component={InviteRedirect} />
       <Route path="/bot/:code" component={BotRedirect} />
       <Route path="/gift/:code" component={GiftRedirect} />
+      <Route path="/activities/:app" component={ActivityLinkPage} />
       {/* the short form, for a server whose short-link origin is the app itself */}
       <Route path="/b/:code" component={BotRedirect} />
       <Route path="/video/:site?/:id?" component={VideoPage} />

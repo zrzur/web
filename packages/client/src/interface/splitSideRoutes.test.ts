@@ -42,6 +42,7 @@ const NOT_IN_SIDE = new Set([
   "/invite-dialog/:code",
   "/bot/:code",
   "/b/:code",
+  "/activities/:app",
 ]);
 
 describe("split view side routes", () => {

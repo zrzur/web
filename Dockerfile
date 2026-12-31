@@ -49,6 +49,9 @@ ENV VITE_DISCOVER_URL=__VITE_DISCOVER_URL__
 ENV VITE_DESIGNS_HOST=__VITE_DESIGNS_HOST__
 # the developer documentation site (developers.zrzur.com)
 ENV VITE_DOCS_URL=__VITE_DOCS_URL__
+# where the pages of activities live, a domain of their own; unset: only
+# "watch together" is offered
+ENV VITE_SANDBOX_DOMAIN=__VITE_SANDBOX_DOMAIN__
 # "beta" shows the Beta label by the logo; unset: a stable release
 ENV VITE_RELEASE_CHANNEL=__VITE_RELEASE_CHANNEL__
 # the "Support Zrzur" button and Home link (zrzur.com/support); unset: hidden

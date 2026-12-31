@@ -51533,3 +51533,475 @@ msgstr "Große Karte"
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Invite to voice"
 msgstr "Zum Sprachkanal einladen"
+
+#. placeholder {0}: (p as { name: string }).name
+#: components/activities/words.ts
+msgid "{0} has ended"
+msgstr "{0} ist zu Ende"
+
+#. placeholder {0}: app()?.name ?? ""
+#: components/activities/ActivityModal.tsx
+msgid "{0} wants to use your Zrzur account"
+msgstr "{0} möchte dein Zrzur-Konto verwenden"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Action"
+msgstr "Action"
+
+#: components/activities/words.ts
+msgid "Activities are off here"
+msgstr "Aktivitäten sind hier aus"
+
+#: components/activities/Shelf.tsx
+msgid "Ad"
+msgstr "Anzeige"
+
+#: components/activities/Shelf.tsx
+msgid "Ads"
+msgstr "Anzeigen"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Against each other"
+msgstr "Gegeneinander"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Alone"
+msgstr "Allein"
+
+#: components/activities/words.ts
+msgid "Another activity is already running in this room"
+msgstr "In diesem Raum läuft schon eine andere Aktivität"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Board games"
+msgstr "Brettspiele"
+
+#. placeholder {0}: a().app!.developer
+#. placeholder {0}: a.app!.developer
+#. placeholder {0}: card()!.developer
+#: components/activities/ActivityModal.tsx
+#: components/activities/Banner.tsx
+#: components/activities/Shelf.tsx
+#: components/activities/Stage.tsx
+msgid "by {0}"
+msgstr "von {0}"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Card games"
+msgstr "Kartenspiele"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Casual"
+msgstr "Für zwischendurch"
+
+#. placeholder {0}: props.name
+#: components/activities/ActivityModal.tsx
+msgid "Choose a picture for {0}?"
+msgstr "Ein Bild für {0} auswählen?"
+
+#: components/activities/words.ts
+msgid "Closed: it sent far too many requests"
+msgstr "Geschlossen: viel zu viele Anfragen gesendet"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Creative"
+msgstr "Kreativ"
+
+#: components/activities/words.ts
+msgid "Draw and guess"
+msgstr "Zeichnen und raten"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Drawing"
+msgstr "Zeichnen"
+
+#: components/activities/Places.tsx
+msgid "Height of the activity"
+msgstr "Höhe der Aktivität"
+
+#: components/activities/Stage.tsx
+msgid "Hide the list"
+msgstr "Liste ausblenden"
+
+#: components/activities/Shelf.tsx
+msgid "How many can take part"
+msgstr "Wie viele mitmachen können"
+
+#: components/activities/Banner.tsx
+#: components/activities/Shelf.tsx
+#: components/activities/Stage.tsx
+msgid "In testing"
+msgstr "Im Test"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/Stage.tsx
+msgid "Invite to the activity"
+msgstr "Zur Aktivität einladen"
+
+#: components/activities/ActivityModal.tsx
+msgid "It also asks for"
+msgstr "Sie fragt außerdem an"
+
+#: components/activities/ActivityModal.tsx
+msgid "It always learns which room and server it runs in, as numbers, not names."
+msgstr "Sie erfährt immer, in welchem Raum und Server sie läuft, als Nummern, nicht als Namen."
+
+#: components/activities/ActivityModal.tsx
+msgid "It does not learn which chat it runs in, only a number made for it."
+msgstr "Sie erfährt nicht, in welchem Chat sie läuft, nur eine eigens dafür erzeugte Nummer."
+
+#: components/activities/ActivityModal.tsx
+msgid "It runs on the developer's server and is not part of Zrzur. What you do in it is not end-to-end encrypted."
+msgstr "Sie läuft auf dem Server des Entwicklers und ist kein Teil von Zrzur. Was du darin tust, ist nicht Ende-zu-Ende-verschlüsselt."
+
+#: components/activities/ActivityModal.tsx
+msgid "It sees your name and picture"
+msgstr "Sie sieht deinen Namen und dein Bild"
+
+#: components/activities/words.ts
+msgid "Join a voice room first, on a server that has activities switched on."
+msgstr "Tritt zuerst einem Sprachraum bei, auf einem Server mit eingeschalteten Aktivitäten."
+
+#: components/activities/MessageCard.tsx
+msgid "Joining puts you in the call"
+msgstr "Beim Beitreten kommst du in den Anruf"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Learning"
+msgstr "Lernen"
+
+#: components/activities/ActivityLayer.tsx
+#: components/activities/Stage.tsx
+msgid "Leave the activity"
+msgstr "Aktivität verlassen"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Long"
+msgstr "Lang"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Music"
+msgstr "Musik"
+
+#: components/activities/Banner.tsx
+msgid "Nobody is in it now"
+msgstr "Gerade ist niemand darin"
+
+#: components/activities/MessageCard.tsx
+msgid "Not open now"
+msgstr "Gerade nicht offen"
+
+#: components/activities/Stage.tsx
+msgid "Nothing is on. Add a video."
+msgstr "Es läuft nichts. Füge ein Video hinzu."
+
+#: components/activities/Stage.tsx
+msgid "Nothing is on. The host adds a video."
+msgstr "Es läuft nichts. Der Host fügt ein Video hinzu."
+
+#: components/activities/Shelf.tsx
+msgid "Nothing to start here yet"
+msgstr "Hier gibt es noch nichts zu starten"
+
+#: components/activities/words.ts
+msgid "One draws, the others guess, each in their own language."
+msgstr "Eine Person zeichnet, die anderen raten, jede in ihrer Sprache."
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/Shelf.tsx
+msgid "One video at the same moment for everyone in it. YouTube sees your internet address, as on its own site. Not end-to-end encrypted."
+msgstr "Ein Video zur selben Zeit für alle, die mitmachen. YouTube sieht deine Internetadresse, wie auf seiner eigenen Seite. Nicht Ende-zu-Ende-verschlüsselt."
+
+#: components/activities/words.ts
+msgid "One video for everyone"
+msgstr "Ein Video für alle"
+
+#: components/activities/Stage.tsx
+#: components/activities/words.ts
+msgid "Only the host controls what plays"
+msgstr "Nur der Host steuert, was läuft"
+
+#: components/activities/Shelf.tsx
+msgid "Open a chat or join a voice room where activities are switched on."
+msgstr "Öffne einen Chat oder tritt einem Sprachraum bei, in dem Aktivitäten eingeschaltet sind."
+
+#: components/activities/ActivityModal.tsx
+msgid "Open this address in your browser?"
+msgstr "Diese Adresse im Browser öffnen?"
+
+#. placeholder {0}: ad().advertiser
+#: components/activities/Shelf.tsx
+msgid "Paid by {0}"
+msgstr "Bezahlt von {0}"
+
+#. placeholder {0}: ad().payer
+#. placeholder {1}: ad().advertiser
+#: components/activities/Shelf.tsx
+msgid "Paid by {0}, for {1}"
+msgstr "Bezahlt von {0}, für {1}"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Party"
+msgstr "Party"
+
+#: components/activities/Stage.tsx
+msgid "Pause for everyone"
+msgstr "Für alle anhalten"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/MessageCard.tsx
+msgctxt "activity"
+msgid "Play"
+msgstr "Spielen"
+
+#: components/activities/Stage.tsx
+msgid "Play for everyone"
+msgstr "Für alle abspielen"
+
+#: components/activities/Stage.tsx
+msgid "Play now"
+msgstr "Jetzt abspielen"
+
+#: components/activities/Stage.tsx
+msgid "Position in the video"
+msgstr "Stelle im Video"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Puzzles"
+msgstr "Rätsel"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Quick"
+msgstr "Kurz"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Quizzes"
+msgstr "Quiz"
+
+#: components/activities/Shelf.tsx
+msgid "Recently used"
+msgstr "Zuletzt benutzt"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Relaxing"
+msgstr "Entspannend"
+
+#. placeholder {0}: nameOf(a())
+#: components/activities/Stage.tsx
+msgid "Report {0}"
+msgstr "{0} melden"
+
+#: components/activities/ActivityLayer.tsx
+msgid "Return to the activity"
+msgstr "Zurück zur Aktivität"
+
+#: components/activities/Shelf.tsx
+msgid "Runs on the developer's server"
+msgstr "Läuft auf dem Server des Entwicklers"
+
+#: components/activities/Shelf.tsx
+msgid "Search activities"
+msgstr "Aktivitäten suchen"
+
+#: components/activities/ActivityModal.tsx
+msgid "Share this picture"
+msgstr "Dieses Bild teilen"
+
+#: components/activities/words.ts
+msgid "Show on your profile that you are playing"
+msgstr "In deinem Profil zeigen, dass du spielst"
+
+#. placeholder {0}: me()?.username ?? ""
+#: components/activities/ActivityModal.tsx
+msgid "Signed in as {0}"
+msgstr "Angemeldet als {0}"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Social"
+msgstr "Geselliges"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Something else"
+msgstr "Etwas anderes"
+
+#: components/activities/MessageCard.tsx
+msgid "Something else is open there"
+msgstr "Dort ist etwas anderes offen"
+
+#: components/activities/Stage.tsx
+msgid "Sound off"
+msgstr "Ton aus"
+
+#: components/activities/Stage.tsx
+msgid "Sound on"
+msgstr "Ton an"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Sport"
+msgstr "Sport"
+
+#: components/activities/Places.tsx
+msgid "Start an activity"
+msgstr "Aktivität starten"
+
+#: components/activities/Shelf.tsx
+msgid "Start test version"
+msgstr "Testversion starten"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Story"
+msgstr "Geschichte"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Strategy"
+msgstr "Strategie"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Teams"
+msgstr "Teams"
+
+#. placeholder {0}: props.v.by
+#: components/activities/ActivityModal.tsx
+msgid "Text from {0}"
+msgstr "Text von {0}"
+
+#: components/activities/ActivityModal.tsx
+msgid "The activity and everybody in it can see this picture."
+msgstr "Die Aktivität und alle darin können dieses Bild sehen."
+
+#: components/activities/words.ts
+msgid "The activity does not answer"
+msgstr "Die Aktivität antwortet nicht"
+
+#: components/activities/ActivityModal.tsx
+msgid "The developer never gets:"
+msgstr "Der Entwickler bekommt nie:"
+
+#: components/activities/words.ts
+msgid "The list is full"
+msgstr "Die Liste ist voll"
+
+#: components/activities/ActivityModal.tsx
+msgid "The list of your servers, and which of them you own or manage"
+msgstr "Die Liste deiner Server und welche davon dir gehören oder von dir verwaltet werden"
+
+#: components/activities/words.ts
+msgid "The names of this room and server"
+msgstr "Die Namen dieses Raums und Servers"
+
+#: components/activities/words.ts
+msgid "The names of your friends who allowed it too"
+msgstr "Die Namen deiner Freunde, die es auch erlaubt haben"
+
+#: components/activities/Shelf.tsx
+msgid "There is something to buy in it"
+msgstr "Es gibt darin etwas zu kaufen"
+
+#: components/activities/words.ts
+msgid "This activity can't be opened here any more."
+msgstr "Diese Aktivität kann hier nicht mehr geöffnet werden."
+
+#: components/activities/words.ts
+msgid "This activity is full."
+msgstr "Diese Aktivität ist voll."
+
+#: components/activities/words.ts
+msgid "This activity is not open any more."
+msgstr "Diese Aktivität ist nicht mehr offen."
+
+#: components/activities/ActivityModal.tsx
+msgid "This file doesn't work. Use a PNG, JPEG, WebP or GIF up to 16 MB."
+msgstr "Diese Datei geht nicht. Nimm ein PNG, JPEG, WebP oder GIF bis 16 MB."
+
+#: components/activities/words.ts
+msgid "This file is not a video"
+msgstr "Diese Datei ist kein Video"
+
+#: components/activities/ActivityModal.tsx
+msgid "This lets the developer see:"
+msgstr "Der Entwickler sieht damit:"
+
+#: components/activities/words.ts
+msgid "This link doesn't work here. Use a YouTube link or a video sent in a message you can read."
+msgstr "Dieser Link geht hier nicht. Nimm einen YouTube-Link oder ein Video aus einer Nachricht, die du lesen kannst."
+
+#: components/activities/ActivityModal.tsx
+msgid "This version has not been reviewed yet."
+msgstr "Diese Version wurde noch nicht geprüft."
+
+#: components/activities/Stage.tsx
+msgid "This video can't be played here. The others may still see it."
+msgstr "Dieses Video lässt sich hier nicht abspielen. Andere sehen es vielleicht trotzdem."
+
+#: components/activities/words.ts
+msgid "Too many tries. Try again in a minute."
+msgstr "Zu viele Versuche. Versuche es in einer Minute noch einmal."
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/words.ts
+msgid "Watch together"
+msgstr "Zusammen schauen"
+
+#: components/activities/words.ts
+msgid "When you are speaking"
+msgstr "Wann du sprichst"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "With each other"
+msgstr "Miteinander"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Word games"
+msgstr "Wortspiele"
+
+#: components/activities/words.ts
+msgid "You are not allowed to play here."
+msgstr "Du darfst hier nicht mitspielen."
+
+#: components/activities/words.ts
+msgid "You are not old enough for this activity."
+msgstr "Du bist für diese Aktivität noch nicht alt genug."
+
+#: components/activities/ActivityModal.tsx
+msgid "You can take this back at any time in Settings, Connected apps."
+msgstr "Du kannst das jederzeit in den Einstellungen unter „Verbundene Apps“ zurücknehmen."
+
+#: components/activities/ActivityModal.tsx
+msgid "Your name, username and picture, and the number of your account"
+msgstr "Deinen Namen, Benutzernamen und dein Bild und die Nummer deines Kontos"
+
+#: components/activities/ActivityModal.tsx
+msgid "Your password, your e-mail address or your messages"
+msgstr "Dein Passwort, deine E-Mail-Adresse oder deine Nachrichten"
+
+#: components/activities/Stage.tsx
+msgid "YouTube link, or a video sent in a message"
+msgstr "YouTube-Link oder ein Video aus einer Nachricht"
+
+#: components/activities/ActivityModal.tsx
+msgid "Zrzur never asks for your password in an activity."
+msgstr "Zrzur fragt in einer Aktivität nie nach deinem Passwort."

@@ -31,6 +31,11 @@ export const isWindowPart = (part: unknown) => windowParts.has(part);
 /* eslint-disable solid/components-return-once */
 // every other window loads the first time it opens (smaller first load);
 // errors, sign-out and policy changes stay ready, also offline
+const ActivityModal = windowPart(() =>
+  import("@revolt/activities/ActivityModal").then((m) => ({
+    default: m.ActivityModal,
+  })),
+);
 const AddBotModal = windowPart(() =>
   import("./modals/AddBot").then((m) => ({ default: m.AddBotModal })),
 );
@@ -618,6 +623,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <RemoveMemberModal {...modalProps} />;
     case "pin_message":
       return <PinMessageModal {...modalProps} />;
+    case "activity":
+      return <ActivityModal {...modalProps} />;
     case "start_call":
       return <StartCallModal {...modalProps} />;
     case "create_poll":

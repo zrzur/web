@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
+import { ActivityButton } from "@revolt/activities";
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
 import { useInstance } from "@revolt/instance";
@@ -185,6 +186,11 @@ export function VoiceCallCardActions(props: {
             )}
           </Show>
         </Show>
+        <ActivityButton
+          channel={voice.channel()}
+          size={props.size}
+          iconSize={iconSize()}
+        />
         {/* server calls only; on a computer the button is in the voice card
             at the bottom of the channel list, so it never shows twice */}
         <Show when={props.soundboard && voice.channel()?.server}>

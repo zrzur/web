@@ -1,3 +1,4 @@
+import type { BoxView } from "@revolt/activities/views";
 import {
   API,
   Bot,
@@ -194,6 +195,13 @@ export type Modals =
   | {
       type: "pin_message";
       message: Message;
+    }
+  | {
+      /** The boxes of the activities (components/activities) */
+      type: "activity";
+      view: BoxView;
+      /** the answer, or undefined when it was closed without one */
+      reply?: (answer: unknown) => void;
     }
   | {
       /** Ask before ringing people in a direct message or group */

@@ -6,6 +6,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- Activities, where the server has them on: start or join one in a voice room or a chat, see who is in it, watch a video together, and leave it again. Pages run in a sandboxed frame on an address of their own (`VITE_SANDBOX_DOMAIN`), and boxes of the app ask before a page learns more, signs in or opens a link. Without that address only watching together is offered.
 - Message requests: a group at the top of the conversations holds first messages from people who are not friends.
 
 ### Changed

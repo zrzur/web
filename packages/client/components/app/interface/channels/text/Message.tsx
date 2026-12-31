@@ -14,6 +14,7 @@ import {
 } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
+import { ActivityCard } from "@revolt/activities";
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
@@ -631,6 +632,7 @@ export function Message(props: Props) {
         <Show when={props.message.gameInvite}>
           <GameInviteCard message={props.message} />
         </Show>
+        <ActivityCard message={props.message} />
         <MessageComponents
           blocks={props.message.components}
           channelId={props.message.channelId}

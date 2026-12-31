@@ -23,3 +23,4 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `house.svg`: a house with round corners and a door, for Home; without the door it read as a shield or a tag.
 - `call-mic.svg`, `call-headphones.svg`, `call-camera.svg`, `call-share.svg`, `call-answer.svg`, `call-end.svg`, `call-lock.svg`, `call-lock-open.svg`: the buttons of a call, solid shapes with 2 px strokes that stay clear at a glance; the line icons stay for menus and settings.
 - `call-mic-off.svg`, `call-headphones-off.svg`, `call-camera-off.svg`: the same shapes with a slash and a gap beside it (a mask, always called `cut`).
+- `activities.svg`: a rounded gamepad with a round stick and two dots, for activities (games and watching together in a call or chat); the same drawing as in the desktop app.
