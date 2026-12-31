@@ -23318,7 +23318,7 @@ msgstr "噪声抑制"
 #: components/app/menus/shared/NotificationContextMenu.tsx
 #: src/interface/admin/botsView.tsx
 msgid "None"
-msgstr "不通知"
+msgstr "无"
 
 #: src/interface/developers/docs/EndpointReference.tsx
 msgid "None beyond access to the resource."
