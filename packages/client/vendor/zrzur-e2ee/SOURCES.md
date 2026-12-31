@@ -30,4 +30,4 @@ The exact versions are in `packages/e2ee-core/Cargo.lock`. By licence:
 - CC0-1.0: bip39 (the English word list), bitcoin_hashes, hex-conservative.
 
 All are compatible with the app's AGPL-3.0; their notices are listed in
-`THIRD-PARTY-LICENSES.md`.
+`docs/THIRD-PARTY-LICENSES.md`.

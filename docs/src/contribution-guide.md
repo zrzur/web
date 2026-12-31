@@ -1,6 +1,6 @@
 # Contribution Guide
 
-Start with the [Zrzur Web README](https://github.com/zrzur/web) (repository publication may still be pending) and the workspace [`CONTRIBUTING.md`](../../../CONTRIBUTING.md) when present.
+Start with the [Zrzur Web README](https://github.com/zrzur/web) (repository publication may still be pending) and the workspace [`CONTRIBUTING.md`](../../.github/CONTRIBUTING.md) when present.
 
 ## Local development
 

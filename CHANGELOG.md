@@ -18,9 +18,11 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - Text starts on the side of the app's language everywhere, in messages too; each line keeps its own word order. Messages are at most 800 px wide, and the send button is always there.
 - Streamer mode and Screen layout have their own rows in the settings, under This device.
 - Server lobby: a small bar for the first steps, and a plain banner in the lobby's colour when there is no picture.
+- The repository's front page is shorter and its README says what is where: `doc/` and the documents are in `docs/`, how to contribute and the security policy in `.github/`, the emoji list script in `scripts/emoji`. Unused files of the original project are gone (git-town, Renovate, release-please, Nix, `.vscode`).
 
 ### Fixed
 
+- The sound shared with a screen is stereo and clear, and its quiet parts stay. It was sent like a microphone: one channel, a voice's quality.
 - Invite and gift links: the Copy button follows the corners of its box, and waits as a quiet button until the link is there instead of a faded accent one.
 - Bot commands in the chat of a voice room answer also when that room is the first thing opened; before, every command said "The bot did not respond in time" until a text channel had been opened once.
 
