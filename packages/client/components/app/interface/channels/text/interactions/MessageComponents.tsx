@@ -1102,7 +1102,7 @@ const Rows = styled("div", {
     // 8px between rows, as between buttons
     gap: "8px",
     marginBlockStart: "8px",
-    maxWidth: "min(100%, 520px)",
+    maxWidth: "min(100%, 600px)",
   },
 });
 
