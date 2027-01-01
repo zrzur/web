@@ -52583,3 +52583,495 @@ msgstr "رتّبه بنفسك"
 #: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
 msgid "Move and resize every part of Zrzur, put parts beside each other, add widgets such as a clock, a picture or shortcuts."
 msgstr "انقل كل جزء من زرزور وغيّر حجمه، وضع الأجزاء جنبًا إلى جنب، وأضف ودجات مثل ساعة أو صورة أو اختصارات."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "{0}%"
+msgstr "{0}٪"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the bot"
+msgstr "أضف البوت"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the bot on Discord"
+msgstr "أضف البوت في ديسكورد"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the Zrzur bot to your Discord server. Discord shows what it may do; it only reads the server."
+msgstr "أضف بوت زرزور إلى سيرفرك في ديسكورد. يعرض ديسكورد ما يُسمح له به؛ وهو يقرأ السيرفر فقط."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Also move AutoMod rules and the welcome screen"
+msgstr "انقل أيضًا قواعد الإشراف التلقائي وشاشة الترحيب"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Animated Lottie stickers can't move."
+msgstr "لا يمكن نقل ملصقات Lottie المتحركة."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules"
+msgstr "قواعد الإشراف التلقائي"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules Zrzur has a match for"
+msgstr "قواعد الإشراف التلقائي التي لها مقابل في زرزور"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules: {0}"
+msgstr "قواعد الإشراف التلقائي: {0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Build"
+msgstr "البناء"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Can't move"
+msgstr "لا يمكن نقله"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Cancel and remove what was built"
+msgstr "ألغِ واحذف ما بُني"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Cancel the move"
+msgstr "ألغِ النقل"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Carry-over has ended: members no longer get roles."
+msgstr "انتهى نقل الأدوار: لم يعد الأعضاء يحصلون على أدوار."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories, channels and roles"
+msgstr "الفئات والقنوات والأدوار"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories, channels and their permissions, roles with their colours"
+msgstr "الفئات والقنوات وصلاحياتها، والأدوار بألوانها"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Channels and categories"
+msgstr "القنوات والفئات"
+
+#: src/interface/Home.tsx
+msgid "Channels, roles and emoji come over in a few clicks."
+msgstr "القنوات والأدوار والإيموجي تنتقل ببضع نقرات."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Control of the server is not copied. You switch it on yourself in Roles for: {0}"
+msgstr "لا تُنسخ صلاحيات التحكم بالسيرفر. فعّلها بنفسك في الأدوار لـ: {0}"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Discord"
+msgstr "ديسكورد"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord asked Zrzur to slow down."
+msgstr "طلب ديسكورد من زرزور أن يبطئ."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Discord can't be linked on this server yet."
+msgstr "لا يمكن ربط ديسكورد على هذا السيرفر بعد."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Emoji, stickers, the icon, banner and description"
+msgstr "الإيموجي والملصقات والأيقونة والبانر والوصف"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Emoji: {0} · Stickers: {1} · Events: {2}"
+msgstr "الإيموجي: {0} · الملصقات: {1} · الأحداث: {2}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Events still to come"
+msgstr "الأحداث القادمة"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Get your roles back in servers that moved here from Discord."
+msgstr "استعد أدوارك في السيرفرات التي انتقلت إلى هنا من ديسكورد."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Getting ready"
+msgstr "جارٍ التحضير"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Give members their roles back"
+msgstr "أعد للأعضاء أدوارهم"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Go to the server"
+msgstr "اذهب إلى السيرفر"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Icon and banner"
+msgstr "الأيقونة والبانر"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Icon, banner and description"
+msgstr "الأيقونة والبانر والوصف"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Later, members who link Discord get their old roles back"
+msgstr "لاحقًا، يستعيد الأعضاء الذين يربطون ديسكورد أدوارهم القديمة"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Link again"
+msgstr "اربط مجددًا"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Member roles"
+msgstr "أدوار الأعضاء"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Members get their roles back when they link Discord in Settings › Connections. You can change that in Server settings › Discord."
+msgstr "يستعيد الأعضاء أدوارهم عندما يربطون ديسكورد في الإعدادات › الاتصالات. يمكنك تغيير ذلك في إعدادات السيرفر › ديسكورد."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Messages, members, bans, invites, webhooks, bots and nicknames"
+msgstr "الرسائل والأعضاء والحظر والدعوات والويب هوك والبوتات والألقاب"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Messages, members, bans, invites, webhooks, bots and nicknames. Nothing about a person is copied."
+msgstr "الرسائل والأعضاء والحظر والدعوات والويب هوك والبوتات والألقاب. لا يُنسخ أي شيء عن أي شخص."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "More than this server holds here: the first ones move."
+msgstr "أكثر مما يتسع له السيرفر هنا: تنتقل الأولى منها."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Move from Discord"
+msgstr "انقل من ديسكورد"
+
+#: src/interface/Home.tsx
+msgid "Move your server from Discord"
+msgstr "انقل سيرفرك من ديسكورد"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved by an administrator of that server."
+msgstr "نقله أحد مشرفي ذلك السيرفر."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved by the owner of that server."
+msgstr "نقله مالك ذلك السيرفر."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved from {0} on Discord"
+msgstr "نُقل من {0} في ديسكورد"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Moves over"
+msgstr "ما ينتقل"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Moving a server from Discord is not switched on here yet."
+msgstr "نقل السيرفرات من ديسكورد غير مفعّل هنا بعد."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Never given"
+msgstr "لا يُمنح أبدًا"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Next, Discord asks you to add the Zrzur bot to that server. It only reads, posts nothing unless you ask, and leaves when the move ends."
+msgstr "بعد ذلك يطلب منك ديسكورد إضافة بوت زرزور إلى ذلك السيرفر. هو يقرأ فقط، ولا ينشر شيئًا إلا إن طلبت، ويغادر عند انتهاء النقل."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "No role from there"
+msgstr "لا دور من هناك"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Not read: the bot did not get Manage Server. Start again with AutoMod switched on to move them."
+msgstr "لم تُقرأ: لم يحصل البوت على صلاحية إدارة السيرفر. ابدأ من جديد مع تفعيل الإشراف التلقائي لنقلها."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Nothing done so far is lost: it goes on from where it stopped."
+msgstr "لن يضيع شيء مما أُنجز: سيكمل من حيث توقف."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Nothing is built yet. Check what moves, then build."
+msgstr "لم يُبنَ شيء بعد. راجع ما سينتقل، ثم ابنِ."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "On Discord, you are an administrator"
+msgstr "أنت مشرف في ديسكورد"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "On Discord, you are the owner"
+msgstr "أنت المالك في ديسكورد"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Permissions set for single members are left out."
+msgstr "تُستبعد الصلاحيات المضبوطة لأعضاء بعينهم."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Pick a server"
+msgstr "اختر سيرفرًا"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Post in"
+msgstr "انشر في"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Post in Discord"
+msgstr "انشر في ديسكورد"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Reading your server…"
+msgstr "جارٍ قراءة سيرفرك…"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Roles and their colours"
+msgstr "الأدوار وألوانها"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Roles are given until {0}."
+msgstr "تُمنح الأدوار حتى {0}."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Roles that can moderate (kick, ban, manage messages and the like) stay off unless you switch them on."
+msgstr "الأدوار التي تستطيع الإشراف (الطرد والحظر وإدارة الرسائل وما شابه) تبقى معطّلة ما لم تفعّلها."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Rules and welcome"
+msgstr "القواعد والترحيب"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Rules channel and welcome questions"
+msgstr "قناة القواعد وأسئلة الترحيب"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Servers where you are only a member are not listed: {0}"
+msgstr "السيرفرات التي أنت فيها عضو فقط غير مدرجة: {0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Share this invite"
+msgstr "شارك هذه الدعوة"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Sign in with Discord"
+msgstr "سجّل الدخول عبر ديسكورد"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Sign in with Discord and Zrzur builds your Discord server here as a new server: channels, roles, emoji and more."
+msgstr "سجّل الدخول عبر ديسكورد ويبني زرزور سيرفرك هنا كسيرفر جديد: القنوات والأدوار والإيموجي وغيرها."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Sign in with Discord, pick your server and Zrzur builds it here: channels, roles, emoji and more, in a few clicks."
+msgstr "سجّل الدخول عبر ديسكورد، واختر سيرفرك، ويبنيه زرزور هنا: القنوات والأدوار والإيموجي وغيرها، ببضع نقرات."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Signed in to Discord as <0>{0}</0>. Pick the server to move."
+msgstr "سجّلت الدخول إلى ديسكورد باسم <0>{0}</0>. اختر السيرفر الذي تريد نقله."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Something went wrong while moving."
+msgstr "حدث خطأ أثناء النقل."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Stage channels become voice channels."
+msgstr "تصبح قنوات المنصة قنوات صوتية."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot can't post in any channel there. Copy the message and post it yourself."
+msgstr "لا يستطيع البوت النشر في أي قناة هناك. انسخ الرسالة وانشرها بنفسك."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot can't read the server any more. Was it removed?"
+msgstr "لم يعد البوت قادرًا على قراءة السيرفر. هل أُزيل؟"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot may not post in that channel. Pick another one."
+msgstr "لا يُسمح للبوت بالنشر في تلك القناة. اختر قناة أخرى."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot then also asks for Manage Server, only to read them."
+msgstr "عندها يطلب البوت أيضًا صلاحية إدارة السيرفر، فقط لقراءتها."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot was added to another server than the one you picked. It left that server again. Add it to the right one."
+msgstr "أُضيف البوت إلى سيرفر غير الذي اخترته. وقد غادره. أضفه إلى السيرفر الصحيح."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot was not added, so nothing was read."
+msgstr "لم يُضَف البوت، فلم يُقرأ شيء."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The Discord sign-in did not work or ran out. Sign in again."
+msgstr "لم ينجح تسجيل الدخول عبر ديسكورد أو انتهت مدته. سجّل الدخول مجددًا."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The Discord sign-in was cancelled. Nothing was read."
+msgstr "أُلغي تسجيل الدخول عبر ديسكورد. لم يُقرأ شيء."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The move waited too long and ran out."
+msgstr "انتظر النقل طويلًا فانتهت مدته."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The move was cancelled. Anything half built was removed and the bot left your Discord server."
+msgstr "أُلغي النقل. حُذف كل ما بُني جزئيًا وغادر البوت سيرفرك في ديسكورد."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The rules channel, events still to come and AutoMod rules Zrzur has a match for"
+msgstr "قناة القواعد والأحداث القادمة وقواعد الإشراف التلقائي التي لها مقابل في زرزور"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The server and its roles"
+msgstr "السيرفر وأدواره"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The welcome screen could not be read."
+msgstr "تعذّرت قراءة شاشة الترحيب."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "This step is already done. The page shows where the move is now."
+msgstr "هذه الخطوة أُنجزت. تعرض الصفحة أين وصل النقل الآن."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Use another Discord account"
+msgstr "استخدم حساب ديسكورد آخر"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "We will read:"
+msgstr "سنقرأ:"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "What moves"
+msgstr "ما سينتقل"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "When a member links Discord in Settings › Connections, they get the roles they held there. Roles with control of the server are never given this way. Roles already given stay."
+msgstr "عندما يربط عضو ديسكورد في الإعدادات › الاتصالات يحصل على الأدوار التي كانت له هناك. لا تُمنح أبدًا بهذه الطريقة أدوار التحكم بالسيرفر. وتبقى الأدوار الممنوحة."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "When a member links Discord in Settings › Connections, they get the roles they hold there. Roles with control of the server are never given this way."
+msgstr "عندما يربط عضو ديسكورد في الإعدادات › الاتصالات يحصل على الأدوار التي له هناك. لا تُمنح أبدًا بهذه الطريقة أدوار التحكم بالسيرفر."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "You are in no server moved from Discord yet. When you join one, you get your roles there at once."
+msgstr "لست في أي سيرفر منقول من ديسكورد بعد. عندما تنضم إلى أحدها تحصل على أدوارك فيه فورًا."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can't make another server right now."
+msgstr "لا يمكنك إنشاء سيرفر آخر الآن."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can't make another server right now. Leave or delete one first."
+msgstr "لا يمكنك إنشاء سيرفر آخر الآن. غادر سيرفرًا أو احذفه أولًا."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "You get these roles when you join."
+msgstr "تحصل على هذه الأدوار عند انضمامك."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You have made as many new servers as you can for now. Try again later."
+msgstr "أنشأت أكبر عدد ممكن من السيرفرات الجديدة حاليًا. حاول لاحقًا."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You have made as many new servers as you can for now. You can make the next one from {0}."
+msgstr "أنشأت أكبر عدد ممكن من السيرفرات الجديدة حاليًا. يمكنك إنشاء التالي ابتداءً من {0}."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You need to own this Discord server or be an administrator there. If you are, sign in again."
+msgstr "يجب أن تملك سيرفر ديسكورد هذا أو تكون مسؤولًا فيه. إن كنت كذلك فسجّل الدخول مجددًا."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "your Discord id and name, the servers you are in, and your roles in the ones moved to Zrzur. We keep only the ids of those roles, in the EU, and nothing shows on your profile. We keep no Discord sign-in."
+msgstr "معرّفك واسمك في ديسكورد، والسيرفرات التي أنت فيها، وأدوارك في السيرفرات المنقولة إلى زرزور. نحتفظ بمعرّفات تلك الأدوار فقط، داخل الاتحاد الأوروبي، ولا يظهر شيء في ملفك الشخصي. لا نحتفظ بأي تسجيل دخول إلى ديسكورد."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your Discord servers"
+msgstr "سيرفراتك في ديسكورد"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your message was posted in #{0} on Discord. The bot has left."
+msgstr "نُشرت رسالتك في #{0} على ديسكورد. وقد غادر البوت."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Your roles in servers moved from Discord:"
+msgstr "أدوارك في السيرفرات المنقولة من ديسكورد:"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your server has moved. Welcome to Zrzur!"
+msgstr "انتقل سيرفرك. أهلًا بك في زرزور!"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your server is built. Tell your Discord members where to find it: the bot posts your message once, then leaves."
+msgstr "بُني سيرفرك. أخبر أعضاءك في ديسكورد أين يجدونه: ينشر البوت رسالتك مرة واحدة ثم يغادر."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Zrzur never sees your Discord password and keeps no Discord sign-in. Only servers you own or run as an administrator are listed. Zrzur is not affiliated with Discord."
+msgstr "لا يرى زرزور كلمة مرور ديسكورد الخاصة بك أبدًا ولا يحتفظ بأي تسجيل دخول إلى ديسكورد. تُدرج فقط السيرفرات التي تملكها أو تديرها كمسؤول. زرزور غير تابع لديسكورد."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Posted with every mention switched off, so nobody is pinged."
+msgstr "تُنشر مع إيقاف كل الإشارات، فلا يُنبَّه أحد."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "This server no longer gives roles."
+msgstr "هذا السيرفر لم يعد يمنح أدوارًا."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "No server you own or run as an administrator was found on this Discord account."
+msgstr "لم يُعثر على سيرفر تملكه أو تديره كمسؤول في حساب ديسكورد هذا."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories: {0} · Channels: {1} · Roles: {2}"
+msgstr "الفئات: {0} · القنوات: {1} · الأدوار: {2}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Could not be moved: {0}"
+msgstr "تعذّر نقله: {0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Too large to move: {0}"
+msgstr "أكبر من أن يُنقل: {0}"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Keep open 30 days from today"
+msgstr "أبقِه مفتوحًا 30 يومًا من اليوم"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "I'll post it myself"
+msgstr "سأنشرها بنفسي"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "We are moving to Zrzur! The channels, roles and emoji are already there."
+msgstr "ننتقل إلى زرزور! القنوات والأدوار والإيموجي موجودة هناك بالفعل."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "We are moving to Zrzur! The channels, roles and emoji are already there. Join us here: {link}"
+msgstr "ننتقل إلى زرزور! القنوات والأدوار والإيموجي موجودة هناك بالفعل. انضموا إلينا هنا: {link}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can leave this page: the move goes on, and it is here when you come back."
+msgstr "يمكنك مغادرة هذه الصفحة: يستمر النقل، وتجده هنا عند عودتك."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "I agree that Zrzur reads this to give me my roles, and exchanges this data with Discord in the United States."
+msgstr "أوافق على أن يقرأ زرزور هذا ليمنحني أدواري، وأن يتبادل هذه البيانات مع ديسكورد في الولايات المتحدة."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Linked. In servers moved from Discord, you get the roles you held there."
+msgstr "مربوط. في السيرفرات المنقولة من ديسكورد تحصل على الأدوار التي كانت لك هناك."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Read once, when you linked: link again after a server moves, to get your roles there too. Disconnecting takes back the roles you got this way."
+msgstr "تُقرأ مرة واحدة عند الربط: اربط مجددًا بعد انتقال سيرفر لتحصل على أدوارك فيه أيضًا. فك الربط يسحب الأدوار التي حصلت عليها بهذه الطريقة."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Move a server from Discord"
+msgstr "انقل سيرفرًا من ديسكورد"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Move a server from Discord, and the roles members get back."
+msgstr "انقل سيرفرًا من ديسكورد، والأدوار التي يستعيدها الأعضاء."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord did not answer."
+msgstr "لم يردّ ديسكورد."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord did not answer. Try again in a moment."
+msgstr "لم يردّ ديسكورد. حاول مجددًا بعد لحظة."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
+msgstr "لم تُفتح صفحة ديسكورد. إن كنت تستخدم تطبيق زرزور لسطح المكتب، ثبّت أحدث إصدار ثم حاول مجددًا."
