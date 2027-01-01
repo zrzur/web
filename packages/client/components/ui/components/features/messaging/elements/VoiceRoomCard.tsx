@@ -225,6 +225,6 @@ const People = styled("div", {
 const Faces = styled("div", {
   base: {
     display: "flex",
-    "& > * + *": { marginInlineStart: "-5px" },
+    gap: "3px",
   },
 });
