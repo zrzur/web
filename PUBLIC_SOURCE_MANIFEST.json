@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "9cec8e44980ecd3919f163289b0b242bd93d3954902b7925b73dd82d0dd33081",
-      "bytes": 312787,
+      "sha256": "354e5e0f1b60e521f211343953f6f527db5630dcd0649881fef9a1b92d2a8408",
+      "bytes": 312937,
       "category": "public-documentation"
     },
     {
@@ -10887,6 +10887,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/floating/menuPlace.dom.test.tsx",
+      "sha256": "8ef6085488c992a363c6edb4b63d64802b0ff3b2761e08af513997477e27a68a",
+      "bytes": 1794,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/ui/components/floating/openingClick.dom.test.ts",
       "sha256": "8fafc8f70a757c1b7702e76c790457fbf36030735d053fa9398f7ecb6fa4fba1",
       "bytes": 1054,
@@ -11278,8 +11284,8 @@
     },
     {
       "path": "packages/client/components/ui/directives/floating.ts",
-      "sha256": "3ebd25eb6285fe8d69cd9b7a1357898abbdc111ce331e21cf498fc257307dd48",
-      "bytes": 12296,
+      "sha256": "33acb7aa68a712f65815ed130b9c87b695984c7348714c37b54b8d41ef5d03f5",
+      "bytes": 12722,
       "category": "product-source-or-build-manifest"
     },
     {
