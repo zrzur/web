@@ -143,7 +143,7 @@ const origins = (value) => words(value).map(originOf);
 
 const unique = (list) => [...new Set(list.filter(isSource))];
 
-/** Same rule as the client (activities/domain.ts): the app's domains never host a game */
+/** Same rule as the client (activities/place.ts): the app's domains never host a game */
 const FORBIDDEN_DOMAINS = ["zrzur.com", "zrzur.cc"];
 const LABEL = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
 
@@ -160,11 +160,13 @@ function sandboxFrameSource(value) {
   if (rest.length > 0) return undefined;
   if (port !== undefined && !/^[0-9]{1,5}$/.test(port)) return undefined;
   const labels = host.split(".");
-  if (labels.length < 2 || !labels.every((label) => LABEL.test(label)))
-    return undefined;
+  if (!labels.every((label) => LABEL.test(label))) return undefined;
+  // `localhost` alone: the activities service of a local stack
+  if (labels.length < 2 && host !== "localhost") return undefined;
   if (FORBIDDEN_DOMAINS.some((f) => host === f || host.endsWith(`.${f}`)))
     return undefined;
-  const scheme = host.endsWith(".localhost") ? "http" : "https";
+  const scheme =
+    host === "localhost" || host.endsWith(".localhost") ? "http" : "https";
   const source = `${scheme}://*.${domain}`;
   return isSource(source) ? source : undefined;
 }

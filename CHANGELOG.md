@@ -6,6 +6,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- Activities, where the server has them on: start or join one in a voice room or a chat, see who is in it, watch a video together, and leave it again. Pages run in a sandboxed frame on an address of their own (`VITE_SANDBOX_DOMAIN`), and boxes of the app ask before a page learns more, signs in or opens a link. Without that address only watching together is offered. A bot can answer a command or a button with its activity, commands that open one are in the list after `/`, and an address of an activity in a room, opened directly, shows what runs there with the way in.
 - Forums, as in the desktop app: every post shows who wrote it, its first line, its first picture and the reaction most people chose. Search in the titles, sort by last activity or by date, filter by several tags, load older posts, and pinned posts stay on top. A new post takes files. Right-click a post to rename it, change its tags, archive, lock or pin it. On a server before 27.1 the list works as before. Inside a post its tags stand at the top and whoever started it is marked "Author".
 - Message requests: a group at the top of the conversations holds first messages from people who are not friends.
 

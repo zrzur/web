@@ -29,7 +29,7 @@ export function LobbyLink(props: { server: Server }) {
         href={href()}
         aria-current={location.pathname.endsWith("/lobby") ? "page" : undefined}
       >
-        <Icon name="house" size={20} />
+        <Icon name="hand-waving" size={20} />
         <span>{t`Lobby`}</span>
       </Row>
     </Show>

@@ -47,12 +47,14 @@ import {
   builtinCommand,
   builtinMatches,
 } from "./builtinCommands";
-import { dedupeCommands, typedCommand } from "./commandList";
+import { dedupeCommands, isSlash, typedCommand } from "./commandList";
 import {
   AutocompleteTimeout,
   commandsKey,
   interactionState,
+  isEntryCommand,
   loadCommands,
+  openEntry,
   requestAutocomplete,
   runCommand,
 } from "./store";
@@ -167,7 +169,7 @@ export function CommandPicker(props: Props) {
   // every copy, for finding a command by its id
   const everyUsable = () =>
     (commands()?.commands ?? [])
-      .filter((command) => command.type === "ChatInput")
+      .filter(isSlash)
       .filter((command) => !command.nsfw || channelNsfw());
   // one entry per bot and name: the list and typing never offer two copies
   const usable = createMemo(() => dedupeCommands(everyUsable()));
@@ -255,6 +257,12 @@ export function CommandPicker(props: Props) {
   };
 
   function pick(command: ApplicationCommand, path: string[] = []) {
+    // it opens its bot's activity: the start card, nothing is sent
+    if (isEntryCommand(command)) {
+      setDismissed(true);
+      if (props.content.startsWith("/")) props.setContent("");
+      return openEntry(command, props.channel.id);
+    }
     setChosen(command);
     props.setContent(commandStart(command, path));
   }
@@ -281,7 +289,10 @@ export function CommandPicker(props: Props) {
       const typed = /^\/(\S+)\s/.exec(text)?.[1];
       if (!typed) return;
       const found = usable().filter(
-        (command) => label(command) === typed || command.name === typed,
+        (command) =>
+          // a space is no press: an activity waits for Enter
+          !isEntryCommand(command) &&
+          (label(command) === typed || command.name === typed),
       );
       if (found.length === 1) setChosen(found[0]);
     }),
@@ -331,8 +342,7 @@ export function CommandPicker(props: Props) {
             props.content,
             dedupeCommands(
               list.commands.filter(
-                (entry) =>
-                  entry.type === "ChatInput" && (!entry.nsfw || channelNsfw()),
+                (entry) => isSlash(entry) && (!entry.nsfw || channelNsfw()),
               ),
             ),
             label,
@@ -372,6 +382,7 @@ export function CommandPicker(props: Props) {
     if (!command) return;
     setDismissed(false);
     pick(command, request.path);
+    if (isEntryCommand(command)) return;
     requestAnimationFrame(() =>
       moveCommandCursor(commandStart(command, request.path).length),
     );

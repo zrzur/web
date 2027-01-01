@@ -302,7 +302,7 @@ export function LobbySettings(props: ServerSettingsProps) {
           }
         >
           <SettingsRow
-            icon={<Icon name="house" size={20} />}
+            icon={<Icon name="hand-waving" size={20} />}
             title={<Trans>Show the lobby</Trans>}
             description={
               <Trans>

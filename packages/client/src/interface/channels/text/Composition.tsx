@@ -17,6 +17,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { Channel, ConnectionState } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import { ActivityChatButton } from "@revolt/activities";
 import { useClient } from "@revolt/client";
 import { levelPerks } from "@revolt/client/billing";
 import { debounce } from "@revolt/common";
@@ -1252,6 +1253,9 @@ export function MessageComposition(props: Props) {
                             <Icon name="sticker" size={22} />
                           </IconButton>
                         </MessageBox.InlineIcon>
+                      </Show>
+                      <Show when={draftEmpty()}>
+                        <ActivityChatButton channel={props.channel} />
                       </Show>
                       {/* a DM with a bot: its commands, one tap away */}
                       <Show when={botDms() && dmBot(props.channel)}>

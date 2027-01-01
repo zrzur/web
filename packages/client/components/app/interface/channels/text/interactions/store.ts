@@ -103,8 +103,41 @@ function remember<T>(map: Map<string, T>, id: string, value: T) {
   map.set(id, value);
   setTimeout(() => map.delete(id), 10_000);
 }
+const earlyLaunches = new Map<string, string>();
 const commandRequests = new Map<string, Promise<ServerCommands>>();
 const attached = new WeakSet<Client>();
+
+/** Shows the start card of a bot's activity; none while they are off */
+let launcher: ((app: string, channel: string) => void) | undefined;
+export function setActivityLauncher(to: typeof launcher) {
+  launcher = to;
+  return () => {
+    if (launcher === to) launcher = undefined;
+  };
+}
+/** The command that opens a bot's activity: nothing is sent to the bot */
+export const isEntryCommand = (command: ApplicationCommand) =>
+  (command.type as string) === "EntryPoint";
+export const openEntry = (command: ApplicationCommand, channel: string) =>
+  launcher?.(command.application_id, channel);
+
+type Launch = {
+  type: "InteractionLaunchActivity";
+  interaction_id: string;
+  channel_id: string;
+  app_id: string;
+};
+/**
+ * A bot answered with its activity. Counts only as the answer to something
+ * this person pressed here just now, and only for that bot's own activity.
+ */
+function onLaunch(e: Launch) {
+  const pending = state.pending[e.interaction_id];
+  if (!pending) return remember(earlyLaunches, e.interaction_id, e.app_id);
+  if (pending.state === "failed" || pending.applicationId !== e.app_id) return;
+  finish(e.interaction_id);
+  launcher?.(e.app_id, pending.channelId);
+}
 
 function finish(id: string) {
   const pending = state.pending[id];
@@ -297,7 +330,9 @@ export function attachInteractions(client: Client) {
   if (attached.has(client)) return;
   attached.add(client);
   client.events.on("event", (event) => {
-    if (isInteractionEvent(event)) onEvent(withoutNull(event));
+    if ((event.type as string) === "InteractionLaunchActivity")
+      onLaunch(event as unknown as Launch);
+    else if (isInteractionEvent(event)) onEvent(withoutNull(event));
   });
 }
 
@@ -440,6 +475,16 @@ async function start(
         },
         Math.max(expiresMs, GRACE_MS),
       );
+      const app = earlyLaunches.get(accepted._id);
+      if (app) {
+        earlyLaunches.delete(accepted._id);
+        onLaunch({
+          type: "InteractionLaunchActivity",
+          interaction_id: accepted._id,
+          channel_id: data.channel_id,
+          app_id: app,
+        });
+      }
       const early = earlyStates.get(accepted._id);
       if (early) {
         earlyStates.delete(accepted._id);

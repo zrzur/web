@@ -1,3 +1,4 @@
+import { Activities } from "@revolt/activities";
 import { lazy } from "@revolt/common/lib/lazyPart";
 import {
   createEffect,
@@ -394,7 +395,10 @@ const Interface = (props: { children?: JSX.Element }) => {
 
         <NotificationsWorker />
         <ActivityWorker />
+        {/* games and watching together: nothing of it loads while the
+            server has them off */}
         <Show when={isLoggedIn()}>
+          <Activities />
           <GameJoinNotices />
         </Show>
         <OverlayWorker />

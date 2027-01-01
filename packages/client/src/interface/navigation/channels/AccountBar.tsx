@@ -1,3 +1,4 @@
+import { ActivityInPanel } from "@revolt/activities";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
@@ -591,6 +592,7 @@ function VoiceSection() {
             <Icon name="call-share" size={20} />
           </button>
         </Show>
+        <ActivityInPanel channel={voice.channel()} class={voiceAction()} />
         <Show when={voice.channel()?.server}>
           <button
             class={voiceAction()}

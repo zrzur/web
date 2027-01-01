@@ -17,6 +17,7 @@ import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { decodeTime, ulid } from "ulid";
 
+import { ActivityInChat } from "@revolt/activities";
 import { DraftMessages, Messages } from "@revolt/app";
 import { MessageRequestBar } from "@revolt/app/interface/channels/text/MessageRequestBanner";
 import { useClient } from "@revolt/client";
@@ -452,6 +453,8 @@ export function TextChannel(props: ChannelPageProps) {
                 <DmCallGate channel={props.channel} />
               </Show>
             </Show>
+
+            <ActivityInChat channel={props.channel} />
 
             <Messages
               channel={props.channel}

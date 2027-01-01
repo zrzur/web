@@ -24,6 +24,7 @@ import {
 import { css, cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
+import { ActivityInList } from "@revolt/activities";
 import { ServerContextMenu } from "@revolt/app/menus";
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
@@ -1456,6 +1457,7 @@ function Entry(
           </Show>
         </ChannelTools>
       </ChannelRow>
+      <ActivityInList channel={props.channel} />
       <VoiceChannelPreview channel={props.channel} />
     </Column>
   );

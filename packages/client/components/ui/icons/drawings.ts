@@ -4,6 +4,8 @@
  * change the SVG file and re-run it. Icon.tsx draws them.
  */
 const table = {
+  activities:
+    '<path stroke=currentColor stroke-linejoin=round d="M8.5 5.5h7c2.4 0 4.1 1.4 4.8 3.7l1.3 4.4c.8 2.8-.1 4.9-2.2 4.9-1.2 0-2-.7-2.8-1.8l-.7-.9c-.4-.5-.9-.8-1.6-.8H9.7c-.7 0-1.2.3-1.6.8l-.7.9c-.8 1.1-1.6 1.8-2.8 1.8-2.1 0-3-2.1-2.2-4.9l1.3-4.4c.7-2.3 2.4-3.7 4.8-3.7Z" class=z-shape /><circle cx=8.25 cy=10.5 r=1.75 stroke=currentColor /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M15 11.5h.01m2.24-2h.01"/>',
   "app-window":
     '<path stroke=currentColor d="M2.5 12c0-4.478 0-6.718 1.391-8.109S7.521 2.5 12 2.5c4.478 0 6.718 0 8.109 1.391S21.5 7.521 21.5 12c0 4.478 0 6.718-1.391 8.109S16.479 21.5 12 21.5c-4.478 0-6.718 0-8.109-1.391S2.5 16.479 2.5 12Z" class=z-shape /><path stroke=currentColor stroke-linejoin=round d="M2.5 8h19"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M6 5.25h.01M9 5.25h.01M12 5.25h.01"/>',
   archive:

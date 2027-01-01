@@ -49881,6 +49881,478 @@ msgstr "大卡片"
 msgid "Invite to voice"
 msgstr "邀请加入语音"
 
+#. placeholder {0}: (p as { name: string }).name
+#: components/activities/words.ts
+msgid "{0} has ended"
+msgstr "{0} 已结束"
+
+#. placeholder {0}: app()?.name ?? ""
+#: components/activities/ActivityModal.tsx
+msgid "{0} wants to use your Zrzur account"
+msgstr "{0} 想使用你的 Zrzur 账号"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Action"
+msgstr "动作"
+
+#: components/activities/words.ts
+msgid "Activities are off here"
+msgstr "此处已关闭活动"
+
+#: components/activities/Shelf.tsx
+msgid "Ad"
+msgstr "广告"
+
+#: components/activities/Shelf.tsx
+msgid "Ads"
+msgstr "广告"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Against each other"
+msgstr "对战"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Alone"
+msgstr "单人"
+
+#: components/activities/words.ts
+msgid "Another activity is already running in this room"
+msgstr "此房间已有其他活动正在进行"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Board games"
+msgstr "桌游"
+
+#. placeholder {0}: a().app!.developer
+#. placeholder {0}: a.app!.developer
+#. placeholder {0}: card()!.developer
+#: components/activities/ActivityModal.tsx
+#: components/activities/Banner.tsx
+#: components/activities/Shelf.tsx
+#: components/activities/Stage.tsx
+msgid "by {0}"
+msgstr "由 {0} 制作"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Card games"
+msgstr "卡牌"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Casual"
+msgstr "休闲"
+
+#. placeholder {0}: props.name
+#: components/activities/ActivityModal.tsx
+msgid "Choose a picture for {0}?"
+msgstr "为 {0} 选择一张图片？"
+
+#: components/activities/words.ts
+msgid "Closed: it sent far too many requests"
+msgstr "已关闭：请求过多"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Creative"
+msgstr "创意"
+
+#: components/activities/words.ts
+msgid "Draw and guess"
+msgstr "你画我猜"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Drawing"
+msgstr "绘画"
+
+#: components/activities/Places.tsx
+msgid "Height of the activity"
+msgstr "活动区域的高度"
+
+#: components/activities/Stage.tsx
+msgid "Hide the list"
+msgstr "隐藏列表"
+
+#: components/activities/Shelf.tsx
+msgid "How many can take part"
+msgstr "可参与的人数"
+
+#: components/activities/Banner.tsx
+#: components/activities/Shelf.tsx
+#: components/activities/Stage.tsx
+msgid "In testing"
+msgstr "测试中"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/Stage.tsx
+msgid "Invite to the activity"
+msgstr "邀请加入活动"
+
+#: components/activities/ActivityModal.tsx
+msgid "It also asks for"
+msgstr "它还会请求"
+
+#: components/activities/ActivityModal.tsx
+msgid "It always learns which room and server it runs in, as numbers, not names."
+msgstr "它始终知道自己在哪个房间和服务器中运行，仅以编号而非名称的形式。"
+
+#: components/activities/ActivityModal.tsx
+msgid "It does not learn which chat it runs in, only a number made for it."
+msgstr "它不会知道自己在哪个聊天中运行，只会得到一个专用编号。"
+
+#: components/activities/ActivityModal.tsx
+msgid "It runs on the developer's server and is not part of Zrzur. What you do in it is not end-to-end encrypted."
+msgstr "它运行在开发者的服务器上，不属于 Zrzur。你在其中的操作没有端到端加密。"
+
+#: components/activities/ActivityModal.tsx
+msgid "It sees your name and picture"
+msgstr "它会看到你的名字和头像"
+
+#: components/activities/words.ts
+msgid "Join a voice room first, on a server that has activities switched on."
+msgstr "请先加入语音房间，且所在服务器已开启活动。"
+
+#: components/activities/MessageCard.tsx
+msgid "Joining puts you in the call"
+msgstr "加入后你会进入通话"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Learning"
+msgstr "学习"
+
+#: components/activities/ActivityLayer.tsx
+#: components/activities/Stage.tsx
+msgid "Leave the activity"
+msgstr "退出活动"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Long"
+msgstr "长时间"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Music"
+msgstr "音乐"
+
+#: components/activities/Banner.tsx
+msgid "Nobody is in it now"
+msgstr "现在没有人在里面"
+
+#: components/activities/MessageCard.tsx
+msgid "Not open now"
+msgstr "现在未开启"
+
+#: components/activities/Stage.tsx
+msgid "Nothing is on. Add a video."
+msgstr "当前没有播放内容。添加一个视频吧。"
+
+#: components/activities/Stage.tsx
+msgid "Nothing is on. The host adds a video."
+msgstr "当前没有播放内容。由主持人添加视频。"
+
+#: components/activities/Shelf.tsx
+msgid "Nothing to start here yet"
+msgstr "这里暂时没有可启动的内容"
+
+#: components/activities/words.ts
+msgid "One draws, the others guess, each in their own language."
+msgstr "一人画，其他人猜，各用各的语言。"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/Shelf.tsx
+msgid "One video at the same moment for everyone in it. YouTube sees your internet address, as on its own site. Not end-to-end encrypted."
+msgstr "所有参与者同步观看同一视频。YouTube 会看到你的网络地址，与访问其网站时相同。未端到端加密。"
+
+#: components/activities/words.ts
+msgid "One video for everyone"
+msgstr "所有人同看一个视频"
+
+#: components/activities/Stage.tsx
+#: components/activities/words.ts
+msgid "Only the host controls what plays"
+msgstr "只有主持人能控制播放"
+
+#: components/activities/Shelf.tsx
+msgid "Open a chat or join a voice room where activities are switched on."
+msgstr "请打开已启用活动的聊天，或加入已启用活动的语音房间。"
+
+#: components/activities/ActivityModal.tsx
+msgid "Open this address in your browser?"
+msgstr "在浏览器中打开此地址？"
+
+#. placeholder {0}: ad().advertiser
+#: components/activities/Shelf.tsx
+msgid "Paid by {0}"
+msgstr "由 {0} 付费"
+
+#. placeholder {0}: ad().payer
+#. placeholder {1}: ad().advertiser
+#: components/activities/Shelf.tsx
+msgid "Paid by {0}, for {1}"
+msgstr "由 {0} 付费，为 {1} 投放"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Party"
+msgstr "派对"
+
+#: components/activities/Stage.tsx
+msgid "Pause for everyone"
+msgstr "为所有人暂停"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/MessageCard.tsx
+msgctxt "activity"
+msgid "Play"
+msgstr "开始"
+
+#: components/activities/Stage.tsx
+msgid "Play for everyone"
+msgstr "为所有人播放"
+
+#: components/activities/Stage.tsx
+msgid "Play now"
+msgstr "立即播放"
+
+#: components/activities/Stage.tsx
+msgid "Position in the video"
+msgstr "视频中的位置"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Puzzles"
+msgstr "益智"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Quick"
+msgstr "快节奏"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Quizzes"
+msgstr "问答"
+
+#: components/activities/Shelf.tsx
+msgid "Recently used"
+msgstr "最近使用"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Relaxing"
+msgstr "放松"
+
+#. placeholder {0}: nameOf(a())
+#: components/activities/Stage.tsx
+msgid "Report {0}"
+msgstr "举报 {0}"
+
+#: components/activities/ActivityLayer.tsx
+msgid "Return to the activity"
+msgstr "返回活动"
+
+#: components/activities/Shelf.tsx
+msgid "Runs on the developer's server"
+msgstr "在开发者的服务器上运行"
+
+#: components/activities/Shelf.tsx
+msgid "Search activities"
+msgstr "搜索活动"
+
+#: components/activities/ActivityModal.tsx
+msgid "Share this picture"
+msgstr "分享这张图片"
+
+#: components/activities/words.ts
+msgid "Show on your profile that you are playing"
+msgstr "在你的个人资料中显示你正在玩"
+
+#. placeholder {0}: me()?.username ?? ""
+#: components/activities/ActivityModal.tsx
+msgid "Signed in as {0}"
+msgstr "已登录为 {0}"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Social"
+msgstr "社交"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Something else"
+msgstr "其他"
+
+#: components/activities/MessageCard.tsx
+msgid "Something else is open there"
+msgstr "那里开着别的活动"
+
+#: components/activities/Stage.tsx
+msgid "Sound off"
+msgstr "关闭声音"
+
+#: components/activities/Stage.tsx
+msgid "Sound on"
+msgstr "打开声音"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Sport"
+msgstr "体育"
+
+#: components/activities/Places.tsx
+msgid "Start an activity"
+msgstr "开始活动"
+
+#: components/activities/Shelf.tsx
+msgid "Start test version"
+msgstr "启动测试版"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Story"
+msgstr "剧情"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Strategy"
+msgstr "策略"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Teams"
+msgstr "组队"
+
+#. placeholder {0}: props.v.by
+#: components/activities/ActivityModal.tsx
+msgid "Text from {0}"
+msgstr "来自 {0} 的文字"
+
+#: components/activities/ActivityModal.tsx
+msgid "The activity and everybody in it can see this picture."
+msgstr "活动和其中的所有人都能看到这张图片。"
+
+#: components/activities/words.ts
+msgid "The activity does not answer"
+msgstr "活动没有响应"
+
+#: components/activities/ActivityModal.tsx
+msgid "The developer never gets:"
+msgstr "开发者永远得不到："
+
+#: components/activities/words.ts
+msgid "The list is full"
+msgstr "列表已满"
+
+#: components/activities/ActivityModal.tsx
+msgid "The list of your servers, and which of them you own or manage"
+msgstr "你的服务器列表，以及其中哪些由你拥有或管理"
+
+#: components/activities/words.ts
+msgid "The names of this room and server"
+msgstr "此房间和服务器的名称"
+
+#: components/activities/words.ts
+msgid "The names of your friends who allowed it too"
+msgstr "同样允许此项的好友名字"
+
+#: components/activities/Shelf.tsx
+msgid "There is something to buy in it"
+msgstr "内含付费内容"
+
+#: components/activities/words.ts
+msgid "This activity can't be opened here any more."
+msgstr "此处无法再打开此活动。"
+
+#: components/activities/words.ts
+msgid "This activity is full."
+msgstr "此活动已满。"
+
+#: components/activities/words.ts
+msgid "This activity is not open any more."
+msgstr "此活动已不再开启。"
+
+#: components/activities/ActivityModal.tsx
+msgid "This file doesn't work. Use a PNG, JPEG, WebP or GIF up to 16 MB."
+msgstr "此文件无法使用。请使用不超过 16 MB 的 PNG、JPEG、WebP 或 GIF 图片。"
+
+#: components/activities/words.ts
+msgid "This file is not a video"
+msgstr "此文件不是视频"
+
+#: components/activities/ActivityModal.tsx
+msgid "This lets the developer see:"
+msgstr "开发者将能看到："
+
+#: components/activities/words.ts
+msgid "This link doesn't work here. Use a YouTube link or a video sent in a message you can read."
+msgstr "此链接在这里无法使用。请使用 YouTube 链接，或你能阅读的消息中发送的视频。"
+
+#: components/activities/ActivityModal.tsx
+msgid "This version has not been reviewed yet."
+msgstr "此版本尚未经过审核。"
+
+#: components/activities/Stage.tsx
+msgid "This video can't be played here. The others may still see it."
+msgstr "此视频无法在这里播放，其他人可能仍能看到。"
+
+#: components/activities/words.ts
+msgid "Too many tries. Try again in a minute."
+msgstr "尝试次数过多，请一分钟后再试。"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/words.ts
+msgid "Watch together"
+msgstr "一起看"
+
+#: components/activities/words.ts
+msgid "When you are speaking"
+msgstr "你何时在说话"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "With each other"
+msgstr "合作"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Word games"
+msgstr "文字游戏"
+
+#: components/activities/words.ts
+msgid "You are not allowed to play here."
+msgstr "你没有权限在这里玩。"
+
+#: components/activities/words.ts
+msgid "You are not old enough for this activity."
+msgstr "你的年龄还不能参加此活动。"
+
+#: components/activities/ActivityModal.tsx
+msgid "You can take this back at any time in Settings, Connected apps."
+msgstr "你可以随时在“设置”的“已连接的应用”中收回。"
+
+#: components/activities/ActivityModal.tsx
+msgid "Your name, username and picture, and the number of your account"
+msgstr "你的名称、用户名、头像和账号编号"
+
+#: components/activities/ActivityModal.tsx
+msgid "Your password, your e-mail address or your messages"
+msgstr "你的密码、邮箱地址或消息"
+
+#: components/activities/Stage.tsx
+msgid "YouTube link, or a video sent in a message"
+msgstr "YouTube 链接，或消息中发送的视频"
+
+#: components/activities/ActivityModal.tsx
+msgid "Zrzur never asks for your password in an activity."
+msgstr "Zrzur 绝不会在活动中询问你的密码。"
+
 #: src/interface/channels/forum/ForumChannel.tsx
 msgid "Search posts"
 msgstr "搜索帖子"

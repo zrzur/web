@@ -49881,6 +49881,478 @@ msgstr "Большая карточка"
 msgid "Invite to voice"
 msgstr "Пригласить в голосовой канал"
 
+#. placeholder {0}: (p as { name: string }).name
+#: components/activities/words.ts
+msgid "{0} has ended"
+msgstr "Завершено: {0}"
+
+#. placeholder {0}: app()?.name ?? ""
+#: components/activities/ActivityModal.tsx
+msgid "{0} wants to use your Zrzur account"
+msgstr "{0} хочет использовать ваш аккаунт Zrzur"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Action"
+msgstr "Экшен"
+
+#: components/activities/words.ts
+msgid "Activities are off here"
+msgstr "Активности здесь выключены"
+
+#: components/activities/Shelf.tsx
+msgid "Ad"
+msgstr "Реклама"
+
+#: components/activities/Shelf.tsx
+msgid "Ads"
+msgstr "Реклама"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Against each other"
+msgstr "Друг против друга"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Alone"
+msgstr "В одиночку"
+
+#: components/activities/words.ts
+msgid "Another activity is already running in this room"
+msgstr "В этой комнате уже идёт другая активность"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Board games"
+msgstr "Настольные игры"
+
+#. placeholder {0}: a().app!.developer
+#. placeholder {0}: a.app!.developer
+#. placeholder {0}: card()!.developer
+#: components/activities/ActivityModal.tsx
+#: components/activities/Banner.tsx
+#: components/activities/Shelf.tsx
+#: components/activities/Stage.tsx
+msgid "by {0}"
+msgstr "от {0}"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Card games"
+msgstr "Карточные игры"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Casual"
+msgstr "Для отдыха"
+
+#. placeholder {0}: props.name
+#: components/activities/ActivityModal.tsx
+msgid "Choose a picture for {0}?"
+msgstr "Выбрать картинку для {0}?"
+
+#: components/activities/words.ts
+msgid "Closed: it sent far too many requests"
+msgstr "Закрыто: слишком много запросов"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Creative"
+msgstr "Творческие"
+
+#: components/activities/words.ts
+msgid "Draw and guess"
+msgstr "Рисуй и угадывай"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Drawing"
+msgstr "Рисование"
+
+#: components/activities/Places.tsx
+msgid "Height of the activity"
+msgstr "Высота активности"
+
+#: components/activities/Stage.tsx
+msgid "Hide the list"
+msgstr "Скрыть список"
+
+#: components/activities/Shelf.tsx
+msgid "How many can take part"
+msgstr "Сколько человек могут участвовать"
+
+#: components/activities/Banner.tsx
+#: components/activities/Shelf.tsx
+#: components/activities/Stage.tsx
+msgid "In testing"
+msgstr "Тестируется"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/Stage.tsx
+msgid "Invite to the activity"
+msgstr "Пригласить в активность"
+
+#: components/activities/ActivityModal.tsx
+msgid "It also asks for"
+msgstr "Также запрашивает"
+
+#: components/activities/ActivityModal.tsx
+msgid "It always learns which room and server it runs in, as numbers, not names."
+msgstr "Она всегда знает, в какой комнате и на каком сервере запущена: по номерам, не по названиям."
+
+#: components/activities/ActivityModal.tsx
+msgid "It does not learn which chat it runs in, only a number made for it."
+msgstr "Она не узнаёт, в каком чате работает, а получает только созданный для неё номер."
+
+#: components/activities/ActivityModal.tsx
+msgid "It runs on the developer's server and is not part of Zrzur. What you do in it is not end-to-end encrypted."
+msgstr "Она работает на сервере разработчика и не является частью Zrzur. То, что вы в ней делаете, не защищено сквозным шифрованием."
+
+#: components/activities/ActivityModal.tsx
+msgid "It sees your name and picture"
+msgstr "Она видит ваше имя и фото"
+
+#: components/activities/words.ts
+msgid "Join a voice room first, on a server that has activities switched on."
+msgstr "Сначала войдите в голосовую комнату на сервере, где включены активности."
+
+#: components/activities/MessageCard.tsx
+msgid "Joining puts you in the call"
+msgstr "Присоединяясь, вы входите в звонок"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Learning"
+msgstr "Обучение"
+
+#: components/activities/ActivityLayer.tsx
+#: components/activities/Stage.tsx
+msgid "Leave the activity"
+msgstr "Выйти из активности"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Long"
+msgstr "Долгие"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Music"
+msgstr "Музыка"
+
+#: components/activities/Banner.tsx
+msgid "Nobody is in it now"
+msgstr "Сейчас в ней никого нет"
+
+#: components/activities/MessageCard.tsx
+msgid "Not open now"
+msgstr "Сейчас не открыто"
+
+#: components/activities/Stage.tsx
+msgid "Nothing is on. Add a video."
+msgstr "Сейчас ничего не идёт. Добавьте видео."
+
+#: components/activities/Stage.tsx
+msgid "Nothing is on. The host adds a video."
+msgstr "Сейчас ничего не идёт. Видео добавляет ведущий."
+
+#: components/activities/Shelf.tsx
+msgid "Nothing to start here yet"
+msgstr "Здесь пока нечего запускать"
+
+#: components/activities/words.ts
+msgid "One draws, the others guess, each in their own language."
+msgstr "Один рисует, остальные угадывают, каждый на своём языке."
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/Shelf.tsx
+msgid "One video at the same moment for everyone in it. YouTube sees your internet address, as on its own site. Not end-to-end encrypted."
+msgstr "Одно видео в один и тот же момент для всех участников. YouTube видит ваш интернет-адрес, как и на своём сайте. Без сквозного шифрования."
+
+#: components/activities/words.ts
+msgid "One video for everyone"
+msgstr "Одно видео для всех"
+
+#: components/activities/Stage.tsx
+#: components/activities/words.ts
+msgid "Only the host controls what plays"
+msgstr "Только ведущий управляет показом"
+
+#: components/activities/Shelf.tsx
+msgid "Open a chat or join a voice room where activities are switched on."
+msgstr "Откройте чат или войдите в голосовую комнату, где включены активности."
+
+#: components/activities/ActivityModal.tsx
+msgid "Open this address in your browser?"
+msgstr "Открыть этот адрес в браузере?"
+
+#. placeholder {0}: ad().advertiser
+#: components/activities/Shelf.tsx
+msgid "Paid by {0}"
+msgstr "Оплатил {0}"
+
+#. placeholder {0}: ad().payer
+#. placeholder {1}: ad().advertiser
+#: components/activities/Shelf.tsx
+msgid "Paid by {0}, for {1}"
+msgstr "Оплатил {0} для {1}"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Party"
+msgstr "Для вечеринки"
+
+#: components/activities/Stage.tsx
+msgid "Pause for everyone"
+msgstr "Пауза для всех"
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/MessageCard.tsx
+msgctxt "activity"
+msgid "Play"
+msgstr "Играть"
+
+#: components/activities/Stage.tsx
+msgid "Play for everyone"
+msgstr "Воспроизвести для всех"
+
+#: components/activities/Stage.tsx
+msgid "Play now"
+msgstr "Включить сейчас"
+
+#: components/activities/Stage.tsx
+msgid "Position in the video"
+msgstr "Место в видео"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Puzzles"
+msgstr "Головоломки"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Quick"
+msgstr "Быстрые"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Quizzes"
+msgstr "Викторины"
+
+#: components/activities/Shelf.tsx
+msgid "Recently used"
+msgstr "Недавние"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Relaxing"
+msgstr "Расслабляющие"
+
+#. placeholder {0}: nameOf(a())
+#: components/activities/Stage.tsx
+msgid "Report {0}"
+msgstr "Пожаловаться: {0}"
+
+#: components/activities/ActivityLayer.tsx
+msgid "Return to the activity"
+msgstr "Вернуться к активности"
+
+#: components/activities/Shelf.tsx
+msgid "Runs on the developer's server"
+msgstr "Работает на сервере разработчика"
+
+#: components/activities/Shelf.tsx
+msgid "Search activities"
+msgstr "Поиск активностей"
+
+#: components/activities/ActivityModal.tsx
+msgid "Share this picture"
+msgstr "Поделиться картинкой"
+
+#: components/activities/words.ts
+msgid "Show on your profile that you are playing"
+msgstr "Показывать в профиле, что вы играете"
+
+#. placeholder {0}: me()?.username ?? ""
+#: components/activities/ActivityModal.tsx
+msgid "Signed in as {0}"
+msgstr "Вы вошли как {0}"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Social"
+msgstr "Общение"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Something else"
+msgstr "Другое"
+
+#: components/activities/MessageCard.tsx
+msgid "Something else is open there"
+msgstr "Там открыто другое"
+
+#: components/activities/Stage.tsx
+msgid "Sound off"
+msgstr "Выключить звук"
+
+#: components/activities/Stage.tsx
+msgid "Sound on"
+msgstr "Включить звук"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Sport"
+msgstr "Спорт"
+
+#: components/activities/Places.tsx
+msgid "Start an activity"
+msgstr "Начать активность"
+
+#: components/activities/Shelf.tsx
+msgid "Start test version"
+msgstr "Запустить тестовую версию"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Story"
+msgstr "Сюжет"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Strategy"
+msgstr "Стратегия"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Teams"
+msgstr "Командные"
+
+#. placeholder {0}: props.v.by
+#: components/activities/ActivityModal.tsx
+msgid "Text from {0}"
+msgstr "Текст от {0}"
+
+#: components/activities/ActivityModal.tsx
+msgid "The activity and everybody in it can see this picture."
+msgstr "Эту картинку увидят активность и все её участники."
+
+#: components/activities/words.ts
+msgid "The activity does not answer"
+msgstr "Активность не отвечает"
+
+#: components/activities/ActivityModal.tsx
+msgid "The developer never gets:"
+msgstr "Разработчик никогда не получит:"
+
+#: components/activities/words.ts
+msgid "The list is full"
+msgstr "Список заполнен"
+
+#: components/activities/ActivityModal.tsx
+msgid "The list of your servers, and which of them you own or manage"
+msgstr "Список ваших серверов и какие из них принадлежат вам или управляются вами"
+
+#: components/activities/words.ts
+msgid "The names of this room and server"
+msgstr "Названия этой комнаты и сервера"
+
+#: components/activities/words.ts
+msgid "The names of your friends who allowed it too"
+msgstr "Имена ваших друзей, которые тоже это разрешили"
+
+#: components/activities/Shelf.tsx
+msgid "There is something to buy in it"
+msgstr "Внутри есть покупки"
+
+#: components/activities/words.ts
+msgid "This activity can't be opened here any more."
+msgstr "Эту активность здесь больше нельзя открыть."
+
+#: components/activities/words.ts
+msgid "This activity is full."
+msgstr "В этой активности больше нет мест."
+
+#: components/activities/words.ts
+msgid "This activity is not open any more."
+msgstr "Эта активность больше не открыта."
+
+#: components/activities/ActivityModal.tsx
+msgid "This file doesn't work. Use a PNG, JPEG, WebP or GIF up to 16 MB."
+msgstr "Этот файл не подходит. Нужен PNG, JPEG, WebP или GIF до 16 МБ."
+
+#: components/activities/words.ts
+msgid "This file is not a video"
+msgstr "Этот файл не видео"
+
+#: components/activities/ActivityModal.tsx
+msgid "This lets the developer see:"
+msgstr "Разработчик увидит:"
+
+#: components/activities/words.ts
+msgid "This link doesn't work here. Use a YouTube link or a video sent in a message you can read."
+msgstr "Эта ссылка здесь не подходит. Нужна ссылка на YouTube или видео из доступного вам сообщения."
+
+#: components/activities/ActivityModal.tsx
+msgid "This version has not been reviewed yet."
+msgstr "Эта версия ещё не прошла проверку."
+
+#: components/activities/Stage.tsx
+msgid "This video can't be played here. The others may still see it."
+msgstr "Это видео здесь не воспроизводится. Другие, возможно, его видят."
+
+#: components/activities/words.ts
+msgid "Too many tries. Try again in a minute."
+msgstr "Слишком много попыток. Повторите через минуту."
+
+#: components/activities/ActivityModal.tsx
+#: components/activities/words.ts
+msgid "Watch together"
+msgstr "Смотреть вместе"
+
+#: components/activities/words.ts
+msgid "When you are speaking"
+msgstr "Когда вы говорите"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "With each other"
+msgstr "Вместе"
+
+#: components/activities/words.ts
+msgctxt "activity"
+msgid "Word games"
+msgstr "Игры в слова"
+
+#: components/activities/words.ts
+msgid "You are not allowed to play here."
+msgstr "Вам нельзя играть здесь."
+
+#: components/activities/words.ts
+msgid "You are not old enough for this activity."
+msgstr "Ваш возраст пока не подходит для этой активности."
+
+#: components/activities/ActivityModal.tsx
+msgid "You can take this back at any time in Settings, Connected apps."
+msgstr "Вы можете отозвать это в любое время в настройках, раздел «Приложения»."
+
+#: components/activities/ActivityModal.tsx
+msgid "Your name, username and picture, and the number of your account"
+msgstr "Ваше имя, имя пользователя, изображение и номер аккаунта"
+
+#: components/activities/ActivityModal.tsx
+msgid "Your password, your e-mail address or your messages"
+msgstr "Ваш пароль, адрес электронной почты или ваши сообщения"
+
+#: components/activities/Stage.tsx
+msgid "YouTube link, or a video sent in a message"
+msgstr "Ссылка на YouTube или видео из сообщения"
+
+#: components/activities/ActivityModal.tsx
+msgid "Zrzur never asks for your password in an activity."
+msgstr "Zrzur никогда не спрашивает ваш пароль в активности."
+
 #: src/interface/channels/forum/ForumChannel.tsx
 msgid "Search posts"
 msgstr "Поиск публикаций"

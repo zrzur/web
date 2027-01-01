@@ -236,6 +236,13 @@ test("games: frames from the sandbox domain's subdomains, checked like the clien
     }),
   );
   assert.ok(p["frame-src"].includes("http://*.zrzur-games.localhost:14709"));
+  p = parse(
+    contentSecurityPolicy({
+      ...production,
+      VITE_SANDBOX_DOMAIN: "localhost:14710",
+    }),
+  );
+  assert.ok(p["frame-src"].includes("http://*.localhost:14710"));
   for (const value of [
     "https://zrzur.games",
     "*.zrzur.games",

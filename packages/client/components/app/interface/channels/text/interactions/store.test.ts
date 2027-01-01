@@ -10,6 +10,7 @@ import {
   interactionState,
   loadServerCommands,
   requestAutocomplete,
+  setActivityLauncher,
   useComponent,
 } from "./store";
 
@@ -205,5 +206,51 @@ describe("the language a bot is told", () => {
     expect(interactionLocale()).toBe("de-AT");
     spy.mockRestore();
     vi.unstubAllGlobals();
+  });
+});
+
+describe("a bot answers with its activity", () => {
+  const client = (id: string) =>
+    ({
+      api: {
+        post: async () => ({
+          _id: id,
+          application_id: "BOT",
+          respond_by: new Date(Date.now() + 5000).toISOString(),
+          expires_at: new Date(Date.now() + 60_000).toISOString(),
+        }),
+      },
+    }) as unknown as Parameters<typeof useComponent>[0];
+  const event = (id: string, app = "BOT") => ({
+    type: "InteractionLaunchActivity",
+    interaction_id: id,
+    channel_id: "ELSEWHERE",
+    app_id: app,
+  });
+
+  it("opens the card only for what was pressed here, once, and only of that bot", async () => {
+    const opened = vi.fn();
+    const stop = setActivityLauncher(opened);
+    const send = fakeClient();
+    await useComponent(client("L1"), "CH", "M", "play");
+    send(event("L1", "OTHER"));
+    send(event("UNKNOWN"));
+    expect(opened).not.toHaveBeenCalled();
+    send(event("L1"));
+    send(event("L1"));
+    expect(opened.mock.calls).toEqual([["BOT", "CH"]]);
+    expect(interactionState.pending.L1).toBeUndefined();
+
+    // faster than the answer to our own request
+    send(event("L2"));
+    send(event("L3", "OTHER"));
+    await useComponent(client("L2"), "CH", "M", "again");
+    await useComponent(client("L3"), "CH", "M", "third");
+    expect(opened).toHaveBeenCalledTimes(2);
+
+    stop();
+    await useComponent(client("L4"), "CH", "M", "off");
+    send(event("L4"));
+    expect(opened).toHaveBeenCalledTimes(2);
   });
 });

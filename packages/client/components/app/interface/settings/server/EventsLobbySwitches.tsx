@@ -148,7 +148,7 @@ export function EventsLobbySwitches(props: { server: Server }) {
   }
 
   const row = (
-    icon: "calendar" | "house" | "ticket" | "trophy" | "file-user",
+    icon: "calendar" | "hand-waving" | "ticket" | "trophy" | "file-user",
     title: string,
     description: string,
     on: () => boolean,
@@ -194,7 +194,7 @@ export function EventsLobbySwitches(props: { server: Server }) {
           )}
         </Show>
         {row(
-          "house",
+          "hand-waving",
           t`Lobby`,
           t`A welcome page; a Lobby row shows for everyone and the server opens on it.`,
           lobbyOn,

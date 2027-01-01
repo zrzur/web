@@ -12,6 +12,7 @@ import { TrackLoop } from "solid-livekit-components";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
+import { ActivityInCall } from "@revolt/activities";
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
@@ -123,6 +124,9 @@ export function VoiceCallCardActiveRoom() {
         }
       >
         {(channel) => <CapturePanel channel={channel()} />}
+      </Show>
+      <Show when={!collapsed()}>
+        <ActivityInCall channel={voice.channel()} />
       </Show>
       <Participants />
       <Show
@@ -420,7 +424,11 @@ function Participants() {
   onMount(() => watchCallSize(callRef, setSize));
 
   return (
-    <Call ref={callRef} class={voice.focusId() ? "" : scrollableStyles()}>
+    <Call
+      ref={callRef}
+      class={voice.focusId() ? "" : scrollableStyles()}
+      data-call-tiles={voice.focusId() ? "focus" : "grid"}
+    >
       <InRoom>
         <FocusedParticipant />
         <OthersToggle count={others().length} />

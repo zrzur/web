@@ -683,7 +683,7 @@ function Lobby(props: { server: Server }) {
       <PhoneBar>
         <Header placement="primary">
           <LobbyTitle>
-            <Icon name="house" size={20} />
+            <Icon name="hand-waving" size={20} />
             {t`Lobby`}
           </LobbyTitle>
         </Header>

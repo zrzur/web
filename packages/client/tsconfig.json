@@ -27,6 +27,8 @@
       "@zrzur/sdk/bot": ["../stoat.js/src/bot/index.ts"],
       "@zrzur/sdk": ["../stoat.js/src/index.ts"],
       "@test": ["test"],
+      "@revolt/activities": ["components/activities"],
+      "@revolt/activities/*": ["components/activities/*"],
       "@revolt/app": ["components/app"],
       "@revolt/app/*": ["components/app/*"],
       "@revolt/auth": ["components/auth"],
