@@ -40,9 +40,9 @@ import { isPlayerEmbed } from "./embedSettings";
 import { splitDescription } from "./progressBar";
 
 /**
- * The room a card has. In a small one (the chat beside a call, a split
- * side) the picture stands beside the title and the words only, and
- * everything under them has the whole card, as in the desktop app.
+ * The room a card has. A card has one layout in every room: under 400 px it
+ * is drawn smaller as a whole, in steps of 5 % down to 75 % (70 % under
+ * 250 px), never laid out in another way. The desktop app does the same (`card_scale`).
  */
 const Room = styled("div", {
   base: {
@@ -53,32 +53,20 @@ const Room = styled("div", {
   },
 });
 
-/** Author, title and words: beside the small picture in a small room */
+/** Everything above the large picture, the small picture at its end */
 const Head = styled("div", {
   base: {
-    display: "contents",
-    "@container card (max-width: 400px)": {
-      display: "flex",
-      flexDirection: "column",
-      gap: "8px",
-      minWidth: 0,
-      "&[data-thumb]": { minHeight: "64px", paddingInlineEnd: "76px" },
-      "&:empty": { display: "none" },
-    },
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "16px",
+    minWidth: 0,
+    "&:empty": { display: "none" },
   },
 });
 
-/** The small picture's place */
+/** The small picture's place: nothing of it gives way to long words */
 const Thumb = styled("div", {
-  base: {
-    display: "contents",
-    "@container card (max-width: 400px)": {
-      display: "block",
-      position: "absolute",
-      insetBlockStart: "12px",
-      insetInlineEnd: "12px",
-    },
-  },
+  base: { flexShrink: 0 },
 });
 
 /**
@@ -96,8 +84,6 @@ const Base = styled("div", {
 
     display: "flex",
     maxWidth: "calc(min(100%, 516px))",
-    flexDirection: "row",
-    gap: "16px",
     padding: "16px",
     paddingInlineStart: "17px",
     borderRadius: "8px",
@@ -109,11 +95,12 @@ const Base = styled("div", {
     fontSize: "13px",
     lineHeight: "20px",
     "&[data-large]": { maxWidth: "calc(min(100%, 432px))" },
-    "@container card (max-width: 400px)": {
-      width: "100%",
-      padding: "12px",
-      paddingInlineStart: "13px",
-    },
+    "@container card (width < 400px)": { zoom: 0.95 },
+    "@container card (width < 380px)": { zoom: 0.9 },
+    "@container card (width < 360px)": { zoom: 0.85 },
+    "@container card (width < 340px)": { zoom: 0.8 },
+    "@container card (width < 320px)": { zoom: 0.75 },
+    "@container card (width < 250px)": { zoom: 0.7 },
     _before: {
       content: '""',
       position: "absolute",
@@ -152,14 +139,7 @@ const SmallIcon = styled("img", {
 const FieldRow = styled("div", {
   base: {
     display: "grid",
-    gap: "8px 16px",
-    // each as wide as its words, as many side by side as fit
-    "@container card (max-width: 400px)": {
-      display: "flex",
-      flexWrap: "wrap",
-      columnGap: "12px",
-      "& > *": { flex: "1 1 auto", minWidth: "56px", maxWidth: "100%" },
-    },
+    gap: "8px",
   },
 });
 
@@ -179,8 +159,15 @@ const FieldName = styled("div", {
     fontWeight: 600,
     color: "var(--z-fg-primary)",
     wordWrap: "break-word",
+    // a name of one endless word gives way; any other keeps its words whole
+    "&[data-long]": { overflowWrap: "anywhere" },
     "& img": { verticalAlign: "middle" },
   },
+});
+
+/** A field's words never widen its column */
+const FieldValue = styled("div", {
+  base: { width: 0, minWidth: "100%" },
 });
 
 const Footer = styled("div", {
@@ -227,10 +214,6 @@ const PreviewImage = styled("img", {
     maxHeight: "88px",
     objectFit: "cover",
     borderRadius: "6px",
-    "@container card (max-width: 400px)": {
-      maxWidth: "64px",
-      maxHeight: "64px",
-    },
   },
 });
 
@@ -245,11 +228,9 @@ const Title = styled("span", {
     // only a title that is a link takes the link colour
     "&[data-link]": { color: "var(--z-link) !important" },
     "& img": { verticalAlign: "middle" },
-    // all its words in a small room, on as many lines as it takes
-    "@container card (max-width: 400px)": {
-      overflowWrap: "anywhere",
-      "& *": { whiteSpace: "normal" },
-    },
+    // all its words, on as many lines as it takes
+    overflowWrap: "anywhere",
+    "& *": { whiteSpace: "normal" },
   },
 });
 
@@ -382,9 +363,8 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
 
   const colour = () => embedColour(props.embed.colour);
 
-  /** A large picture sets the card's width, unless fields need more */
+  /** A large picture sets the card's width */
   const large = () => {
-    if (rows().length) return false;
     const site =
       props.embed.type === "Website"
         ? (props.embed as WebsiteEmbed)
@@ -412,128 +392,206 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
         data-large={large() ? "" : undefined}
       >
         <Content gap="md" grow>
-          <Head data-thumb={small() ? "" : undefined}>
-            <Show when={rich()?.author}>
-              {(author) => (
-                <Author>
-                  {/* drawn only when there is an address to load (a refused
+          <Head>
+            <Content gap="md" grow>
+              <Show when={rich()?.author}>
+                {(author) => (
+                  <Author>
+                    {/* drawn only when there is an address to load (a refused
                   or unproxied one leaves no broken frame) */}
-                  <Show when={rich()!.proxiedAuthorIconURL}>
-                    <SmallIcon
+                    <Show when={rich()!.proxiedAuthorIconURL}>
+                      <SmallIcon
+                        loading="lazy"
+                        draggable={false}
+                        alt=""
+                        src={rich()!.proxiedAuthorIconURL}
+                        onError={(e) =>
+                          (e.currentTarget.style.display = "none")
+                        }
+                      />
+                    </Show>
+                    <OverflowingText>
+                      <RenderAnchor href={author().url}>
+                        {author().name}
+                      </RenderAnchor>
+                    </OverflowingText>
+                  </Author>
+                )}
+              </Show>
+
+              <Show
+                when={
+                  props.embed.type === "Website" &&
+                  (props.embed as WebsiteEmbed).siteName
+                }
+              >
+                <InformationRow>
+                  <Show when={props.embed.proxiedIconURL}>
+                    <Favicon
                       loading="lazy"
                       draggable={false}
                       alt=""
-                      src={rich()!.proxiedAuthorIconURL}
+                      src={props.embed.proxiedIconURL}
                       onError={(e) => (e.currentTarget.style.display = "none")}
                     />
                   </Show>
                   <OverflowingText>
-                    <RenderAnchor href={author().url}>
-                      {author().name}
-                    </RenderAnchor>
+                    <Text class="label" size="small">
+                      {(props.embed as WebsiteEmbed).siteName}
+                    </Text>
                   </OverflowingText>
-                </Author>
-              )}
-            </Show>
+                </InformationRow>
+              </Show>
 
-            <Show
-              when={
-                props.embed.type === "Website" &&
-                (props.embed as WebsiteEmbed).siteName
-              }
-            >
-              <InformationRow>
-                <Show when={props.embed.proxiedIconURL}>
-                  <Favicon
-                    loading="lazy"
-                    draggable={false}
-                    alt=""
-                    src={props.embed.proxiedIconURL}
-                    onError={(e) => (e.currentTarget.style.display = "none")}
-                  />
-                </Show>
-                <OverflowingText>
-                  <Text class="label" size="small">
-                    {(props.embed as WebsiteEmbed).siteName}
-                  </Text>
-                </OverflowingText>
-              </InformationRow>
-            </Show>
+              <Show when={props.embed.title}>
+                <InformationRow>
+                  <Show
+                    when={
+                      props.embed.proxiedIconURL &&
+                      props.embed.type !== "Website"
+                    }
+                  >
+                    <Favicon
+                      loading="lazy"
+                      draggable={false}
+                      alt=""
+                      src={props.embed.proxiedIconURL}
+                      onError={(e) => (e.currentTarget.style.display = "none")}
+                    />
+                  </Show>
+                  <Title
+                    dir="auto"
+                    data-link={props.embed.url ? "" : undefined}
+                  >
+                    <RenderAnchor href={props.embed.url}>
+                      <OverflowingText>
+                        {/* bot titles may hold emojis, custom ones as :id: */}
+                        <Switch fallback={props.embed.title}>
+                          <Match when={props.embed.type === "Text"}>
+                            {renderSimpleMarkdown(props.embed.title!)}
+                          </Match>
+                        </Switch>
+                      </OverflowingText>
+                    </RenderAnchor>
+                  </Title>
+                </InformationRow>
+              </Show>
 
-            <Show when={props.embed.title}>
-              <InformationRow>
+              <Show when={props.embed.description}>
                 <Show
-                  when={
-                    props.embed.proxiedIconURL && props.embed.type !== "Website"
+                  when={props.embed.type === "Text"}
+                  fallback={
+                    <Description dir="auto">
+                      {props.embed.description}
+                    </Description>
                   }
                 >
-                  <Favicon
-                    loading="lazy"
-                    draggable={false}
-                    alt=""
-                    src={props.embed.proxiedIconURL}
-                    onError={(e) => (e.currentTarget.style.display = "none")}
+                  <LongDescription
+                    text={props.embed.description!}
+                    colour={colour()}
+                    hideBars={!!progress()}
                   />
                 </Show>
-                <Title dir="auto" data-link={props.embed.url ? "" : undefined}>
-                  <RenderAnchor href={props.embed.url}>
-                    <OverflowingText>
-                      {/* bot titles may hold emojis, custom ones as :id: */}
-                      <Switch fallback={props.embed.title}>
-                        <Match when={props.embed.type === "Text"}>
-                          {renderSimpleMarkdown(props.embed.title!)}
-                        </Match>
-                      </Switch>
-                    </OverflowingText>
-                  </RenderAnchor>
-                </Title>
-              </InformationRow>
-            </Show>
-
-            <Show when={props.embed.description}>
-              <Show
-                when={props.embed.type === "Text"}
-                fallback={
-                  <Description dir="auto">
-                    {props.embed.description}
-                  </Description>
-                }
-              >
-                <LongDescription
-                  text={props.embed.description!}
-                  colour={colour()}
-                  hideBars={!!progress()}
-                />
               </Show>
+
+              <Show when={progress()}>
+                {(live) => (
+                  <LiveProgressBar progress={live()} colour={colour()} />
+                )}
+              </Show>
+
+              <For each={rows()}>
+                {(row) => (
+                  <FieldRow
+                    style={{
+                      "grid-template-columns": `repeat(${row.length}, ${row.length > 1 ? "minmax(min-content, 1fr)" : "minmax(0, 1fr)"})`,
+                    }}
+                  >
+                    <For each={row}>
+                      {(field) => (
+                        <Field>
+                          <FieldName
+                            dir="auto"
+                            data-long={
+                              /\S{17}/.test(field.name) ? "" : undefined
+                            }
+                          >
+                            {renderSimpleMarkdown(field.name)}
+                          </FieldName>
+                          <FieldValue>
+                            <Description data-message-text>
+                              <Markdown content={field.value} />
+                            </Description>
+                          </FieldValue>
+                        </Field>
+                      )}
+                    </For>
+                  </FieldRow>
+                )}
+              </For>
+            </Content>
+            <Show when={small()}>
+              <Thumb>
+                <Show when={rich()?.thumbnail}>
+                  {(thumbnail) => (
+                    <HeldMedia
+                      held={thumbnailShown(thumbnail()) !== "full"}
+                      kind="picture"
+                      id={thumbnail().id}
+                      size={thumbnail().size}
+                      compact
+                      frame={{ width: 48, height: 48 }}
+                      preview={
+                        thumbnailShown(thumbnail()) === "small"
+                          ? smallPreviewUrl(thumbnail().previewUrl)
+                          : undefined
+                      }
+                    >
+                      <PreviewImage
+                        src={thumbnail().createFileURL()}
+                        alt=""
+                        loading="lazy"
+                        class={css({ cursor: "pointer" })}
+                        onClick={() =>
+                          openModal({ type: "image_viewer", file: thumbnail() })
+                        }
+                      />
+                    </HeldMedia>
+                  )}
+                </Show>
+
+                <Show when={rich()?.proxiedThumbnailURL}>
+                  {(src) => (
+                    <HeldMedia
+                      held={holdsLinkMedia(saveData())}
+                      kind="picture"
+                      id={src()}
+                      compact
+                      frame={{ width: 48, height: 48 }}
+                    >
+                      <PreviewImage src={src()} alt="" loading="lazy" />
+                    </HeldMedia>
+                  )}
+                </Show>
+
+                <Show when={sitePicture()}>
+                  <HeldMedia
+                    held={holdsLinkMedia(saveData())}
+                    kind="picture"
+                    id={(props.embed as WebsiteEmbed).image!.url}
+                    compact
+                    frame={{ width: 48, height: 48 }}
+                  >
+                    <PreviewImage
+                      src={(props.embed as WebsiteEmbed).image!.proxiedURL}
+                      alt=""
+                      loading="lazy"
+                    />
+                  </HeldMedia>
+                </Show>
+              </Thumb>
             </Show>
           </Head>
-
-          <Show when={progress()}>
-            {(live) => <LiveProgressBar progress={live()} colour={colour()} />}
-          </Show>
-
-          <For each={rows()}>
-            {(row) => (
-              <FieldRow
-                style={{
-                  "grid-template-columns": `repeat(${row.length}, minmax(0, 1fr))`,
-                }}
-              >
-                <For each={row}>
-                  {(field) => (
-                    <Field>
-                      <FieldName dir="auto">
-                        {renderSimpleMarkdown(field.name)}
-                      </FieldName>
-                      <Description data-message-text>
-                        <Markdown content={field.value} />
-                      </Description>
-                    </Field>
-                  )}
-                </For>
-              </FieldRow>
-            )}
-          </For>
 
           <Show
             when={
@@ -644,66 +702,6 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
             </Footer>
           </Show>
         </Content>
-
-        <Thumb>
-          <Show when={rich()?.thumbnail}>
-            {(thumbnail) => (
-              <HeldMedia
-                held={thumbnailShown(thumbnail()) !== "full"}
-                kind="picture"
-                id={thumbnail().id}
-                size={thumbnail().size}
-                compact
-                frame={{ width: 48, height: 48 }}
-                preview={
-                  thumbnailShown(thumbnail()) === "small"
-                    ? smallPreviewUrl(thumbnail().previewUrl)
-                    : undefined
-                }
-              >
-                <PreviewImage
-                  src={thumbnail().createFileURL()}
-                  alt=""
-                  loading="lazy"
-                  class={css({ cursor: "pointer" })}
-                  onClick={() =>
-                    openModal({ type: "image_viewer", file: thumbnail() })
-                  }
-                />
-              </HeldMedia>
-            )}
-          </Show>
-
-          <Show when={rich()?.proxiedThumbnailURL}>
-            {(src) => (
-              <HeldMedia
-                held={holdsLinkMedia(saveData())}
-                kind="picture"
-                id={src()}
-                compact
-                frame={{ width: 48, height: 48 }}
-              >
-                <PreviewImage src={src()} alt="" loading="lazy" />
-              </HeldMedia>
-            )}
-          </Show>
-
-          <Show when={sitePicture()}>
-            <HeldMedia
-              held={holdsLinkMedia(saveData())}
-              kind="picture"
-              id={(props.embed as WebsiteEmbed).image!.url}
-              compact
-              frame={{ width: 48, height: 48 }}
-            >
-              <PreviewImage
-                src={(props.embed as WebsiteEmbed).image!.proxiedURL}
-                alt=""
-                loading="lazy"
-              />
-            </HeldMedia>
-          </Show>
-        </Thumb>
       </Base>
     </Room>
   );

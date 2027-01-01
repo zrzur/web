@@ -1,4 +1,5 @@
 import { useSpeaking } from "@revolt/rtc/speaking";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import {
   TrackReference,
@@ -243,12 +244,18 @@ export function ParticipantTile(props: TileProps) {
               when={heldVideo()}
               fallback={
                 <AvatarOnly>
-                  <Avatar
-                    src={user().avatar}
-                    fallback={user().username}
+                  <AvatarDecoration
+                    decoration={user().user?.style?.decoration}
+                    file={user().user?.style?.decoration_file}
                     size={48}
-                    interactive={false}
-                  />
+                  >
+                    <Avatar
+                      src={user().avatar}
+                      fallback={user().username}
+                      size={48}
+                      interactive={false}
+                    />
+                  </AvatarDecoration>
                 </AvatarOnly>
               }
             >
@@ -570,6 +577,18 @@ const AvatarOnly = styled("div", {
       width: "auto !important",
       height: "min(30%, 112px) !important",
       minHeight: "48px",
+    },
+    // the decoration follows the picture's size
+    containerType: "size",
+    "& > .z-deco": {
+      "--deco-size": "clamp(48px, 30cqh, 112px) !important",
+      width: "var(--deco-size) !important",
+      height: "var(--deco-size) !important",
+      overflow: "visible",
+    },
+    "& > .z-deco > svg": {
+      width: "100% !important",
+      height: "100% !important",
     },
   },
 });

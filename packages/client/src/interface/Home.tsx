@@ -206,15 +206,21 @@ export function HomePage() {
                       type="button"
                       onClick={() => navigate(`/channel/${channel.id}`)}
                     >
-                      <Avatar
+                      <AvatarDecoration
+                        decoration={channel.recipient?.style?.decoration}
+                        file={channel.recipient?.style?.decoration_file}
                         size={32}
-                        src={
-                          channel.animatedIconURL ??
-                          groupIconURL(client(), channel) ??
-                          channel.recipient?.animatedAvatarURL
-                        }
-                        fallback={conversationName(channel)}
-                      />
+                      >
+                        <Avatar
+                          size={32}
+                          src={
+                            channel.animatedIconURL ??
+                            groupIconURL(client(), channel) ??
+                            channel.recipient?.animatedAvatarURL
+                          }
+                          fallback={conversationName(channel)}
+                        />
+                      </AvatarDecoration>
                       <span dir="auto">{conversationName(channel)}</span>
                       <Show when={channel.mentions?.size}>
                         <Count>{channel.mentions!.size}</Count>

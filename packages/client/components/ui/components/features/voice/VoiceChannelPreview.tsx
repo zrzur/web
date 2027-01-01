@@ -1,4 +1,5 @@
 import { lazy } from "@revolt/common/lib/lazyPart";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import {
   For,
   Show,
@@ -197,7 +198,13 @@ export function CommonUser(props: {
       }}
     >
       <Ripple />
-      <Avatar size={24} src={user().avatar} fallback={user().username} />{" "}
+      <AvatarDecoration
+        decoration={user().user?.style?.decoration}
+        file={user().user?.style?.decoration_file}
+        size={24}
+      >
+        <Avatar size={24} src={user().avatar} fallback={user().username} />
+      </AvatarDecoration>{" "}
       <PreviewUsername dir="auto">
         <VoiceName
           name={member()?.displayName ?? user().username}
