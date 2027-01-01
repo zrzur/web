@@ -586,8 +586,8 @@
     },
     {
       "path": "packages/client/components/activities/Stage.tsx",
-      "sha256": "db1ba3c33ba1fc6925e476ad164934fb78377b0c861be05079fbf218ea9bf76b",
-      "bytes": 16792,
+      "sha256": "b0e6ff859212b1c35bc35e322fa1f608ff249eaa7db3a56cdb2368fb5e10df08",
+      "bytes": 16922,
       "category": "product-source-or-build-manifest"
     },
     {
