@@ -75,6 +75,8 @@ const SYSTEMS: Record<string, string> = {
   "Mac OS": "macOS",
   "Android OS": "Android",
   "Chrome OS": "ChromeOS",
+  // 10 and 11 both call themselves NT 10.0: say only what is known
+  "Windows 10": "Windows",
 };
 
 /** A browser id from detect-browser, as people write it */
