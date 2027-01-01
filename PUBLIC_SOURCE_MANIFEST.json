@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "5286b810ee3601e3e09d01c657d7113232d3785b1f703b511341644f9f3e21c4",
-      "bytes": 315051,
+      "sha256": "70708364bb1dd91ce28f5bda4d4cac0739d06401219f66146e41efc1e14fedf7",
+      "bytes": 315368,
       "category": "public-documentation"
     },
     {
@@ -1096,8 +1096,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/interactions/MessageComponents.tsx",
-      "sha256": "e3ab03257f78366d18bba47b6dca041b0790a85d3c4d844dbe35257b7921d173",
-      "bytes": 46609,
+      "sha256": "915de67c94bc6acebd379b73fa02256cc6eb63b03ea43f65658fcc0098302374",
+      "bytes": 46840,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9316,8 +9316,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/EmbedProgressBar.tsx",
-      "sha256": "87babc5ee8d1b6b46c3454f833debcd0e052fbacdfa2f79e2110e214803c8f6b",
-      "bytes": 6463,
+      "sha256": "8944ebe3f98af978334114c31459e970b4e365386a249975dd3d6ce2edb1f10b",
+      "bytes": 6543,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9388,8 +9388,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/MessageReply.tsx",
-      "sha256": "e486ea32c9767c6a2e4e9f7f9160a1a09d508702f88ea2c272bb6f128ad47b4b",
-      "bytes": 4533,
+      "sha256": "0f621b7d6278ffe8cc93d3f58da3a1e7c5e19a3b16146372e645e2328423b137",
+      "bytes": 4898,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9484,8 +9484,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/TextEmbed.tsx",
-      "sha256": "9fa78c21da9dedff3f4733c6fbfb6d304108faff08e578b995d2127c0c39406b",
-      "bytes": 18212,
+      "sha256": "b01517a04ae33a755d95178a28db5c0079e05f9ab2fde2235a2ce1dd56685424",
+      "bytes": 21143,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10522,8 +10522,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/VoiceChannelPreview.tsx",
-      "sha256": "20fcb3f0ed8c85c3f0565e13a16822aecaa937b305a3763c7a5b961e5f1d4a6f",
-      "bytes": 7804,
+      "sha256": "633df25d140928d611e8960c4e10044329ccb801de9b1a8ac6093e280cfba349",
+      "bytes": 7939,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/voice/VoiceName.tsx",
+      "sha256": "232b5f03ed125146408ebe74b55d251cca349bf2f994330efee972b4535faf52",
+      "bytes": 1251,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10594,8 +10600,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/ParticipantTile.tsx",
-      "sha256": "547bbb5b86e8476eb6aded2ce40fd83c2d45e554d78566f311931faf229e41f3",
-      "bytes": 20798,
+      "sha256": "4620cbe6874265c1e55233f7ded22c65d5111ab553a51fb43c65ecccff2a25ea",
+      "bytes": 20980,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40300,8 +40306,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/forum/FirstLine.tsx",
-      "sha256": "0ab5004a959a2bb1f7642f564f1ddf8543e20d5393e58bccf0f5900f856efb1a",
-      "bytes": 3723,
+      "sha256": "7e5de96c1865b52d22e214f03ba7ca4254dab02094ee4379c04d631d00840def",
+      "bytes": 4044,
       "category": "product-source-or-build-manifest"
     },
     {
