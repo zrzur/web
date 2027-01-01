@@ -10,6 +10,10 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - Widgets for a tall screen, as in the desktop app: a clock, a picture, shortcuts, friends online, who is in voice, chats, coming events and mentions, beside the parts of Zrzur itself. **Arrange Zrzur** (Settings, Screen layout) lifts a part with the mouse or the keyboard, puts parts beside each other, and keeps arrangements under a name.
 - **Move from Discord**: sign in, pick your server, see what moves, build it: roles, channels, emoji, stickers, events and matching AutoMod rules. Members who link Discord under Connections get their old roles. Shown only where the server offers it (`features.discord_move`).
 
+### Security
+
+- Activities of other people open only in browsers that can keep a page from making direct connections, which would show your internet address (Chrome and Edge from 152). Elsewhere the app says so.
+
 ### Changed
 
 - The mark of every status is a full dot, as in the desktop app.

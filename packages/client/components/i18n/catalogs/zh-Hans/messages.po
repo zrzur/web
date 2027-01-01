@@ -50271,6 +50271,10 @@ msgid "This activity can't be opened here any more."
 msgstr "此处无法再打开此活动。"
 
 #: components/activities/words.ts
+msgid "This browser can't hide your internet address from activities. Use the desktop app, or Chrome or Edge from version 152."
+msgstr "此浏览器无法对活动隐藏你的网络地址。请使用桌面应用，或 152 及以上版本的 Chrome 或 Edge。"
+
+#: components/activities/words.ts
 msgid "This activity is full."
 msgstr "此活动已满。"
 

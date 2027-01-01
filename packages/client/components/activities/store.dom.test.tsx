@@ -6,6 +6,8 @@ vi.mock("./place", async (real) => ({
   activityZone: () => ({ scheme: "http", host: "localhost", port: "4000" }),
 }));
 
+vi.mock("./direct", () => ({ stopsDirectConnections: () => true }));
+
 import { hearPage } from "./doings";
 import { launch } from "./flow";
 import * as place from "./place";

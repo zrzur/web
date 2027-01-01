@@ -5,6 +5,7 @@
 import { t } from "@lingui/core/macro";
 
 import { activityApi, answeredBefore, asksNew, errorType } from "./api";
+import { stopsDirectConnections } from "./direct";
 import type { Came } from "./known";
 import { hasFeature, mayRunIn } from "./mayRun";
 import { activityZone } from "./place";
@@ -80,6 +81,8 @@ export async function play(
 ): Promise<{ done: true } | { error: string }> {
   const by = using();
   if (!by) return { error: "Unknown" };
+  // before anybody is asked: the page is never loaded here
+  if (!stopsDirectConnections()) return { error: "NoShield" };
   try {
     const r = await api().start(channel, card.app_id, {
       platform: "web",

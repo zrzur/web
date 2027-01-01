@@ -51950,6 +51950,10 @@ msgid "This activity can't be opened here any more."
 msgstr "This activity can't be opened here any more."
 
 #: components/activities/words.ts
+msgid "This browser can't hide your internet address from activities. Use the desktop app, or Chrome or Edge from version 152."
+msgstr "This browser can't hide your internet address from activities. Use the desktop app, or Chrome or Edge from version 152."
+
+#: components/activities/words.ts
 msgid "This activity is full."
 msgstr "This activity is full."
 
