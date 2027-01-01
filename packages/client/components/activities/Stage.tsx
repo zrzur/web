@@ -183,9 +183,12 @@ function Head() {
       {(a) => (
         <HeadRow>
           <ActivitySign {...signOf(a())} size={24} />
-          <Line look="name">{nameOf(a())}</Line>
+          {/* cut at its own end, and only after who made it */}
+          <Line look="name" dir="auto">
+            {nameOf(a())}
+          </Line>
           <Show when={a().app?.developer}>
-            <Line look="quiet">
+            <Line look="quiet" style={{ "flex-shrink": 99 }}>
               <Trans>by {a().app!.developer}</Trans>
             </Line>
           </Show>
