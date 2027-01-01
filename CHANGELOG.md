@@ -50,6 +50,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- A right click opens its menu at the pointer again. Since 26.5 it opened at the corner of whatever was clicked, far from the hand on a wide message.
 - The red number of a mention goes away when the message it was in is deleted.
 - File sizes read the same everywhere, in the unit of the language; a limit of exactly one megabyte is "1 MB".
 - The stripe of an embed takes a plain colour only.
