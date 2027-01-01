@@ -52,7 +52,11 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // Tickets (2026-12-04): CI measured 2,126,747. The ticket controls draw inside
 // messages (the shell renders them) and their styles join the one CSS file.
 // Raised by 10 KB, room for the image build too (owner authorized the release).
-const MAX_SHELL_BYTES = 2_135_000;
+// 27.2 (2027-01-01): the channel page became a file of its own and is counted now, as meant
+// from the start; 27.1.0 measured 1.67 MB without it. The real size was 2,710,047 bytes;
+// the drawings of server tag badges (70 KB) load with the first badge now. The limit is
+// set from the real size (owner's decision, K80). src/Interface.tsx is still left out.
+const MAX_SHELL_BYTES = 2_690_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {

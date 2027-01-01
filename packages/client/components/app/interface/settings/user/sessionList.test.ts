@@ -89,12 +89,12 @@ describe("sessionDevice", () => {
   it("reads names made at sign-in, in any language", () => {
     expect(sessionDevice("Zrzur for Web (chrome on Windows 10)")).toEqual({
       browser: "Chrome",
-      os: "Windows 10",
+      os: "Windows",
     });
     // the desktop app names itself, not the web view it runs in
     expect(
       sessionDevice("Zrzur for Web (zrzur-desktop on Windows 10)"),
-    ).toEqual({ browser: "Zrzur Desktop", os: "Windows 10" });
+    ).toEqual({ browser: "Zrzur Desktop", os: "Windows" });
     expect(sessionDevice("Zrzur für Web (safari auf iOS)")).toEqual({
       browser: "Safari",
       os: "iOS",

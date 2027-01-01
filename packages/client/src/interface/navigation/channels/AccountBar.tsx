@@ -613,7 +613,7 @@ function VoiceSection() {
               },
             }}
           >
-            <Icon name="music-note" size={20} />
+            <Icon name="call-sound" size={20} />
           </button>
         </Show>
         {/* your own temporary room: its controls open right above this card */}

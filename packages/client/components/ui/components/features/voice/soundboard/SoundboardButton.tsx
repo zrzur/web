@@ -28,7 +28,7 @@ export default function SoundboardButton(props: { size: "xs" | "sm" }) {
       label={allowed() ? t`Soundboard` : t`Missing permission`}
       onClick={() => setSoundboardOpen(!soundboardOpen())}
     >
-      <Icon name="music-note" size={props.size === "xs" ? 18 : 22} />
+      <Icon name="call-sound" size={props.size === "xs" ? 18 : 22} />
     </ControlButton>
   );
 }

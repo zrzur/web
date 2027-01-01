@@ -31,13 +31,24 @@ export function useScreenLayoutOn() {
     layoutActive(state.screenLayout.mode, tall());
 }
 
+// the channels in one line: its button brings the channel list back beside
+// them for as long as it is wanted
+const [listAside, setListAside] = createSignal(false);
+export { listAside };
+export const toggleListAside = () => setListAside((open) => !open);
+
 /**
- * Whether a part shows the channel list: the one beside the server list
- * steps aside then (with no such part, it stays where it always is)
+ * Whether the parts show the channels (as a list or in one line): the list
+ * beside the server list steps aside then (with no such part, it stays
+ * where it always is)
  */
 export function useChannelListInParts() {
   const state = useState();
   const on = useScreenLayoutOn();
-  return () =>
-    on() && state.screenLayout.parts.some((part) => part.kind === "channels");
+  return () => {
+    if (!on()) return false;
+    const has = (kind: string) =>
+      state.screenLayout.parts.some((part) => part.kind === kind);
+    return has("channels") || (has("chips") && !listAside());
+  };
 }

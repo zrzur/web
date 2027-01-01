@@ -51952,6 +51952,10 @@ msgid "This activity can't be opened here any more."
 msgstr "Diese Aktivität kann hier nicht mehr geöffnet werden."
 
 #: components/activities/words.ts
+msgid "This browser can't hide your internet address from activities. Use the desktop app, or Chrome or Edge from version 152."
+msgstr "Dieser Browser kann deine Internetadresse nicht vor Aktivitäten verbergen. Nutze die Desktop-App oder Chrome oder Edge ab Version 152."
+
+#: components/activities/words.ts
 msgid "This activity is full."
 msgstr "Diese Aktivität ist voll."
 
@@ -52226,3 +52230,691 @@ msgstr "Damit Kanäle und Rollen zu den Leuten passen."
 
 msgid "Give it a name and a picture. Both can change later."
 msgstr "Gib ihm einen Namen und ein Bild. Beides lässt sich später ändern."
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Ready arrangement"
+msgstr "Fertige Anordnung"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Start this one again"
+msgstr "Diese Anordnung zurücksetzen"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Arrange Zrzur"
+msgstr "Zrzur anordnen"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Drag a part to move it, drag the lines to resize."
+msgstr "Ziehe einen Teil, um ihn zu verschieben, und die Linien, um die Größe zu ändern."
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Clock and date"
+msgstr "Uhr und Datum"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Shortcuts"
+msgstr "Verknüpfungen"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Coming events"
+msgstr "Kommende Events"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Channels in one line"
+msgstr "Kanäle in einer Zeile"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Call chat"
+msgstr "Anruf-Chat"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Widgets"
+msgstr "Widgets"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Parts of Zrzur"
+msgstr "Teile von Zrzur"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Pages"
+msgstr "Seiten"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "{0} of {1} chosen"
+msgstr "{0} von {1} ausgewählt"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Add to your arrangement"
+msgstr "Zu deiner Anordnung hinzufügen"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "It is full. Remove a part to add another."
+msgstr "Es ist voll. Entferne einen Teil, um einen anderen hinzuzufügen."
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Servers and channels"
+msgstr "Server und Kanäle"
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its shared screen and people show here."
+msgstr "Tritt einem Sprachraum bei: Sein geteilter Bildschirm und die Leute erscheinen hier."
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its chat shows here."
+msgstr "Tritt einem Sprachraum bei: Sein Chat erscheint hier."
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Where I am (main page)"
+msgstr "Wo ich bin (Hauptseite)"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "People and buttons"
+msgstr "Personen und Knöpfe"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Drag the part to move it"
+msgstr "Ziehe den Teil, um ihn zu verschieben"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "A place of its own: channel or chat"
+msgstr "Ein eigener Ort: Kanal oder Chat"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Server and mine"
+msgstr "Server und meins"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Video (YouTube and more)"
+msgstr "Video (YouTube und mehr)"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Split the part"
+msgstr "Teil teilen"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Use wide"
+msgstr "Breit verwenden"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Shows"
+msgstr "Zeigt"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Remove the part"
+msgstr "Teil entfernen"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Choose shortcuts"
+msgstr "Verknüpfungen auswählen"
+
+#: src/interface/screenLayout/widgets/Events.tsx
+msgid "Nothing is planned in your servers."
+msgstr "Auf deinen Servern ist nichts geplant."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "Nobody is in voice right now."
+msgstr "Gerade ist niemand im Sprachkanal."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "None of your friends is online right now."
+msgstr "Gerade ist niemand deiner Freunde online."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "No conversations yet."
+msgstr "Noch keine Unterhaltungen."
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "A picture of your own."
+msgstr "Ein eigenes Bild."
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "This picture could not be opened."
+msgstr "Dieses Bild konnte nicht geöffnet werden."
+
+#: src/interface/screenLayout/widgets/Shortcuts.tsx
+msgid "The places you go to most, one click away."
+msgstr "Die Orte, die du am meisten besuchst, mit einem Klick."
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Gamer second screen"
+msgstr "Zweitbildschirm für Gamer"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Two channels stacked"
+msgstr "Zwei Kanäle übereinander"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Streamer"
+msgstr "Streamer"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Forum reader"
+msgstr "Forum-Leser"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Build your own"
+msgstr "Selbst zusammenstellen"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Tall layout"
+msgstr "Hochformat-Layout"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a monitor turned on its side or a window taller than wide. Saved on this device only."
+msgstr "Für einen hochkant gedrehten Bildschirm oder ein Fenster, das höher als breit ist. Nur auf diesem Gerät gespeichert."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Always the usual layout"
+msgstr "Immer das gewohnte Layout"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Switches by itself when you turn it"
+msgstr "Wechselt von selbst, wenn du ihn drehst"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Even on a wide screen"
+msgstr "Auch auf einem breiten Bildschirm"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the tall layout appears at once. Turn it back and the usual layout returns."
+msgstr "Dreh den Bildschirm hochkant oder mach das Fenster höher als breit, und das Hochformat-Layout erscheint sofort. Dreh ihn zurück, und das gewohnte Layout kehrt zurück."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Arrange it yourself"
+msgstr "Selbst anordnen"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Move and resize every part of Zrzur, put parts beside each other, add widgets such as a clock, a picture or shortcuts."
+msgstr "Verschiebe jeden Teil von Zrzur und ändere seine Größe, stelle Teile nebeneinander und füge Widgets wie eine Uhr, ein Bild oder Verknüpfungen hinzu."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "{0}%"
+msgstr "{0} %"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the bot"
+msgstr "Bot hinzufügen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the bot on Discord"
+msgstr "Bot auf Discord hinzufügen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the Zrzur bot to your Discord server. Discord shows what it may do; it only reads the server."
+msgstr "Füge den Zrzur-Bot zu deinem Discord-Server hinzu. Discord zeigt, was er darf; er liest den Server nur."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Also move AutoMod rules and the welcome screen"
+msgstr "Auch AutoMod-Regeln und den Willkommensbildschirm umziehen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Animated Lottie stickers can't move."
+msgstr "Animierte Lottie-Sticker können nicht umziehen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules"
+msgstr "AutoMod-Regeln"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules Zrzur has a match for"
+msgstr "AutoMod-Regeln, für die Zrzur eine Entsprechung hat"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules: {0}"
+msgstr "AutoMod-Regeln: {0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Build"
+msgstr "Aufbauen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Can't move"
+msgstr "Kann nicht umziehen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Cancel and remove what was built"
+msgstr "Abbrechen und Aufgebautes entfernen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Cancel the move"
+msgstr "Umzug abbrechen"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Carry-over has ended: members no longer get roles."
+msgstr "Die Übernahme ist beendet: Mitglieder bekommen keine Rollen mehr."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories, channels and roles"
+msgstr "Kategorien, Kanäle und Rollen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories, channels and their permissions, roles with their colours"
+msgstr "Kategorien, Kanäle und ihre Berechtigungen, Rollen mit ihren Farben"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Channels and categories"
+msgstr "Kanäle und Kategorien"
+
+#: src/interface/Home.tsx
+msgid "Channels, roles and emoji come over in a few clicks."
+msgstr "Kanäle, Rollen und Emojis ziehen mit wenigen Klicks um."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Control of the server is not copied. You switch it on yourself in Roles for: {0}"
+msgstr "Die Kontrolle über den Server wird nicht kopiert. Du schaltest sie selbst unter Rollen ein für: {0}"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Discord"
+msgstr "Discord"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord asked Zrzur to slow down."
+msgstr "Discord hat Zrzur gebeten, langsamer zu machen."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Discord can't be linked on this server yet."
+msgstr "Discord kann auf diesem Server noch nicht verknüpft werden."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Emoji, stickers, the icon, banner and description"
+msgstr "Emojis, Sticker, Symbol, Banner und Beschreibung"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Emoji: {0} · Stickers: {1} · Events: {2}"
+msgstr "Emojis: {0} · Sticker: {1} · Events: {2}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Events still to come"
+msgstr "Anstehende Events"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Get your roles back in servers that moved here from Discord."
+msgstr "Erhalte deine Rollen zurück in Servern, die von Discord hierher umgezogen sind."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Getting ready"
+msgstr "Wird vorbereitet"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Give members their roles back"
+msgstr "Mitgliedern ihre Rollen zurückgeben"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Go to the server"
+msgstr "Zum Server"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Icon and banner"
+msgstr "Symbol und Banner"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Icon, banner and description"
+msgstr "Symbol, Banner und Beschreibung"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Later, members who link Discord get their old roles back"
+msgstr "Später erhalten Mitglieder, die Discord verknüpfen, ihre alten Rollen zurück"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Link again"
+msgstr "Erneut verknüpfen"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Member roles"
+msgstr "Mitgliederrollen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Members get their roles back when they link Discord in Settings › Connections. You can change that in Server settings › Discord."
+msgstr "Mitglieder bekommen ihre Rollen zurück, wenn sie Discord unter Einstellungen › Verbindungen verknüpfen. Das kannst du unter Servereinstellungen › Discord ändern."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Messages, members, bans, invites, webhooks, bots and nicknames"
+msgstr "Nachrichten, Mitglieder, Banns, Einladungen, Webhooks, Bots und Spitznamen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Messages, members, bans, invites, webhooks, bots and nicknames. Nothing about a person is copied."
+msgstr "Nachrichten, Mitglieder, Banns, Einladungen, Webhooks, Bots und Spitznamen. Nichts über eine Person wird kopiert."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "More than this server holds here: the first ones move."
+msgstr "Mehr, als dieser Server hier fasst: die ersten ziehen um."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Move from Discord"
+msgstr "Von Discord umziehen"
+
+#: src/interface/Home.tsx
+msgid "Move your server from Discord"
+msgstr "Zieh deinen Server von Discord um"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved by an administrator of that server."
+msgstr "Von einem Administrator dieses Servers umgezogen."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved by the owner of that server."
+msgstr "Vom Eigentümer dieses Servers umgezogen."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved from {0} on Discord"
+msgstr "Von {0} auf Discord umgezogen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Moves over"
+msgstr "Zieht mit um"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Moving a server from Discord is not switched on here yet."
+msgstr "Das Umziehen von Servern von Discord ist hier noch nicht eingeschaltet."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Never given"
+msgstr "Nie vergeben"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Next, Discord asks you to add the Zrzur bot to that server. It only reads, posts nothing unless you ask, and leaves when the move ends."
+msgstr "Als Nächstes bittet dich Discord, den Zrzur-Bot zu diesem Server hinzuzufügen. Er liest nur, postet nichts, wenn du es nicht willst, und geht, wenn der Umzug endet."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "No role from there"
+msgstr "Keine Rolle von dort"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Not read: the bot did not get Manage Server. Start again with AutoMod switched on to move them."
+msgstr "Nicht gelesen: Der Bot hat „Server verwalten“ nicht bekommen. Fang mit eingeschaltetem AutoMod neu an, um sie umzuziehen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Nothing done so far is lost: it goes on from where it stopped."
+msgstr "Nichts Bisheriges geht verloren: Es geht dort weiter, wo es aufgehört hat."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Nothing is built yet. Check what moves, then build."
+msgstr "Noch ist nichts aufgebaut. Prüfe, was umzieht, dann baue."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "On Discord, you are an administrator"
+msgstr "Auf Discord bist du Administrator"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "On Discord, you are the owner"
+msgstr "Auf Discord bist du der Eigentümer"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Permissions set for single members are left out."
+msgstr "Berechtigungen für einzelne Mitglieder werden weggelassen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Pick a server"
+msgstr "Server wählen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Post in"
+msgstr "Posten in"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Post in Discord"
+msgstr "In Discord posten"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Reading your server…"
+msgstr "Dein Server wird gelesen…"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Roles and their colours"
+msgstr "Rollen und ihre Farben"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Roles are given until {0}."
+msgstr "Rollen werden bis {0} vergeben."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Roles that can moderate (kick, ban, manage messages and the like) stay off unless you switch them on."
+msgstr "Rollen, die moderieren können (kicken, bannen, Nachrichten verwalten und Ähnliches), bleiben aus, bis du sie einschaltest."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Rules and welcome"
+msgstr "Regeln und Willkommen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Rules channel and welcome questions"
+msgstr "Regelkanal und Willkommensfragen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Servers where you are only a member are not listed: {0}"
+msgstr "Server, in denen du nur Mitglied bist, werden nicht gezeigt: {0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Share this invite"
+msgstr "Teile diese Einladung"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Sign in with Discord"
+msgstr "Mit Discord anmelden"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Sign in with Discord and Zrzur builds your Discord server here as a new server: channels, roles, emoji and more."
+msgstr "Melde dich mit Discord an und Zrzur baut deinen Discord-Server hier als neuen Server auf: Kanäle, Rollen, Emojis und mehr."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Sign in with Discord, pick your server and Zrzur builds it here: channels, roles, emoji and more, in a few clicks."
+msgstr "Melde dich mit Discord an, wähle deinen Server und Zrzur baut ihn hier auf: Kanäle, Rollen, Emojis und mehr, mit wenigen Klicks."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Signed in to Discord as <0>{0}</0>. Pick the server to move."
+msgstr "Bei Discord angemeldet als <0>{0}</0>. Wähle den Server, der umziehen soll."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Something went wrong while moving."
+msgstr "Beim Umziehen ist etwas schiefgegangen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Stage channels become voice channels."
+msgstr "Stage-Kanäle werden zu Sprachkanälen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot can't post in any channel there. Copy the message and post it yourself."
+msgstr "Der Bot kann dort in keinem Kanal posten. Kopiere die Nachricht und poste sie selbst."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot can't read the server any more. Was it removed?"
+msgstr "Der Bot kann den Server nicht mehr lesen. Wurde er entfernt?"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot may not post in that channel. Pick another one."
+msgstr "Der Bot darf in diesem Kanal nicht posten. Wähle einen anderen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot then also asks for Manage Server, only to read them."
+msgstr "Der Bot fragt dann auch nach „Server verwalten“, nur um sie zu lesen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot was added to another server than the one you picked. It left that server again. Add it to the right one."
+msgstr "Der Bot wurde zu einem anderen Server hinzugefügt als dem gewählten. Er hat ihn wieder verlassen. Füge ihn zum richtigen hinzu."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot was not added, so nothing was read."
+msgstr "Der Bot wurde nicht hinzugefügt, also wurde nichts gelesen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The Discord sign-in did not work or ran out. Sign in again."
+msgstr "Die Discord-Anmeldung hat nicht geklappt oder ist abgelaufen. Melde dich erneut an."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The Discord sign-in was cancelled. Nothing was read."
+msgstr "Die Discord-Anmeldung wurde abgebrochen. Es wurde nichts gelesen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The move waited too long and ran out."
+msgstr "Der Umzug hat zu lange gewartet und ist abgelaufen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The move was cancelled. Anything half built was removed and the bot left your Discord server."
+msgstr "Der Umzug wurde abgebrochen. Halb Aufgebautes wurde entfernt und der Bot hat deinen Discord-Server verlassen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The rules channel, events still to come and AutoMod rules Zrzur has a match for"
+msgstr "Der Regelkanal, anstehende Events und AutoMod-Regeln, für die Zrzur eine Entsprechung hat"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The server and its roles"
+msgstr "Der Server und seine Rollen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The welcome screen could not be read."
+msgstr "Der Willkommensbildschirm konnte nicht gelesen werden."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "This step is already done. The page shows where the move is now."
+msgstr "Dieser Schritt ist schon erledigt. Die Seite zeigt, wo der Umzug jetzt steht."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Use another Discord account"
+msgstr "Anderes Discord-Konto verwenden"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "We will read:"
+msgstr "Wir lesen:"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "What moves"
+msgstr "Was umzieht"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "When a member links Discord in Settings › Connections, they get the roles they held there. Roles with control of the server are never given this way. Roles already given stay."
+msgstr "Wenn ein Mitglied Discord unter Einstellungen › Verbindungen verknüpft, bekommt es die Rollen, die es dort hatte. Rollen mit Kontrolle über den Server werden so nie vergeben. Schon vergebene Rollen bleiben."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "When a member links Discord in Settings › Connections, they get the roles they hold there. Roles with control of the server are never given this way."
+msgstr "Wenn ein Mitglied Discord unter Einstellungen › Verbindungen verknüpft, bekommt es die Rollen, die es dort hat. Rollen mit Kontrolle über den Server werden so nie vergeben."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "You are in no server moved from Discord yet. When you join one, you get your roles there at once."
+msgstr "Du bist noch in keinem Server, der von Discord umgezogen ist. Wenn du einem beitrittst, bekommst du dort sofort deine Rollen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can't make another server right now."
+msgstr "Du kannst gerade keinen weiteren Server erstellen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can't make another server right now. Leave or delete one first."
+msgstr "Du kannst gerade keinen weiteren Server erstellen. Verlasse oder lösche zuerst einen."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "You get these roles when you join."
+msgstr "Du bekommst diese Rollen, wenn du beitrittst."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You have made as many new servers as you can for now. Try again later."
+msgstr "Du hast fürs Erste so viele neue Server erstellt, wie möglich ist. Versuche es später noch einmal."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You have made as many new servers as you can for now. You can make the next one from {0}."
+msgstr "Du hast fürs Erste so viele neue Server erstellt, wie möglich ist. Den nächsten kannst du ab {0} erstellen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You need to own this Discord server or be an administrator there. If you are, sign in again."
+msgstr "Du musst diesen Discord-Server besitzen oder dort Administrator sein. Wenn das so ist, melde dich erneut an."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "your Discord id and name, the servers you are in, and your roles in the ones moved to Zrzur. We keep only the ids of those roles, in the EU, and nothing shows on your profile. We keep no Discord sign-in."
+msgstr "deine Discord-ID und deinen Namen, die Server, in denen du bist, und deine Rollen in denen, die zu Zrzur umgezogen sind. Wir behalten nur die IDs dieser Rollen, in der EU, und nichts erscheint auf deinem Profil. Wir behalten keine Discord-Anmeldung."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your Discord servers"
+msgstr "Deine Discord-Server"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your message was posted in #{0} on Discord. The bot has left."
+msgstr "Deine Nachricht wurde in #{0} auf Discord gepostet. Der Bot ist gegangen."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Your roles in servers moved from Discord:"
+msgstr "Deine Rollen in Servern, die von Discord umgezogen sind:"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your server has moved. Welcome to Zrzur!"
+msgstr "Dein Server ist umgezogen. Willkommen bei Zrzur!"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your server is built. Tell your Discord members where to find it: the bot posts your message once, then leaves."
+msgstr "Dein Server steht. Sag deinen Discord-Mitgliedern, wo sie ihn finden: Der Bot postet deine Nachricht einmal und geht dann."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Zrzur never sees your Discord password and keeps no Discord sign-in. Only servers you own or run as an administrator are listed. Zrzur is not affiliated with Discord."
+msgstr "Zrzur sieht nie dein Discord-Passwort und behält keine Discord-Anmeldung. Nur Server, die du besitzt oder als Administrator führst, werden gezeigt. Zrzur ist nicht mit Discord verbunden."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Posted with every mention switched off, so nobody is pinged."
+msgstr "Wird mit ausgeschalteten Erwähnungen gepostet, also wird niemand gepingt."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "This server no longer gives roles."
+msgstr "Dieser Server vergibt keine Rollen mehr."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "No server you own or run as an administrator was found on this Discord account."
+msgstr "Auf diesem Discord-Konto wurde kein Server gefunden, den du besitzt oder als Administrator führst."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories: {0} · Channels: {1} · Roles: {2}"
+msgstr "Kategorien: {0} · Kanäle: {1} · Rollen: {2}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Could not be moved: {0}"
+msgstr "Konnte nicht umziehen: {0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Too large to move: {0}"
+msgstr "Zu groß zum Umziehen: {0}"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Keep open 30 days from today"
+msgstr "Ab heute 30 Tage offen lassen"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "I'll post it myself"
+msgstr "Ich poste es selbst"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "We are moving to Zrzur! The channels, roles and emoji are already there."
+msgstr "Wir ziehen zu Zrzur um! Die Kanäle, Rollen und Emojis sind schon da."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "We are moving to Zrzur! The channels, roles and emoji are already there. Join us here: {link}"
+msgstr "Wir ziehen zu Zrzur um! Die Kanäle, Rollen und Emojis sind schon da. Komm hier dazu: {link}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can leave this page: the move goes on, and it is here when you come back."
+msgstr "Du kannst diese Seite verlassen: Der Umzug läuft weiter und ist hier, wenn du zurückkommst."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "I agree that Zrzur reads this to give me my roles, and exchanges this data with Discord in the United States."
+msgstr "Ich bin einverstanden, dass Zrzur dies liest, um mir meine Rollen zu geben, und diese Daten mit Discord in den USA austauscht."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Linked. In servers moved from Discord, you get the roles you held there."
+msgstr "Verknüpft. In Servern, die von Discord umgezogen sind, bekommst du die Rollen, die du dort hattest."
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Read once, when you linked: link again after a server moves, to get your roles there too. Disconnecting takes back the roles you got this way."
+msgstr "Wird einmal beim Verknüpfen gelesen: Verknüpfe erneut, nachdem ein Server umgezogen ist, um auch dort deine Rollen zu bekommen. Trennen nimmt die so erhaltenen Rollen wieder weg."
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Move a server from Discord"
+msgstr "Einen Server von Discord umziehen"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Move a server from Discord, and the roles members get back."
+msgstr "Einen Server von Discord umziehen und die Rollen, die Mitglieder zurückbekommen."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord did not answer."
+msgstr "Discord hat nicht geantwortet."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord did not answer. Try again in a moment."
+msgstr "Discord hat nicht geantwortet. Versuche es gleich noch einmal."
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
+msgstr "Die Seite von Discord hat sich nicht geöffnet. Wenn du die Zrzur-Desktop-App nutzt, installiere die neueste Version und versuche es dann erneut."

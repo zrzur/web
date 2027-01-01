@@ -1,4 +1,5 @@
 import { lazy } from "@revolt/common/lib/lazyPart";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import {
   For,
   Show,
@@ -27,8 +28,9 @@ import { VoiceParticipantContextMenu } from "./VoiceParticipantMenu";
 import { Avatar, Ripple, typography } from "../../design";
 import { Row } from "../../layout";
 
-import { VoiceStatefulUserIcons } from "./VoiceStatefulUserIcons";
 import { streamPreviewHover } from "./streamPreviewHover";
+import { VoiceName } from "./VoiceName";
+import { VoiceStatefulUserIcons } from "./VoiceStatefulUserIcons";
 
 /**
  * Render a preview of users (or the active participants) for a given channel
@@ -196,9 +198,19 @@ export function CommonUser(props: {
       }}
     >
       <Ripple />
-      <Avatar size={24} src={user().avatar} fallback={user().username} />{" "}
+      <AvatarDecoration
+        decoration={user().user?.style?.decoration}
+        file={user().user?.style?.decoration_file}
+        size={24}
+      >
+        <Avatar size={24} src={user().avatar} fallback={user().username} />
+      </AvatarDecoration>{" "}
       <PreviewUsername dir="auto">
-        {member()?.displayName ?? user().username}
+        <VoiceName
+          name={member()?.displayName ?? user().username}
+          user={user().user}
+          member={member()}
+        />
       </PreviewUsername>
       <Row gap="sm">
         <VoiceStatefulUserIcons

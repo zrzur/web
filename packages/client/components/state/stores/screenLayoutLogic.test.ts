@@ -1,26 +1,59 @@
 import { describe, expect, it } from "vitest";
 
+import { remove as removePart, split as splitPart } from "./screenGrid";
 import {
   type Part,
   type ScreenLayoutState,
+  applySetup,
+  cleanParts,
   cleanScreenLayout,
   defaultScreenLayout,
+  fresh,
   layoutActive,
   MAX_PARTS,
-  movePart,
-  preset,
-  removePart,
-  resizeAt,
-  setKind,
-  splitPart,
-  TEXT_ZOOM,
+  MAX_ROWS,
   MAX_SETUPS,
-  applySetup,
+  MAX_SHORTCUTS,
+  modeToArrange,
+  pickArrangement,
+  picturesUsed,
   removeSetup,
   saveSetup,
+  setKind,
   sidePartId,
+  TEXT_ZOOM,
+  toggleShortcut,
   withSidePart,
 } from "./screenLayoutLogic";
+
+/** Arrangements to try the rules on */
+const preset = (
+  id: "chat" | "rooms" | "call" | "stream",
+  second?: string,
+): Part[] =>
+  cleanParts(
+    {
+      chat: [
+        { kind: "channels", size: 24 },
+        { kind: "here", size: 52 },
+        { kind: "members", size: 24 },
+      ],
+      rooms: [
+        { kind: "here", size: 50 },
+        { kind: "place", size: 50, path: second },
+      ],
+      call: [
+        { kind: "members", size: 20 },
+        { kind: "here", size: 45 },
+        { kind: "place", size: 35 },
+      ],
+      stream: [
+        { kind: "call", size: 24 },
+        { kind: "here", size: 52 },
+        { kind: "channels", size: 24 },
+      ],
+    }[id],
+  );
 
 const kinds = (parts: Part[]) => parts.map((part) => part.kind);
 const heres = (parts: Part[]) =>
@@ -34,6 +67,9 @@ describe("screen layout", () => {
     expect(layoutActive("auto", true)).toBe(true);
     // the old "Always" follows the window too
     expect(cleanScreenLayout({ mode: "tall" }).mode).toBe("auto");
+    // "Always" of today is on even in a wide window
+    expect(cleanScreenLayout({ mode: "always" }).mode).toBe("always");
+    expect(layoutActive("always", false)).toBe(true);
   });
 
   it("ready arrangements have one place you are", () => {
@@ -85,12 +121,13 @@ describe("screen layout", () => {
       undefined,
       "/server/A/channel/B",
     ]);
-    // never more than four, sizes positive, ids unique
+    // never more than twelve, in eight rows; sizes positive, ids unique
     const many = cleanScreenLayout({
-      parts: Array.from({ length: 9 }, (_, i) => ({
+      parts: Array.from({ length: 40 }, (_, i) => ({
         id: "same",
         kind: i ? "members" : "here",
         size: -3,
+        beside: i % 2 === 1,
       })),
     });
     expect(many.parts.length).toBe(MAX_PARTS);
@@ -124,38 +161,18 @@ describe("screen layout", () => {
     expect(setKind(placed, parts[2].id, "members")[2].path).toBeUndefined();
   });
 
-  it("splits up to four, removes down to two", () => {
+  it("splits, removes down to the place you are", () => {
     let parts = preset("chat");
     parts = splitPart(parts, parts[2].id, "place", "/friends");
     expect(parts.length).toBe(4);
     expect(parts[3]).toMatchObject({ kind: "place", path: "/friends" });
     expect(parts[2].size).toBe(parts[3].size);
+    for (let i = 0; i < 20; i++) parts = splitPart(parts, parts[0].id);
+    expect(parts.length).toBe(MAX_ROWS);
     expect(splitPart(parts, parts[0].id)).toBe(parts);
-    parts = removePart(parts, parts[3].id);
-    parts = removePart(parts, parts[2].id);
-    expect(parts.length).toBe(2);
+    for (const part of parts) parts = removePart(parts, part.id);
+    expect(kinds(parts)).toEqual(["here"]);
     expect(removePart(parts, parts[0].id)).toBe(parts);
-  });
-
-  it("moves parts and keeps them inside", () => {
-    const parts = preset("chat");
-    expect(kinds(movePart(parts, parts[0].id, 1))).toEqual([
-      "here",
-      "channels",
-      "members",
-    ]);
-    expect(movePart(parts, parts[0].id, -1)).toBe(parts);
-  });
-
-  it("resizing keeps both parts at least their least size", () => {
-    const parts = preset("chat"); // 24 / 52 / 24
-    const grown = resizeAt(parts, 0, 10);
-    expect(grown[0].size).toBeCloseTo(34);
-    expect(grown[0].size + grown[1].size).toBeCloseTo(76);
-    const squeezed = resizeAt(parts, 0, -500);
-    expect(squeezed[0].size).toBeGreaterThan(0);
-    expect(squeezed[0].size + squeezed[1].size).toBeCloseTo(76);
-    expect(resizeAt(parts, 2, 5)).toBe(parts);
   });
 });
 
@@ -214,14 +231,12 @@ describe("withSidePart", () => {
     expect(next[at].size + next[at + 1].size).toBe(parts[at].size);
   });
 
-  it("uses the last other part when all four are there", () => {
-    const three = preset("chat");
-    const parts = splitPart(three, three[0].id, "call");
-    const four = cleanScreenLayout({ mode: "auto", parts }).parts;
-    expect(four).toHaveLength(4);
-    const next = withSidePart(four, "/friends");
-    expect(next).toHaveLength(4);
-    expect(next[3]).toMatchObject({ kind: "place", path: "/friends" });
+  it("uses the last other part when every row is taken", () => {
+    let full = preset("chat");
+    while (full.length < MAX_ROWS) full = splitPart(full, full[0].id, "call");
+    const next = withSidePart(full, "/friends");
+    expect(next).toHaveLength(MAX_ROWS);
+    expect(next.at(-1)).toMatchObject({ kind: "place", path: "/friends" });
     expect(next.filter((part) => part.kind === "here")).toHaveLength(1);
   });
 });
@@ -229,6 +244,7 @@ describe("withSidePart", () => {
 describe("setups", () => {
   const base = (): ScreenLayoutState => ({
     mode: "auto",
+    arrangement: "own",
     parts: preset("stream"),
     text: "large",
   });
@@ -284,5 +300,149 @@ describe("setups", () => {
     expect(new Set(clean.setups!.map((s) => s.id)).size).toBe(3);
     // a setup's parts are a working layout (one `here`, two or more)
     expect(clean.setups![2].parts.some((p) => p.kind === "here")).toBe(true);
+  });
+});
+
+describe("a layout from before rows, widgets and arrangements", () => {
+  // as the web app saved it until 27.0
+  const saved = {
+    mode: "auto",
+    text: "large",
+    parts: [
+      { id: "pa", kind: "channels", size: 24 },
+      { id: "pb", kind: "here", size: 30, folded: true },
+      { id: "pc", kind: "place", size: 22, path: "/server/A/channel/B" },
+      { id: "pd", kind: "call", size: 24 },
+    ],
+    setups: [
+      {
+        id: "s1",
+        name: "Stream",
+        parts: [
+          { id: "sa", kind: "call", size: 20 },
+          { id: "sb", kind: "here", size: 60 },
+        ],
+      },
+    ],
+  };
+
+  it("reads exactly as it was: one part a row", () => {
+    const now = cleanScreenLayout(saved);
+    expect(now.mode).toBe("auto");
+    expect(now.text).toBe("large");
+    expect(now.arrangement).toBe("own");
+    expect(now.parts).toEqual(
+      saved.parts.map((part) => ({
+        ...part,
+        size: expect.closeTo(part.size, 6),
+      })),
+    );
+    expect(kinds(now.setups![0].parts)).toEqual(["call", "here"]);
+    expect(now.setups![0].parts[1].size).toBeCloseTo(75);
+    // cleaning again changes nothing
+    expect(cleanScreenLayout(now)).toEqual(now);
+  });
+
+  it("is off still when it was off, with its parts kept", () => {
+    const now = cleanScreenLayout({ ...saved, mode: "off" });
+    expect(now.mode).toBe("off");
+    expect(now.parts).toHaveLength(4);
+  });
+});
+
+describe("widgets in the saved form", () => {
+  it("keeps what belongs to each kind, and only good values", () => {
+    const { parts } = cleanScreenLayout({
+      parts: [
+        { id: "a", kind: "here", size: 60, items: ["/app"], file: "x.png" },
+        {
+          id: "b",
+          kind: "shortcuts",
+          size: 20,
+          items: ["/friends", "/friends", "https://x.y", 7, "/server/A"],
+        },
+        { id: "c", kind: "picture", size: 20, beside: true, file: "ab.jpg" },
+        { id: "d", kind: "picture", size: 20, file: "../secret" },
+      ],
+    });
+    expect(parts[0]).toEqual({ id: "a", kind: "here", size: 60 });
+    expect(parts[1].items).toEqual(["/friends", "/server/A"]);
+    expect(parts[2]).toMatchObject({ file: "ab.jpg", beside: true, wide: 50 });
+    expect(parts[3].file).toBeUndefined();
+  });
+
+  it("a part that shows something else forgets its picture and places", () => {
+    const { parts } = cleanScreenLayout({
+      parts: [
+        { id: "a", kind: "here", size: 60 },
+        { id: "b", kind: "picture", size: 20, file: "ab.jpg" },
+      ],
+    });
+    const changed = setKind(parts, "b", "members");
+    expect(changed[1].file).toBeUndefined();
+    // `here` moving in: the picture moves with its part
+    expect(setKind(parts, "b", "here")[0]).toMatchObject({
+      kind: "picture",
+      file: "ab.jpg",
+    });
+  });
+
+  it("shortcuts go in and out, and stop at the most", () => {
+    let items = toggleShortcut([], "/friends");
+    expect(toggleShortcut(items, "/friends")).toEqual([]);
+    for (let i = 0; i < 40; i++) items = toggleShortcut(items, `/channel/${i}`);
+    expect(items).toHaveLength(MAX_SHORTCUTS);
+  });
+});
+
+describe("ready arrangements", () => {
+  const start = (): ScreenLayoutState => defaultScreenLayout();
+
+  it("are what the desktop app has", () => {
+    expect(kinds(fresh("gamer"))).toEqual(["stage", "callchat", "here"]);
+    expect(fresh("gamer")[2].folded).toBe(true);
+    expect(kinds(fresh("streamer"))).toEqual(["call", "mentions", "here"]);
+    expect(kinds(fresh("reader"))).toEqual(["channels", "here"]);
+    expect(kinds(fresh("own"))).toEqual(["chips", "here"]);
+  });
+
+  it("the one left is kept and comes back", () => {
+    let state = pickArrangement(start(), "two");
+    expect(state.mode).toBe("auto");
+    state = {
+      ...state,
+      parts: setKind(state.parts, state.parts[1].id, "place", "/friends"),
+    };
+    const reader = pickArrangement(state, "reader");
+    expect(kinds(reader.parts)).toEqual(["channels", "here"]);
+    const back = pickArrangement(reader, "two");
+    expect(back.parts).toEqual(state.parts);
+    // and survives being saved
+    expect(cleanScreenLayout(reader).kept?.two?.[1].path).toBe("/friends");
+  });
+
+  it("arranging turns the parts on in any window", () => {
+    expect(modeToArrange("off", true)).toBe("auto");
+    expect(modeToArrange("off", false)).toBe("always");
+    expect(modeToArrange("auto", false)).toBe("always");
+    expect(modeToArrange("always", true)).toBe("always");
+  });
+
+  it("a picture is in use while an arrangement or setup shows it", () => {
+    const shown = (file: string): Part[] => [
+      { id: "h", kind: "here", size: 50 },
+      { id: "p", kind: "picture", size: 50, file },
+    ];
+    const state: ScreenLayoutState = {
+      ...start(),
+      parts: shown("a.jpg"),
+      kept: { two: shown("b.jpg") },
+      setups: [{ id: "s", name: "S", parts: shown("c.jpg") }],
+    };
+    expect([...picturesUsed(state)].sort()).toEqual([
+      "a.jpg",
+      "b.jpg",
+      "c.jpg",
+    ]);
   });
 });

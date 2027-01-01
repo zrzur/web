@@ -58,7 +58,7 @@ export function ActivityCallButton(props: {
           using()?.show({ view: "shelf", channel: props.channel.id })
         }
       >
-        <Icon name="activities" size={props.iconSize} />
+        <Icon name="call-activities" size={props.iconSize} />
       </ControlButton>
     </Show>
   );
@@ -86,7 +86,7 @@ export function ActivityPanelButton(props: {
         }
         use:floating={{ tooltip: { placement: "top", content: label() } }}
       >
-        <Icon name="activities" size={20} />
+        <Icon name="call-activities" size={20} />
       </button>
     </Show>
   );

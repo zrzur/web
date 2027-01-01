@@ -80,6 +80,8 @@ export function problemText(p: Problem) {
 /** The same for opening the activity of a bot */
 export function startProblem(type: string) {
   switch (type) {
+    case "NoShield":
+      return t`This browser can't hide your internet address from activities. Use the desktop app, or Chrome or Edge from version 152.`;
     case "GroupTooLarge":
       return t`This activity is full.`;
     case "FeatureDisabled":

@@ -23,6 +23,22 @@ type Props = Omit<
 };
 
 /**
+ * Every solid fill: a light along its top edge and its own colour under it,
+ * as the desktop draws it (crates/zrzur-ui-kit/src/button.rs). Not
+ * while the button cannot be pressed.
+ */
+const filledButton = {
+  background: "var(--z-accent-fill, var(--z-accent))",
+  "--color": "var(--z-on-accent)",
+  "&:not(:disabled):not(:focus-visible)": {
+    boxShadow:
+      "inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 24px -12px color-mix(in srgb, var(--z-accent-fill, var(--z-accent)) 80%, transparent)",
+  },
+  "&:hover:not(:disabled)": { background: "var(--z-accent-hover)" },
+  "&:active:not(:disabled)": { background: "var(--z-accent-pressed)" },
+};
+
+/**
  * Buttons prompt most actions in a UI
  *
  * If you wish to create standard button groups:
@@ -158,13 +174,6 @@ export function Button(props: Props) {
  * again when pressed, the border does the rest. Dialogs set --z-btn-tonal-* to
  * their own navy steps.
  */
-const filledButton = {
-  background: "var(--z-accent-fill, var(--z-accent))",
-  "--color": "var(--z-on-accent)",
-  "&:hover:not(:disabled)": { background: "var(--z-accent-hover)" },
-  "&:active:not(:disabled)": { background: "var(--z-accent-pressed)" },
-};
-
 const tonalButton = {
   background: "var(--z-btn-tonal-bg, var(--z-btn-surface-bg))",
   "--color": "var(--z-fg-primary)",
@@ -202,6 +211,10 @@ const textButton = {
 const errorButton = {
   background: "var(--z-danger-strong, var(--z-danger))",
   "--color": "var(--z-on-danger, #fff)",
+  "&:not(:disabled):not(:focus-visible)": {
+    boxShadow:
+      "inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 24px -12px color-mix(in srgb, var(--z-danger-strong, var(--z-danger)) 80%, transparent)",
+  },
   "&:hover:not(:disabled)": { background: "var(--z-danger-hover)" },
   "&:active:not(:disabled)": {
     background: "color-mix(in srgb, var(--z-danger-hover) 85%, black)",

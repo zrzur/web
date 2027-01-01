@@ -1555,7 +1555,14 @@ class Voice {
       // flip the saved choice, not the live track: with push to talk the
       // track is off between presses while the person is not muted
       this.#settings.micOn = !this.#settings.micOn;
-      await room.localParticipant.setMicrophoneEnabled(this.microphone());
+      try {
+        await room.localParticipant.setMicrophoneEnabled(this.microphone());
+      } catch (error) {
+        // refused by the browser, or no microphone there: nobody hears a
+        // word, so the button must not say that they do
+        this.#settings.micOn = false;
+        throw error;
+      }
 
       if (this.#settings.micOn) {
         this.sound.playSound("unmute");

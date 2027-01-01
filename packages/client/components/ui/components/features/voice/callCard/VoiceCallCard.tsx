@@ -6,6 +6,7 @@ import {
   createSignal,
   onCleanup,
   onMount,
+  untrack,
   useContext,
 } from "solid-js";
 
@@ -58,24 +59,44 @@ export function VoiceCallCardContext(props: { children: JSX.Element }) {
   );
 }
 
+/**
+ * The part of the tall arrangement that shows the call (Screen share,
+ * screenLayout/panes.tsx). While there is one, the call is there, and no
+ * page takes it away: there is only one call to place.
+ */
+const [partStage, setPartStage] = createSignal<symbol>();
+
 /** 'Marker' to send position information for mounting the floating call card */
 export function VoiceChannelCallCardMount(props: {
   channel: Channel;
   stage?: boolean;
+  /** a part of the tall arrangement: goes before any page */
+  part?: boolean;
 }) {
   const voice = useVoice();
   const state = useState();
   const setInfo = useContext(callCardContext)!;
   let ref: HTMLDivElement | undefined;
+  const own = Symbol();
+  const mine = () => (props.part ? partStage() === own : !partStage());
+  if (untrack(() => props.part)) {
+    setPartStage(own);
+    onCleanup(() => setPartStage((now) => (now === own ? undefined : now)));
+  }
 
   function updateInfo() {
+    if (!mine()) return;
     const vc = voice.channel();
+    const parentRect = ref!.parentElement!.getBoundingClientRect();
+    // the page is not laid out yet: a call put there stood in a corner, its
+    // buttons one under another, until the page had its size
+    if (!parentRect.width || !parentRect.height) return;
     setInfo(
       !vc || vc.id === props.channel.id
         ? {
             channel: props.channel,
             pos: ref!.getBoundingClientRect(),
-            parentRect: ref!.parentElement!.getBoundingClientRect(),
+            parentRect,
             drawer: state.appDrawer()?.state,
             stage: props.stage,
           }
@@ -92,7 +113,7 @@ export function VoiceChannelCallCardMount(props: {
     createResizeObserver(target, updateInfo);
   });
   onCleanup(() => {
-    setInfo();
+    if (untrack(mine)) setInfo();
   });
 
   return <div ref={ref!} />;
@@ -105,15 +126,18 @@ export function VoiceChannelCallCardMount(props: {
 export function InlineCallMark(props: { channel: Channel }) {
   const setInfo = useContext(callCardContext);
 
-  createEffect(() =>
+  createEffect(() => {
+    if (partStage()) return;
     setInfo?.({
       channel: props.channel,
       pos: new DOMRect(),
       parentRect: new DOMRect(),
       inline: true,
-    }),
-  );
-  onCleanup(() => setInfo?.());
+    });
+  });
+  onCleanup(() => {
+    if (!untrack(partStage)) setInfo?.();
+  });
 
   return null;
 }

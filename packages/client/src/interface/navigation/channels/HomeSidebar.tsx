@@ -1,7 +1,19 @@
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { useDesignMotion } from "@revolt/ui/components/features/profiles/NameplateMotion";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
-import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
-import { For, Match, Show, Switch, createMemo, splitProps } from "solid-js";
+import {
+  nameStyle,
+  nameplateBackground,
+} from "@revolt/ui/components/features/profiles/userStyle";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createMemo,
+  createSignal,
+  splitProps,
+} from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
@@ -16,6 +28,7 @@ import { useClient } from "@revolt/client";
 import { teamsAvailable } from "@revolt/client/teams";
 import { useDevice } from "@revolt/common";
 import { statusLine } from "@revolt/common/lib/statusWrite";
+import { useInstance } from "@revolt/instance";
 import Instance from "@revolt/instance/Instance";
 import { TextWithEmoji } from "@revolt/markdown";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
@@ -478,6 +491,25 @@ const Category = styled("div", {
   },
 });
 
+/** A conversation on its person's nameplate: the plate's ink, as in a member list */
+const platedRow = css({
+  "&[data-plated]": {
+    isolation: "isolate",
+    "--color": "var(--z-plate-ink, #fff) !important",
+    textShadow:
+      "var(--z-plate-ink-halo, 0 0 2px rgb(0 0 0 / 60%), 0 1px 4px rgb(0 0 0 / 70%))",
+  },
+});
+
+/** The nameplate: under the row's words, over its own fill */
+const plateUnder = css({
+  position: "absolute",
+  inset: 0,
+  zIndex: -1,
+  borderRadius: "inherit",
+  pointerEvents: "none",
+});
+
 /**
  * Styles required to correctly display name and status
  */
@@ -533,9 +565,26 @@ function Entry(
     ),
   );
 
+  // the person's nameplate behind the row, as in a member list
+  const instance = useInstance();
+  const motion = useDesignMotion();
+  const [hovered, setHovered] = createSignal(false);
+  const nameplate = () =>
+    local.channel.type === "DirectMessage"
+      ? nameplateBackground(local.channel.recipient?.style, instance.mediaUrl, {
+          moving: hovered() && motion(),
+          rowHeight: 44,
+        })
+      : undefined;
+
   return (
     <MenuButton
-      class={touchHitArea}
+      // one class for good: a new one would take the row's own away, and the
+      // plate comes a moment later (its drawing is measured first)
+      class={cx(touchHitArea, platedRow)}
+      data-plated={nameplate() ? "" : undefined}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
       {...remote}
       href={`/channel/${local.channel.id}`}
       size="list"
@@ -599,6 +648,16 @@ function Entry(
           ),
       }}
     >
+      <Show when={nameplate()}>
+        {(background) => (
+          <div
+            data-nameplate
+            aria-hidden="true"
+            class={`${plateUnder} z-plate`}
+            style={{ "--plate": background() }}
+          />
+        )}
+      </Show>
       <NameStatusStack>
         <Switch>
           <Match when={local.channel.type === "Group"}>

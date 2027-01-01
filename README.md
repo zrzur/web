@@ -23,6 +23,10 @@
   <a href="https://github.com/zrzur">All projects</a>
 </p>
 
+<p align="center">
+  <img src="./docs/pictures/chat.png" alt="Zrzur in the browser: a server with its channels, a poll in the chat and the member list" width="100%">
+</p>
+
 ## What is this
 
 This repository is the web app of [Zrzur](https://zrzur.com), an open-source chat platform for friends and communities. It runs at [app.zrzur.com](https://app.zrzur.com) and talks to the [backend](https://github.com/zrzur/backend) over HTTP and WebSocket through [`@zrzur/sdk`](https://github.com/zrzur/sdk-js). The [desktop app](https://github.com/zrzur/native) for Windows, macOS and Linux is an app of its own; the phone app lives in [mobile](https://github.com/zrzur/mobile).

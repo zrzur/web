@@ -4,6 +4,35 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- A voice room named in a message, by a mention or by its address, has a card under the text: its server, its name, who is in it right now, and **Join call**. A room that is full, locked or not open to you says so instead.
+- Widgets for a tall screen, as in the desktop app: a clock, a picture, shortcuts, friends online, who is in voice, chats, coming events and mentions, beside the parts of Zrzur itself. **Arrange Zrzur** (Settings, Screen layout) lifts a part with the mouse or the keyboard, puts parts beside each other, and keeps arrangements under a name.
+- **Move from Discord**: sign in, pick your server, see what moves, build it: roles, channels, emoji, stickers, events and matching AutoMod rules. Members who link Discord under Connections get their old roles. Shown only where the server offers it (`features.discord_move`).
+
+### Security
+
+- Activities of other people open only in browsers that can keep a page from making direct connections, which would show your internet address (Chrome and Edge from 152). Elsewhere the app says so.
+
+### Changed
+
+- The drawings of server tag badges load with the first badge somebody sees, not with the app.
+- The mark of every status is a full dot, as in the desktop app.
+- Icons: trying again, turning back, syncing, history, zooming in and out, light and dark, and "opens elsewhere" are drawn anew with whole lines; the old ones broke into dashes at small sizes.
+- Solid buttons and the corners of mentions look as in the desktop app.
+
+### Fixed
+
+- A bot's card has one shape in every room, as in the desktop app. In a small one, such as the chat beside a call, the whole card is drawn smaller and nothing in it changes place. A row of emoji buttons stays on one line.
+- Avatar frames also show on the tiles of a call and under a voice room, and a nameplate stands behind its person in the list of conversations.
+- Name styles show in replies, in forum posts, under a voice room and on the tiles of a call too.
+- The games and soundboard buttons of the small voice panel are filled like the ones beside them.
+- A server named in two scripts shows letters of one: «س», not «سa».
+- The games button of a call is filled like the buttons beside it.
+- A call's notices (a blocked microphone, a device unplugged) stand in a line of their own; they ran under the buttons. A microphone the browser refuses stays shown as muted.
+- The line of a poll's votes and time stays whole in a narrow chat.
+- A `zrzur.cc` link to a channel you have shows the channel's name and opens in the app; it said "Remote channel".
+
 ## [27.1.0] - 2027-01-01
 
 ### Added

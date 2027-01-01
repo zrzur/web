@@ -3,7 +3,7 @@ import type { Client } from "@zrzur/sdk/solid";
 import type { LinkedRepo } from "@revolt/ui/components/features/profiles/linkedServices";
 
 /**
-* Twitch, GitHub, Battle.net, Spotify, Xbox and PlayStation: linked through the service's own sign-in
+ * Twitch, GitHub, Battle.net, Spotify, Xbox and PlayStation: linked through the service's own sign-in
  * page. Not in the SDK's API document yet (contract request: stream
  * more-connections), so called through `raw()`, with types that mirror the
  * server's `v0` types.
@@ -23,9 +23,22 @@ export function isServiceId(id: string | undefined): id is ServiceId {
   return (SERVICE_IDS as readonly string[]).includes(id ?? "");
 }
 
+/**
+ * Services linked through their own sign-in page: the ones on the profile,
+ * and Discord, which only gives back roles in servers moved from Discord
+ * (proposal 0047) and shows nothing on the profile
+ */
+export type SignInServiceId = ServiceId | "discord";
+
+export function isSignInServiceId(
+  id: string | undefined,
+): id is SignInServiceId {
+  return id === "discord" || isServiceId(id);
+}
+
 /** A linked account as its owner sees it in settings */
 export type ServiceAccount = {
-  service: ServiceId | "bluesky";
+  service: ServiceId | "bluesky" | "discord";
   display_name: string;
   /** Empty for Battle.net */
   profile_url: string;
@@ -62,21 +75,30 @@ export const LINKED_CONSENT_VERSION = 3;
 export const needsConsent = (account: { consent_current?: boolean }) =>
   account.consent_current === false;
 
-export type ServiceConnection = { available: boolean; account?: ServiceAccount };
+export type ServiceConnection = {
+  available: boolean;
+  account?: ServiceAccount;
+};
 
 /** Repositories a person can show at most */
 export const MAX_SHOWN_REPOS = 6;
 
-const base = (service: ServiceId | "bluesky") => `/users/@me/connections/${service}` as const;
+const base = (service: SignInServiceId | "bluesky") =>
+  `/users/@me/connections/${service}` as const;
 
 export const serviceConnectionsApi = {
   /** The service's own sign-in page, for this app's origin */
-  start: (client: Client, service: ServiceId, origin: string) =>
+  start: (client: Client, service: SignInServiceId, origin: string) =>
     client.api.raw<{ url: string }>("post", `${base(service)}/start`, {
       origin,
     }),
 
-  finish: (client: Client, service: ServiceId, state: string, code: string) =>
+  finish: (
+    client: Client,
+    service: SignInServiceId,
+    state: string,
+    code: string,
+  ) =>
     client.api.raw<ServiceAccount>("post", `${base(service)}/finish`, {
       state,
       code,
@@ -84,14 +106,14 @@ export const serviceConnectionsApi = {
 
   edit: (
     client: Client,
-    service: ServiceId | "bluesky",
+    service: SignInServiceId | "bluesky",
     change: { shown?: boolean; shown_repos?: number[]; consent?: number },
   ) => client.api.raw<ServiceAccount>("patch", base(service), change),
 
   refresh: (client: Client, service: ServiceId) =>
     client.api.raw<ServiceAccount>("post", `${base(service)}/refresh`),
 
-  disconnect: (client: Client, service: ServiceId | "bluesky") =>
+  disconnect: (client: Client, service: SignInServiceId | "bluesky") =>
     client.api.raw<void>("delete", base(service)),
 };
 

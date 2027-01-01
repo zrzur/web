@@ -1175,6 +1175,12 @@ const Row = styled("div", {
     // a grid of square buttons is a game board: same layout in every language
     // (fit-content keeps it at the start of the message in RTL too)
     "&:has(> [data-square])": { direction: "ltr", width: "fit-content" },
+    // emoji only: one line that gives way in a small room, never a button
+    // alone on a line of its own
+    "&:has(> [data-square]):not(:has(> :not([data-square])))": {
+      flexWrap: "nowrap",
+      maxWidth: "100%",
+    },
   },
 });
 
@@ -1224,7 +1230,7 @@ const buttonBase = {
   // game board lines up
   "&[data-square]": {
     width: "60px",
-    minWidth: "60px",
+    minWidth: "32px",
     paddingInline: 0,
     fontSize: "20px",
     lineHeight: 1,

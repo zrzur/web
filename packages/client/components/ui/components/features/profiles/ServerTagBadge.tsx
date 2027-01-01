@@ -1,8 +1,23 @@
-import { For, createMemo } from "solid-js";
+import { For, createMemo, createSignal } from "solid-js";
 
 import { isTagColour, serverTagBadgeOf } from "@revolt/client/serverTags";
 
-import { BADGE_NATURAL_COLOURS, PIXEL_BADGES } from "./serverTagPixels";
+import { BADGE_NATURAL_COLOURS } from "./serverTagColours";
+
+/**
+ * The drawings (70 KB) come with the first badge somebody sees; until then
+ * the badge keeps its empty place.
+ */
+const [drawings, setDrawings] =
+  createSignal<typeof import("./serverTagPixels").PIXEL_BADGES>();
+let asked: Promise<void> | undefined;
+
+/** Fetch the drawings once; a failed try is made again by the next badge */
+export const loadBadgeDrawings = () =>
+  (asked ??= import("./serverTagPixels").then(
+    (m) => void setDrawings(() => m.PIXEL_BADGES),
+    () => void (asked = undefined),
+  ));
 
 /** The outline around every badge */
 const OUTLINE = "#140f1c";
@@ -44,6 +59,7 @@ export function ServerTagBadge(props: {
   class?: string;
 }) {
   const name = () => serverTagBadgeOf(props.name);
+  void loadBadgeDrawings();
 
   const rects = createMemo(() => {
     const main = isTagColour(props.colour)
@@ -55,7 +71,8 @@ export function ServerTagBadge(props: {
       m2: mix(main, "#000000", 0.38),
       o: OUTLINE,
     };
-    return PIXEL_BADGES[name()].split(";").map((run) => {
+    const drawn = drawings()?.[name()];
+    return (drawn?.split(";") ?? []).map((run) => {
       const [y, x, width, key] = run.split(",");
       return { y, x, width, fill: paint[key] ?? key };
     });

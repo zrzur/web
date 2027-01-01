@@ -98,6 +98,11 @@ const InviteCards = lazy(() =>
     (m) => ({ default: m.InviteCards }),
   ),
 );
+const VoiceRoomCards = lazy(() =>
+  import("@revolt/ui/components/features/messaging/elements/VoiceRoomCard").then(
+    (m) => ({ default: m.VoiceRoomCards }),
+  ),
+);
 const PollCard = lazy(() =>
   import("./poll/PollCard").then((m) => ({ default: m.PollCard })),
 );
@@ -666,6 +671,9 @@ export function Message(props: Props) {
           <MessageEmbeds message={props.message} embeds={media().embeds} />
           <Show when={props.message.content?.includes("://")}>
             <InviteCards content={props.message.content} />
+          </Show>
+          <Show when={/<#|:\/\//.test(props.message.content ?? "")}>
+            <VoiceRoomCards content={props.message.content} />
           </Show>
         </ForwardedFrame>
         <Show when={props.message.poll}>

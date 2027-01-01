@@ -56,15 +56,15 @@ const internalLink = cva({
     verticalAlign: "text-bottom",
 
     gap: "4px",
-    paddingInlineStart: "2px",
-    paddingInlineEnd: "6px",
+    paddingInline: "3px",
     alignItems: "center",
     display: "inline-flex",
     textDecoration: "none !important",
 
     cursor: "pointer",
     fontWeight: 600,
-    borderRadius: "var(--borderRadius-lg)",
+    // the text backgrounds' one corner, as on the desktop
+    borderRadius: "4px",
     // a quiet tint like a person's mention, filled only under the pointer:
     // a sentence with three channels in it was three loud pink blocks
     fill: "var(--z-mention-text, var(--z-accent-text))",
@@ -226,14 +226,21 @@ export function RenderAnchor(
       // END HOTFIX
 
       params.host ||= DefaultHost;
-      const remote = params.host !== (instance.host || DefaultHost);
+      const elsewhere = params.host !== (instance.host || DefaultHost);
+      // the short domain and the page's own address name the same places: a
+      // channel or server this person has is never "remote"
+      const remote = () =>
+        elsewhere &&
+        !client().channels.get(params.channelId ?? "") &&
+        !client().servers.get(params.serverId ?? "");
+      const home = elsewhere ? "" : `/i/${params.host}`;
 
       if (params.exactChannel) {
         const channel = () => client().channels.get(params.channelId!);
         const internalUrl = () => {
           // HOTFIX: See above
           // Override remote links until multi-tenant implemented.
-          if (remote) {
+          if (remote()) {
             return new URL(
               `https://${params.host}` +
                 (channel()?.serverId ? `/server/${channel()!.serverId}` : "") +
@@ -246,7 +253,7 @@ export function RenderAnchor(
           }
           // END HOTFIX
           return new URL(
-            `/i/${params.host}` +
+            home +
               (channel()?.serverId ? `/server/${channel()!.serverId}` : "") +
               `/channel/${params.channelId}` +
               (params.exactMessage && params.messageId
@@ -257,7 +264,7 @@ export function RenderAnchor(
         };
         return (
           <Show
-            when={remote || channel()}
+            when={remote() || channel()}
             fallback={
               <span class={internalLink()}>
                 <Symbol>tag</Symbol>
@@ -270,11 +277,11 @@ export function RenderAnchor(
               disabled={props.disabled}
               href={internalUrl()}
               // HOTFIX: See above
-              target={remote ? "_blank" : void 0}
+              target={remote() ? "_blank" : void 0}
               // END HOTFIX
             >
               <Symbol>{channel()?.isVoice ? "volume_up" : "tag"}</Symbol>
-              {remote ? <Trans>Remote channel</Trans> : channel()!.name}
+              {remote() ? <Trans>Remote channel</Trans> : channel()!.name}
               {params.exactMessage && (
                 <>
                   <MdChevronRight {...iconSize("1em")} />
@@ -288,13 +295,13 @@ export function RenderAnchor(
         const server = () => client().servers.get(params.serverId!);
         const internalUrl = () =>
           new URL(
-            `/i/${params.host}/server/${params.serverId}`,
+            `${remote() ? `/i/${params.host}` : home}/server/${params.serverId}`,
             location.origin,
           ).href;
 
         return (
           <Show
-            when={remote || server()}
+            when={remote() || server()}
             fallback={
               <span class={internalLink()}>
                 <MdPeople {...iconSize("1em")} />
@@ -307,7 +314,7 @@ export function RenderAnchor(
               disabled={props.disabled}
               href={internalUrl()}
             >
-              {remote ? (
+              {remote() ? (
                 <>
                   <MdPeople {...iconSize("1em")} />
                   <Trans>Remote server</Trans>

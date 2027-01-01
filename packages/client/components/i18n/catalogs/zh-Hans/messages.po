@@ -50271,6 +50271,10 @@ msgid "This activity can't be opened here any more."
 msgstr "此处无法再打开此活动。"
 
 #: components/activities/words.ts
+msgid "This browser can't hide your internet address from activities. Use the desktop app, or Chrome or Edge from version 152."
+msgstr "此浏览器无法对活动隐藏你的网络地址。请使用桌面应用，或 152 及以上版本的 Chrome 或 Edge。"
+
+#: components/activities/words.ts
 msgid "This activity is full."
 msgstr "此活动已满。"
 
@@ -50545,3 +50549,691 @@ msgstr "让频道和身份组适合这些人。"
 
 msgid "Give it a name and a picture. Both can change later."
 msgstr "给它起个名字、选张图片，之后都可以更改。"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Ready arrangement"
+msgstr "现成布局"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Start this one again"
+msgstr "重置此布局"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Arrange Zrzur"
+msgstr "排列 Zrzur"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Drag a part to move it, drag the lines to resize."
+msgstr "拖动部分可移动，拖动线条可调整大小。"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Clock and date"
+msgstr "时钟和日期"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Shortcuts"
+msgstr "快捷方式"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Coming events"
+msgstr "即将到来的活动"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Channels in one line"
+msgstr "单行频道"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Call chat"
+msgstr "通话聊天"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Widgets"
+msgstr "小组件"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Parts of Zrzur"
+msgstr "Zrzur 的部分"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Pages"
+msgstr "页面"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "{0} of {1} chosen"
+msgstr "已选 {0}/{1}"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Add to your arrangement"
+msgstr "添加到你的布局"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "It is full. Remove a part to add another."
+msgstr "已满。移除一个部分后才能再添加。"
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Servers and channels"
+msgstr "服务器和频道"
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its shared screen and people show here."
+msgstr "加入语音房间：它的共享屏幕和成员会显示在这里。"
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its chat shows here."
+msgstr "加入语音房间：它的聊天会显示在这里。"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Where I am (main page)"
+msgstr "我所在的位置（主页面）"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "People and buttons"
+msgstr "成员和按钮"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Drag the part to move it"
+msgstr "拖动此部分可移动"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "A place of its own: channel or chat"
+msgstr "独立位置：频道或聊天"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Server and mine"
+msgstr "服务器和我的"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Video (YouTube and more)"
+msgstr "视频（YouTube 等）"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Split the part"
+msgstr "拆分此部分"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Use wide"
+msgstr "使用横屏"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Shows"
+msgstr "显示"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Remove the part"
+msgstr "移除此部分"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Choose shortcuts"
+msgstr "选择快捷方式"
+
+#: src/interface/screenLayout/widgets/Events.tsx
+msgid "Nothing is planned in your servers."
+msgstr "你的服务器中没有计划的活动。"
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "Nobody is in voice right now."
+msgstr "现在没有人在语音中。"
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "None of your friends is online right now."
+msgstr "你的好友现在都不在线。"
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "No conversations yet."
+msgstr "还没有对话。"
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "A picture of your own."
+msgstr "你自己的图片。"
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "This picture could not be opened."
+msgstr "无法打开此图片。"
+
+#: src/interface/screenLayout/widgets/Shortcuts.tsx
+msgid "The places you go to most, one click away."
+msgstr "你最常去的地方，一键直达。"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Gamer second screen"
+msgstr "玩家副屏"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Two channels stacked"
+msgstr "两个频道上下排列"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Streamer"
+msgstr "主播"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Forum reader"
+msgstr "论坛阅读"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Build your own"
+msgstr "自己搭配"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Tall layout"
+msgstr "竖屏布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a monitor turned on its side or a window taller than wide. Saved on this device only."
+msgstr "适用于竖放的显示器或高度大于宽度的窗口。仅保存在此设备上。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Always the usual layout"
+msgstr "始终使用常规布局"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Switches by itself when you turn it"
+msgstr "转动屏幕时自动切换"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Even on a wide screen"
+msgstr "即使在宽屏上"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the tall layout appears at once. Turn it back and the usual layout returns."
+msgstr "把屏幕竖过来，或让窗口高度大于宽度，竖屏布局会立即出现。转回去，常规布局就会回来。"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Arrange it yourself"
+msgstr "自己排列"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Move and resize every part of Zrzur, put parts beside each other, add widgets such as a clock, a picture or shortcuts."
+msgstr "移动 Zrzur 的每个部分并调整大小，将它们并排放置，添加时钟、图片或快捷方式等小组件。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "{0}%"
+msgstr "{0}%"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the bot"
+msgstr "添加机器人"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the bot on Discord"
+msgstr "在 Discord 上添加机器人"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Add the Zrzur bot to your Discord server. Discord shows what it may do; it only reads the server."
+msgstr "将 Zrzur 机器人添加到你的 Discord 服务器。Discord 会显示它的权限；它只读取服务器。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Also move AutoMod rules and the welcome screen"
+msgstr "同时迁移 AutoMod 规则和欢迎界面"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Animated Lottie stickers can't move."
+msgstr "Lottie 动态贴纸无法迁移。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules"
+msgstr "AutoMod 规则"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules Zrzur has a match for"
+msgstr "Zrzur 有对应项的 AutoMod 规则"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "AutoMod rules: {0}"
+msgstr "AutoMod 规则：{0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Build"
+msgstr "创建"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Can't move"
+msgstr "无法迁移"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Cancel and remove what was built"
+msgstr "取消并移除已创建的内容"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Cancel the move"
+msgstr "取消迁移"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Carry-over has ended: members no longer get roles."
+msgstr "角色延续已结束：成员不再获得角色。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories, channels and roles"
+msgstr "分类、频道和身份组"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories, channels and their permissions, roles with their colours"
+msgstr "分类、频道及其权限，以及带颜色的身份组"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Channels and categories"
+msgstr "频道和分类"
+
+#: src/interface/Home.tsx
+msgid "Channels, roles and emoji come over in a few clicks."
+msgstr "频道、身份组和表情，点几下即可迁移过来。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Control of the server is not copied. You switch it on yourself in Roles for: {0}"
+msgstr "服务器的管理权不会被复制。请在“身份组”中自行为以下身份组开启：{0}"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Discord"
+msgstr "Discord"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord asked Zrzur to slow down."
+msgstr "Discord 要求 Zrzur 放慢速度。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Discord can't be linked on this server yet."
+msgstr "此服务器暂不能关联 Discord。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Emoji, stickers, the icon, banner and description"
+msgstr "表情、贴纸、图标、横幅和简介"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Emoji: {0} · Stickers: {1} · Events: {2}"
+msgstr "表情：{0} · 贴纸：{1} · 活动：{2}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Events still to come"
+msgstr "即将举行的活动"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Get your roles back in servers that moved here from Discord."
+msgstr "在从 Discord 迁移过来的服务器中取回你的身份组。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Getting ready"
+msgstr "准备中"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Give members their roles back"
+msgstr "为成员恢复身份组"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Go to the server"
+msgstr "前往服务器"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Icon and banner"
+msgstr "图标和横幅"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Icon, banner and description"
+msgstr "图标、横幅和简介"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Later, members who link Discord get their old roles back"
+msgstr "之后，关联 Discord 的成员会取回原来的身份组"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Link again"
+msgstr "重新关联"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Member roles"
+msgstr "成员身份组"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Members get their roles back when they link Discord in Settings › Connections. You can change that in Server settings › Discord."
+msgstr "成员在“设置 › 连接”中关联 Discord 后即可取回身份组。你可以在“服务器设置 › Discord”中更改。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Messages, members, bans, invites, webhooks, bots and nicknames"
+msgstr "消息、成员、封禁、邀请、Webhook、机器人和昵称"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Messages, members, bans, invites, webhooks, bots and nicknames. Nothing about a person is copied."
+msgstr "消息、成员、封禁、邀请、Webhook、机器人和昵称。不会复制任何关于个人的信息。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "More than this server holds here: the first ones move."
+msgstr "超出此处服务器的容量：只迁移前面的部分。"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Move from Discord"
+msgstr "从 Discord 迁移"
+
+#: src/interface/Home.tsx
+msgid "Move your server from Discord"
+msgstr "把你的服务器从 Discord 迁移过来"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved by an administrator of that server."
+msgstr "由该服务器的一位管理员迁移。"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved by the owner of that server."
+msgstr "由该服务器的所有者迁移。"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Moved from {0} on Discord"
+msgstr "从 Discord 上的 {0} 迁移而来"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Moves over"
+msgstr "会迁移的内容"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Moving a server from Discord is not switched on here yet."
+msgstr "此处尚未开启从 Discord 迁移服务器。"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Never given"
+msgstr "从不授予"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Next, Discord asks you to add the Zrzur bot to that server. It only reads, posts nothing unless you ask, and leaves when the move ends."
+msgstr "接下来，Discord 会请你把 Zrzur 机器人添加到该服务器。它只读取，除非你要求否则不发布任何内容，并在迁移结束后离开。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "No role from there"
+msgstr "没有来自那里的身份组"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Not read: the bot did not get Manage Server. Start again with AutoMod switched on to move them."
+msgstr "未读取：机器人没有获得“管理服务器”权限。请开启 AutoMod 后重新开始以迁移它们。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Nothing done so far is lost: it goes on from where it stopped."
+msgstr "已完成的内容不会丢失：会从中断处继续。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Nothing is built yet. Check what moves, then build."
+msgstr "尚未创建任何内容。请检查要迁移的内容，然后创建。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "On Discord, you are an administrator"
+msgstr "你在 Discord 上是管理员"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "On Discord, you are the owner"
+msgstr "你在 Discord 上是所有者"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Permissions set for single members are left out."
+msgstr "为单个成员设置的权限不会迁移。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Pick a server"
+msgstr "选择服务器"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Post in"
+msgstr "发布到"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Post in Discord"
+msgstr "在 Discord 发布"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Reading your server…"
+msgstr "正在读取你的服务器…"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Roles and their colours"
+msgstr "身份组及其颜色"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Roles are given until {0}."
+msgstr "角色发放至 {0}。"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Roles that can moderate (kick, ban, manage messages and the like) stay off unless you switch them on."
+msgstr "可以管理的角色（踢出、封禁、管理消息等）默认关闭，除非你将其开启。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Rules and welcome"
+msgstr "规则与欢迎"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Rules channel and welcome questions"
+msgstr "规则频道和欢迎问题"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Servers where you are only a member are not listed: {0}"
+msgstr "仅作为成员的服务器未列出：{0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Share this invite"
+msgstr "分享此邀请"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Sign in with Discord"
+msgstr "使用 Discord 登录"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Sign in with Discord and Zrzur builds your Discord server here as a new server: channels, roles, emoji and more."
+msgstr "使用 Discord 登录后，Zrzur 会在这里把你的 Discord 服务器创建为一个新服务器：频道、身份组、表情等。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Sign in with Discord, pick your server and Zrzur builds it here: channels, roles, emoji and more, in a few clicks."
+msgstr "使用 Discord 登录，选择你的服务器，Zrzur 就会在这里创建它：频道、身份组、表情等，点几下即可。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Signed in to Discord as <0>{0}</0>. Pick the server to move."
+msgstr "已以 <0>{0}</0> 身份登录 Discord。请选择要迁移的服务器。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Something went wrong while moving."
+msgstr "迁移时出了点问题。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Stage channels become voice channels."
+msgstr "舞台频道会变成语音频道。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot can't post in any channel there. Copy the message and post it yourself."
+msgstr "机器人无法在那里的任何频道发布。请复制消息并自行发布。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot can't read the server any more. Was it removed?"
+msgstr "机器人无法再读取服务器。它被移除了吗？"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot may not post in that channel. Pick another one."
+msgstr "机器人无权在该频道发布。请选择其他频道。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot then also asks for Manage Server, only to read them."
+msgstr "这样机器人还会请求“管理服务器”权限，仅用于读取它们。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot was added to another server than the one you picked. It left that server again. Add it to the right one."
+msgstr "机器人被添加到了你所选之外的服务器，它已离开该服务器。请把它添加到正确的服务器。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The bot was not added, so nothing was read."
+msgstr "机器人未被添加，因此没有读取任何内容。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The Discord sign-in did not work or ran out. Sign in again."
+msgstr "Discord 登录失败或已过期。请重新登录。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The Discord sign-in was cancelled. Nothing was read."
+msgstr "Discord 登录已取消。没有读取任何内容。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The move waited too long and ran out."
+msgstr "迁移等待太久，已过期。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The move was cancelled. Anything half built was removed and the bot left your Discord server."
+msgstr "迁移已取消。已移除所有建到一半的内容，机器人已离开你的 Discord 服务器。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The rules channel, events still to come and AutoMod rules Zrzur has a match for"
+msgstr "规则频道、即将举行的活动，以及 Zrzur 有对应项的 AutoMod 规则"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The server and its roles"
+msgstr "服务器及其身份组"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "The welcome screen could not be read."
+msgstr "无法读取欢迎界面。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "This step is already done. The page shows where the move is now."
+msgstr "此步骤已完成。页面显示了迁移当前的进度。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Use another Discord account"
+msgstr "使用其他 Discord 账号"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "We will read:"
+msgstr "我们会读取："
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "What moves"
+msgstr "要迁移的内容"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "When a member links Discord in Settings › Connections, they get the roles they held there. Roles with control of the server are never given this way. Roles already given stay."
+msgstr "成员在“设置 › 连接”中关联 Discord 后，会获得他们在那里拥有的身份组。拥有服务器管理权的身份组永远不会以这种方式授予。已授予的身份组会保留。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "When a member links Discord in Settings › Connections, they get the roles they hold there. Roles with control of the server are never given this way."
+msgstr "成员在“设置 › 连接”中关联 Discord 后，会获得他们在那里拥有的身份组。拥有服务器管理权的身份组永远不会以这种方式授予。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "You are in no server moved from Discord yet. When you join one, you get your roles there at once."
+msgstr "你还没有加入任何从 Discord 迁移来的服务器。加入后会立即获得你在那里的身份组。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can't make another server right now."
+msgstr "你现在无法再创建服务器。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can't make another server right now. Leave or delete one first."
+msgstr "你现在无法再创建服务器。请先退出或删除一个。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "You get these roles when you join."
+msgstr "加入后你会获得这些身份组。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You have made as many new servers as you can for now. Try again later."
+msgstr "你目前已创建了允许的最多新服务器。请稍后再试。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You have made as many new servers as you can for now. You can make the next one from {0}."
+msgstr "你目前已创建了允许的最多新服务器。从 {0} 起可以创建下一个。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You need to own this Discord server or be an administrator there. If you are, sign in again."
+msgstr "你需要是此 Discord 服务器的所有者或管理员。如果是，请重新登录。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "your Discord id and name, the servers you are in, and your roles in the ones moved to Zrzur. We keep only the ids of those roles, in the EU, and nothing shows on your profile. We keep no Discord sign-in."
+msgstr "你的 Discord ID 和名称、你所在的服务器，以及你在已迁移到 Zrzur 的服务器中的身份组。我们只在欧盟保存这些身份组的 ID，你的个人资料上不会显示任何内容。我们不保存任何 Discord 登录信息。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your Discord servers"
+msgstr "你的 Discord 服务器"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your message was posted in #{0} on Discord. The bot has left."
+msgstr "你的消息已发布到 Discord 的 #{0}。机器人已离开。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Your roles in servers moved from Discord:"
+msgstr "你在从 Discord 迁移来的服务器中的身份组："
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your server has moved. Welcome to Zrzur!"
+msgstr "你的服务器已迁移完成。欢迎来到 Zrzur！"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Your server is built. Tell your Discord members where to find it: the bot posts your message once, then leaves."
+msgstr "你的服务器已创建。告诉你的 Discord 成员在哪里找到它：机器人会发布一次你的消息，然后离开。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Zrzur never sees your Discord password and keeps no Discord sign-in. Only servers you own or run as an administrator are listed. Zrzur is not affiliated with Discord."
+msgstr "Zrzur 永远看不到你的 Discord 密码，也不保存任何 Discord 登录信息。只列出你拥有或以管理员身份管理的服务器。Zrzur 与 Discord 没有关联。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Posted with every mention switched off, so nobody is pinged."
+msgstr "发布时关闭所有提及，不会通知任何人。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "This server no longer gives roles."
+msgstr "此服务器不再发放角色。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "No server you own or run as an administrator was found on this Discord account."
+msgstr "在此 Discord 账号中未找到你拥有或以管理员身份管理的服务器。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Categories: {0} · Channels: {1} · Roles: {2}"
+msgstr "分类：{0} · 频道：{1} · 身份组：{2}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Could not be moved: {0}"
+msgstr "无法迁移：{0}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Too large to move: {0}"
+msgstr "太大，无法迁移：{0}"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Keep open 30 days from today"
+msgstr "自今天起保持开放 30 天"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "I'll post it myself"
+msgstr "我自己发布"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "We are moving to Zrzur! The channels, roles and emoji are already there."
+msgstr "我们要搬到 Zrzur 啦！频道、身份组和表情都已经就位。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "We are moving to Zrzur! The channels, roles and emoji are already there. Join us here: {link}"
+msgstr "我们要搬到 Zrzur 啦！频道、身份组和表情都已经就位。在这里加入我们：{link}"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "You can leave this page: the move goes on, and it is here when you come back."
+msgstr "你可以离开此页面：迁移会继续进行，回来时仍在这里。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "I agree that Zrzur reads this to give me my roles, and exchanges this data with Discord in the United States."
+msgstr "我同意 Zrzur 读取这些信息以恢复我的身份组，并与位于美国的 Discord 交换这些数据。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Linked. In servers moved from Discord, you get the roles you held there."
+msgstr "已关联。在从 Discord 迁移来的服务器中，你会获得在那里拥有的身份组。"
+
+#: components/app/interface/settings/user/connections/DiscordCard.tsx
+msgid "Read once, when you linked: link again after a server moves, to get your roles there too. Disconnecting takes back the roles you got this way."
+msgstr "仅在关联时读取一次：服务器迁移后再次关联，即可在那里获得你的角色。断开关联会收回通过此方式获得的角色。"
+
+#: components/app/interface/settings/server/DiscordMoveSettings.tsx
+msgid "Move a server from Discord"
+msgstr "从 Discord 迁移服务器"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Move a server from Discord, and the roles members get back."
+msgstr "从 Discord 迁移服务器，以及成员可取回的身份组。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord did not answer."
+msgstr "Discord 没有响应。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord did not answer. Try again in a moment."
+msgstr "Discord 没有响应。请稍后再试。"
+
+#: src/interface/discordMove/DiscordMovePage.tsx
+msgid "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
+msgstr "Discord 的页面没有打开。如果你使用 Zrzur 桌面应用，请安装最新版本后再试。"

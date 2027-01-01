@@ -17,41 +17,14 @@ const UserStatusGraphic = (props: Props) => {
    */
   const statusLowercase = () => props.status?.toLowerCase() ?? "invisible";
 
-  // Online is a solid disc (no mask in Masks.tsx). Other states punch a
-  // shape; Invisible shares the offline ring. Missing mask ids hide the
-  // whole circle in some browsers — never point at an undefined mask.
-  const maskId = () => {
-    switch (statusLowercase()) {
-      case "idle":
-        return "accessible-status-idle";
-      case "busy":
-        return "accessible-status-busy";
-      case "focus":
-        return "accessible-status-focus";
-      case "invisible":
-      case "offline":
-        return "accessible-status-offline";
-      default:
-        return undefined;
-    }
-  };
-
+  // Every status is a full dot in its colour, as in the desktop app: no
+  // ring, crescent or bar.
   const fillVar = () => {
     const key = statusLowercase();
-    // Busy presence uses the DND/busy token; Online has no mask cutout
-    if (key === "busy") return "var(--brand-presence-busy)";
     return `var(--brand-presence-${key})`;
   };
 
-  return (
-    <circle
-      cx="27"
-      cy="27"
-      r="5"
-      fill={fillVar()}
-      mask={maskId() ? `url(#${maskId()})` : undefined}
-    />
-  );
+  return <circle cx="27" cy="27" r="5" fill={fillVar()} />;
 };
 
 /**

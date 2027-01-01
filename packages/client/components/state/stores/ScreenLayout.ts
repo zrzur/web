@@ -2,18 +2,22 @@ import { State } from "..";
 
 import { AbstractStore } from ".";
 import {
+  type ArrangementId,
   type Part,
-  type PresetId,
   type ScreenLayoutMode,
   type ScreenLayoutState,
-  type TextSize,
   type Setup,
+  type TextSize,
+  applySetup,
+  cleanParts,
   cleanScreenLayout,
   defaultScreenLayout,
-  preset,
+  fresh,
+  modeToArrange,
+  pickArrangement,
+  picturesUsed,
   removeSetup,
   saveSetup,
-  applySetup,
 } from "./screenLayoutLogic";
 
 /**
@@ -42,7 +46,7 @@ export class ScreenLayout extends AbstractStore<
     return cleanScreenLayout(input);
   }
 
-  /** Off, always, or while the window is tall */
+  /** Off, while the window is tall, or always */
   get mode(): ScreenLayoutMode {
     return this.get().mode;
   }
@@ -58,7 +62,7 @@ export class ScreenLayout extends AbstractStore<
 
   /** Save the parts (cleaned, so a slip never breaks the window) */
   setParts(parts: Part[]) {
-    this.set("parts", cleanScreenLayout({ mode: "off", parts }).parts);
+    this.set("parts", cleanParts(parts));
   }
 
   /** How large the parts draw text (normal, large, larger) */
@@ -92,14 +96,37 @@ export class ScreenLayout extends AbstractStore<
 
   private setAll(next: TypeScreenLayout) {
     const clean = cleanScreenLayout(next);
+    this.set("mode", clean.mode);
+    this.set("arrangement", clean.arrangement);
+    this.set("kept", clean.kept);
     this.set("parts", clean.parts);
     this.set("text", clean.text);
     this.set("setups", clean.setups);
   }
 
-  /** Start again from a ready arrangement */
-  usePreset(id: PresetId) {
-    const second = this.parts.find((part) => part.kind === "place")?.path;
-    this.setParts(preset(id, second));
+  /** The ready arrangement in use */
+  get arrangement(): ArrangementId {
+    return this.get().arrangement;
+  }
+
+  /** The parts an arrangement has now: in use, as it was left, or fresh */
+  partsOf(id: ArrangementId): Part[] {
+    if (this.arrangement === id) return this.parts;
+    return this.get().kept?.[id] ?? fresh(id);
+  }
+
+  /** Switch to a ready arrangement (the one left is kept) */
+  pick(id: ArrangementId) {
+    this.setAll(pickArrangement(this.get(), id));
+  }
+
+  /** On for arranging, whatever the window's shape */
+  turnOnToArrange(tall: boolean) {
+    this.setMode(modeToArrange(this.mode, tall));
+  }
+
+  /** The kept pictures something still shows */
+  picturesUsed(): Set<string> {
+    return picturesUsed(this.get());
   }
 }

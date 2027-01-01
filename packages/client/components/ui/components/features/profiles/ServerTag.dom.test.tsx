@@ -122,7 +122,9 @@ describe("ServerTag", () => {
 
   it("draws every badge as a pixel drawing in its colour", async () => {
     const { SERVER_TAG_BADGES } = await import("@revolt/client/serverTags");
-    const { ServerTagBadge } = await import("./ServerTagBadge");
+    const { ServerTagBadge, loadBadgeDrawings } =
+      await import("./ServerTagBadge");
+    await loadBadgeDrawings();
     const root = document.body.firstElementChild as HTMLElement;
     dispose = render(
       () => (

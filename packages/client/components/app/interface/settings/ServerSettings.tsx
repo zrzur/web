@@ -16,7 +16,9 @@ import {
   applicationsOn,
   serverForms,
 } from "../../../../src/interface/applications/store";
+import { moveAvailability } from "../../../../src/interface/discordMove/availability";
 import { tournamentsOn } from "../../../../src/interface/tournaments/serverSettings";
+import { DiscordMoveSettings } from "./server/DiscordMoveSettings";
 import { JoinRequests } from "./server/JoinRequests";
 import { LobbySettings } from "./server/LobbySettings";
 import { ServerCard } from "./server/ServerCard";
@@ -279,6 +281,8 @@ const Config: SettingsConfiguration<Server> = {
         return <AssistantPage server={server} />;
       case "wings":
         return <WingsSettings server={server} />;
+      case "discord":
+        return <DiscordMoveSettings server={server} />;
       default:
         return null;
     }
@@ -453,6 +457,19 @@ const Config: SettingsConfiguration<Server> = {
               "key",
               <Trans>Roles</Trans>,
               <Trans>Groups of members and what they may do.</Trans>,
+            ),
+            page(
+              "discord",
+              "sign-in",
+              <Trans>Discord</Trans>,
+              <Trans>
+                Move a server from Discord, and the roles members get back.
+              </Trans>,
+              // the owner's page, where this Zrzur server has the move
+              !(
+                server.ownerId === client().user?.id &&
+                moveAvailability(client()).open
+              ),
             ),
           ],
         },

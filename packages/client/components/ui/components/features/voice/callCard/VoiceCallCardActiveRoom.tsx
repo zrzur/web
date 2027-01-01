@@ -168,18 +168,27 @@ export function VoiceCallCardActiveRoom() {
       <Show when={!collapsed()}>
         <IosShareNote />
       </Show>
+      {/* the voice card already says "Connected" on desktop: here only the
+          notices (a blocked microphone, reconnected, a device unplugged,
+          rejoin), in a line of their own. Beside the buttons they had no
+          room and ran under the microphone. */}
+      <Show when={!noVoiceCard() && !collapsed()}>
+        <NoticeLine>
+          <VoiceCallCardStatus noticesOnly />
+        </NoticeLine>
+      </Show>
       <VoiceCallControls phone={layout() === "phone"}>
         <VoiceCallControlHolder
           left
           collapsed={collapsed()}
           class={voice.layout() === "fullscreen" ? statusChip : undefined}
         >
-          {/* the voice card already says "Connected" on desktop: here only
-              the notices (reconnected, a device unplugged, rejoin) */}
           <Fading faded={faded()}>
             <InviteButton />
           </Fading>
-          <VoiceCallCardStatus noticesOnly={!noVoiceCard()} />
+          <Show when={noVoiceCard()}>
+            <VoiceCallCardStatus />
+          </Show>
         </VoiceCallControlHolder>
         <Fading faded={faded()} data-call-row>
           <VoiceCallCardActions
@@ -508,7 +517,50 @@ const VoiceCallControls = styled("div", {
         },
         "& > div:last-child": { display: "none" },
       },
+      // a narrow window, or the chat beside the call: smaller buttons, so
+      // that they stay one row and hanging up never falls under the others
+      false: {
+        containerType: "inline-size",
+        "@container (max-width: 540px)": {
+          "& > div": { gap: "4px", paddingInline: "4px" },
+          "& [data-voice-controls]": { gap: "6px" },
+          "& [data-voice-controls] > button": {
+            width: "40px",
+            height: "40px",
+            borderRadius: "12px",
+          },
+          "& [data-voice-controls] > button:last-child": { width: "52px" },
+        },
+        "@container (max-width: 430px)": {
+          "& > div": { gap: 0, paddingInline: 0 },
+          "& [data-call-row]": { flexShrink: 0 },
+          "& [data-voice-controls]": { gap: "4px" },
+          "& [data-voice-controls] > button": {
+            width: "34px",
+            height: "34px",
+            borderRadius: "10px",
+          },
+          "& [data-voice-controls] > button:last-child": { width: "42px" },
+          "& [data-voice-controls] .z-icon": { scale: "0.84" },
+        },
+        // inviting is in the room's menu too
+        "@container (max-width: 370px)": {
+          "& > div:first-child": { display: "none" },
+        },
+      },
     },
+  },
+});
+
+const NoticeLine = styled("div", {
+  base: {
+    display: "flex",
+    flexShrink: 0,
+    justifyContent: "center",
+    textAlign: "center",
+    // nothing to say: no line, and no gap for one
+    "&:not(:has([role=alert], [role=status]:not(:empty), [data-call-e2ee], [data-talk-latched], button))":
+      { position: "absolute" },
   },
 });
 

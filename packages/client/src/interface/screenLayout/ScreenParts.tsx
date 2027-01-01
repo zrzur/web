@@ -1,15 +1,21 @@
 /**
- * Screen layout (proposal 0038): the window in parts on top of each other.
+ * Screen layout (proposal 0038): the window in parts, in rows from top to
+ * bottom with up to four beside each other, for a tall screen.
  *
  * Each part shows what its owner chose: the place you are (the page the
- * sidebar and links lead to), a place of its own (any channel of any server,
- * a conversation, a voice room…), the channel list of your server, who is
- * in your channel, or the call you are in (CallPane.tsx). The lines between parts drag; a part folds to its bar.
- * Everything is kept on this device (state/stores/ScreenLayout.ts).
+ * sidebar and links lead to), a place of its own, the channels, the members,
+ * the call, or a widget (a clock, a picture, shortcuts…). Where everything
+ * stands is reckoned by state/stores/screenGrid.ts; here it is drawn, dragged
+ * and resized, as in the desktop app (ui/screen_parts). Kept on this device
+ * (state/stores/ScreenLayout.ts).
+ *
+ * The parts are laid over the board by their place alone: one that moves is
+ * never drawn again, so a video plays on and a list keeps where it was.
  */
 import {
   type JSX,
   For,
+  Index,
   Match,
   Show,
   Switch,
@@ -22,85 +28,171 @@ import {
   onMount,
   untrack,
 } from "solid-js";
+import { Portal } from "solid-js/web";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import {
-  MemoryRouter,
-  createMemoryHistory,
-  useLocation,
-  useNavigate,
-} from "@solidjs/router";
-import type { Channel, Server } from "@zrzur/sdk/solid";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
-import { conversationName } from "@revolt/app/interface/channels/conversationName";
+import { useTabs } from "@revolt/app/interface/desktop/tabs/TabsContext";
 import {
-  SideViewContext,
-  useTabs,
-} from "@revolt/app/interface/desktop/tabs/TabsContext";
-import { useFeature } from "@revolt/app/interface/features";
-import {
-  ContextMenu,
-  ContextMenuButton,
-  ContextMenuDivider,
-} from "@revolt/app/menus/ContextMenu";
-import { useClient } from "@revolt/client";
-import { NarrowLayout } from "@revolt/common";
-import { openInWindow } from "@revolt/common/lib/sideWindow";
-import { channelListed } from "@revolt/keybinds/quickSwitch";
-import { useModals } from "@revolt/modal";
-import { useSmartParams } from "@revolt/routing";
+  arm,
+  arranging,
+  commitParts,
+  moves,
+  remember,
+  stopArranging,
+} from "@revolt/app/interface/screenArranging";
 import { useState } from "@revolt/state";
 import {
-  browseFromPath,
-  isBrowsePath,
-  pageHost,
-} from "@revolt/state/stores/browsePlace";
+  type Dir,
+  type Rect,
+  type Spot,
+  add,
+  fold,
+  grow,
+  isWidget,
+  lineMoves,
+  places,
+  put,
+  remove,
+  resizeCell,
+  resizeRow,
+  rowsOf,
+  sameSpot,
+  shape,
+  spotAt,
+  step,
+} from "@revolt/state/stores/screenGrid";
 import {
   type Part,
   type PartKind,
-  MAX_PARTS,
-  MIN_PARTS,
   TEXT_ZOOM,
-  movePart,
-  removePart,
-  resizeAt,
   setKind,
   sidePartId,
-  splitPart,
   updatePart,
   withSidePart,
 } from "@revolt/state/stores/screenLayoutLogic";
-import { tabbablePath } from "@revolt/state/stores/tabPlace";
 import { splitTab, tabPath } from "@revolt/state/stores/tabsLogic";
-import { videoFromPath, videoSiteName } from "@revolt/state/stores/videoPlace";
-import { Avatar } from "@revolt/ui";
-import { PageBoundary } from "@revolt/ui/components/utils/PageBoundary";
-import { type IconName, Icon } from "@revolt/ui/icons/Icon";
+import { Icon } from "@revolt/ui/icons/Icon";
+import { useStillMotion } from "@revolt/ui/motion";
 
-import { MemberSidebar } from "../channels/text/MemberSidebar";
-
-import { ChannelList } from "../Sidebar";
-import { sideRoutes } from "../SplitSide";
+import { ArrangeBar } from "./ArrangeBar";
 import { CallPane } from "./CallPane";
+import { Gallery, ShortcutsDialog } from "./Gallery";
+import { Bar, PartBar, WidgetMenu } from "./PartBar";
+import type { Board } from "./board";
+import {
+  BESIDE_WAIT,
+  EASE,
+  REST,
+  ROW_WAIT,
+  START,
+  holdShare,
+  inHand,
+} from "./hand";
+import { Cut, Empty } from "./looks";
+import {
+  CallChatPane,
+  ChannelsPane,
+  ChipsLine,
+  MembersPane,
+  MentionsPane,
+  PlacePane,
+  PlacePicker,
+  StagePane,
+} from "./panes";
+import { usePartName } from "./partName";
+import { Clock } from "./widgets/Clock";
+import { ComingEvents } from "./widgets/Events";
+import { Conversations, FriendsOnline, VoiceNow } from "./widgets/People";
+import { Picture, usePicturePicker } from "./widgets/Picture";
+import { Shortcuts } from "./widgets/Shortcuts";
 
-/** Height of a part's bar (px) */
-const BAR = 30;
+/** A part in the hand */
+type Carried = {
+  id: string;
+  kind: PartKind;
+  /** the arrangement as it is shown while carrying */
+  parts: Part[];
+  size: { w: number; h: number };
+  hold: { x: number; y: number };
+  /** let go: on its way to its place */
+  landing?: boolean;
+};
+
+const byId = (a: string[], b: string[]) =>
+  a.length === b.length && a.every((id, i) => id === b[i]);
 
 /** The window in parts (drawn by Interface while Screen layout is on) */
 export default function ScreenParts(props: { children?: JSX.Element }) {
   const state = useState();
   const { t } = useLingui();
+  const still = useStillMotion();
+  const nameOf = usePartName();
   const parts = () => state.screenLayout.parts;
   const save = (next: Part[]) => state.screenLayout.setParts(next);
+  const commit = (next: Part[]) => commitParts(state, next);
   // the page you are on, made once: it moves between parts without starting again
   const page = children(() => props.children);
-  // the parts by id, so dragging a line never draws a part again
-  const ids = createMemo(() => parts().map((part) => part.id), undefined, {
-    equals: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
+
+  let element!: HTMLDivElement;
+  const [size, setSize] = createSignal({ w: 0, h: 0 });
+  const measure = () =>
+    setSize({ w: element.clientWidth, h: element.clientHeight });
+  onMount(() => {
+    measure();
+    if (typeof ResizeObserver !== "function") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    onCleanup(() => observer.disconnect());
   });
+  const rtl = () => getComputedStyle(element).direction === "rtl";
+
+  const [carried, setCarried] = createSignal<Carried>();
+  /** as saved, or as the carried part has them */
+  const shown = () => carried()?.parts ?? parts();
+  const layout = createMemo(() => places(shown(), size().w, size().h));
+  const rows = createMemo(() => rowsOf(shown()));
+
+  const ids = createMemo(() => parts().map((part) => part.id), undefined, {
+    equals: byId,
+  });
+  // the boxes keep the order they were made in: an element that changes its
+  // place among the others would start again (a video, a scrolled list)
+  const boxes = createMemo<string[]>(
+    (before) => {
+      const now = ids();
+      return [
+        ...before.filter((id) => now.includes(id)),
+        ...now.filter((id) => !before.includes(id)),
+      ];
+    },
+    [],
+    { equals: byId },
+  );
   const partOf = (id: string) => parts().find((part) => part.id === id);
+  const rectOf = (id: string): Rect =>
+    layout().parts.get(id) ?? { x: 0, y: 0, w: 0, h: 0 };
+
+  /* ---- a change of places is a movement, a dragged line is not ---- */
+
+  const [moving, setMoving] = createSignal(false);
+  createEffect(
+    on(
+      moves,
+      () => {
+        if (still()) return;
+        setMoving(true);
+        const timer = setTimeout(() => setMoving(false), REST + 20);
+        onCleanup(() => clearTimeout(timer));
+      },
+      { defer: true },
+    ),
+  );
+
+  /* ---- what a part shows ---- */
+
   // a part choosing its place shows the picker instead of its page
   const [picking, setPicking] = createSignal<string>();
   // something else gave the part its place meanwhile (a video link opened
@@ -117,6 +209,32 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
       },
     ),
   );
+  const [adding, setAdding] = createSignal(false);
+  const [shortcutsOf, setShortcutsOf] = createSignal<string>();
+  const choosePicture = usePicturePicker();
+
+  const board: Board = {
+    size,
+    parts,
+    commit,
+    picking,
+    setPicking,
+    add(kind, path) {
+      const made = add(parts(), kind, path, size().w);
+      if (!made) return;
+      commit(made.parts);
+      const part = partOf(made.id);
+      if (part && !path) board.changeContent(part);
+    },
+    changeContent(part) {
+      if (part.kind === "picture") choosePicture(part.id);
+      else if (part.kind === "shortcuts") setShortcutsOf(part.id);
+      else if (part.kind === "place") setPicking(part.id);
+    },
+    press,
+  };
+
+  /* ---- tabs ---- */
 
   // tabs, split view (proposal 0040): on a tall window the side tab shows
   // in the first part of its own place, kept in step with the tab
@@ -140,714 +258,620 @@ export default function ScreenParts(props: { children?: JSX.Element }) {
   );
   const sideFocused = () => !!tabs?.tabs()?.sideFocus;
 
-  let column!: HTMLDivElement;
-  const rows = () =>
-    parts()
-      .map((part) =>
-        part.folded ? `${BAR}px` : `minmax(${BAR}px, ${part.size}fr)`,
-      )
-      .join(" 8px ");
+  /* ---- carrying a part ---- */
 
-  // dragging the line under part `index`
-  const startResize = (index: number, event: PointerEvent) => {
+  let hand: HTMLDivElement | undefined;
+  let letGo: ((keep: boolean) => void) | undefined;
+
+  function press(id: string, event: PointerEvent) {
+    if (event.button !== 0 || letGo || carried()) return;
+    const from = { x: event.clientX, y: event.clientY };
+    const source = event.currentTarget as HTMLElement;
+    source.setPointerCapture?.(event.pointerId);
+    let at = from;
+    let wish: { spot: Spot; timer: ReturnType<typeof setTimeout> } | undefined;
+    let changed = 0;
+
+    const place = () => {
+      const now = carried();
+      if (!now || !hand) return;
+      const x = at.x - now.hold.x * now.size.w;
+      const y = at.y - now.hold.y * now.size.h;
+      hand.style.transform = `translate(${x}px, ${y}px)`;
+    };
+    const unwish = () => {
+      clearTimeout(wish?.timer);
+      wish = undefined;
+    };
+    /** the others make room where the hand stays */
+    const look = () => {
+      const now = carried();
+      if (!now) return;
+      const box = element.getBoundingClientRect();
+      const x = rtl() ? box.right - at.x : at.x - box.left;
+      const { w, h } = size();
+      const spot = spotAt(now.parts, id, x, at.y - box.top, w, h);
+      const next = spot && put(now.parts, id, spot);
+      if (!next || shape(next) === shape(now.parts)) return unwish();
+      if (wish && sameSpot(wish.spot, spot)) return;
+      unwish();
+      const wait = Math.max(
+        spot.cell === undefined ? ROW_WAIT : BESIDE_WAIT,
+        changed + REST - Date.now(),
+      );
+      wish = {
+        spot,
+        timer: setTimeout(() => {
+          wish = undefined;
+          changed = Date.now();
+          arm();
+          setCarried({ ...now, parts: next });
+          // what is under the hand now that they moved
+          wish = undefined;
+          settle = setTimeout(look, REST);
+        }, wait),
+      };
+    };
+    let settle: ReturnType<typeof setTimeout> | undefined;
+
+    const move = (moved: PointerEvent) => {
+      at = { x: moved.clientX, y: moved.clientY };
+      if (!carried()) {
+        if (Math.max(Math.abs(at.x - from.x), Math.abs(at.y - from.y)) < START)
+          return;
+        const part = partOf(id);
+        const own = element
+          .querySelector(`[data-part="${CSS.escape(id)}"]`)
+          ?.getBoundingClientRect();
+        if (!part || !own) return;
+        setPicking(undefined);
+        setCarried({
+          id,
+          kind: part.kind,
+          parts: parts(),
+          size: inHand(part.kind, own.width, own.height),
+          hold: {
+            x: holdShare(from.x - own.left, own.width),
+            y: holdShare(from.y - own.top, own.height),
+          },
+        });
+      }
+      place();
+      look();
+    };
+    const stop = (keep: boolean) => {
+      letGo = undefined;
+      unwish();
+      clearTimeout(settle);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      const now = carried();
+      if (!now) return;
+      const kept = keep && shape(now.parts) !== shape(parts());
+      const target = places(kept ? now.parts : parts(), size().w, size().h);
+      if (kept) commit(now.parts);
+      else arm();
+      land(now, target.parts.get(id));
+    };
+    const up = () => stop(true);
+    const cancel = () => stop(false);
+    letGo = stop;
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+  }
+
+  /** From the hand to its place */
+  function land(now: Carried, rect?: Rect) {
+    const done = () => setCarried(undefined);
+    if (!hand || !rect || still() || typeof hand.animate !== "function")
+      return done();
+    setCarried({ ...now, parts: parts(), landing: true });
+    const box = element.getBoundingClientRect();
+    const x = rtl() ? box.right - rect.x - rect.w : box.left + rect.x;
+    hand.animate(
+      [
+        {},
+        {
+          transform: `translate(${x}px, ${box.top + rect.y}px)`,
+          width: `${rect.w}px`,
+          height: `${rect.h}px`,
+        },
+      ],
+      { duration: REST, easing: EASE, fill: "forwards" },
+    ).onfinish = done;
+  }
+  onCleanup(() => letGo?.(false));
+
+  // Escape puts a lifted part back, else the arranging ends (an open menu
+  // or box takes it first)
+  onMount(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (carried() && letGo) {
+        event.preventDefault();
+        letGo(false);
+      } else if (
+        arranging() &&
+        !document.querySelector(
+          '[role="dialog"][aria-modal="true"], [role="menu"]',
+        )
+      ) {
+        event.preventDefault();
+        stopArranging(state);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    onCleanup(() => window.removeEventListener("keydown", onKey));
+  });
+  // the window is no longer tall, or the parts were turned off
+  onCleanup(() => stopArranging(state));
+
+  /* ---- the lines ---- */
+
+  // the sizes show while a line is dragged
+  const [sizing, setSizing] = createSignal(false);
+  const startLine = (
+    event: PointerEvent,
+    change: (start: Part[], dx: number, dy: number) => Part[],
+  ) => {
     if (event.button !== 0) return;
     event.preventDefault();
-    const handle = event.currentTarget as HTMLElement;
-    handle.setPointerCapture(event.pointerId);
-    const height = column.getBoundingClientRect().height || 1;
-    let last = event.clientY;
+    const line = event.currentTarget as HTMLElement;
+    line.setPointerCapture(event.pointerId);
+    const start = untrack(parts);
+    const side = rtl() ? -1 : 1;
+    const from = { x: event.clientX, y: event.clientY };
+    let used = false;
     const move = (moved: PointerEvent) => {
-      const delta = ((moved.clientY - last) / height) * 100;
-      last = moved.clientY;
-      save(resizeAt(untrack(parts), index, delta));
+      if (!used) {
+        used = true;
+        remember(start);
+        setSizing(true);
+      }
+      save(
+        change(start, (moved.clientX - from.x) * side, moved.clientY - from.y),
+      );
     };
     const stop = () => {
-      handle.removeEventListener("pointermove", move);
-      handle.removeEventListener("pointerup", stop);
-      handle.removeEventListener("pointercancel", stop);
+      setSizing(false);
+      line.removeEventListener("pointermove", move);
+      line.removeEventListener("pointerup", stop);
+      line.removeEventListener("pointercancel", stop);
     };
-    handle.addEventListener("pointermove", move);
-    handle.addEventListener("pointerup", stop);
-    handle.addEventListener("pointercancel", stop);
+    line.addEventListener("pointermove", move);
+    line.addEventListener("pointerup", stop);
+    line.addEventListener("pointercancel", stop);
   };
-  // arrow keys on a line move it too
-  const keyResize = (index: number, event: KeyboardEvent) => {
-    const by = event.key === "ArrowUp" ? -3 : event.key === "ArrowDown" ? 3 : 0;
-    if (!by) return;
+  // the arrow keys move a line too, with Shift by more
+  const keyLine = (
+    event: KeyboardEvent,
+    keys: [string, string],
+    change: (by: number) => Part[],
+  ) => {
+    const way = event.key === keys[0] ? -1 : event.key === keys[1] ? 1 : 0;
+    if (!way) return;
     event.preventDefault();
-    save(resizeAt(parts(), index, by));
+    remember(parts());
+    save(change(way * (event.shiftKey ? 120 : 24)));
   };
-  const toggleFold = (id: string) =>
-    save(updatePart(parts(), id, { folded: !partOf(id)?.folded }));
+  const sideKeys = (): [string, string] =>
+    rtl() ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
+
+  /* ---- arranging with the keyboard ---- */
+
+  const coverKey = (id: string, event: KeyboardEvent) => {
+    if (event.target !== event.currentTarget) return;
+    const { w, h } = size();
+    const now = parts();
+    const key = event.key;
+    const sideways = key === "ArrowLeft" || key === "ArrowRight";
+    const toEnd = (key === "ArrowRight") !== rtl();
+    let next: Part[];
+    if (key === "Delete" || key === "Backspace") next = remove(now, id);
+    else if (key === "ArrowUp" || key === "ArrowDown") {
+      const down = key === "ArrowDown";
+      next = event.shiftKey
+        ? grow(now, id, 0, down ? 40 : -40, w, h)
+        : step(now, id, down ? "down" : "up", w);
+    } else if (sideways) {
+      const dir: Dir = toEnd ? "end" : "start";
+      next = event.shiftKey
+        ? grow(now, id, toEnd ? 40 : -40, 0, w, h)
+        : step(now, id, dir, w);
+    } else return;
+    event.preventDefault();
+    event.stopPropagation();
+    commit(next);
+    // its cover moved among the others, which takes the focus away
+    queueMicrotask(() =>
+      element
+        .querySelector<HTMLElement>(`[data-cover="${CSS.escape(id)}"]`)
+        ?.focus(),
+    );
+  };
+
+  /* ---- drawing ---- */
+
+  // on whole pixels, so every thin border is sharp
+  const at = (rect: Rect): JSX.CSSProperties => {
+    const [x, y] = [Math.round(rect.x), Math.round(rect.y)];
+    return {
+      "inset-inline-start": `${x}px`,
+      top: `${y}px`,
+      width: `${Math.round(rect.x + rect.w) - x}px`,
+      height: `${Math.round(rect.y + rect.h) - y}px`,
+    };
+  };
+  const zoom = () => TEXT_ZOOM[state.screenLayout.text];
+
+  function Content(own: { part: Part }) {
+    const id = own.part.id;
+    const inner = () => ({
+      part: own.part,
+      width: Math.max((rectOf(id).w - 2) / zoom(), 0),
+      height: Math.max((rectOf(id).h - 2) / zoom(), 0),
+    });
+    return (
+      <Switch>
+        <Match when={picking() === id}>
+          <PlacePicker
+            taken={parts().flatMap((part) =>
+              part.id === id ? [] : (part.path ?? []),
+            )}
+            onPick={(path) => {
+              setPicking(undefined);
+              commit(setKind(parts(), id, "place", path));
+            }}
+            onCancel={() => setPicking(undefined)}
+          />
+        </Match>
+        <Match when={own.part.kind === "here"}>{page()}</Match>
+        <Match when={own.part.kind === "place"}>
+          <Show
+            when={sideId() === id ? sidePath() : own.part.path}
+            fallback={
+              <Empty
+                action={<Trans>Choose a place</Trans>}
+                onAction={() => setPicking(id)}
+              >
+                <Trans>This part shows a place of its own.</Trans>
+              </Empty>
+            }
+          >
+            {(path) => (
+              // the same pane follows the address (drawn
+              // again only for another part)
+              <PlacePane
+                path={path()}
+                onMoved={(next) => {
+                  if (sideId() === id) tabs?.sideNavigated(next);
+                  save(updatePart(parts(), id, { path: next }));
+                }}
+              />
+            )}
+          </Show>
+        </Match>
+        <Match when={own.part.kind === "channels"}>
+          <ChannelsPane />
+        </Match>
+        <Match when={own.part.kind === "members"}>
+          <MembersPane />
+        </Match>
+        <Match when={own.part.kind === "call"}>
+          <CallPane />
+        </Match>
+        <Match when={own.part.kind === "stage"}>
+          {/* the call lies over the window and would take the hand */}
+          <Show when={!arranging()}>
+            <StagePane place={Object.values(rectOf(id)).join()} />
+          </Show>
+        </Match>
+        <Match when={own.part.kind === "callchat"}>
+          <CallChatPane />
+        </Match>
+        <Match when={own.part.kind === "mentions"}>
+          <MentionsPane />
+        </Match>
+        <Match when={own.part.kind === "chips"}>
+          <ChipsLine />
+        </Match>
+        <Match when={own.part.kind === "clock"}>
+          <Clock {...inner()} />
+        </Match>
+        <Match when={own.part.kind === "picture"}>
+          <Picture {...inner()} />
+        </Match>
+        <Match when={own.part.kind === "shortcuts"}>
+          <Shortcuts {...inner()} onChoose={() => setShortcutsOf(id)} />
+        </Match>
+        <Match when={own.part.kind === "voice"}>
+          <VoiceNow {...inner()} />
+        </Match>
+        <Match when={own.part.kind === "friends"}>
+          <FriendsOnline {...inner()} />
+        </Match>
+        <Match when={own.part.kind === "chats"}>
+          <Conversations {...inner()} />
+        </Match>
+        <Match when={own.part.kind === "events"}>
+          <ComingEvents {...inner()} />
+        </Match>
+      </Switch>
+    );
+  }
+
+  let drawn = false;
+  onMount(() => (drawn = true));
+
+  function Box(own: { id: string }) {
+    const part = () => partOf(own.id)!;
+    const rect = () => rectOf(own.id);
+    const bare = () => isWidget(part().kind) || part().kind === "chips";
+    const menu = () => <WidgetMenu part={part()} board={board} />;
+    let box!: HTMLElement;
+    onMount(() => {
+      if (!drawn || still() || typeof box.animate !== "function") return;
+      box.animate(
+        [
+          { transform: "scale(.88)", opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: REST, easing: EASE },
+      );
+    });
+    return (
+      <PartBox
+        ref={box}
+        data-part={own.id}
+        data-kind={part().kind}
+        data-folded={!!part().folded}
+        data-carried={carried()?.id === own.id ? "" : undefined}
+        data-composer-scope
+        // the side tab of split view: clicks give it the focus, and
+        // the sidebar's places open in it then (TabsContext.tsx)
+        data-split-side={sideId() === own.id ? "" : undefined}
+        data-focused={sideId() === own.id ? sideFocused() : undefined}
+        style={at(rect())}
+      >
+        <Show when={!bare() || part().folded}>
+          <Show when={!arranging()} fallback={<Bar />}>
+            <PartBar
+              part={part()}
+              board={board}
+              narrow={rect().w < 330}
+              measure={
+                sizing()
+                  ? `${Math.round(rect().w)} × ${Math.round(rect().h)}`
+                  : undefined
+              }
+            />
+          </Show>
+        </Show>
+        <Show when={!part().folded}>
+          <div
+            class={bodyClass}
+            data-part-body
+            style={{ zoom: part().kind === "stage" ? 1 : zoom() }}
+            inert={arranging() && picking() !== own.id}
+            use:floating={{ contextMenu: bare() ? menu : undefined }}
+          >
+            <Content part={part()} />
+          </div>
+        </Show>
+      </PartBox>
+    );
+  }
+
+  function Cover(own: { id: string }) {
+    const part = () => partOf(own.id)!;
+    const rect = () => rectOf(own.id);
+    const name = () => nameOf(part());
+    // a low clock or line of shortcuts says itself what it is, and a name
+    // would lie over it
+    const itself = () =>
+      (part().kind === "clock" || part().kind === "shortcuts") &&
+      rect().h < 120;
+    const changes = () =>
+      part().kind === "picture" ||
+      part().kind === "shortcuts" ||
+      part().kind === "place";
+    return (
+      <div
+        class={coverClass}
+        data-cover={own.id}
+        data-widget={isWidget(part().kind) ? "" : undefined}
+        data-low={rect().h < 60 ? "" : undefined}
+        data-carried={carried()?.id === own.id ? "" : undefined}
+        tabIndex={0}
+        role="group"
+        aria-label={name().name}
+        style={at(rect())}
+        onPointerDown={(event) => {
+          // (its own two buttons are pressed, not carried)
+          if ((event.target as Element).closest("button")) return;
+          board.press(own.id, event);
+        }}
+        onKeyDown={(event) => coverKey(own.id, event)}
+      >
+        <Show when={!itself()}>
+          <span class={chipTitle}>
+            <Icon name={name().icon} size={15} />
+            <Cut>
+              <bdi>{name().name}</bdi>
+            </Cut>
+          </span>
+        </Show>
+        <span style={{ flex: 1 }} />
+        <Show when={changes()}>
+          <button
+            type="button"
+            class={tool}
+            onClick={() => board.changeContent(part())}
+            use:floating={{
+              tooltip: { placement: "bottom", content: t`Change` },
+            }}
+          >
+            <Icon name="pencil-simple" size={15} />
+          </button>
+        </Show>
+        <Show when={part().kind !== "here"}>
+          <button
+            type="button"
+            class={tool}
+            data-danger
+            onClick={() => commit(remove(parts(), own.id))}
+            use:floating={{
+              tooltip: { placement: "bottom", content: t`Remove the part` },
+            }}
+          >
+            <Icon name="trash" size={15} />
+          </button>
+        </Show>
+      </div>
+    );
+  }
 
   return (
     <Column
-      ref={column}
       role="region"
       aria-label={t`Screen layout`}
       data-screen-parts
-      style={{ "grid-template-rows": rows() }}
+      data-arranging={arranging() ? "" : undefined}
     >
-      <For each={ids()}>
-        {(id, index) => {
-          const part = () => partOf(id)!;
-          return (
+      <Show when={arranging()}>
+        <ArrangeBar board={board} onAdd={() => setAdding(true)} />
+      </Show>
+      <BoardBox
+        ref={element}
+        data-moving={moving() ? "" : undefined}
+        data-carrying={carried() ? "" : undefined}
+      >
+        <For each={boxes()}>
+          {(id) => (
             <Show when={partOf(id)}>
-              <PartBox
-                data-kind={part().kind}
-                data-folded={!!part().folded}
-                data-composer-scope
-                // the side tab of split view: clicks give it the focus, and
-                // the sidebar's places open in it then (TabsContext.tsx)
-                data-split-side={sideId() === id ? "" : undefined}
-                data-focused={sideId() === id ? sideFocused() : undefined}
-              >
-                <PartBar
-                  part={part()}
-                  index={index()}
-                  count={ids().length}
-                  onPick={() => setPicking(picking() === id ? undefined : id)}
-                  onFold={() => toggleFold(id)}
-                  save={save}
-                  parts={parts}
-                />
-                <Show when={!part().folded}>
-                  <Body style={{ zoom: TEXT_ZOOM[state.screenLayout.text] }}>
-                    <Switch>
-                      <Match when={picking() === id}>
-                        <PlacePicker
-                          onPick={(path) => {
-                            setPicking(undefined);
-                            save(setKind(parts(), id, "place", path));
-                          }}
-                          onCancel={() => setPicking(undefined)}
-                        />
-                      </Match>
-                      <Match when={part().kind === "here"}>{page()}</Match>
-                      <Match when={part().kind === "place"}>
-                        <Show
-                          when={sideId() === id ? sidePath() : part().path}
-                          fallback={
-                            <Empty>
-                              <Trans>This part shows a place of its own.</Trans>
-                              <button
-                                type="button"
-                                class={linkButton}
-                                onClick={() => setPicking(id)}
-                              >
-                                <Trans>Choose a place</Trans>
-                              </button>
-                            </Empty>
-                          }
-                        >
-                          {(path) => (
-                            // the same pane follows the address (drawn
-                            // again only for another part)
-                            <PlacePane
-                              path={path()}
-                              onMoved={(next) => {
-                                if (sideId() === id) tabs?.sideNavigated(next);
-                                save(updatePart(parts(), id, { path: next }));
-                              }}
-                            />
-                          )}
-                        </Show>
-                      </Match>
-                      <Match when={part().kind === "channels"}>
-                        <ChannelsPane />
-                      </Match>
-                      <Match when={part().kind === "call"}>
-                        <CallPane />
-                      </Match>
-                      <Match when={part().kind === "members"}>
-                        <MembersPane />
-                      </Match>
-                    </Switch>
-                  </Body>
-                </Show>
-              </PartBox>
-              <Show when={index() < ids().length - 1}>
-                <div
-                  class={lineClass}
-                  role="separator"
-                  aria-orientation="horizontal"
-                  aria-label={t`Resize the parts`}
-                  tabIndex={0}
-                  onPointerDown={(event) => startResize(index(), event)}
-                  onKeyDown={(event) => keyResize(index(), event)}
-                  onDblClick={() => toggleFold(id)}
-                />
-              </Show>
+              <Box id={id} />
             </Show>
-          );
-        }}
-      </For>
+          )}
+        </For>
+        {/* in the order they are read, so Tab goes through them in it */}
+        <Show when={arranging()}>
+          <For each={ids()}>
+            {(id) => (
+              <Show when={partOf(id) && picking() !== id}>
+                <Cover id={id} />
+              </Show>
+            )}
+          </For>
+        </Show>
+        <Index each={layout().rows}>
+          {(line) => (
+            <Show when={lineMoves(rows(), line().row)}>
+              <div
+                class={lineClass}
+                data-across
+                role="separator"
+                aria-orientation="horizontal"
+                aria-label={t`Resize the parts`}
+                tabIndex={0}
+                style={at(line().rect)}
+                onPointerDown={(event) =>
+                  startLine(event, (start, _dx, dy) =>
+                    resizeRow(start, line().row, dy, size().h),
+                  )
+                }
+                onKeyDown={(event) =>
+                  keyLine(event, ["ArrowUp", "ArrowDown"], (by) =>
+                    resizeRow(parts(), line().row, by, size().h),
+                  )
+                }
+                onDblClick={() =>
+                  commit(fold(parts(), rows()[line().row].cells[0].id))
+                }
+              />
+            </Show>
+          )}
+        </Index>
+        <Index each={layout().cells}>
+          {(line) => (
+            <Show when={!rows()[line().row]?.cells[0].folded}>
+              <div
+                class={lineClass}
+                role="separator"
+                aria-orientation="vertical"
+                aria-label={t`Resize the parts`}
+                tabIndex={0}
+                style={at(line().rect)}
+                onPointerDown={(event) =>
+                  startLine(event, (start, dx) =>
+                    resizeCell(start, line().row, line().cell, dx, size().w),
+                  )
+                }
+                onKeyDown={(event) =>
+                  keyLine(event, sideKeys(), (by) =>
+                    resizeCell(parts(), line().row, line().cell, by, size().w),
+                  )
+                }
+              />
+            </Show>
+          )}
+        </Index>
+      </BoardBox>
+
+      <Show when={carried()?.id} keyed>
+        {(id) => (
+          <Portal mount={document.getElementById("floating") ?? document.body}>
+            <div
+              ref={(el) => {
+                hand = el;
+                onCleanup(() => (hand = undefined));
+              }}
+              class={handClass}
+              data-hand
+              style={{
+                width: `${carried()!.size.w}px`,
+                height: `${carried()!.size.h}px`,
+              }}
+            >
+              <Show
+                when={isWidget(untrack(carried)!.kind)}
+                fallback={
+                  <>
+                    <Icon name={nameOf(partOf(id)!).icon} size={20} />
+                    <Cut>
+                      <bdi>{nameOf(partOf(id)!).name}</bdi>
+                    </Cut>
+                  </>
+                }
+              >
+                <Likeness id={id} board={element} />
+              </Show>
+            </div>
+          </Portal>
+        )}
+      </Show>
+
+      <Gallery show={adding()} onClose={() => setAdding(false)} board={board} />
+      <ShortcutsDialog
+        part={shortcutsOf()}
+        onClose={() => setShortcutsOf(undefined)}
+        board={board}
+      />
     </Column>
   );
 }
 
-/** What a part shows, in words, with its icon */
-function usePartName() {
-  const { t } = useLingui();
-  const client = useClient();
-  const placeName = (path?: string): { name: string; icon: IconName } => {
-    if (!path) return { name: t`A place`, icon: "compass" };
-    const channelId = /\/channel\/([^/]+)/.exec(path)?.[1];
-    if (channelId) {
-      const channel = client().channels.get(channelId) as Channel | undefined;
-      if (channel?.type === "TextChannel")
-        return {
-          name: `${channel.name ?? ""} · ${channel.server?.name ?? ""}`,
-          icon: channel.isVoice
-            ? "speaker-high"
-            : channel.isForum
-              ? "chats-circle"
-              : "hash",
-        };
-      if (channel)
-        return {
-          name:
-            channel.type === "SavedMessages"
-              ? t`Saved notes`
-              : (conversationName(channel) ?? t`Conversation`),
-          icon: "chat-circle",
-        };
-      return { name: t`A channel`, icon: "hash" };
-    }
-    if (path.startsWith("/friends"))
-      return { name: t`Friends`, icon: "users-three" };
-    if (/^\/video(\/|$)/.test(path)) {
-      const video = videoFromPath(path);
-      return { name: video ? videoSiteName(video) : t`Video`, icon: "play" };
-    }
-    if (isBrowsePath(path)) {
-      const page = browseFromPath(path);
-      return { name: page ? pageHost(page) : t`Web page`, icon: "globe" };
-    }
-    const serverId = /^\/server\/([^/]+)/.exec(path)?.[1];
-    if (serverId)
-      return {
-        name:
-          (client().servers.get(serverId) as Server | undefined)?.name ??
-          t`Server`,
-        icon: "house",
-      };
-    return { name: t`Home`, icon: "house" };
-  };
-  return (part: Part): { name: string; icon: IconName } => {
-    switch (part.kind) {
-      case "here":
-        return { name: t`Where I am`, icon: "compass" };
-      case "channels":
-        return { name: t`Channel list`, icon: "list" };
-      case "members":
-        return { name: t`Members`, icon: "users-three" };
-      case "call":
-        return { name: t`The call`, icon: "waveform" };
-      case "place":
-        return placeName(part.path);
-    }
-  };
-}
-
-/** A part's bar: what it shows (a menu to change it), fold */
-function PartBar(props: {
-  part: Part;
-  index: number;
-  count: number;
-  parts: () => Part[];
-  save: (parts: Part[]) => void;
-  onPick: () => void;
-  onFold: () => void;
-}) {
-  const { t } = useLingui();
-  const { openModal } = useModals();
-  const nameOf = usePartName();
-  const name = () => nameOf(props.part);
-  const tabs = useTabs();
-  const state = useState();
-  const videoTab = useFeature("advanced:video_tab");
-  const ownWindow = useFeature("advanced:own_window");
-  const show = (kind: PartKind) =>
-    props.save(setKind(props.parts(), props.part.id, kind));
-
-  const menu = () => (
-    <ContextMenu>
-      <ContextMenuButton
-        icon={<Icon name="compass" size={18} />}
-        onClick={() => show("here")}
-      >
-        <Trans>Where I am</Trans>
-      </ContextMenuButton>
-      <ContextMenuButton
-        icon={<Icon name="hash" size={18} />}
-        onClick={() => props.onPick()}
-      >
-        <Trans>A place of its own…</Trans>
-      </ContextMenuButton>
-      <ContextMenuButton
-        icon={<Icon name="list" size={18} />}
-        onClick={() => show("channels")}
-      >
-        <Trans>Channel list</Trans>
-      </ContextMenuButton>
-      <ContextMenuButton
-        icon={<Icon name="users-three" size={18} />}
-        onClick={() => show("members")}
-      >
-        <Trans>Members</Trans>
-      </ContextMenuButton>
-      <ContextMenuButton
-        icon={<Icon name="waveform" size={18} />}
-        onClick={() => show("call")}
-      >
-        <Trans>The call</Trans>
-      </ContextMenuButton>
-      <Show when={videoTab()}>
-        <ContextMenuButton
-          icon={<Icon name="play" size={18} />}
-          onClick={() =>
-            props.save(setKind(props.parts(), props.part.id, "place", "/video"))
-          }
-        >
-          <Trans>A video…</Trans>
-        </ContextMenuButton>
-      </Show>
-      {/* a place of its own as a tab, while tabs are on */}
-      <Show
-        when={tabs?.enabled() && props.part.kind === "place" && props.part.path}
-      >
-        <ContextMenuButton
-          icon={<Icon name="plus" size={18} />}
-          onClick={() => tabs?.openPath(props.part.path!)}
-        >
-          <Trans>Open in a new tab</Trans>
-        </ContextMenuButton>
-      </Show>
-      <Show
-        when={ownWindow() && props.part.kind === "place" && props.part.path}
-      >
-        <ContextMenuButton
-          icon={<Icon name="app-window" size={18} />}
-          onClick={() => openInWindow(props.part.path!)}
-        >
-          <Trans>Open in a new window</Trans>
-        </ContextMenuButton>
-      </Show>
-      <ContextMenuDivider />
-      <Show when={props.count < MAX_PARTS}>
-        <ContextMenuButton
-          icon={<Icon name="split-view" size={18} />}
-          onClick={() =>
-            props.save(splitPart(props.parts(), props.part.id, "members"))
-          }
-        >
-          <Trans>Split this part</Trans>
-        </ContextMenuButton>
-      </Show>
-      <Show when={props.index > 0}>
-        <ContextMenuButton
-          icon={<Icon name="caret-up" size={18} />}
-          onClick={() => props.save(movePart(props.parts(), props.part.id, -1))}
-        >
-          <Trans>Move up</Trans>
-        </ContextMenuButton>
-      </Show>
-      <Show when={props.index < props.count - 1}>
-        <ContextMenuButton
-          icon={<Icon name="caret-down" size={18} />}
-          onClick={() => props.save(movePart(props.parts(), props.part.id, 1))}
-        >
-          <Trans>Move down</Trans>
-        </ContextMenuButton>
-      </Show>
-      <Show when={props.count > MIN_PARTS && props.part.kind !== "here"}>
-        <ContextMenuButton
-          destructive
-          icon={<Icon name="trash" size={18} />}
-          onClick={() => props.save(removePart(props.parts(), props.part.id))}
-        >
-          <Trans>Remove this part</Trans>
-        </ContextMenuButton>
-      </Show>
-      {/* the saved setups: switch with one click (proposal 0040) */}
-      <Show when={state.screenLayout.setups.length}>
-        <ContextMenuDivider />
-        <For each={state.screenLayout.setups}>
-          {(setup) => (
-            <ContextMenuButton
-              icon={<Icon name="squares-four" size={18} />}
-              onClick={() => state.screenLayout.useSetup(setup.id)}
-            >
-              {setup.name}
-            </ContextMenuButton>
-          )}
-        </For>
-      </Show>
-      <ContextMenuDivider />
-      {/* one click back to the app as it always was (the parts stay saved) */}
-      <ContextMenuButton
-        icon={<Icon name="square" size={18} />}
-        onClick={() => state.screenLayout.setMode("off")}
-      >
-        <Trans>Back to one screen</Trans>
-      </ContextMenuButton>
-      <ContextMenuButton
-        icon={<Icon name="sliders-horizontal" size={18} />}
-        onClick={() =>
-          openModal({
-            type: "settings",
-            config: "user",
-            context: { page: "screen-layout" },
-          })
-        }
-      >
-        <Trans>Screen layout settings</Trans>
-      </ContextMenuButton>
-    </ContextMenu>
-  );
-
-  return (
-    <Bar>
-      <button
-        type="button"
-        class={barButton}
-        aria-label={t`Change what this part shows: ${name().name}`}
-        // under its button (a menu button, not a right-click): from the
-        // keyboard it opened where the mouse last was, in a corner
-        use:floating={{
-          contextMenu: menu,
-          contextMenuHandler: "click",
-          contextMenuPlacement: "bottom-start",
-        }}
-      >
-        <Icon name={name().icon} size={15} />
-        <span class={barName} dir="auto">
-          {name().name}
-        </span>
-        <Icon name="caret-down" size={13} />
-      </button>
-      <span style={{ flex: 1 }} />
-      <button
-        type="button"
-        class={barIcon}
-        aria-label={props.part.folded ? t`Unfold this part` : t`Fold this part`}
-        aria-expanded={!props.part.folded}
-        onClick={() => props.onFold()}
-        use:floating={{
-          tooltip: {
-            placement: "bottom",
-            content: props.part.folded
-              ? t`Unfold this part`
-              : t`Fold this part`,
-          },
-        }}
-      >
-        <Icon name={props.part.folded ? "caret-down" : "caret-up"} size={15} />
-      </button>
-    </Bar>
-  );
-}
-
-/** A place of its own: its own router, its links stay inside it */
-function PlacePane(props: { path: string; onMoved: (path: string) => void }) {
-  const history = createMemoryHistory();
-  history.set({
-    value: untrack(() => props.path),
-    replace: true,
-    scroll: false,
-  });
-  const [listOpen, setListOpen] = createSignal(false);
-  let box!: HTMLDivElement;
-  return (
-    <PaneBox ref={box} data-place-part>
-      <SideViewContext.Provider
-        value={{ listOpen, toggleList: () => setListOpen((open) => !open) }}
-      >
-        <NarrowLayout when={() => true}>
-          <MemoryRouter
-            history={history}
-            explicitLinks
-            root={(root) => (
-              <PlaceShell
-                path={() => props.path}
-                onMoved={props.onMoved}
-                box={() => box}
-                listOpen={listOpen}
-              >
-                {root.children}
-              </PlaceShell>
-            )}
-          >
-            {sideRoutes()}
-          </MemoryRouter>
-        </NarrowLayout>
-      </SideViewContext.Provider>
-    </PaneBox>
-  );
-}
-
-function PlaceShell(props: {
-  path: () => string;
-  onMoved: (path: string) => void;
-  box: () => HTMLDivElement;
-  listOpen: () => boolean;
-  children?: JSX.Element;
-}) {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const params = useSmartParams();
-
-  // a new place chosen for this part: go there
-  createEffect(
-    on(props.path, (path) => {
-      if (path !== untrack(() => location.pathname)) navigate(path);
-    }),
-  );
-  // moved inside the part: it remembers where it is
-  createEffect(
-    on(
-      () => location.pathname,
-      (path) => {
-        if (path !== untrack(props.path)) props.onMoved(path);
-      },
-      { defer: true },
+/** A widget in the hand: a still likeness of it, not a second one at work */
+function Likeness(props: { id: string; board: HTMLElement }) {
+  const own = untrack(() =>
+    props.board.querySelector(
+      `[data-part="${CSS.escape(props.id)}"] > [data-part-body]`,
     ),
   );
-  // a link in this part opens in this part
-  onMount(() => {
-    const box = props.box();
-    const onClick = (event: MouseEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        event.altKey
-      )
-        return;
-      const link = (event.target as Element | null)?.closest?.("a[href]");
-      if (!link || link.getAttribute("target")) return;
-      const path = tabbablePath(
-        link.getAttribute("href")!,
-        window.location.origin,
-      );
-      if (!path) return;
-      event.preventDefault();
-      navigate(path);
-    };
-    box.addEventListener("click", onClick, true);
-    onCleanup(() => box.removeEventListener("click", onClick, true));
-  });
-
-  return (
-    <Row>
-      <Show when={props.listOpen()}>
-        <SideList>
-          <ChannelList server={params().serverId} />
-        </SideList>
-      </Show>
-      <Page>
-        <PageBoundary resetKey={() => location.pathname}>
-          {props.children}
-        </PageBoundary>
-      </Page>
-    </Row>
-  );
-}
-
-/** The channel list of the server you are in, in columns */
-function ChannelsPane() {
-  const params = useSmartParams();
-  return (
-    <ListColumns data-channels-part>
-      <ChannelList server={params().serverId} />
-    </ListColumns>
-  );
-}
-
-/** Who is in the channel you are in */
-function MembersPane() {
-  const client = useClient();
-  const params = useSmartParams();
-  const channel = () => {
-    const id = params().channelId;
-    const found = id
-      ? (client().channels.get(id) as Channel | undefined)
-      : undefined;
-    return found && (found.type === "TextChannel" || found.type === "Group")
-      ? found
-      : undefined;
-  };
-  let scroller!: HTMLDivElement;
-  return (
-    <Show
-      when={channel()}
-      keyed
-      fallback={
-        <Empty>
-          <Trans>Open a channel to see who is in it.</Trans>
-        </Empty>
-      }
-    >
-      {(channel) => (
-        <div
-          ref={scroller}
-          class={membersClass}
-          use:scrollable={{ direction: "y", showOnHover: true }}
-        >
-          <MemberSidebar channel={channel} scrollTargetElement={scroller} />
-        </div>
-      )}
-    </Show>
-  );
-}
-
-/** Choose the place a part shows: any channel of any server, a conversation, Friends */
-function PlacePicker(props: {
-  onPick: (path: string) => void;
-  onCancel: () => void;
-}) {
-  const { t } = useLingui();
-  const client = useClient();
-  const state = useState();
-  const [query, setQuery] = createSignal("");
-  const fold = (text: string) => text.toLocaleLowerCase().normalize("NFKD");
-  const matches = (text: string) =>
-    !query() || fold(text).includes(fold(query()));
-
-  const servers = createMemo(() =>
-    state.ordering
-      .orderedServers(client())
-      .map((server) => ({
-        server,
-        channels: server.orderedChannels
-          .flatMap((category) => category.channels)
-          .filter((channel) => channelListed(channel))
-          .filter(
-            (channel) => matches(channel.name ?? "") || matches(server.name),
-          ),
-      }))
-      .filter((entry) => entry.channels.length > 0),
-  );
-  const conversations = createMemo(() =>
-    (client().channels.toList() as Channel[])
-      .filter(
-        (channel) =>
-          (channel.type === "DirectMessage" || channel.type === "Group") &&
-          channelListed(channel),
-      )
-      .map((channel) => ({ channel, name: conversationName(channel) ?? "" }))
-      .filter((entry) => matches(entry.name))
-      .slice(0, 20),
-  );
-
-  let field!: HTMLInputElement;
-  onMount(() => field.focus());
-
-  return (
-    <Picker onKeyDown={(event) => event.key === "Escape" && props.onCancel()}>
-      <PickerTop>
-        <Icon name="magnifying-glass" size={16} />
-        <input
-          ref={field}
-          class={searchField}
-          placeholder={t`Find a channel, a server or a conversation`}
-          aria-label={t`Find a channel, a server or a conversation`}
-          value={query()}
-          onInput={(event) => setQuery(event.currentTarget.value)}
-        />
-        <button
-          type="button"
-          class={linkButton}
-          onClick={() => props.onCancel()}
-        >
-          <Trans>Cancel</Trans>
-        </button>
-      </PickerTop>
-      <div
-        class={pickerList}
-        use:scrollable={{ direction: "y", showOnHover: true }}
-      >
-        <Show when={matches(t`Friends`)}>
-          <Group>
-            <button
-              type="button"
-              class={pickRow}
-              onClick={() => props.onPick("/friends")}
-            >
-              <Icon name="users-three" size={18} />
-              <span dir="auto">
-                <Trans>Friends</Trans>
-              </span>
-            </button>
-          </Group>
-        </Show>
-        <For each={servers()}>
-          {(entry) => (
-            <Group>
-              <GroupHead>
-                <Avatar
-                  src={entry.server.iconURL}
-                  fallback={entry.server.name}
-                  size={20}
-                />
-                <span dir="auto">{entry.server.name}</span>
-              </GroupHead>
-              <For each={entry.channels}>
-                {(channel) => (
-                  <button
-                    type="button"
-                    class={pickRow}
-                    onClick={() =>
-                      props.onPick(
-                        `/server/${entry.server.id}/channel/${channel.id}`,
-                      )
-                    }
-                  >
-                    <Icon
-                      name={
-                        channel.isVoice
-                          ? "speaker-high"
-                          : channel.isForum
-                            ? "chats-circle"
-                            : "hash"
-                      }
-                      size={18}
-                    />
-                    <span dir="auto">{channel.name}</span>
-                  </button>
-                )}
-              </For>
-            </Group>
-          )}
-        </For>
-        <Show when={conversations().length > 0}>
-          <Group>
-            <GroupHead>
-              <Icon name="chat-circle" size={18} />
-              <span>
-                <Trans>Conversations</Trans>
-              </span>
-            </GroupHead>
-            <For each={conversations()}>
-              {(entry) => (
-                <button
-                  type="button"
-                  class={pickRow}
-                  onClick={() => props.onPick(`/channel/${entry.channel.id}`)}
-                >
-                  <Icon name="chat-circle" size={18} />
-                  <span dir="auto">{entry.name}</span>
-                </button>
-              )}
-            </For>
-          </Group>
-        </Show>
-      </div>
-    </Picker>
-  );
+  const copy = own?.cloneNode(true) as HTMLElement | undefined;
+  copy?.setAttribute("aria-hidden", "true");
+  return <>{copy}</>;
 }
 
 /* ---------------- looks ---------------- */
@@ -857,267 +881,173 @@ const Column = styled("div", {
     flex: 1,
     minWidth: 0,
     minHeight: 0,
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr)",
+    display: "flex",
+    flexDirection: "column",
     background: "var(--z-bg-frame, var(--md-sys-color-surface))",
+  },
+});
+
+const BoardBox = styled("div", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 0,
+    position: "relative",
+    "&[data-moving] > *": {
+      transitionProperty: "inset-inline-start, top, width, height",
+      transitionDuration: "200ms",
+      transitionTimingFunction: "cubic-bezier(.2,0,0,1)",
+    },
+    "&[data-carrying]": { cursor: "grabbing", userSelect: "none" },
   },
 });
 
 const PartBox = styled("section", {
   base: {
-    minHeight: 0,
+    position: "absolute",
+    boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
-    background: "var(--z-bg-shell, var(--z-bg-chat))",
+    background: "var(--z-bg-sidebar, var(--z-bg-shell))",
     borderRadius: "var(--z-radius-md, 10px)",
     border: "1px solid var(--z-border-subtle)",
+    // the open place of the part in the hand
+    "&[data-carried]": {
+      borderColor: "color-mix(in srgb, var(--z-accent) 55%, transparent)",
+      background: "color-mix(in srgb, var(--z-accent) 10%, transparent)",
+    },
+    "&[data-carried] > *": { visibility: "hidden" },
   },
 });
 
-const Bar = styled("div", {
-  base: {
-    height: `${BAR}px`,
-    flexShrink: 0,
-    display: "flex",
-    alignItems: "center",
-    gap: "4px",
-    paddingInline: "6px",
-    borderBottom: "1px solid var(--z-border-subtle)",
-    "[data-folded='true'] > &": { borderBottomWidth: 0 },
-  },
-});
-
-const barButton = css({
-  all: "unset",
-  position: "relative",
-  cursor: "pointer",
+const bodyClass = css({
+  flex: 1,
+  minHeight: 0,
   display: "flex",
-  alignItems: "center",
-  gap: "6px",
-  height: "24px",
-  paddingInline: "8px",
-  borderRadius: "var(--z-radius-sm, 6px)",
-  color: "var(--z-fg-muted)",
-  fontSize: "12px",
-  fontWeight: 600,
-  minWidth: 0,
-  maxWidth: "100%",
-  _hover: {
-    background: "var(--z-nav-hover, var(--z-hover))",
-    color: "var(--z-fg-primary)",
-  },
-  _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
+  "& > *": { flex: 1, minWidth: 0 },
 });
 
-const barName = css({
-  whiteSpace: "nowrap",
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-});
-
-const barIcon = css({
-  all: "unset",
-  position: "relative",
-  cursor: "pointer",
-  display: "grid",
-  placeItems: "center",
-  width: "24px",
-  height: "24px",
-  borderRadius: "var(--z-radius-sm, 6px)",
-  color: "var(--z-fg-muted)",
-  _hover: {
-    background: "var(--z-nav-hover, var(--z-hover))",
-    color: "var(--z-fg-primary)",
-  },
-  _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
-});
-
-const Body = styled("div", {
-  base: {
-    flex: 1,
-    minHeight: 0,
-    display: "flex",
-    "& > *": { flex: 1, minWidth: 0 },
-  },
-});
-
-/** The line between two parts: drag, arrow keys, double click folds the one above */
+/** The line between two parts: drag, arrow keys; between rows, a double
+ * click folds the row above */
 const lineClass = css({
-  position: "relative",
-  cursor: "row-resize",
+  position: "absolute",
+  cursor: "col-resize",
   touchAction: "none",
   outline: "none",
   "&::after": {
     content: '""',
     position: "absolute",
-    left: "50%",
-    top: "2.5px",
-    width: "44px",
-    height: "3px",
+    inset: 0,
+    margin: "auto",
+    width: "3px",
+    height: "min(44px, 60%)",
     borderRadius: "2px",
     background: "var(--z-border-strong, var(--z-border-subtle))",
-    transform: "translateX(-50%)",
+    transition: "background var(--z-motion-fast, 120ms)",
   },
-  "&:hover::after, &:focus-visible::after": { background: "var(--z-accent)" },
-});
-
-const PaneBox = styled("div", {
-  base: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column" },
-});
-
-const Row = styled("div", {
-  base: { flex: 1, minHeight: 0, display: "flex" },
-});
-
-const SideList = styled("div", {
-  base: {
-    flexShrink: 0,
-    width: "240px",
-    minHeight: 0,
-    display: "flex",
-    flexDirection: "column",
-    overflow: "hidden",
-    borderInlineEnd: "1px solid var(--z-border-subtle)",
-    "--z-voice-panel-space": "0px",
-    "--z-update-row-space": "0px",
-    "& > *": { flex: 1, minHeight: 0, width: "100% !important" },
-  },
-});
-
-const Page = styled("div", {
-  base: {
-    flex: 1,
-    minHeight: 0,
-    display: "flex",
-    "& > *": { flex: 1, minWidth: 0 },
-  },
-});
-
-/** The channel list in columns: a wide part fills its width, not one long strip */
-const ListColumns = styled("div", {
-  base: {
-    minHeight: 0,
-    display: "flex",
-    flexDirection: "column",
-    overflow: "hidden",
-    "--z-voice-panel-space": "0px",
-    "--z-update-row-space": "0px",
-    "& > *": { flex: 1, minHeight: 0, width: "100% !important" },
-    "& [data-channel-list-body], & [data-scroll-list]": {
-      columnWidth: "230px",
-      columnGap: "12px",
+  "&[data-across]": { cursor: "row-resize" },
+  "&[data-across]::after": { width: "44px", height: "3px" },
+  "[data-arranging] &": {
+    "&::after": {
+      background: "color-mix(in srgb, var(--z-accent) 60%, transparent)",
     },
   },
-});
-
-const membersClass = css({
-  minHeight: 0,
-  overflowY: "auto",
-  "& > *": { columnWidth: "220px", columnGap: "12px" },
-});
-
-const Empty = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "8px",
-    padding: "16px",
-    color: "var(--z-fg-muted)",
-    fontSize: "13px",
-    textAlign: "center",
+  "&:hover::after, &:focus-visible::after": {
+    background: "var(--z-accent) !important",
   },
 });
 
-const linkButton = css({
-  all: "unset",
-  position: "relative",
-  cursor: "pointer",
-  color: "var(--z-accent-text, var(--z-accent))",
-  fontWeight: 600,
-  fontSize: "13px",
-  _hover: { textDecoration: "underline" },
-  _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
-});
-
-const Picker = styled("div", {
-  base: { minHeight: 0, display: "flex", flexDirection: "column" },
-});
-
-const PickerTop = styled("div", {
-  base: {
-    flexShrink: 0,
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "10px 12px",
-    color: "var(--z-fg-muted)",
-    borderBottom: "1px solid var(--z-border-subtle)",
-  },
-});
-
-const searchField = css({
-  flex: 1,
-  minWidth: 0,
-  height: "34px",
-  paddingInline: "10px",
-  borderRadius: "var(--z-radius-sm, 6px)",
-  border: "1px solid var(--z-border-subtle)",
-  background: "var(--z-bg-input, var(--z-bg-chat))",
-  color: "var(--z-fg-primary)",
-  fontSize: "14px",
+const coverClass = css({
+  position: "absolute",
+  boxSizing: "border-box",
+  display: "flex",
+  alignItems: "flex-start",
+  gap: "6px",
+  padding: "1px 8px",
+  borderRadius: "var(--z-radius-md, 10px)",
+  border: "1px solid transparent",
+  cursor: "grab",
   outline: "none",
-  _focusVisible: { borderColor: "var(--z-focus, var(--z-accent))" },
-});
-
-const pickerList = css({
-  flex: 1,
-  minHeight: 0,
-  padding: "8px 10px 12px",
-  columnWidth: "260px",
-  columnGap: "14px",
-});
-
-const Group = styled("div", {
-  base: { breakInside: "avoid", marginBottom: "10px" },
-});
-
-const GroupHead = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "4px 6px",
-    fontSize: "12px",
-    fontWeight: 700,
-    color: "var(--z-fg-muted)",
+  touchAction: "none",
+  userSelect: "none",
+  background: "color-mix(in srgb, var(--z-bg-frame) 55%, transparent)",
+  "&[data-widget]": {
+    paddingBlock: "6px",
+    background: "color-mix(in srgb, var(--z-bg-frame) 25%, transparent)",
   },
+  "&[data-low]": { alignItems: "center", paddingBlock: 0 },
+  _hover: {
+    background: "color-mix(in srgb, var(--z-bg-frame) 40%, transparent)",
+  },
+  "&[data-widget]:hover": {
+    background: "color-mix(in srgb, var(--z-bg-frame) 10%, transparent)",
+  },
+  _focusVisible: { borderColor: "var(--z-accent)" },
+  "&[data-carried]": { opacity: 0, cursor: "grabbing" },
 });
 
-const pickRow = css({
-  all: "unset",
-  position: "relative",
-  cursor: "pointer",
+const chipTitle = css({
+  minWidth: 0,
   boxSizing: "border-box",
   display: "flex",
   alignItems: "center",
-  gap: "8px",
-  width: "100%",
-  height: "32px",
-  paddingInline: "8px",
-  borderRadius: "var(--z-radius-sm, 6px)",
+  gap: "7px",
+  height: "28px",
+  paddingInline: "10px",
+  borderRadius: "var(--z-radius-sm, 8px)",
+  border: "1px solid var(--z-border-strong)",
+  background: "var(--z-bg-raised)",
+  color: "var(--z-fg-primary)",
+  fontSize: "13px",
+  fontWeight: 600,
+});
+
+const tool = css({
+  all: "unset",
+  position: "relative",
+  flexShrink: 0,
+  boxSizing: "border-box",
+  cursor: "pointer",
+  display: "grid",
+  placeItems: "center",
+  width: "28px",
+  height: "28px",
+  borderRadius: "var(--z-radius-sm, 8px)",
+  border: "1px solid var(--z-border-strong)",
+  background: "var(--z-bg-raised)",
   color: "var(--z-fg-secondary)",
-  fontSize: "14px",
-  "& > span": {
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-  },
+  "--z-icon-color": "currentColor",
+  "&[data-danger]": { color: "var(--z-danger)" },
   _hover: {
-    background: "var(--z-nav-hover, var(--z-hover))",
-    color: "var(--z-fg-primary)",
+    background:
+      "linear-gradient(var(--z-nav-hover), var(--z-nav-hover)), var(--z-bg-raised)",
   },
+  _active: { transform: "scale(.98)" },
   _focusVisible: { outline: "2px solid var(--z-focus, var(--z-accent))" },
+});
+
+const handClass = css({
+  position: "fixed",
+  top: 0,
+  left: 0,
+  zIndex: 200,
+  boxSizing: "border-box",
+  display: "flex",
+  alignItems: "center",
+  gap: "10px",
+  overflow: "hidden",
+  pointerEvents: "none",
+  borderRadius: "var(--z-radius-md, 10px)",
+  border: "1px solid var(--z-accent)",
+  background: "var(--z-bg-sidebar)",
+  boxShadow: "0 12px 30px rgba(0, 0, 0, .4)",
+  color: "var(--z-fg-primary)",
+  fontSize: "15px",
+  fontWeight: 600,
+  "&:not(:has([data-part-body]))": {
+    paddingInline: "16px",
+    background: "var(--z-bg-raised)",
+  },
+  "& > [data-part-body]": { alignSelf: "stretch" },
 });

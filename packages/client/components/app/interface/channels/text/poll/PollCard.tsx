@@ -412,7 +412,8 @@ const Bar = styled("span", {
     transition: "inline-size var(--z-motion-base) var(--z-ease-standard)",
     "&[data-mine='true']": { background: "var(--z-accent-muted)" },
     "&[data-winner]": {
-      background: "color-mix(in srgb, var(--z-status-success) 22%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-status-success) 22%, transparent)",
     },
     "@media (prefers-reduced-motion: reduce)": { transition: "none" },
   },
@@ -500,7 +501,9 @@ const Footer = styled("div", {
 
 const Status = styled("span", {
   base: {
-    flex: "1 1 120px",
+    // stays one line; the buttons go under it where both do not fit
+    flex: "1 0 auto",
+    maxWidth: "100%",
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",

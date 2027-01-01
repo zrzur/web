@@ -24,3 +24,8 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `call-mic.svg`, `call-headphones.svg`, `call-camera.svg`, `call-share.svg`, `call-answer.svg`, `call-end.svg`, `call-lock.svg`, `call-lock-open.svg`: the buttons of a call, solid shapes with 2 px strokes that stay clear at a glance; the line icons stay for menus and settings.
 - `call-mic-off.svg`, `call-headphones-off.svg`, `call-camera-off.svg`: the same shapes with a slash and a gap beside it (a mask, always called `cut`).
 - `activities.svg`: a rounded gamepad with a round stick and two dots, for activities (games and watching together in a call or chat); the same drawing as in the desktop app.
+- `call-activities.svg`: the same gamepad filled, for the games button among the buttons of a call.
+- `call-sound.svg`: two filled notes, for the soundboard button among the buttons of a call.
+- `arrow-clockwise.svg`, `arrow-counter-clockwise.svg`, `arrows-clockwise.svg`: one open ring of one line with its arrowhead, for trying again, turning back and syncing; the upstream drawings broke half the ring into dashes, which read as loading.
+- `arrow-square-out.svg`: one arrow up and out, for what opens elsewhere (the name stays); with its box it was three loose lines at 16 px.
+- `clock-counter-clockwise.svg`, `magnifying-glass-plus.svg`, `magnifying-glass-minus.svg`, `circle-half.svg`: whole lines in place of dashes and hatching, which blur at 16 px.

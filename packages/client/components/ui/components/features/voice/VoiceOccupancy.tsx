@@ -4,7 +4,7 @@ import { voiceOccupancy } from "@revolt/rtc/moderation";
 import type { Channel } from "@zrzur/sdk/solid";
 import { Show } from "solid-js";
 
-/** Two digits, like Discord's "01 | 07" user limit pill */
+/** Two digits beside a limit, like Discord's "01 | 07"; alone it is a plain 1 */
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
@@ -31,7 +31,11 @@ export function VoiceOccupancy(props: { channel: Channel }) {
         }
         aria-label={t`Participants`}
       >
-        <span>{pad(occupancy().count)}</span>
+        <span>
+          {occupancy().maximum !== undefined
+            ? pad(occupancy().count)
+            : occupancy().count}
+        </span>
         <Show when={occupancy().maximum !== undefined}>
           <span>{pad(occupancy().maximum!)}</span>
         </Show>

@@ -6,6 +6,7 @@
 import { useNavigate } from "@solidjs/router";
 
 import { useState } from "@revolt/state";
+import { giveHalf } from "@revolt/state/stores/screenGrid";
 import {
   sidePartId,
   updatePart,
@@ -27,17 +28,7 @@ export function useOpenBeside() {
       if (!id) return state.screenLayout.setParts(next);
       // half the window: as tall as all the other parts together (a
       // video in half the screen, not in a strip)
-      const side = next.find((part) => part.id === id)!;
-      const others = next
-        .filter((part) => part.id !== id && !part.folded)
-        .reduce((sum, part) => sum + part.size, 0);
-      state.screenLayout.setParts(
-        updatePart(next, id, {
-          path,
-          folded: false,
-          size: Math.max(side.size, others || side.size),
-        }),
-      );
+      state.screenLayout.setParts(giveHalf(updatePart(next, id, { path }), id));
       return;
     }
     if (tabs?.enabled() && tabs.openPath(path)) return;

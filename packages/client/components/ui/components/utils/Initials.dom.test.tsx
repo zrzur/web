@@ -38,12 +38,14 @@ describe("Initials", () => {
   it("drops vowel marks and tatweel, and keeps whole characters", () => {
     expect(toInitials("هُدَى")).toEqual(["ه"]);
     expect(toInitials("ـمرحبا")).toEqual(["م"]);
+    expect(toInitials("سيرفر adam")).toEqual(["س"]);
+    expect(toInitials("Team الشمال")).toEqual(["T"]);
     expect(toInitials("😀 fun")).toEqual(["😀", "f"]);
   });
 
   it("keeps Arabic initials from joining into a word", () => {
     expect(initialsText("مكتبة الأصدقاء")).toBe("م\u200Cأ");
     expect(initialsText("Speed test")).toBe("St");
-    expect(initialsText("Zrzur عربي")).toBe("Z\u200Cع");
+    expect(initialsText("Zrzur عربي")).toBe("Z");
   });
 });

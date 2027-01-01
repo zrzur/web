@@ -126,7 +126,7 @@ const REASONS: readonly ImportFailure[] = [
 ];
 
 /** The API error inside whatever a failed request threw */
-function apiError(error: unknown): { type?: string; reason?: string } {
+export function apiError(error: unknown): { type?: string; reason?: string } {
   let current = error as Record<string, unknown> | undefined;
   for (let depth = 0; depth < 4 && current; depth++) {
     if (typeof current.type === "string")
