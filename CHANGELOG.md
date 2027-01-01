@@ -16,6 +16,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- The drawings of server tag badges load with the first badge somebody sees, not with the app.
 - The mark of every status is a full dot, as in the desktop app.
 - Icons: trying again, turning back, syncing, history, zooming in and out, light and dark, and "opens elsewhere" are drawn anew with whole lines; the old ones broke into dashes at small sizes.
 - Solid buttons and the corners of mentions look as in the desktop app.
