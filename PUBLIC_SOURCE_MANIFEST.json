@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "70708364bb1dd91ce28f5bda4d4cac0739d06401219f66146e41efc1e14fedf7",
-      "bytes": 315368,
+      "sha256": "d05a225275d656539c125f123182d6dfb02897bcf72f9958c99e902fe9026527",
+      "bytes": 315515,
       "category": "public-documentation"
     },
     {
@@ -9484,8 +9484,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/TextEmbed.tsx",
-      "sha256": "b01517a04ae33a755d95178a28db5c0079e05f9ab2fde2235a2ce1dd56685424",
-      "bytes": 21143,
+      "sha256": "a85a880cf98af16d5563e465caa9f37dae1280e739042030e57874978ae117d1",
+      "bytes": 21988,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10522,8 +10522,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/VoiceChannelPreview.tsx",
-      "sha256": "633df25d140928d611e8960c4e10044329ccb801de9b1a8ac6093e280cfba349",
-      "bytes": 7939,
+      "sha256": "17e1b0a6163409c5369e0ff801c0c872b8dc80e58b6b677934eaea87fddce580",
+      "bytes": 8213,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10600,8 +10600,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/ParticipantTile.tsx",
-      "sha256": "4620cbe6874265c1e55233f7ded22c65d5111ab553a51fb43c65ecccff2a25ea",
-      "bytes": 20980,
+      "sha256": "21d306b9c064c9f92505c4cb077c3ed57c2f5824053997c4f78d010926d80b99",
+      "bytes": 21716,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39826,8 +39826,8 @@
     },
     {
       "path": "packages/client/src/interface/Home.tsx",
-      "sha256": "ddd9f923ff56a9df87d92ca5bb2fb936dda576331da8a79e4b33c247782f652f",
-      "bytes": 24863,
+      "sha256": "0759259b47f5709d6c9f758e6c0e714969215956ee7a066f012d1b15bcabf459",
+      "bytes": 25168,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42106,8 +42106,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/HomeSidebar.tsx",
-      "sha256": "e9797abb1bb492c0f0e60a50b791e2e64ef66a3b245e4f4406be8148051fec51",
-      "bytes": 20855,
+      "sha256": "08651f424a7fe322493a3078391743dd2dac82436282a7c07dc87366092655d3",
+      "bytes": 22568,
       "category": "product-source-or-build-manifest"
     },
     {
