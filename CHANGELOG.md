@@ -23,6 +23,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- A bot's card fits a small room, such as the chat beside a call: the picture stands beside the title, fields are as wide as their words, the progress bar keeps both times, and a row of emoji buttons stays on one line.
+- Name styles show in replies, in forum posts, under a voice room and on the tiles of a call too.
 - The games and soundboard buttons of the small voice panel are filled like the ones beside them.
 - A server named in two scripts shows letters of one: «س», not «سa».
 - The games button of a call is filled like the buttons beside it.

@@ -47,8 +47,10 @@ const Segments = styled("div", {
     gridTemplateColumns: "repeat(14, minmax(0, 1fr))",
     gap: "3px",
     alignItems: "center",
-    // the segments stay pills, not dots, on a narrow card
-    minWidth: "min(235px, 55vw)",
+    // their full width where there is room, smaller in a small room (the
+    // total time was cut off in the chat beside a call)
+    width: "235px",
+    minWidth: "84px",
   },
 });
 

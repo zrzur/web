@@ -57,6 +57,14 @@ export function FirstLine(props: { post: Channel; message?: Message }) {
                 <Username
                   colour={message().roleColour ?? undefined}
                   username={message().username}
+                  userStyle={
+                    message().masquerade ? undefined : message().author?.style
+                  }
+                  roleStyle={
+                    message().masquerade
+                      ? undefined
+                      : message().member?.nameStyleRole?.nameStyle
+                  }
                 />
               </Name>
               <Show

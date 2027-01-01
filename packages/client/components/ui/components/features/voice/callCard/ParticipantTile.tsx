@@ -38,6 +38,7 @@ import {
   qualityLevel,
 } from "@revolt/rtc/callHealth";
 
+import { VoiceName } from "../VoiceName";
 import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 import { VoiceStatefulUserIcons } from "../VoiceStatefulUserIcons";
 import { hideOwnCamera } from "./callView";
@@ -298,7 +299,12 @@ export function ParticipantTile(props: TileProps) {
         <Overlay showOnHover={isScreenShare()}>
           <OverlayInner>
             <OverflowingText dir="auto">
-              {member()?.displayName ?? user().username}
+              <VoiceName
+                plate
+                name={member()?.displayName ?? user().username}
+                user={user().user}
+                member={member()}
+              />
             </OverflowingText>
             <Row gap="md">
               <Show when={!isScreenShare() && qualityLevel(quality()).warn}>
