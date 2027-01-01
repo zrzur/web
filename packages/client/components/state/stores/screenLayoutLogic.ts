@@ -1,38 +1,45 @@
 /**
- * Screen layout (proposal 0038): the window in parts on top of each other,
- * for a screen turned on its side or any tall window. Off unless the person
- * turns it on. Pure logic here; the store (ScreenLayout.ts) keeps it on this
- * device, the parts are drawn by src/interface/screenLayout.
+ * Screen layout (proposal 0038): the window in parts, in rows from top to
+ * bottom with up to four beside each other, for a screen turned on its side
+ * or any tall window. Off unless the person turns it on. Pure logic here
+ * (the rows themselves: screenGrid.ts); the store (ScreenLayout.ts) keeps it
+ * on this device, the parts are drawn by src/interface/screenLayout.
+ *
+ * The same rules as the desktop app (ui/settings/screen_layout.rs), less its
+ * chat tower and its memory per screen: a browser does not say which screen
+ * it is on.
  */
+import { split, tidy } from "./screenGrid";
+import {
+  type Part,
+  type PartKind,
+  MAX_PARTS,
+  MAX_ROWS,
+  MAX_SHORTCUTS,
+  PART_KINDS,
+  makePart as make,
+  ownFile,
+  partId,
+} from "./screenPart";
 
-/** When the parts are used: never, always, or while the window is tall */
+export {
+  type Part,
+  type PartKind,
+  MAX_CELLS,
+  MAX_PARTS,
+  MAX_ROWS,
+  MAX_SHORTCUTS,
+  MIN_PARTS,
+  PART_KINDS,
+  partId,
+  wideOf,
+} from "./screenPart";
+
 /**
- * Off, or on: the parts follow the window by themselves, drawn while it is
- * tall (a screen on its side) and gone while it is wide (Maher, 2026-12-13:
- * "Always" kept a wide window in parts with no clear way out)
+ * Off; on while the window is tall (it follows a screen turned on its
+ * side by itself); or on whatever the window's shape
  */
-export type ScreenLayoutMode = "off" | "auto";
-
-/**
- * What one part shows:
- * - `here`: the place you are (the page links and the sidebar lead to); always one
- * - `place`: a place of its own, kept there (a channel of any server, a
- *   conversation, a voice room, Friends…); links inside it stay inside it
- * - `channels`: the channel list of the server you are in
- * - `members`: who is in the channel you are in
- * - `call`: the call you are in: who speaks, who is muted, your own controls
- *   (the overlay's voice widget, for a screen beside the game)
- */
-export type PartKind = "here" | "place" | "channels" | "members" | "call";
-
-/** Every kind, in the order the menu offers them */
-export const PART_KINDS: PartKind[] = [
-  "here",
-  "place",
-  "channels",
-  "members",
-  "call",
-];
+export type ScreenLayoutMode = "off" | "auto" | "always";
 
 /** How large the parts draw their text and pictures */
 export type TextSize = "normal" | "large" | "larger";
@@ -40,19 +47,8 @@ export type TextSize = "normal" | "large" | "larger";
 /** The zoom of each text size */
 export const TEXT_ZOOM: Record<TextSize, number> = {
   normal: 1,
-  large: 1.12,
-  larger: 1.25,
-};
-
-export type Part = {
-  id: string;
-  kind: PartKind;
-  /** the address a `place` part shows */
-  path?: string;
-  /** share of the height, any positive number (the parts are weighed together) */
-  size: number;
-  /** folded to its title bar */
-  folded?: boolean;
+  large: 1.15,
+  larger: 1.3,
 };
 
 /** A setup the person saved: parts and text size, under a name of theirs */
@@ -70,60 +66,54 @@ export type ScreenLayoutState = {
   text?: TextSize;
   /** saved setups ("Stream", "Moderation"), proposal 0040 */
   setups?: Setup[];
+  /** the ready arrangement in use; `own` for one built by hand */
+  arrangement: ArrangementId;
+  /** the parts each arrangement had when it was left */
+  kept?: Partial<Record<ArrangementId, Part[]>>;
 };
 
 /** Most setups kept, and the longest name */
 export const MAX_SETUPS = 6;
 export const MAX_SETUP_NAME = 32;
 
-/** Fewest and most parts */
-export const MIN_PARTS = 2;
-export const MAX_PARTS = 4;
-/** Smallest share a part keeps while dragged (of 100) */
-export const MIN_SIZE = 6;
+/** A window at least 1.2 times as high as wide counts as tall */
+export const TALL_QUERY = "(max-aspect-ratio: 5/6)";
 
-/** A window this tall and this much taller than wide counts as tall */
-export const TALL_QUERY = "(min-height: 900px) and (max-aspect-ratio: 5/6)";
+/** The ready arrangements, in the order the settings show them */
+export const ARRANGEMENTS = [
+  "gamer",
+  "two",
+  "streamer",
+  "reader",
+  "own",
+] as const;
+export type ArrangementId = (typeof ARRANGEMENTS)[number];
 
-/** The ready arrangements */
-export type PresetId = "chat" | "rooms" | "call" | "stream";
-
-let counter = 0;
-/** A new id for a part (unique enough on one device) */
-export const partId = () =>
-  `p${Date.now().toString(36)}${(counter++).toString(36)}`;
-
-const make = (kind: PartKind, size: number, path?: string): Part => ({
-  id: partId(),
-  kind,
-  size,
-  ...(path ? { path } : {}),
-});
-
-/**
- * The ready arrangements: the channel list over where you are and who is
- * there; where you are with a second place under it; a call in the middle
- * with its people above and the server's chat below; for streaming beside
- * the game, the call on top (who speaks), the chat under it and the channel
- * list at the bottom
- */
-export function preset(id: PresetId, second?: string): Part[] {
+/** An arrangement as it is before anyone changes it (`second`: a place to keep) */
+export function fresh(id: ArrangementId, second?: string): Part[] {
   switch (id) {
-    case "rooms":
-      return [make("here", 46), make("place", 38, second), make("members", 16)];
-    case "call":
-      return [make("members", 18), make("here", 50), make("place", 32, second)];
-    case "stream":
-      return [make("call", 22), make("here", 56), make("channels", 22)];
-    case "chat":
-    default:
-      return [make("channels", 24), make("here", 52), make("members", 24)];
+    // the call's stage over its chat; where you are folded under them
+    case "gamer":
+      return [
+        make("stage", 54),
+        make("callchat", 40),
+        { ...make("here", 6), folded: true },
+      ];
+    case "two":
+      return [make("here", 50), make("place", 50, second)];
+    case "streamer":
+      return [make("call", 20), make("mentions", 24), make("here", 56)];
+    case "reader":
+      return [make("channels", 34), make("here", 66)];
+    case "own":
+      return [make("chips", 5), make("here", 95)];
   }
 }
 
 export const defaultScreenLayout = (): ScreenLayoutState => ({
   mode: "off",
-  parts: preset("chat"),
+  parts: fresh("own"),
+  arrangement: "own",
 });
 
 /** Only places inside the app: a path starting with one slash */
@@ -135,56 +125,90 @@ const cleanPath = (path: unknown) =>
     : undefined;
 
 /**
- * Whatever was saved, as a layout that works: known kinds, two to four
- * parts, exactly one `here`, sizes positive
+ * The parts as they may be drawn: known kinds, exactly one `here` (first if
+ * it was lost), one to twelve parts in at most eight rows, sizes sound, only
+ * places inside the app and pictures of our own. Parts saved before rows
+ * existed read as one part a row.
  */
+export function cleanParts(input: unknown): Part[] {
+  const ids = new Set<string>();
+  let here = false;
+  let parts = (Array.isArray(input) ? (input as Partial<Part>[]) : []).flatMap(
+    (raw): Part[] => {
+      if (!raw || typeof raw !== "object") return [];
+      const kind = raw.kind as PartKind;
+      if (!PART_KINDS.includes(kind)) return [];
+      // one `here`, the first kept
+      if (kind === "here") {
+        if (here) return [];
+        here = true;
+      }
+      const id =
+        typeof raw.id === "string" && raw.id && !ids.has(raw.id)
+          ? raw.id
+          : partId();
+      ids.add(id);
+      const path = kind === "place" ? cleanPath(raw.path) : undefined;
+      const items =
+        kind === "shortcuts" && Array.isArray(raw.items)
+          ? [...new Set(raw.items.flatMap((item) => cleanPath(item) ?? []))]
+          : [];
+      return [
+        {
+          id,
+          kind,
+          size: raw.size as number,
+          ...(path ? { path } : {}),
+          ...(raw.folded === true ? { folded: true } : {}),
+          ...(raw.beside === true ? { beside: true } : {}),
+          ...(raw.wide === undefined ? {} : { wide: raw.wide }),
+          ...(items.length ? { items: items.slice(0, MAX_SHORTCUTS) } : {}),
+          ...(kind === "picture" && ownFile(raw.file)
+            ? { file: raw.file }
+            : {}),
+        },
+      ];
+    },
+  );
+  if (!here) parts = [make("here", 50), ...parts];
+  // too many: drop from the end, never "where I am"
+  while (parts.length > MAX_PARTS)
+    parts.splice(
+      parts.findLastIndex((part) => part.kind !== "here"),
+      1,
+    );
+  return tidy(parts);
+}
+
+const isArrangement = (id: unknown): id is ArrangementId =>
+  ARRANGEMENTS.includes(id as ArrangementId);
+
+/** Whatever was saved, as a layout that works */
 export function cleanScreenLayout(input: unknown): ScreenLayoutState {
   const raw = (input ?? {}) as Partial<ScreenLayoutState>;
   const mode: ScreenLayoutMode =
-    // "tall" (the old "Always") is on and follows the window now
-    (raw.mode as string) === "tall" || raw.mode === "auto" ? "auto" : "off";
-  const kinds = PART_KINDS;
+    raw.mode === "always"
+      ? "always"
+      : // "tall" (an old "Always") has followed the window since
+        (raw.mode as string) === "tall" || raw.mode === "auto"
+        ? "auto"
+        : "off";
   const text: TextSize | undefined =
     raw.text === "large" || raw.text === "larger" ? raw.text : undefined;
-  let parts: Part[] = (Array.isArray(raw.parts) ? raw.parts : [])
-    .filter(
-      (part): part is Part =>
-        !!part && typeof part === "object" && kinds.includes(part.kind),
-    )
-    .slice(0, MAX_PARTS)
-    .map((part) => ({
-      id: typeof part.id === "string" && part.id ? part.id : partId(),
-      kind: part.kind,
-      size:
-        typeof part.size === "number" && part.size > 0 && part.size < 10000
-          ? part.size
-          : 30,
-      ...(part.kind === "place" && cleanPath(part.path)
-        ? { path: cleanPath(part.path) }
-        : {}),
-      ...(part.folded ? { folded: true } : {}),
-    }));
-  // one `here`, the first kept
-  let seen = false;
-  parts = parts.filter((part) =>
-    part.kind === "here" ? (seen ? false : (seen = true)) : true,
-  );
-  if (!seen) parts.unshift(make("here", 50));
-  parts = parts.slice(0, MAX_PARTS);
-  if (!parts.some((part) => part.kind === "here")) parts[0] = make("here", 50);
-  if (parts.length < MIN_PARTS)
-    return { mode, parts: preset("chat"), ...(text ? { text } : {}) };
-  // ids unique
-  const ids = new Set<string>();
-  parts = parts.map((part) =>
-    ids.has(part.id) ? { ...part, id: partId() } : (ids.add(part.id), part),
-  );
   const setups = cleanSetups(raw.setups);
+  const kept: ScreenLayoutState["kept"] = {};
+  for (const [id, parts] of Object.entries(raw.kept ?? {}))
+    if (isArrangement(id) && Array.isArray(parts)) kept[id] = cleanParts(parts);
   return {
     mode,
-    parts,
+    // (a layout from before the arrangements was built by hand)
+    arrangement: isArrangement(raw.arrangement) ? raw.arrangement : "own",
+    parts: cleanParts(
+      Array.isArray(raw.parts) && raw.parts.length ? raw.parts : fresh("own"),
+    ),
     ...(text ? { text } : {}),
     ...(setups.length ? { setups } : {}),
+    ...(Object.keys(kept).length ? { kept } : {}),
   };
 }
 
@@ -205,12 +229,13 @@ function cleanSetups(input: unknown): Setup[] {
         ? raw.id
         : partId();
     seen.add(id);
-    const clean = cleanScreenLayout({ parts: raw.parts, text: raw.text });
     setups.push({
       id,
       name,
-      parts: clean.parts,
-      ...(clean.text ? { text: clean.text } : {}),
+      parts: cleanParts(raw.parts),
+      ...(raw.text === "large" || raw.text === "larger"
+        ? { text: raw.text }
+        : {}),
     });
     if (setups.length >= MAX_SETUPS) break;
   }
@@ -273,7 +298,48 @@ export function removeSetup(
 
 /** Whether the parts are drawn now */
 export const layoutActive = (mode: ScreenLayoutMode, tallWindow: boolean) =>
-  mode === "auto" && tallWindow;
+  mode === "always" || (mode === "auto" && tallWindow);
+
+/**
+ * Switch to a ready arrangement, and on: the parts (and sizes) of the one
+ * left are kept, the one picked comes back as it was left, or fresh
+ */
+export function pickArrangement(
+  state: ScreenLayoutState,
+  id: ArrangementId,
+): ScreenLayoutState {
+  const on = state.mode === "off" ? { ...state, mode: "auto" as const } : state;
+  if (state.arrangement === id) return on;
+  const second = state.parts.find((part) => part.kind === "place")?.path;
+  return {
+    ...on,
+    arrangement: id,
+    kept: { ...state.kept, [state.arrangement]: state.parts },
+    parts: state.kept?.[id] ?? (id === "own" ? state.parts : fresh(id, second)),
+  };
+}
+
+/** Arranging starts: the parts are on, whatever the window's shape */
+export const modeToArrange = (
+  mode: ScreenLayoutMode,
+  tallWindow: boolean,
+): ScreenLayoutMode => (tallWindow && mode !== "always" ? "auto" : "always");
+
+/** The picture copies some arrangement, setup or kept one still shows */
+export function picturesUsed(state: ScreenLayoutState): Set<string> {
+  const all = [
+    state.parts,
+    ...Object.values(state.kept ?? {}),
+    ...(state.setups ?? []).map((setup) => setup.parts),
+  ].flat();
+  return new Set(all.flatMap((part) => part.file ?? []));
+}
+
+/** A place chosen or taken back; no more than MAX_SHORTCUTS */
+export function toggleShortcut(items: string[], path: string): string[] {
+  if (items.includes(path)) return items.filter((item) => item !== path);
+  return items.length < MAX_SHORTCUTS ? [...items, path] : items;
+}
 
 /** Change one part (its kind, place, size or fold) */
 export function updatePart(
@@ -285,6 +351,8 @@ export function updatePart(
     if (part.id !== id) return part;
     const next = { ...part, ...change };
     if (next.kind !== "place") delete next.path;
+    if (next.kind !== "shortcuts") delete next.items;
+    if (next.kind !== "picture") delete next.file;
     return next;
   });
 }
@@ -301,105 +369,49 @@ export function setKind(
 ): Part[] {
   const target = parts.find((part) => part.id === id);
   if (!target) return parts;
-  if (kind === "here" && target.kind !== "here") {
-    return parts.map((part) => {
-      if (part.id === id) {
-        const { path: _path, ...rest } = part;
-        return { ...rest, kind: "here" };
-      }
-      if (part.kind === "here")
-        return {
-          ...part,
+  const shown = {
+    kind,
+    path: kind === "place" ? (path ?? target.path) : undefined,
+  };
+  if (kind === target.kind) return updatePart(parts, id, shown);
+  // the place you are never disappears: it changes with the part that was
+  // `here`, or moves to the next one
+  const other =
+    kind === "here"
+      ? parts.find((part) => part.kind === "here")
+      : target.kind === "here"
+        ? parts.find((part) => part.id !== id)
+        : undefined;
+  if (target.kind === "here" && !other) return parts;
+  const next = updatePart(parts, id, shown);
+  if (!other) return next;
+  return updatePart(
+    next,
+    other.id,
+    kind === "here"
+      ? {
           kind: target.kind,
-          ...(target.path ? { path: target.path } : {}),
-        };
-      return part;
-    });
-  }
-  if (target.kind === "here" && kind !== "here") {
-    // the place you are moves to the next part: it never disappears
-    const other = parts.find((part) => part.id !== id)!;
-    return parts.map((part) => {
-      if (part.id === id)
-        return { ...part, kind, ...(kind === "place" && path ? { path } : {}) };
-      if (part.id === other.id) {
-        const { path: _path, ...rest } = part;
-        return { ...rest, kind: "here" };
-      }
-      return part;
-    });
-  }
-  return updatePart(parts, id, { kind, ...(kind === "place" ? { path } : {}) });
-}
-
-/** Split a part in two: the new half under it shows `kind` */
-export function splitPart(
-  parts: Part[],
-  id: string,
-  kind: PartKind = "members",
-  path?: string,
-): Part[] {
-  if (parts.length >= MAX_PARTS) return parts;
-  const at = parts.findIndex((part) => part.id === id);
-  if (at < 0) return parts;
-  const half = parts[at].size / 2;
-  const next = [...parts];
-  next[at] = { ...parts[at], size: half, folded: false };
-  next.splice(at + 1, 0, make(kind === "here" ? "members" : kind, half, path));
-  return next;
-}
-
-/** Remove a part; its height goes to the one before it. Never the place you are. */
-export function removePart(parts: Part[], id: string): Part[] {
-  if (parts.length <= MIN_PARTS) return parts;
-  const at = parts.findIndex((part) => part.id === id);
-  if (at < 0 || parts[at].kind === "here") return parts;
-  const next = parts.filter((part) => part.id !== id);
-  const heir = Math.max(0, at - 1);
-  next[heir] = { ...next[heir], size: next[heir].size + parts[at].size };
-  return next;
-}
-
-/** Move a part one place up (-1) or down (1) */
-export function movePart(parts: Part[], id: string, by: -1 | 1): Part[] {
-  const at = parts.findIndex((part) => part.id === id);
-  const to = at + by;
-  if (at < 0 || to < 0 || to >= parts.length) return parts;
-  const next = [...parts];
-  [next[at], next[to]] = [next[to], next[at]];
-  return next;
-}
-
-/**
- * Drag the line under part `index`: `delta` is a share of the whole height
- * (of 100). Both neighbours keep at least MIN_SIZE.
- */
-export function resizeAt(parts: Part[], index: number, delta: number): Part[] {
-  if (index < 0 || index >= parts.length - 1) return parts;
-  const total = parts.reduce((sum, part) => sum + part.size, 0) || 1;
-  const scale = total / 100;
-  const a = parts[index].size;
-  const b = parts[index + 1].size;
-  const least = MIN_SIZE * scale;
-  const nextA = Math.max(least, Math.min(a + b - least, a + delta * scale));
-  const next = [...parts];
-  next[index] = { ...parts[index], size: nextA, folded: false };
-  next[index + 1] = { ...parts[index + 1], size: a + b - nextA, folded: false };
-  return next;
+          path: target.path,
+          items: target.items,
+          file: target.file,
+        }
+      : { kind: "here" },
+  );
 }
 
 /**
  * Split view on a tall window (proposal 0040): the side tab shows in the
  * first `place` part. With none, the part where you are is split and the
- * new half under it shows the side tab; with four parts already, the last
+ * new half under it shows the side tab; with no place left, the last
  * part that is not where you are shows it instead.
  */
 export function withSidePart(parts: Part[], path: string): Part[] {
   if (parts.some((part) => part.kind === "place")) return parts;
   const here = parts.find((part) => part.kind === "here");
-  if (parts.length < MAX_PARTS && here)
-    return splitPart(parts, here.id, "place", path);
-  const last = [...parts].reverse().find((part) => part.kind !== "here");
+  const rows = parts.filter((part) => !part.beside).length;
+  if (parts.length < MAX_PARTS && rows < MAX_ROWS && here)
+    return split(parts, here.id, "place", path);
+  const last = parts.findLast((part) => part.kind !== "here");
   return last ? setKind(parts, last.id, "place", path) : parts;
 }
 

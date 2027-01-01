@@ -182,7 +182,8 @@ export const mention = cva({
     display: "inline-flex",
 
     fontWeight: 600,
-    borderRadius: "var(--borderRadius-lg)",
+    // the text backgrounds' one corner, as on the desktop
+    borderRadius: "4px",
 
     color: "var(--z-mention-text, var(--md-sys-color-on-primary-container))",
     background: "var(--z-mention-pill, var(--md-sys-color-primary-container))",

@@ -4,7 +4,7 @@
  */
 export const hugeiconsMap = {
   cloud: "CloudIcon",
-  // house and the call-* icons: Zrzur's own (hugeicons/ZRZUR-OWN.md)
+  // house, the arrows-in-a-ring, arrow-square-out and the call-* icons: Zrzur's own (hugeicons/ZRZUR-OWN.md)
   users: "UserMultipleIcon",
   "users-three": "UserGroupIcon",
   "gear-six": "Settings01Icon",
@@ -71,7 +71,6 @@ export const hugeiconsMap = {
   "arrows-in-line-vertical": "ArrowShrinkIcon",
   "arrows-out": "FullScreenIcon",
   "arrows-in": "MinimizeScreenIcon",
-  "arrow-square-out": "LinkSquare02Icon",
   notebook: "NotebookIcon",
   "file-text": "File02Icon",
   tray: "InboxIcon",
@@ -109,11 +108,7 @@ export const hugeiconsMap = {
   palette: "PaintBoardIcon",
   "sign-out": "Logout01Icon",
   "sign-in": "Login01Icon",
-  "arrow-clockwise": "RotateCwIcon",
-  "arrows-clockwise": "RefreshIcon",
   question: "HelpCircleIcon",
-  "magnifying-glass-plus": "ZoomInAreaIcon",
-  "magnifying-glass-minus": "ZoomOutAreaIcon",
   "hand-waving": "WavingHand01Icon",
   leaf: "Leaf01Icon",
   sun: "Sun03Icon",
@@ -129,11 +124,9 @@ export const hugeiconsMap = {
   funnel: "FilterIcon",
   "floppy-disk": "FloppyDiskIcon",
   "cloud-arrow-down": "CloudDownloadIcon",
-  "clock-counter-clockwise": "TimeHalfPassIcon",
   play: "PlayIcon",
   pause: "PauseIcon",
   stop: "StopIcon",
-  "arrow-counter-clockwise": "RotateCcwIcon",
   shield: "Shield01Icon",
   "seal-check": "CheckmarkBadge01Icon",
   "user-gear": "UserSettings01Icon",
@@ -177,7 +170,6 @@ export const hugeiconsMap = {
   "text-aa": "TextFontIcon",
   "person-arms-spread": "AccessibilityIcon",
   moon: "Moon02Icon",
-  "circle-half": "ContrastIcon",
   "sort-ascending": "Sorting01Icon",
   "arrows-down-up": "ArrowDataTransferVerticalIcon",
   "dots-six-vertical": "DragDropVerticalIcon",

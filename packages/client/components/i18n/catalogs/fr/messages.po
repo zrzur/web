@@ -50545,3 +50545,199 @@ msgstr "Pour que les salons et les rôles conviennent aux gens."
 
 msgid "Give it a name and a picture. Both can change later."
 msgstr "Donne-lui un nom et une image. Tu pourras changer les deux plus tard."
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Ready arrangement"
+msgstr "Disposition prête"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Start this one again"
+msgstr "Recommencer cette disposition"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Arrange Zrzur"
+msgstr "Organiser Zrzur"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Drag a part to move it, drag the lines to resize."
+msgstr "Fais glisser une partie pour la déplacer, les lignes pour la redimensionner."
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Clock and date"
+msgstr "Heure et date"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Coming events"
+msgstr "Événements à venir"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Channels in one line"
+msgstr "Salons sur une ligne"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Call chat"
+msgstr "Discussion de l’appel"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Widgets"
+msgstr "Widgets"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Parts of Zrzur"
+msgstr "Parties de Zrzur"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Pages"
+msgstr "Pages"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "{0} of {1} chosen"
+msgstr "{0} sur {1} choisis"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Add to your arrangement"
+msgstr "Ajouter à ta disposition"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "It is full. Remove a part to add another."
+msgstr "C’est complet. Retire une partie pour en ajouter une autre."
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Servers and channels"
+msgstr "Serveurs et salons"
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its shared screen and people show here."
+msgstr "Rejoins un salon vocal : son écran partagé et ses membres s’affichent ici."
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its chat shows here."
+msgstr "Rejoins un salon vocal : sa discussion s’affiche ici."
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Where I am (main page)"
+msgstr "Où je suis (page principale)"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "People and buttons"
+msgstr "Membres et boutons"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Drag the part to move it"
+msgstr "Fais glisser la partie pour la déplacer"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "A place of its own: channel or chat"
+msgstr "Un lieu à part : salon ou discussion"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Server and mine"
+msgstr "Serveur et moi"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Video (YouTube and more)"
+msgstr "Vidéo (YouTube et plus)"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Split the part"
+msgstr "Diviser la partie"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Use wide"
+msgstr "Utiliser le large"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Shows"
+msgstr "Affiche"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Remove the part"
+msgstr "Retirer la partie"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Choose shortcuts"
+msgstr "Choisir les raccourcis"
+
+#: src/interface/screenLayout/widgets/Events.tsx
+msgid "Nothing is planned in your servers."
+msgstr "Rien n’est prévu sur tes serveurs."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "Nobody is in voice right now."
+msgstr "Personne n’est en vocal en ce moment."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "None of your friends is online right now."
+msgstr "Aucun de tes amis n’est en ligne en ce moment."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "No conversations yet."
+msgstr "Aucune conversation pour l’instant."
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "A picture of your own."
+msgstr "Une image à toi."
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "This picture could not be opened."
+msgstr "Impossible d’ouvrir cette image."
+
+#: src/interface/screenLayout/widgets/Shortcuts.tsx
+msgid "The places you go to most, one click away."
+msgstr "Les endroits où tu vas le plus, en un clic."
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Gamer second screen"
+msgstr "Second écran de joueur"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Two channels stacked"
+msgstr "Deux salons superposés"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Streamer"
+msgstr "Streamer"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Forum reader"
+msgstr "Lecteur de forum"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Build your own"
+msgstr "À ta façon"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Tall layout"
+msgstr "Disposition verticale"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a monitor turned on its side or a window taller than wide. Saved on this device only."
+msgstr "Pour un écran tourné à la verticale ou une fenêtre plus haute que large. Enregistré sur cet appareil uniquement."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Always the usual layout"
+msgstr "Toujours la disposition habituelle"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Switches by itself when you turn it"
+msgstr "Bascule tout seul quand tu le tournes"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Even on a wide screen"
+msgstr "Même sur un écran large"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the tall layout appears at once. Turn it back and the usual layout returns."
+msgstr "Tourne l’écran à la verticale, ou rends la fenêtre plus haute que large, et la disposition verticale apparaît aussitôt. Remets-le, et la disposition habituelle revient."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Arrange it yourself"
+msgstr "Organise-le toi-même"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Move and resize every part of Zrzur, put parts beside each other, add widgets such as a clock, a picture or shortcuts."
+msgstr "Déplace et redimensionne chaque partie de Zrzur, place-les côte à côte, ajoute des widgets comme une horloge, une image ou des raccourcis."

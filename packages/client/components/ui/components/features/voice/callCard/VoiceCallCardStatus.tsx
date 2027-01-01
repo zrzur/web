@@ -131,8 +131,6 @@ const RejoinSlot = styled("span", {
 
 const Status = styled("div", {
   base: {
-    flexShrink: 0,
-
     display: "flex",
     alignItems: "center",
     justifyContent: "center",

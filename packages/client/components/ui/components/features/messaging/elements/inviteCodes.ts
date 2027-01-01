@@ -13,6 +13,12 @@ const CARDS = 5;
 const outside = (text: string, mark: string) =>
   text.split(mark).filter((_, i, all) => i % 2 === 0 || i + 1 === all.length);
 
+/** What of a message may have a card: nothing in code or behind a spoiler */
+export const openText = (content: string) =>
+  outside(content, "```")
+    .flatMap((text) => outside(text, "`"))
+    .flatMap((text) => outside(text, "||"));
+
 /**
  * The codes of our invite links in a message, each once, in their order: a
  * card stands under the text for each. Not for links in code, behind a
@@ -24,10 +30,7 @@ export function inviteCodes(
 ): string[] {
   if (!content?.includes("://")) return [];
   const codes = new Set<string>();
-  const open = outside(content, "```")
-    .flatMap((text) => outside(text, "`"))
-    .flatMap((text) => outside(text, "||"));
-  for (const text of open) {
+  for (const text of openText(content)) {
     for (const part of text.split(/[\s()[\]"«»]+/)) {
       const word = part.replace(/^[*_~]+/, "").replace(/[.,!?;:،؛؟*_~]+$/, "");
       if (!/^https?:\/\//i.test(word)) continue;

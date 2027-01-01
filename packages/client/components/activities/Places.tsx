@@ -58,7 +58,7 @@ export function ActivityCallButton(props: {
           using()?.show({ view: "shelf", channel: props.channel.id })
         }
       >
-        <Icon name="activities" size={props.iconSize} />
+        <Icon name="call-activities" size={props.iconSize} />
       </ControlButton>
     </Show>
   );

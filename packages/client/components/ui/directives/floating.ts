@@ -188,12 +188,23 @@ export function floating(element: HTMLElement, accessor: Accessor<Props>) {
     // opened without a pointer (Enter or Space on a menu button, the menu
     // key, Shift+F10): the menu hangs from the element, not from wherever
     // the mouse was last (it opened in the middle of the page)
-    const fromKeys =
-      event instanceof KeyboardEvent ||
-      (event instanceof MouseEvent && event.detail === 0);
-    if (fromKeys) pointAtElement();
+    if (withoutPointer(event)) pointAtElement();
 
     trigger("contextMenu");
+  }
+
+  /**
+   * Whether keys opened it. A click from the keyboard counts no presses
+   * (`detail` 0), but Chrome says 0 for every right click too: there the
+   * button and the kind of pointer tell, which the menu key leaves out.
+   */
+  function withoutPointer(event: Event) {
+    if (event instanceof KeyboardEvent) return true;
+    if (!(event instanceof MouseEvent) || event.detail !== 0) return false;
+    return (
+      event.type !== "contextmenu" ||
+      (event.button !== 2 && !(event as PointerEvent).pointerType)
+    );
   }
 
   /** Tell the menus the element's corner, on the side text starts */

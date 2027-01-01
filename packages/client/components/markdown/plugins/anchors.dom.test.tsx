@@ -16,7 +16,13 @@ vi.mock("@revolt/app", () => ({
   MessageContextMenu: () => null,
   useMessage: () => ({ message }),
 }));
-vi.mock("@revolt/client", () => ({ useClient: () => () => ({}) }));
+const room = { name: "Lounge", serverId: "01MAND55KSHB6E9YQFXBDSAB6C" };
+vi.mock("@revolt/client", () => ({
+  useClient: () => () => ({
+    channels: new Map([["01MAND55N06J1KG6KB0PH630F4", room]]),
+    servers: new Map(),
+  }),
+}));
 vi.mock("@revolt/instance", () => ({
   DefaultHost: "app.zrzur.com",
   useInstance: () => ({ origin: "https://app.zrzur.com", host: undefined }),
@@ -140,6 +146,18 @@ describe("RenderAnchor with our own links", () => {
     expect(card?.getAttribute("data-id")).toBe(BOT);
     expect(card?.getAttribute("data-permissions")).toBe(permissions);
   });
+
+  it.each(["https://zrzur.cc", "https://app.zrzur.com"])(
+    "%s: a channel this person has shows its name and opens in the app",
+    (origin) => {
+      const path = `/server/${room.serverId}/channel/01MAND55N06J1KG6KB0PH630F4`;
+      const a = setup(origin + path).querySelector("a")!;
+      expect(a.textContent).toBe("Lounge");
+      expect(a.target).toBe("");
+      expect(new URL(a.href).origin).toBe(window.location.origin);
+      expect(new URL(a.href).pathname.endsWith(path)).toBe(true);
+    },
+  );
 
   it("an event link alone shows the event card", () => {
     const S = "01M8MVRMH9RT1VYRA90QW8C773";

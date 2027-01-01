@@ -4,6 +4,23 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- A voice room named in a message, by a mention or by its address, has a card under the text: its server, its name, who is in it right now, and **Join call**. A room that is full, locked or not open to you says so instead.
+- Widgets for a tall screen, as in the desktop app: a clock, a picture, shortcuts, friends online, who is in voice, chats, coming events and mentions, beside the parts of Zrzur itself. **Arrange Zrzur** (Settings, Screen layout) lifts a part with the mouse or the keyboard, puts parts beside each other, and keeps arrangements under a name.
+
+### Changed
+
+- Icons: trying again, turning back, syncing, history, zooming in and out, light and dark, and "opens elsewhere" are drawn anew with whole lines; the old ones broke into dashes at small sizes.
+- Solid buttons and the corners of mentions look as in the desktop app.
+
+### Fixed
+
+- The games button of a call is filled like the buttons beside it.
+- A call's notices (a blocked microphone, a device unplugged) stand in a line of their own; they ran under the buttons. A microphone the browser refuses stays shown as muted.
+- The line of a poll's votes and time stays whole in a narrow chat.
+- A `zrzur.cc` link to a channel you have shows the channel's name and opens in the app; it said "Remote channel".
+
 ## [27.1.0] - 2027-01-01
 
 ### Added
@@ -50,6 +67,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- A right click opens its menu at the pointer again. Since 26.5 it opened at the corner of whatever was clicked, far from the hand on a wide message.
 - The red number of a mention goes away when the message it was in is deleted.
 - File sizes read the same everywhere, in the unit of the language; a limit of exactly one megabyte is "1 MB".
 - The stripe of an embed takes a plain colour only.

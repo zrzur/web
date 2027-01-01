@@ -180,8 +180,5 @@ const Detail = styled("span", {
     fontSize: "13px",
     lineHeight: "18px",
     fontVariantNumeric: "tabular-nums",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
   },
 });

@@ -52387,3 +52387,199 @@ msgstr "لتناسب القنوات والأدوار من سيستخدمها."
 
 msgid "Give it a name and a picture. Both can change later."
 msgstr "أعطه اسمًا وصورة، ويمكن تغييرهما لاحقًا."
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Ready arrangement"
+msgstr "ترتيب جاهز"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Start this one again"
+msgstr "ابدأ هذا الترتيب من جديد"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Arrange Zrzur"
+msgstr "رتّب زرزور"
+
+#: src/interface/screenLayout/ArrangeBar.tsx
+msgid "Drag a part to move it, drag the lines to resize."
+msgstr "اسحب جزءًا لتنقله، واسحب الخطوط لتغيّر الحجم."
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Clock and date"
+msgstr "الساعة والتاريخ"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Coming events"
+msgstr "الفعاليات القادمة"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Channels in one line"
+msgstr "القنوات في سطر واحد"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Call chat"
+msgstr "دردشة المكالمة"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Widgets"
+msgstr "الودجات"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Parts of Zrzur"
+msgstr "أجزاء زرزور"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Pages"
+msgstr "الصفحات"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "{0} of {1} chosen"
+msgstr "اخترت {0} من {1}"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "Add to your arrangement"
+msgstr "أضف إلى ترتيبك"
+
+#: src/interface/screenLayout/Gallery.tsx
+msgid "It is full. Remove a part to add another."
+msgstr "الترتيب ممتلئ. أزل جزءًا لتضيف غيره."
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Servers and channels"
+msgstr "السيرفرات والقنوات"
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its shared screen and people show here."
+msgstr "انضم إلى غرفة صوتية: تظهر هنا شاشتها المشتركة والأشخاص فيها."
+
+#: src/interface/screenLayout/panes.tsx
+msgid "Join a voice room: its chat shows here."
+msgstr "انضم إلى غرفة صوتية: تظهر دردشتها هنا."
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Where I am (main page)"
+msgstr "حيث أنا (الصفحة الرئيسية)"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "People and buttons"
+msgstr "الأشخاص والأزرار"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Drag the part to move it"
+msgstr "اسحب الجزء لتنقله"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "A place of its own: channel or chat"
+msgstr "مكان خاص به: قناة أو محادثة"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Server and mine"
+msgstr "السيرفر وما يخصّني"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Video (YouTube and more)"
+msgstr "فيديو (يوتيوب وغيره)"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Split the part"
+msgstr "قسّم الجزء"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Use wide"
+msgstr "استخدم العريض"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Shows"
+msgstr "يعرض"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Remove the part"
+msgstr "إزالة الجزء"
+
+#: src/interface/screenLayout/PartBar.tsx
+msgid "Choose shortcuts"
+msgstr "اختر الاختصارات"
+
+#: src/interface/screenLayout/widgets/Events.tsx
+msgid "Nothing is planned in your servers."
+msgstr "لا شيء مخطَّط في سيرفراتك."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "Nobody is in voice right now."
+msgstr "لا أحد في الصوت الآن."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "None of your friends is online right now."
+msgstr "لا أحد من أصدقائك متصل الآن."
+
+#: src/interface/screenLayout/widgets/People.tsx
+msgid "No conversations yet."
+msgstr "لا محادثات بعد."
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "A picture of your own."
+msgstr "صورة من عندك."
+
+#: src/interface/screenLayout/widgets/Picture.tsx
+msgid "This picture could not be opened."
+msgstr "تعذّر فتح هذه الصورة."
+
+#: src/interface/screenLayout/widgets/Shortcuts.tsx
+msgid "The places you go to most, one click away."
+msgstr "الأماكن التي تزورها أكثر، بنقرة واحدة."
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Gamer second screen"
+msgstr "الشاشة الثانية للاعبين"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Two channels stacked"
+msgstr "قناتان فوق بعض"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Streamer"
+msgstr "البثّاث"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Forum reader"
+msgstr "قارئ المنتدى"
+
+#: components/app/interface/screenArrangementName.ts
+msgid "Build your own"
+msgstr "رتّبه بنفسك"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Tall layout"
+msgstr "تخطيط الشاشة الطولية"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "For a monitor turned on its side or a window taller than wide. Saved on this device only."
+msgstr "لشاشة مقلوبة على جانبها أو نافذة أطول من عرضها. يُحفظ على هذا الجهاز فقط."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Always the usual layout"
+msgstr "التخطيط المعتاد دائمًا"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Switches by itself when you turn it"
+msgstr "يتبدّل وحده عندما تقلب الشاشة"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Even on a wide screen"
+msgstr "حتى على شاشة عريضة"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Turn the screen on its side, or make the window taller than wide, and the tall layout appears at once. Turn it back and the usual layout returns."
+msgstr "اقلب الشاشة على جانبها، أو اجعل النافذة أطول من عرضها، فيظهر التخطيط الطولي فورًا. أعِدها فيعود التخطيط المعتاد."
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Arrange it yourself"
+msgstr "رتّبه بنفسك"
+
+#: components/app/interface/settings/user/appearance/ScreenLayoutSettings.tsx
+msgid "Move and resize every part of Zrzur, put parts beside each other, add widgets such as a clock, a picture or shortcuts."
+msgstr "انقل كل جزء من زرزور وغيّر حجمه، وضع الأجزاء جنبًا إلى جنب، وأضف ودجات مثل ساعة أو صورة أو اختصارات."
