@@ -280,8 +280,8 @@
     },
     {
       "path": "RELEASE.json",
-      "sha256": "d347db8a57c5df7f7d8a226f5de5309f4905c651142cdefa3634b89dd564211b",
-      "bytes": 304,
+      "sha256": "f7fe48b9d178662229508b80af8cdb91564a1520f72173f667b9a27c80761d0e",
+      "bytes": 308,
       "category": "product-source-or-build-manifest"
     },
     {
