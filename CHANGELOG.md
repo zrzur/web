@@ -17,6 +17,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- The games and soundboard buttons of the small voice panel are filled like the ones beside them.
+- A server named in two scripts shows letters of one: «س», not «سa».
 - The games button of a call is filled like the buttons beside it.
 - A call's notices (a blocked microphone, a device unplugged) stand in a line of their own; they ran under the buttons. A microphone the browser refuses stays shown as muted.
 - The line of a poll's votes and time stays whole in a narrow chat.

@@ -88,6 +88,8 @@ const table = {
     '<rect width=7.5 height=12.5 x=8.25 y=2 fill=currentColor rx=3.75 /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M5 11.25a7 7 0 0 0 14 0m-7 7.25v3"/>',
   "call-share":
     '<g transform="translate(0 -.5)"><mask id=cut width=24 height=24 x=0 y=0 maskUnits=userSpaceOnUse><path fill=#fff d="M0 0h24v24H0z"/><path stroke=#000 stroke-linecap=round stroke-linejoin=round stroke-width=1.9 d="M12 14V7.25M8.9 10.1 12 7l3.1 3.1"/></mask><rect width=20 height=14.5 x=2 y=3 fill=currentColor mask="url(#cut)" rx=3.75 /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M8.5 21h7"/></g>',
+  "call-sound":
+    '<path fill=currentColor d="M20.9 4.3v11.5a3.3 3 0 1 1-2.1-2.78V8.2l-8.3 1.75v7.85a3.3 3 0 1 1-2.1-2.78V6.75c0-.75.5-1.38 1.24-1.53l9.5-2c.95-.2 1.76.35 1.76 1.08"/>',
   "caret-double-left":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M11.5 18s-6-4.419-6-6 6-6 6-6M18.5 18s-6-4.419-6-6 6-6 6-6"/>',
   "caret-double-right":

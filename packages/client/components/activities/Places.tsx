@@ -86,7 +86,7 @@ export function ActivityPanelButton(props: {
         }
         use:floating={{ tooltip: { placement: "top", content: label() } }}
       >
-        <Icon name="activities" size={20} />
+        <Icon name="call-activities" size={20} />
       </button>
     </Show>
   );

@@ -28,14 +28,17 @@ function firstLetter(word: string) {
  * Generate initials from some string
  * @param input Input string
  * @param maxLength Max number of initials
- * @returns Initials from string
+ * @returns Initials from string, all of one script: «سيرفر adam» gives «س»
  */
 export function toInitials(input: string, maxLength = 2) {
-  return input
+  const letters = input
     .split(/\s+/)
     .map(firstLetter)
     .filter((x) => x)
     .slice(0, maxLength);
+  // Arabic beside Latin reads as neither, and runs both ways
+  const arabic = ARABIC_LETTER.test(letters[0] ?? "");
+  return letters.filter((x) => ARABIC_LETTER.test(x) === arabic);
 }
 
 /**
