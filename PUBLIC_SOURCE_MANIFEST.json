@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "d3aad0d4f9bd9ab05242d830ce9b8b424fe8f0d9d65598ec3f28a2df1e0f0d44",
-      "bytes": 314956,
+      "sha256": "5286b810ee3601e3e09d01c657d7113232d3785b1f703b511341644f9f3e21c4",
+      "bytes": 315051,
       "category": "public-documentation"
     },
     {
@@ -9916,8 +9916,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ServerTag.dom.test.tsx",
-      "sha256": "c8267445b85baac3a7d92e2446f8ea08ba965d42d4385def3d371350da45a590",
-      "bytes": 5377,
+      "sha256": "116d853b291ba3a55699c8711b9c7971faa713d7aef55673a36082f58fcb7e9d",
+      "bytes": 5433,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -9928,8 +9928,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ServerTagBadge.tsx",
-      "sha256": "151219bcaa48b575058ee461e21ce88d45b739343fe86bb224b04a2c0135a27e",
-      "bytes": 2474,
+      "sha256": "7b3eee8022a4b06c0f9757ed6e866f82a0a621759d6eee511b813105d56874af",
+      "bytes": 3052,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10329,9 +10329,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/profiles/serverTagColours.ts",
+      "sha256": "6536847bf2c9923c7b107393282c0cd061093fb3e3db0b905b6409c5d0c4d5d2",
+      "bytes": 1929,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/ui/components/features/profiles/serverTagPixels.ts",
-      "sha256": "a4038d6820a8bbc7952418c25d1f5dd242e27a260f485ef0d0519293eb85d410",
-      "bytes": 68710,
+      "sha256": "e17365d79e4f73cebc9c4abd2a29c08b7134ffca18e9c9a0054d67c4b70aa11d",
+      "bytes": 67127,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39532,14 +39538,14 @@
     },
     {
       "path": "packages/client/scripts/precacheShell.mjs",
-      "sha256": "c09e3548574067e269d02cd85ebdfd0208c41d0b38115d731cdbace54bf9b031",
-      "bytes": 5764,
+      "sha256": "5a180124b72f40c5a950670a240670f63941f101a611638e11048c60181d7e11",
+      "bytes": 6124,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/scripts/precacheShell.test.ts",
-      "sha256": "a76bc435df4a6dce24a5203479fd89f221e274acc8ff10ffecf412d9cf88e397",
-      "bytes": 3861,
+      "sha256": "b103764084490e904383bb42b1ee3ab9d311fdb5d0519266f70168d1ce671874",
+      "bytes": 3867,
       "category": "synthetic-test-source-or-fixture"
     },
     {
