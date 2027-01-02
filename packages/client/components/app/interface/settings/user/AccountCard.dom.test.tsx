@@ -13,12 +13,22 @@ vi.mock("@revolt/ui", () => ({
   UserStatus: { Graphic: () => <span data-presence /> },
 }));
 vi.mock("@revolt/ui/icons/legacy", () => ({ arrow_back: () => <span /> }));
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: { decoration?: string; children?: unknown }) => (
+    <span data-frame={props.decoration}>{props.children as never}</span>
+  ),
+}));
 vi.mock("@revolt/state", () => ({
   useState: () => ({ diagDrawer: () => undefined }),
 }));
 vi.mock("@revolt/client", () => ({
   useClient: () => () => ({
-    user: { displayName: "Sam", animatedAvatarURL: "", presence: "Online" },
+    user: {
+      displayName: "Sam",
+      animatedAvatarURL: "",
+      presence: "Online",
+      style: { decoration: "c:A", name_colour: ["#35D0A5"] },
+    },
   }),
 }));
 
@@ -71,6 +81,10 @@ describe("account card in the settings sidebar", () => {
     expect(card().hasAttribute("data-marker")).toBe(false);
     // the presence dot stays inside the ring
     expect(ring().querySelector("[data-avatar]")).not.toBeNull();
+    // and the person wears their own frame here too
+    expect(
+      ring().querySelector("[data-frame='c:A'] [data-avatar]"),
+    ).not.toBeNull();
   });
 
   it("not selected: neither ring nor bar", () => {

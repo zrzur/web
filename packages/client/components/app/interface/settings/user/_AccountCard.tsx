@@ -2,6 +2,9 @@ import { Trans } from "@lingui/solid/macro";
 
 import { useClient } from "@revolt/client";
 import { Avatar, OverflowingText, Ripple, UserStatus } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
+import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
 
 import { arrow_back as MdArrowBack } from "@revolt/ui/icons/legacy";
 
@@ -37,17 +40,27 @@ export function AccountCard() {
     >
       <SidebarButtonTitle>
         <AvatarRing data-avatar-ring data-selected={selected()}>
-          <Avatar
+          <AvatarDecoration
+            decoration={client().user!.style?.decoration}
+            file={client().user!.style?.decoration_file}
             size={36}
-            src={client().user!.animatedAvatarURL}
-            fallback={client().user!.displayName}
-            holepunch="bottom-right"
-            overlay={<UserStatus.Graphic status={client().user!.presence} />}
-          />
+          >
+            <Avatar
+              size={36}
+              src={client().user!.animatedAvatarURL}
+              fallback={client().user!.displayName}
+              holepunch="bottom-right"
+              overlay={<UserStatus.Graphic status={client().user!.presence} />}
+            />
+          </AvatarDecoration>
         </AvatarRing>
         <SidebarButtonContent>
           <Name>
-            <OverflowingText>{client().user!.displayName}</OverflowingText>
+            <OverflowingText class={nameRoom} data-name-room="">
+              <span dir="auto" style={nameStyle(client().user!.style)}>
+                {client().user!.displayName}
+              </span>
+            </OverflowingText>
           </Name>
           <Sub data-selected={selected()}>
             <Trans>My account</Trans>
