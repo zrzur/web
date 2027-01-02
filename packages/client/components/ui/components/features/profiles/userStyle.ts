@@ -73,7 +73,13 @@ const colours = (list: unknown, most = 2) =>
   Array.isArray(list) ? list.filter((c) => HEX.test(c)).slice(0, most) : [];
 
 /** Effects a display name can wear (same ids as the API's allow-list) */
-export const NAME_EFFECTS = ["halo", "edge", "lifted", "sheen"] as const;
+export const NAME_EFFECTS = [
+  "halo",
+  "edge",
+  "lifted",
+  "jelly",
+  "sheen",
+] as const;
 export type NameEffect = (typeof NAME_EFFECTS)[number];
 
 /** Most colours in a name: three to five make a spectrum */
@@ -123,6 +129,24 @@ export function nameColourForLight(hex: string) {
 }
 
 /**
+ * The line round cartoon letters, or the shadow of a pop, in the colour the
+ * person chose for it:
+ * deepened only as far as it takes to set it off from the letters it lies on.
+ * The same rule as the desktop app's `tone::outline`.
+ */
+export function nameOutline(line: string, letters: string) {
+  const [from, to] = [rgb(line), rgb("#0a0618")];
+  const fill = luminance(rgb(letters)) + 0.05;
+  for (let k = 0; k <= 8; k++) {
+    const shade = toHex(from.map((v, i) => v + ((to[i] - v) * k) / 10));
+    const own = luminance(rgb(shade)) + 0.05;
+    if (Math.max(own, fill) / Math.min(own, fill) >= 2.6)
+      return k ? shade : line;
+  }
+  return "#0a0618";
+}
+
+/**
  * A name colour for dark surfaces: as chosen when it reads at 3:1 on the
  * app's page, else lightened step by step until it does (black names were
  * gone in the chat). The same rule as the desktop app's `tone::on_page`.
@@ -163,6 +187,33 @@ const loadNameMotion = () => (nameMotion ??= import("./nameEffects.css"));
 const ARABIC = "'IBM Plex Sans Arabic'";
 
 /**
+ * A font with a character of its own, made for names: a Latin face and an
+ * Arabic face of the same mood in one file (`nameFonts/`, the same files as
+ * in the desktop app, whose `assets/fonts/names/build_display.py` makes
+ * them), so an Arabic name is as special as a Latin one.
+ */
+const display = (
+  id: string,
+  file: () => Promise<{ default: string }>,
+  fallback = "sans-serif",
+) => {
+  const name = `Zrzur Name ${id[0].toUpperCase()}${id.slice(1)}`;
+  return {
+    id,
+    family: `'${name}', ${ARABIC}, ${fallback}`,
+    weight: 700,
+    load: async () => {
+      if (typeof FontFace === "undefined") return;
+      const face = new FontFace(name, `url("${(await file()).default}")`, {
+        weight: "700",
+        display: "swap",
+      });
+      document.fonts.add(await face.load());
+    },
+  };
+};
+
+/**
  * Display-name fonts: what ships with the system, and open fonts already in
  * the app (all SIL OFL 1.1, `@fontsource/*` in docs/THIRD-PARTY-LICENSES.md), each
  * loaded the first time a name uses it.
@@ -175,6 +226,20 @@ export const NAME_FONTS: {
   load?: () => Promise<unknown>;
 }[] = [
   { id: "default", family: "inherit" },
+  display("bubble", () => import("./nameFonts/name-bubble.woff2?url")),
+  display("hero", () => import("./nameFonts/name-hero.woff2?url")),
+  display("castle", () => import("./nameFonts/name-castle.woff2?url"), "serif"),
+  display("rocker", () => import("./nameFonts/name-rocker.woff2?url"), "serif"),
+  display("spooky", () => import("./nameFonts/name-spooky.woff2?url")),
+  display("orbit", () => import("./nameFonts/name-orbit.woff2?url")),
+  display(
+    "journal",
+    () => import("./nameFonts/name-journal.woff2?url"),
+    "cursive",
+  ),
+  display("block", () => import("./nameFonts/name-block.woff2?url")),
+  display("royal", () => import("./nameFonts/name-royal.woff2?url"), "serif"),
+  display("jolly", () => import("./nameFonts/name-jolly.woff2?url")),
   { id: "bold", family: "inherit", weight: 800 },
   {
     id: "serif",
@@ -187,17 +252,16 @@ export const NAME_FONTS: {
     weight: 700,
     load: () => import("@fontsource/jetbrains-mono/700.css"),
   },
-  {
-    id: "script",
-    family: `'Segoe Script', 'Brush Script MT', 'Comic Sans MS', ${ARABIC}, cursive`,
-    weight: 700,
-  },
-  {
-    id: "pixel",
-    family: `'Courier New', ${ARABIC}, monospace`,
-    weight: 800,
-    extra: { "text-transform": "uppercase", "letter-spacing": "0.08em" },
-  },
+  display(
+    "script",
+    () => import("./nameFonts/name-script.woff2?url"),
+    "cursive",
+  ),
+  display(
+    "pixel",
+    () => import("./nameFonts/name-pixel.woff2?url"),
+    "monospace",
+  ),
   {
     id: "wide",
     family: "inherit",
@@ -287,6 +351,9 @@ export const NAME_FONTS: {
 
 const loadedFonts = new Set<string>();
 
+/** How far a fill reaches past the line above and below, in em */
+const LOW = 0.22;
+
 /** Fetch a name's font once, the first time a name is drawn with it */
 function loadNameFont(font: (typeof NAME_FONTS)[number]) {
   if (!font.load || loadedFonts.has(font.id)) return;
@@ -299,7 +366,7 @@ function loadNameFont(font: (typeof NAME_FONTS)[number]) {
  * effect.
  *
  * - `colour: false` keeps someone else's colour (a server role): the font and
- *   the effects that need no colour of their own (halo, edge, lifted) stay.
+ *   the effects that need no colour of their own (halo, edge, lifted, jelly) stay.
  * - `ink` is that colour, when it is one plain colour: the effect is then
  *   drawn round each letter in it (a text shadow), not round the whole name
  *   as a filter (owner, 2026-11-29: "only on the letters").
@@ -343,6 +410,9 @@ export function nameStyle(
   )
     ? (style.name_effect as NameEffect)
     : undefined;
+  // the second colour of these is their ring or their shadow
+  const paired =
+    (effect === "edge" || effect === "lifted") && chosen.length === 2;
   // an edge with a colour of its own reads by that ring
   const ringed = effect === "edge" && chosen.length > 1;
   const list = light
@@ -357,17 +427,60 @@ export function nameStyle(
     css["background-clip"] = "text";
     css.color = "transparent";
     css["-webkit-text-fill-color"] = "transparent";
+    // the fill ends with its box: letters that reach below it (ي) lost their
+    // dots. On an inline name this moves nothing, on a box it is taken back
+    css["padding-block"] = `${LOW}em`;
+    css["margin-block"] = `-${LOW}em`;
   };
+
+  const mix = (c: string, share: number, other: string) =>
+    `color-mix(in srgb, ${c} ${share}%, ${other})`;
+  /** A fill from the top of the letters to their foot, in em from the top of
+   *  the line; the box reaches past the line so that no low letter is cut */
+  const down = (...stops: [colour: string, at: number][]) => {
+    clip(
+      `linear-gradient(180deg, ${stops.map(([c, at]) => `${c} ${+(at + LOW).toFixed(3)}em`).join(", ")})`,
+    );
+  };
+  const ring = (c: string, width: string) =>
+    [
+      [width, "0"],
+      [`calc(-1 * ${width})`, "0"],
+      ["0", width],
+      ["0", `calc(-1 * ${width})`],
+    ]
+      .map(([x, y]) => `drop-shadow(${x} ${y} 0 ${c})`)
+      .join(" ");
 
   // the fill
   let clipped = false;
-  if (effect === "edge" && list.length) {
-    // edge: first colour fills, the second draws the border
-    css.color = list[0];
-  } else if (effect === "sheen" && list.length) {
-    const [a, b = list[0]] = list;
+  const first = list[0];
+  if (effect === "edge" && first) {
+    // (paler only as far as it reads: less on a light surface)
+    // cartoon: lit from above, in a ring (the second colour, or its own dark)
+    const lit = light ? chosen[0] : first;
+    down(
+      [mix(lit, light ? 60 : 30, "#fff"), 0.36],
+      [lit, 0.74],
+      [mix(lit, 84, "#000"), 1.06],
+    );
+    clipped = true;
+  } else if (effect === "jelly" && first) {
+    // jelly: a gloss with a clear edge across the letters, light at the foot
+    const lit = light ? chosen[0] : first;
+    const foot = light ? (chosen[1] ?? lit) : (list[1] ?? lit);
+    down(
+      [mix(lit, light ? 45 : 12, "#fff"), 0.32],
+      [mix(lit, light ? 78 : 62, "#fff"), 0.6],
+      [lit, 0.64],
+      [lit, 0.82],
+      [mix(foot, light ? 78 : 62, "#fff"), 1.08],
+    );
+    clipped = true;
+  } else if (effect === "sheen" && first) {
+    const b = list[1] ?? first;
     clip(
-      `linear-gradient(100deg, ${a} 0 42%, ${sheenHighlight(a, light)} 50%, ${b} 58% 100%)`,
+      `linear-gradient(100deg, ${first} 0 42%, ${sheenHighlight(first, light)} 50%, ${b} 58% 100%)`,
     );
     css["background-size"] = "250% 100%";
     css["background-position"] = moving ? undefined : "55% 0";
@@ -376,72 +489,84 @@ export function nameStyle(
       css.animation = "z-name-sheen 5s ease-in-out infinite";
     }
     clipped = true;
-  } else if (list.length === 1) {
-    css.color = list[0];
-  } else if (list.length === 2) {
-    clip(`linear-gradient(90deg, ${list[0]}, ${list[1]})`);
-    clipped = true;
-  } else if (list.length >= 3) {
-    // spectrum: the colours run round once, so the flow has no seam
-    clip(`linear-gradient(90deg, ${[...list, list[0]].join(", ")})`);
-    css["background-size"] = "200% 100%";
-    css["background-position"] = moving ? undefined : "30% 0";
-    if (moving) {
-      void loadNameMotion();
-      css.animation = "z-name-flow 9s linear infinite";
+  } else if (list.length === 1 || paired) {
+    css.color = first;
+  } else if (list.length >= 2) {
+    // neon letters are nearly white, lit by their own colours
+    const lit =
+      effect === "halo" && !light ? list.map((c) => mix(c, 45, "#fff")) : list;
+    if (list.length === 2) {
+      clip(`linear-gradient(90deg, ${lit[0]}, ${lit[1]})`);
+    } else {
+      // spectrum: the colours run round once, so the flow has no seam
+      clip(`linear-gradient(90deg, ${[...lit, lit[0]].join(", ")})`);
+      css["background-size"] = "200% 100%";
+      css["background-position"] = moving ? undefined : "30% 0";
+      if (moving) {
+        void loadNameMotion();
+        css.animation = "z-name-flow 9s linear infinite";
+      }
     }
     clipped = true;
   }
 
   // the effect on top; a clipped or borrowed fill takes it as a filter
   const glow = own
-    ? (list[0] ?? "currentColor")
+    ? (first ?? "currentColor")
     : (options.ink ?? "currentColor");
-  // a halo is light: on a light surface it comes from the bright colour as
-  // chosen, not the darkened letters (a dark blur looks smudged there)
+  // light comes from the bright colour as chosen: on a light surface not from
+  // the darkened letters (a dark blur looks smudged there)
   const shine = own
-    ? ((light ? chosen[0] : list[0]) ?? "currentColor")
+    ? ((light ? chosen[0] : first) ?? "currentColor")
     : (options.ink ?? "currentColor");
+  /** The letters' one plain colour, when it is known */
+  const plain = clipped ? undefined : own ? first : options.ink;
   // a known plain colour draws round each letter; a gradient's letters are
   // clipped, so its effect is a filter round the drawn letters instead
   const asFilter = clipped || (!own && !options.ink);
   if (effect === "halo") {
-    // it ends inside the room of `nameRoom`: a wider one was cut there and
+    // neon: pale letters, a bright line at their edge, then the light around.
+    // It ends inside the room of `nameRoom`: a wider one was cut there and
     // showed as a faint box round the name
-    const near = `color-mix(in srgb, ${shine} ${light ? 60 : 70}%, transparent)`;
-    const far = `color-mix(in srgb, ${shine} ${light ? 30 : 40}%, transparent)`;
+    if (plain && !light) css.color = mix(plain, 22, "#fff");
+    const last = own && !light ? (list.at(-1) ?? shine) : shine;
     if (asFilter)
-      css.filter = `drop-shadow(0 0 2px ${near}) drop-shadow(0 0 4px ${far})`;
-    else css["text-shadow"] = `0 0 4px ${near}, 0 0 8px ${far}`;
-  } else if (effect === "edge") {
-    const ring = list[1] ?? `color-mix(in srgb, ${glow} 40%, #000)`;
-    const steps = [
-      [1.5, 0],
-      [-1.5, 0],
-      [0, 1.5],
-      [0, -1.5],
-      [1, 1],
-      [-1, -1],
-      [1, -1],
-      [-1, 1],
-    ];
-    if (asFilter)
-      css.filter = steps
-        .slice(0, 4)
-        .map(([x, y]) => `drop-shadow(${x}px ${y}px 0 ${ring})`)
-        .join(" ");
-    else
-      css["text-shadow"] = steps
-        .map(([x, y]) => `${x}px ${y}px 0 ${ring}`)
-        .join(", ");
-  } else if (effect === "lifted") {
-    const under = `color-mix(in srgb, ${glow} 45%, #000)`;
-    const shade = light ? "rgb(23 25 37 / 0.28)" : "rgb(0 0 0 / 0.55)";
-    if (asFilter)
-      css.filter = `drop-shadow(0 2px 0 ${under}) drop-shadow(0 3px 3px ${shade})`;
+      css.filter = `drop-shadow(0 0 0.06em ${shine}) drop-shadow(0 0 min(0.24em, 5px) ${mix(last, light ? 45 : 80, "transparent")})`;
+    else if (light)
+      css["text-shadow"] =
+        `0 0 min(0.2em, 4px) ${mix(shine, 60, "transparent")}, 0 0 min(0.5em, 8px) ${mix(shine, 35, "transparent")}`;
     else
       css["text-shadow"] =
-        `0 1px 0 ${under}, 0 2px 0 ${under}, 0 4px 6px ${shade}`;
+        `0 0 0.05em ${shine}, 0 0 0.14em ${shine}, 0 0 min(0.3em, 6px) ${shine}, 0 0 min(0.58em, 8px) ${mix(shine, 75, "transparent")}`;
+  } else if (effect === "edge") {
+    const line =
+      own && chosen[1]
+        ? nameOutline(chosen[1], shine)
+        : mix(shine, 40, "#0a0618");
+    css.filter = `${ring(line, "max(0.045em, 0.8px)")} drop-shadow(0 0.05em 0 ${line})`;
+  } else if (effect === "jelly") {
+    const line = mix(shine, clipped ? 46 : 40, "#000");
+    css.filter = ring(line, "max(0.03em, 0.7px)");
+  } else if (effect === "lifted") {
+    // pop: a solid shadow in the second colour; with one colour the letters
+    // are pale and the shadow is that colour
+    const single = !!plain && !paired;
+    if (single && !light) css.color = mix(plain!, 18, "#fff");
+    const under = paired
+      ? light
+        ? mix(chosen[1], 60, "#fff")
+        : nameOutline(chosen[1], shine)
+      : single
+        ? light
+          ? mix(shine, 50, "#fff")
+          : shine
+        : mix(glow, 45, "#000");
+    if (asFilter)
+      css.filter = `drop-shadow(0.045em 0.045em 0 ${under}) drop-shadow(0.05em 0.05em 0 ${under})`;
+    else
+      css["text-shadow"] = [0.035, 0.07, 0.1]
+        .map((at) => `${at}em ${at}em 0 ${under}`)
+        .join(", ");
   }
   return css;
 }

@@ -1,4 +1,10 @@
-import { createEffect, createSignal, on, onCleanup } from "solid-js";
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
 
 /**
  * How long after the first, second … failure a design's picture is asked for
@@ -21,7 +27,10 @@ export function askAgainAfter(tries: number) {
  * A picture that is shown only once it is in, and asked for again when it
  * fails. Mount the `<img>` under `key()` (a new key is a new request).
  */
-export function createAskAgain(url: () => string | undefined) {
+export function createAskAgain(address: () => string | undefined) {
+  // a memo: news about the person (their status) with the same picture must
+  // not count as a new one, or it would stay hidden with nothing to load
+  const url = createMemo(address);
   const [tries, setTries] = createSignal(0);
   const [loaded, setLoaded] = createSignal(false);
   let timer: ReturnType<typeof setTimeout> | undefined;

@@ -52916,3 +52916,76 @@ msgstr "Discord did not answer. Try again in a moment."
 #: src/interface/discordMove/DiscordMovePage.tsx
 msgid "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
 msgstr "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Bubble"
+msgstr "Bubble"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Hero"
+msgstr "Hero"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Castle"
+msgstr "Castle"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Rocker"
+msgstr "Rocker"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Spooky"
+msgstr "Spooky"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Orbit"
+msgstr "Orbit"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Journal"
+msgstr "Journal"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Block"
+msgstr "Block"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Royal"
+msgstr "Royal"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Jolly"
+msgstr "Jolly"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Neon"
+msgstr "Neon"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Cartoon"
+msgstr "Cartoon"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Pop"
+msgstr "Pop"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Jelly"
+msgstr "Jelly"
+
+msgid "The first colour fills the letters, the second draws the border or the shadow."
+msgstr "The first colour fills the letters, the second draws the border or the shadow."

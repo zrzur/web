@@ -51237,3 +51237,76 @@ msgstr "Discord не ответил. Попробуйте ещё раз чуть
 #: src/interface/discordMove/DiscordMovePage.tsx
 msgid "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
 msgstr "Страница Discord не открылась. Если вы пользуетесь приложением Zrzur для компьютера, установите последнюю версию и попробуйте снова."
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Bubble"
+msgstr "Пузырь"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Hero"
+msgstr "Герой"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Castle"
+msgstr "Замок"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Rocker"
+msgstr "Рокер"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Spooky"
+msgstr "Жуткий"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Orbit"
+msgstr "Орбита"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Journal"
+msgstr "Дневник"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Block"
+msgstr "Блок"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Royal"
+msgstr "Королевский"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Jolly"
+msgstr "Весёлый"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Neon"
+msgstr "Неон"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Cartoon"
+msgstr "Мультяшный"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Pop"
+msgstr "Поп"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Jelly"
+msgstr "Желе"
+
+msgid "The first colour fills the letters, the second draws the border or the shadow."
+msgstr "Первый цвет заполняет буквы, второй рисует контур или тень."

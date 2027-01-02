@@ -10,6 +10,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 - A voice room named in a message, by a mention or by its address, has a card under the text: its server, its name, who is in it right now, and **Join call**. A room that is full, locked or not open to you says so instead.
 - Widgets for a tall screen, as in the desktop app: a clock, a picture, shortcuts, friends online, who is in voice, chats, coming events and mentions, beside the parts of Zrzur itself. **Arrange Zrzur** (Settings, Screen layout) lifts a part with the mouse or the keyboard, puts parts beside each other, and keeps arrangements under a name.
+- Ten new fonts for display names, each with a character of its own in Latin and in Arabic letters: bubble, hero, castle, rocker, spooky, orbit, journal, block, royal and jolly; script and pixel are drawn anew and look the same on every computer. Effects are new too: **Neon** letters glow from within, **Cartoon** ones are lit from above in an outline, **Pop** stands on a solid shadow in a second colour, and **Jelly** has the gloss of a sweet.
 - **Move from Discord**: sign in, pick your server, see what moves, build it: roles, channels, emoji, stickers, events and matching AutoMod rules. Members who link Discord under Connections get their old roles. Shown only where the server offers it (`features.discord_move`).
 
 ### Security

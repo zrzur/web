@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { render } from "solid-js/web";
 
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -41,5 +42,30 @@ it("shows no broken box for a frame that fails, and asks for it again", () => {
   expect(art()).not.toBe(first);
   art().dispatchEvent(new Event("load"));
   expect(art().hasAttribute("data-hidden")).toBe(false);
+  dispose();
+});
+
+it("keeps the frame when the person changes and the picture does not", () => {
+  const host = document.createElement("div");
+  const [user, setUser] = createSignal({ file: "abc", status: "Online" });
+  const dispose = render(
+    () => (
+      <AvatarDecoration
+        decoration="c:01ARZ3NDEKTSV4RRFFQ69G5FAV"
+        file={user().file}
+        size={32}
+      >
+        <i />
+      </AvatarDecoration>
+    ),
+    host,
+  );
+  const art = () => host.querySelector("img")!;
+  art().dispatchEvent(new Event("load"));
+  setUser({ file: "abc", status: "Idle" });
+  expect(art().hasAttribute("data-hidden")).toBe(false);
+  // another frame is another picture: hidden until it is in
+  setUser({ file: "def", status: "Idle" });
+  expect(art().hasAttribute("data-hidden")).toBe(true);
   dispose();
 });
