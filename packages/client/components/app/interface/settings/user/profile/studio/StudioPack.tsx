@@ -39,17 +39,18 @@ import {
 } from "../communityApi";
 
 import { checkFlashingAside, dropWaitingFlashChecks } from "./flashPool";
-import { PickBox } from "./PickBox";
 import { type PreviewPlace, LivePreview, PREVIEW_PLACES } from "./LivePreview";
 import {
   type PackItem,
   type PackProblem,
+  type Sent,
   PACK_MAX_ITEMS,
   designsLeft,
   kindOfItem,
   packItems,
   packProblem,
   packTooBig,
+  sentAtStart,
 } from "./packModel";
 import {
   Actions,
@@ -60,6 +61,7 @@ import {
   PageHead,
   useStudioWords,
 } from "./parts";
+import { PickBox } from "./PickBox";
 import { useRefusalWords } from "./refusalWords";
 import { Bar } from "./StudioEditor";
 import { type RightsAnswers, emptyRights, rightsInput } from "./studioModel";
@@ -67,8 +69,6 @@ import { VideoError, videoToWebp } from "./videoToWebp";
 import { ZipError, listZip, readZipEntry } from "./zip";
 
 const CREATOR_TERMS_URL = "https://zrzur.com/legal/creator-terms";
-
-type Sent = "waiting" | "sending" | "sent" | "failed" | "limit";
 
 type Row = PackItem & {
   /** a picture of it, once taken out of the archive */
@@ -262,6 +262,15 @@ export function StudioPack(props: {
   const over = () => ready().length - going().length;
   const hasEffect = () => going().some((row) => kindOf(row) === "effects");
   const promise = () => rightsInput(rights());
+  /** The batch on its way: what an earlier one sent does not count */
+  const [batch, setBatch] = createSignal<Set<string>>(new Set());
+  const underway = () => {
+    const mine = rows.filter((row) => batch().has(row.id));
+    const past = mine.filter(
+      (row) => row.sent === "sent" || row.sent === "failed",
+    ).length;
+    return { now: Math.min(past + 1, mine.length), of: mine.length };
+  };
   const counts = () => ({
     sent: rows.filter((row) => row.sent === "sent").length,
     failed: rows.filter((row) => row.sent === "failed").length,
@@ -447,11 +456,12 @@ export function StudioPack(props: {
     setFinished(false);
     const made: CommunityItem[] = [];
     const ids = new Set(list.map((row) => row.id));
+    setBatch(ids);
     setRows(
       produce((all) => {
         for (const row of all) {
           row.error = undefined;
-          row.sent = ids.has(row.id) ? "waiting" : undefined;
+          row.sent = sentAtStart(row.sent, ids.has(row.id));
         }
       }),
     );
@@ -1248,8 +1258,7 @@ export function StudioPack(props: {
                 >
                   <Match when={sending()}>
                     <Trans>
-                      Sending {counts().sent + counts().failed + 1} of{" "}
-                      {going().length}…
+                      Sending {underway().now} of {underway().of}…
                     </Trans>
                   </Match>
                 </Switch>

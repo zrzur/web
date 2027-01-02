@@ -226,6 +226,22 @@ export function packProblem(
   return undefined;
 }
 
+/** How far one design of a pack is on its way to the server */
+export type Sent = "waiting" | "sending" | "sent" | "failed" | "limit";
+
+/**
+ * The state of a row when sending starts, also when it starts again after
+ * some failed. What was sent stays sent: forgetting it would send the same
+ * design twice the next time.
+ */
+export function sentAtStart(
+  sent: Sent | undefined,
+  going: boolean,
+): Sent | undefined {
+  if (sent === "sent") return "sent";
+  return going ? "waiting" : undefined;
+}
+
 /** How many more designs this person may make: undefined means no limit */
 export function designsLeft(
   perms: CommunityPermissions | undefined,

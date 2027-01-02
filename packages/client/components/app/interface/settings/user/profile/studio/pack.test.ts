@@ -12,6 +12,7 @@ import {
   packItems,
   packProblem,
   packTooBig,
+  sentAtStart,
 } from "./packModel";
 import { ZipError, listZip, readZipEntry } from "./zip";
 
@@ -279,5 +280,23 @@ describe("pack model", () => {
     ).toBe(5);
     // an older server says nothing: the server still decides
     expect(designsLeft(perms, 10)).toBeUndefined();
+  });
+});
+
+describe("sending a pack again", () => {
+  it("never forgets what was sent already", () => {
+    // first try: one goes through, one fails
+    const first = [sentAtStart(undefined, true), sentAtStart(undefined, true)];
+    expect(first).toEqual(["waiting", "waiting"]);
+    // second try sends only the failed one, the first stays sent
+    expect(sentAtStart("sent", false)).toBe("sent");
+    expect(sentAtStart("failed", true)).toBe("waiting");
+    // so a third try finds nothing of the first to send
+    expect(sentAtStart(sentAtStart("sent", false), false)).toBe("sent");
+  });
+
+  it("clears the state of a row that was taken out", () => {
+    expect(sentAtStart("failed", false)).toBeUndefined();
+    expect(sentAtStart("limit", false)).toBeUndefined();
   });
 });
