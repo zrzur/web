@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/solid-query";
 import { createFormControl, createFormGroup } from "solid-forms";
 
 import { Avatar, Column, Dialog, DialogProps, Form2, Text } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 
 import { useDurationFormat } from "@revolt/i18n/durations";
 import { css } from "styled-system/css";
@@ -69,7 +70,13 @@ export function TimeoutMemberModal(
     >
       <Column gap="lg">
         <Column align gap="md">
-          <Avatar src={props.member.user?.animatedAvatarURL} size={64} />
+          <AvatarDecoration
+            decoration={props.member.user?.style?.decoration}
+            file={props.member.user?.style?.decoration_file}
+            size={64}
+          >
+            <Avatar src={props.member.user?.animatedAvatarURL} size={64} />
+          </AvatarDecoration>
           <Text>
             <Trans>
               {props.member.user?.username} will not be able to interact with

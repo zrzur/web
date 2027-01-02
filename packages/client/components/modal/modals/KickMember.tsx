@@ -11,6 +11,7 @@ import {
   Text,
   TextField,
 } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 
 import { useModals } from "..";
 import { Modals } from "../types";
@@ -51,7 +52,13 @@ export function KickMemberModal(
       isDisabled={kick.isPending}
     >
       <Column align>
-        <Avatar src={props.member.user?.animatedAvatarURL} size={64} />
+        <AvatarDecoration
+          decoration={props.member.user?.style?.decoration}
+          file={props.member.user?.style?.decoration_file}
+          size={64}
+        >
+          <Avatar src={props.member.user?.animatedAvatarURL} size={64} />
+        </AvatarDecoration>
         <Text>
           <Trans>You are about to kick {props.member.user?.username}</Trans>
         </Text>

@@ -3,6 +3,7 @@ import { createFormControl, createFormGroup } from "solid-forms";
 import { Trans, useLingui } from "@lingui/solid/macro";
 
 import { Avatar, Column, Dialog, DialogProps, Form2, Text } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 
 import { useModals } from "..";
 import { Modals } from "../types";
@@ -58,7 +59,13 @@ export function BanNonMemberModal(
     >
       <form onSubmit={submit}>
         <Column align>
-          <Avatar src={props.user?.animatedAvatarURL} size={64} />
+          <AvatarDecoration
+            decoration={props.user?.style?.decoration}
+            file={props.user?.style?.decoration_file}
+            size={64}
+          >
+            <Avatar src={props.user?.animatedAvatarURL} size={64} />
+          </AvatarDecoration>
           <Text>
             <Trans>You are about to ban {props.user?.username}</Trans>
           </Text>

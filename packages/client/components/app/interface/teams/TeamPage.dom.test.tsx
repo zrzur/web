@@ -40,6 +40,9 @@ const client = {
     toList: () => [{ id: "S1", queryMembersExperimental: queryMembers }],
   },
 };
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: { children?: unknown }) => props.children,
+}));
 vi.mock("@revolt/client", () => ({ useClient: () => () => client }));
 vi.mock("@revolt/client/billing", () => ({ plusActive: () => false }));
 const navigate = vi.fn();

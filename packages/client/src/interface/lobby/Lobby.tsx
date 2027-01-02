@@ -34,6 +34,8 @@ import { Navigate, useNavigate, useParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import type { LobbyStep } from "@revolt/state/stores/LobbySteps";
 import { Avatar, Header, UserStatus } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { SlideState } from "@revolt/ui/components/navigation/SlideDrawer";
 import { GoldFeather } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -452,11 +454,27 @@ function Lobby(props: { server: Server }) {
               <Small>{relative(message().createdAt.getTime())}</Small>
             </CardHead>
             <NewsBody>
-              <Avatar
+              <AvatarDecoration
+                decoration={
+                  (message().masquerade || message().webhook
+                    ? undefined
+                    : message().author
+                  )?.style?.decoration
+                }
+                file={
+                  (message().masquerade || message().webhook
+                    ? undefined
+                    : message().author
+                  )?.style?.decoration_file
+                }
                 size={36}
-                src={message().avatarURL}
-                fallback={message().username}
-              />
+              >
+                <Avatar
+                  size={36}
+                  src={message().avatarURL}
+                  fallback={message().username}
+                />
+              </AvatarDecoration>
               <div>
                 <strong>{message().username}</strong>
                 <Clamp>
@@ -603,12 +621,24 @@ function Lobby(props: { server: Server }) {
                     title={`${name()} · ${relative(member.joinedAt.getTime())}`}
                     onClick={() => openProfile(member.id.user, member)}
                   >
-                    <Avatar
+                    <AvatarDecoration
+                      decoration={member.user?.style?.decoration}
+                      file={member.user?.style?.decoration_file}
                       size={44}
-                      src={member.avatarURL ?? member.user?.avatarURL}
-                      fallback={name()}
-                    />
-                    <span dir="auto">{name()}</span>
+                    >
+                      <Avatar
+                        size={44}
+                        src={member.avatarURL ?? member.user?.avatarURL}
+                        fallback={name()}
+                      />
+                    </AvatarDecoration>
+                    <span dir="auto">
+                      <VoiceName
+                        name={name()}
+                        user={member.user}
+                        member={member}
+                      />
+                    </span>
                   </Arrival>
                 );
               }}
@@ -639,16 +669,28 @@ function Lobby(props: { server: Server }) {
                       type="button"
                       onClick={() => openProfile(person.id, person.member)}
                     >
-                      <Avatar
+                      <AvatarDecoration
+                        decoration={user()?.style?.decoration}
+                        file={user()?.style?.decoration_file}
                         size={36}
-                        src={person.member?.avatarURL ?? user()?.avatarURL}
-                        fallback={person.name}
-                        holepunch="bottom-right"
-                        overlay={
-                          <UserStatus.Graphic status={user()?.presence} />
-                        }
-                      />
-                      <span>{person.name}</span>
+                      >
+                        <Avatar
+                          size={36}
+                          src={person.member?.avatarURL ?? user()?.avatarURL}
+                          fallback={person.name}
+                          holepunch="bottom-right"
+                          overlay={
+                            <UserStatus.Graphic status={user()?.presence} />
+                          }
+                        />
+                      </AvatarDecoration>
+                      <span>
+                        <VoiceName
+                          name={person.name}
+                          user={user()}
+                          member={person.member}
+                        />
+                      </span>
                       <RoleTag
                         style={{ color: group.colour }}
                         data-owner={group.owner ? "" : undefined}
