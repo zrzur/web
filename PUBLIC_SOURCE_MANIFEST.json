@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "fc7c2e84eca7c01f229a97cfc629de99998d59b2fda16962940e9548e368dae3",
-      "bytes": 316227,
+      "sha256": "9e0728f0646d6365aa1043bb2a779c8a6719ea54468324e5bc2673e9699ebb71",
+      "bytes": 316288,
       "category": "public-documentation"
     },
     {
@@ -3940,14 +3940,14 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamPage.dom.test.tsx",
-      "sha256": "4495a3ebeebe2b19944c0650e67ab004f1a9646de9abb3d40d17427275d9ef91",
-      "bytes": 16816,
+      "sha256": "6e27ba7df24012a7793aa5a1b56bad1331e51182934c91cb57fc0a8af6abc97e",
+      "bytes": 16969,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamPage.tsx",
-      "sha256": "0f275d358d0705c2523f3111e832c6e52dbb41dca777c1214ec2f4339e7ed107",
-      "bytes": 34277,
+      "sha256": "7368c28889d70b718431896621575937672f8ea5098b4636bb68d946d6f6ecde",
+      "bytes": 34633,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6658,14 +6658,14 @@
     },
     {
       "path": "packages/client/components/modal/modals/BanMember.tsx",
-      "sha256": "efaa70d78172ff459a43ddbc7cedcd4dcc82bdf09dcb862b6a3df548a0c349ba",
-      "bytes": 2794,
+      "sha256": "4e8cc2c136d31aad326d386434a4b60293866458aaf14825005a7438911cf240",
+      "bytes": 3104,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/modal/modals/BanNonMember.tsx",
-      "sha256": "c418e3deb24d08d098ad7b65f3750001b84d1442f3280c469d4cf2811f27436a",
-      "bytes": 2050,
+      "sha256": "ad39ee297e513ac8809e3fffba8c679bfedb1110e00cab0add7dff809c3c0f6f",
+      "bytes": 2346,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6964,8 +6964,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/KickMember.tsx",
-      "sha256": "aa54204cd9fd35962152456cee1ec1840212716b656580796394584c4a8ad721",
-      "bytes": 1635,
+      "sha256": "9456caffc84e29fe8edee6ea4dc0769ad43d76c8eaa785efb1fd4fd10a91ba05",
+      "bytes": 1933,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7108,14 +7108,14 @@
     },
     {
       "path": "packages/client/components/modal/modals/RemoveMember.tsx",
-      "sha256": "597fbc828527bd3282d499c4e0b7a2aab873af9cd271d14d713460e26379da1f",
-      "bytes": 1395,
+      "sha256": "f1a0156767e68d15680cab49542a86ed9917fab28550656203111d9e9c8e3cd0",
+      "bytes": 1679,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/modal/modals/RemoveTimeout.tsx",
-      "sha256": "9c9ab5118a04db8cc0637a08a37abea5359c9669a4dba42ac1c1b8194690c533",
-      "bytes": 1330,
+      "sha256": "011cb6d3e6f9d56ace4cb6be62f4f362fd3e1c477abe0d47462e35845dfd5e09",
+      "bytes": 1628,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7270,8 +7270,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/TimeoutMember.tsx",
-      "sha256": "57296abeb61518c3c2bc3f72fddc6d9d2917f9a1e7196878e19354473e5376a2",
-      "bytes": 3432,
+      "sha256": "f1aad12909c18d991f8524590f051fea8f0cc1f28a09502cdce472a31f812bfd",
+      "bytes": 3742,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7282,8 +7282,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/UserProfileMutualFriends.tsx",
-      "sha256": "311171077fa233eea4dc113ec7b51b59af39b7eb0d3d877d434b45db0284f2ae",
-      "bytes": 1245,
+      "sha256": "5de65c52a8b34a4b104c8a4b695f9b2fac9199bcc5d80a053aafe286f6f586da",
+      "bytes": 1608,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7306,8 +7306,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/VoiceRoom.tsx",
-      "sha256": "f2ba99c4ce631397765370e09a075c57308b2778bda2634beb3ed21e4fb0d7d0",
-      "bytes": 5751,
+      "sha256": "d5972c17eeab1a24a655e84902d5c10a3d170895915cf7afda9d79a03e6157a5",
+      "bytes": 6103,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42016,8 +42016,8 @@
     },
     {
       "path": "packages/client/src/interface/lobby/Lobby.tsx",
-      "sha256": "879df6f9f371c53f6a1f2320b8e3597a346094f354450a08a94b9f6b4e554865",
-      "bytes": 57594,
+      "sha256": "c65556e1ea18a823cfe399b6c6a96de4566a338e4234c8a0aea32144266599e2",
+      "bytes": 58612,
       "category": "product-source-or-build-manifest"
     },
     {
