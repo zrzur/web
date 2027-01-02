@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "3841592bf2d397e970c8620dc67ecdb8f641cd9482efe2512d127107dea991aa",
-      "bytes": 316614,
+      "sha256": "cbc0130764fb98da5218c1085769feec7c59cdc5d91cd47678352907f96c8a78",
+      "bytes": 316702,
       "category": "public-documentation"
     },
     {
@@ -2710,8 +2710,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/AccountCard.dom.test.tsx",
-      "sha256": "91af90797223654d4c4c91876d0673815f5394531b5a4dc804de5550add18367",
-      "bytes": 2887,
+      "sha256": "63b1b79756982fa0da84bdd0d3f5445288fb53d723605f121528c9e9940d0d5e",
+      "bytes": 3361,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -2830,8 +2830,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/_AccountCard.tsx",
-      "sha256": "590e46807afbb56a1cfcaa5b38e316813915cfef3bc213f5e52a692c5163d42a",
-      "bytes": 3318,
+      "sha256": "c36ad28f65f4377b31a54d048b0d508d65a090edea29c7ade0ba1a1d427a4732",
+      "bytes": 3947,
       "category": "product-source-or-build-manifest"
     },
     {
