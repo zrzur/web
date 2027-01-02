@@ -4,6 +4,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [27.2.0] - 2027-01-02
+
 ### Added
 
 - A voice room named in a message, by a mention or by its address, has a card under the text: its server, its name, who is in it right now, and **Join call**. A room that is full, locked or not open to you says so instead.
@@ -2005,7 +2007,8 @@ The entries below come from the upstream Stoat project (formerly Revolt) before 
 * sliders in appearance not rendering ([#518](https://github.com/stoatchat/for-web/issues/518)) ([f6a0377](https://github.com/stoatchat/for-web/commit/f6a0377227519428ef560e82a45e3d69265d4db1))
 * truncate UserMenu status text ([#517](https://github.com/stoatchat/for-web/issues/517)) ([1332562](https://github.com/stoatchat/for-web/commit/133256223ccf6c8826ef63b6b234a1d7319a4fa3))
 
-[Unreleased]: https://github.com/zrzur/web/compare/v27.1.0...HEAD
+[Unreleased]: https://github.com/zrzur/web/compare/v27.2.0...HEAD
+[27.2.0]: https://github.com/zrzur/web/releases/tag/v27.2.0
 [27.1.0]: https://github.com/zrzur/web/releases/tag/v27.1.0
 [27.0.3]: https://github.com/zrzur/web/releases/tag/v27.0.3
 [27.0.0]: https://github.com/zrzur/web/releases/tag/v27.0.0
