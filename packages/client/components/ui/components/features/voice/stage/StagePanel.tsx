@@ -8,6 +8,8 @@ import { useClient } from "@revolt/client";
 import { useError } from "@revolt/i18n";
 import { useUsers } from "@revolt/markdown/users";
 import { Avatar, Button } from "@revolt/ui/components/design";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
@@ -183,12 +185,24 @@ export default function StagePanel(props: { channel: Channel }) {
           <For each={roles().speakers}>
             {(id, index) => (
               <Speaker data-stage-speaker={id}>
-                <Avatar
+                <AvatarDecoration
+                  decoration={speakers()[index()]?.user?.style?.decoration}
+                  file={speakers()[index()]?.user?.style?.decoration_file}
                   size={24}
-                  src={speakers()[index()]?.avatar}
-                  fallback={speakers()[index()]?.username}
-                />
-                <Name>{speakers()[index()]?.username}</Name>
+                >
+                  <Avatar
+                    size={24}
+                    src={speakers()[index()]?.avatar}
+                    fallback={speakers()[index()]?.username}
+                  />
+                </AvatarDecoration>
+                <Name>
+                  <VoiceName
+                    name={speakers()[index()]?.username}
+                    user={speakers()[index()]?.user}
+                    member={speakers()[index()]?.member}
+                  />
+                </Name>
                 <Show when={moderator() && id !== me() && mayAct(id)}>
                   <Button
                     size="xs"
@@ -215,12 +229,24 @@ export default function StagePanel(props: { channel: Channel }) {
             {(id, index) => (
               <Hand data-stage-hand={id}>
                 <Icon name="hand-waving" size={18} />
-                <Avatar
+                <AvatarDecoration
+                  decoration={hands()[index()]?.user?.style?.decoration}
+                  file={hands()[index()]?.user?.style?.decoration_file}
                   size={24}
-                  src={hands()[index()]?.avatar}
-                  fallback={hands()[index()]?.username}
-                />
-                <Name>{hands()[index()]?.username}</Name>
+                >
+                  <Avatar
+                    size={24}
+                    src={hands()[index()]?.avatar}
+                    fallback={hands()[index()]?.username}
+                  />
+                </AvatarDecoration>
+                <Name>
+                  <VoiceName
+                    name={hands()[index()]?.username}
+                    user={hands()[index()]?.user}
+                    member={hands()[index()]?.member}
+                  />
+                </Name>
                 <Show when={mayAct(id)}>
                   <Button
                     size="xs"

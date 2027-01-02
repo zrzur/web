@@ -5,6 +5,12 @@ import { createSignal } from "solid-js";
 import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: { children?: unknown }) => props.children,
+}));
+vi.mock("@revolt/ui/components/features/voice/VoiceName", () => ({
+  VoiceName: (props: { name?: string }) => props.name,
+}));
 vi.mock("@revolt/ui/components/design", () => ({
   Button: (props: {
     children?: unknown;

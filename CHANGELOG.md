@@ -26,7 +26,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 ### Fixed
 
 - A message on its way out has your name in its style and your picture with its frame, like the message that takes its place.
-- Frames also show on the bar of a running call, among the people at an event, in the lists for a new group and for forwarding, in the notifications on phones, on applications, in the call list of a tall screen and in the member list of the settings.
+- Frames also show on the bar of a running call, among the people at an event, in the lists for a new group and for forwarding, in the notifications on phones, on applications, in the call list of a tall screen, in the member list of the settings, among those who run a server on its lobby page and among the speakers of a stage.
 - A bot's card has one shape in every room, as in the desktop app. In a small one, such as the chat beside a call, the whole card is drawn smaller and nothing in it changes place. A row of emoji buttons stays on one line.
 - Avatar frames also show in calls of every size, on a ringing call, under a voice room and in its lobby, in the mentions, saved messages and reminders and among the voters of a poll, where names now have their style too, as on the home page; and a nameplate stands behind its person in the list of conversations.
 - Name styles show in replies, in forum posts, under a voice room and on the tiles of a call too.

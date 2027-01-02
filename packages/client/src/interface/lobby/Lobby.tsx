@@ -34,6 +34,8 @@ import { Navigate, useNavigate, useParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import type { LobbyStep } from "@revolt/state/stores/LobbySteps";
 import { Avatar, Header, UserStatus } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { SlideState } from "@revolt/ui/components/navigation/SlideDrawer";
 import { GoldFeather } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -639,16 +641,28 @@ function Lobby(props: { server: Server }) {
                       type="button"
                       onClick={() => openProfile(person.id, person.member)}
                     >
-                      <Avatar
+                      <AvatarDecoration
+                        decoration={user()?.style?.decoration}
+                        file={user()?.style?.decoration_file}
                         size={36}
-                        src={person.member?.avatarURL ?? user()?.avatarURL}
-                        fallback={person.name}
-                        holepunch="bottom-right"
-                        overlay={
-                          <UserStatus.Graphic status={user()?.presence} />
-                        }
-                      />
-                      <span>{person.name}</span>
+                      >
+                        <Avatar
+                          size={36}
+                          src={person.member?.avatarURL ?? user()?.avatarURL}
+                          fallback={person.name}
+                          holepunch="bottom-right"
+                          overlay={
+                            <UserStatus.Graphic status={user()?.presence} />
+                          }
+                        />
+                      </AvatarDecoration>
+                      <span>
+                        <VoiceName
+                          name={person.name}
+                          user={user()}
+                          member={person.member}
+                        />
+                      </span>
                       <RoleTag
                         style={{ color: group.colour }}
                         data-owner={group.owner ? "" : undefined}
