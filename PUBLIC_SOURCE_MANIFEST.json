@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "90e860c44a63d3849f72aa85377e8f1fbbf0576d3cf35c1ec49784c6f3eeb542",
-      "bytes": 316148,
+      "sha256": "fc7c2e84eca7c01f229a97cfc629de99998d59b2fda16962940e9548e368dae3",
+      "bytes": 316227,
       "category": "public-documentation"
     },
     {
@@ -10900,14 +10900,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/stage/StagePanel.dom.test.tsx",
-      "sha256": "fe9dd928c6d85aac905600d5dda9603797ef373670c34b301eaa2609880e7233",
-      "bytes": 10693,
+      "sha256": "49285e152bf2a1b2cfb7cb66f3f837adb267f7cf622f7e4736e35436c4ad523c",
+      "bytes": 10973,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/voice/stage/StagePanel.tsx",
-      "sha256": "4831e29826ff8950491e4d6ec7d09285304d1f9c70449c0def9c051efd45fff6",
-      "bytes": 19636,
+      "sha256": "e16194f9d687bbf3309df648002ca17e47bca92a0a2959cf6ea8e505b9d9c3c9",
+      "bytes": 20753,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42016,8 +42016,8 @@
     },
     {
       "path": "packages/client/src/interface/lobby/Lobby.tsx",
-      "sha256": "c48fecf6e709d28137fa2aa2fb0764a03dd97cb0f1b7142f78ec0ed9b9880a68",
-      "bytes": 56936,
+      "sha256": "879df6f9f371c53f6a1f2320b8e3597a346094f354450a08a94b9f6b4e554865",
+      "bytes": 57594,
       "category": "product-source-or-build-manifest"
     },
     {
