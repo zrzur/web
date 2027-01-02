@@ -98,8 +98,14 @@ export function RoleMention(props: { roleId: string }) {
   // some jank involved...
   const client = useClient();
   const params = useSmartParams();
+  // outside its server (the mentions, saved messages) the role is looked up
+  // among the servers this person is in
   const role = () =>
-    client().servers.get(params().serverId!)?.roles.get(props.roleId);
+    client().servers.get(params().serverId!)?.roles.get(props.roleId) ??
+    client()
+      .servers.toList()
+      .find((server) => server.roles?.has(props.roleId))
+      ?.roles.get(props.roleId);
 
   return (
     <Switch

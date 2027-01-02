@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "d05a225275d656539c125f123182d6dfb02897bcf72f9958c99e902fe9026527",
-      "bytes": 315515,
+      "sha256": "02ceb23f5f5e5d6243d26424e4ca9585fd83bea9c8c432f89f39e3d30bc2a4b4",
+      "bytes": 315685,
       "category": "public-documentation"
     },
     {
@@ -6406,8 +6406,8 @@
     },
     {
       "path": "packages/client/components/markdown/plugins/mentions.tsx",
-      "sha256": "6783a26fe6569945b7bb6a45a4250bd3092bc4c8c922cd45d1c6dce09169ace7",
-      "bytes": 5856,
+      "sha256": "aef580c4bf3e59d686c1b99731718aab99bc9ca6e53732bea3e49297641df99a",
+      "bytes": 6103,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7060,14 +7060,14 @@
     },
     {
       "path": "packages/client/components/modal/modals/PollVoters.dom.test.tsx",
-      "sha256": "df72b95089302ecfd4764a95415a3f69f41b47c851a95b03313fb081f3bedf1a",
-      "bytes": 2224,
+      "sha256": "1924b29c50e2227e632fcb8fa97b23dd6eaeae3df3ae611cc16dd71a3887df48",
+      "bytes": 2403,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/modal/modals/PollVoters.tsx",
-      "sha256": "f5baa95b5b11b1c7628e3a3fa07aed9c8613c3ab4c5da24341332aba379a384d",
-      "bytes": 6041,
+      "sha256": "eaa8e7ef2ccec0f59b304c8926813069f8426397fce990a760d6010c9ec3b095",
+      "bytes": 6752,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10630,8 +10630,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/VoiceCallCardPiP.tsx",
-      "sha256": "6665d8743b1250feae5492264e211993fbc6c02b2d757dd1857314feca477f6e",
-      "bytes": 8134,
+      "sha256": "830f6cee5b6a2b41381d3d771532f5a4d0f89f8346cae9888f14c47ee3e6f4c7",
+      "bytes": 8424,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10792,8 +10792,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/dmCall/DmCallRoom.tsx",
-      "sha256": "1d504efad0c9d8ce90a197eae41c24da19bce65c33b018b532690565d51c2cab",
-      "bytes": 33747,
+      "sha256": "0971fd053875404babd2aa4da2d6491983f444ec5a97235047ea8c7db791a894",
+      "bytes": 34811,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10804,8 +10804,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/dmCall/dmCall.css",
-      "sha256": "e932db2b2cb5d8f568a12f583bb9796c37c28038841b145d33bf08344811755c",
-      "bytes": 18338,
+      "sha256": "4e79b8ce221abe9c0468848c6a94049db0b1598a5289466f8f96fedcf26e2fac",
+      "bytes": 18430,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10822,8 +10822,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/ringing/CallRinging.tsx",
-      "sha256": "a763a9c787699a9fdbf3e80eba13db77c42b8eb1cbed9af15a567b89a544bd2e",
-      "bytes": 12396,
+      "sha256": "dfad09fc810fd75439338903aa595442c398f7bc497288a1fd0a52c73b8c5512",
+      "bytes": 12965,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39826,8 +39826,8 @@
     },
     {
       "path": "packages/client/src/interface/Home.tsx",
-      "sha256": "0759259b47f5709d6c9f758e6c0e714969215956ee7a066f012d1b15bcabf459",
-      "bytes": 25168,
+      "sha256": "5aebb387fcd9ed6f0f39877e7b96bd156391f44ddc60f80f77108bb193d724e5",
+      "bytes": 25803,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40498,8 +40498,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/voice/VoiceChannel.tsx",
-      "sha256": "38080ac38532fe7c8455726d61d27d33f97426a1dd4c9ab68f15e7b0cb4c69d6",
-      "bytes": 18735,
+      "sha256": "ebcb966cb758e3a3a09deb333d26fe1daa0dc4f7c1d257ee9e2df14044e004b7",
+      "bytes": 19525,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42034,14 +42034,14 @@
     },
     {
       "path": "packages/client/src/interface/navigation/InboxEntry.tsx",
-      "sha256": "6f30053b194375d5539d1bc3a178fcdde33a7baa6bddf58371213ff96c546cad",
-      "bytes": 7740,
+      "sha256": "4fd6eec0f66f8ec02a92bb7bff1be1ef0c491c36c7241c5a8ee1252fa1740a97",
+      "bytes": 8484,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/navigation/MentionsPanel.tsx",
-      "sha256": "46fde483a883b964d93b4cc445db85f53851b38f8f48fd142981ebc081dc7904",
-      "bytes": 23522,
+      "sha256": "a167e9e5df915ddcbc7cc4f724710842e559e9530866b2be8b74054e67f90ae0",
+      "bytes": 24552,
       "category": "product-source-or-build-manifest"
     },
     {

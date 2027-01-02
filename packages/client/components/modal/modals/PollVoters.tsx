@@ -8,6 +8,9 @@ import { TranslatedError } from "@revolt/i18n/errors";
 import { Emoji } from "@revolt/markdown/emoji";
 import { Avatar, Button, Dialog, DialogProps } from "@revolt/ui";
 
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { Modals } from "../types";
 
 /**
@@ -106,12 +109,24 @@ export function PollVotersModal(
           >
             {(user) => (
               <Person>
-                <Avatar
+                <AvatarDecoration
+                  decoration={user?.style?.decoration}
+                  file={user?.style?.decoration_file}
                   size={32}
-                  src={user.animatedAvatarURL}
-                  fallback={name(user)}
-                />
-                <PersonName>{name(user)}</PersonName>
+                >
+                  <Avatar
+                    size={32}
+                    src={user.animatedAvatarURL}
+                    fallback={name(user)}
+                  />
+                </AvatarDecoration>
+                <PersonName class={nameRoom} data-name-room="">
+                  <VoiceName
+                    name={name(user)}
+                    user={user}
+                    member={props.message.server?.getMember(user.id)}
+                  />
+                </PersonName>
               </Person>
             )}
           </For>

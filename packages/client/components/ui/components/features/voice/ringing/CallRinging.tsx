@@ -16,6 +16,9 @@ import {
 import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Button } from "@revolt/ui/components/design/Button";
 import { useSnackbar } from "@revolt/ui/components/design/Snackbar";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
 /**
@@ -176,14 +179,20 @@ function IncomingCallCard(props: { ring: IncomingRing }) {
       aria-labelledby={titleId}
       data-incoming-call={props.ring.channelId}
     >
-      <Avatar
+      <AvatarDecoration
+        decoration={(group() ? undefined : caller())?.style?.decoration}
+        file={(group() ? undefined : caller())?.style?.decoration_file}
         size={48}
-        src={group() ? channel()?.iconURL : caller()?.animatedAvatarURL}
-        fallback={name()}
-      />
+      >
+        <Avatar
+          size={48}
+          src={group() ? channel()?.iconURL : caller()?.animatedAvatarURL}
+          fallback={name()}
+        />
+      </AvatarDecoration>
       <Text>
-        <Name id={titleId} dir="auto">
-          {name()}
+        <Name class={nameRoom} data-name-room="" id={titleId} dir="auto">
+          <VoiceName name={name()} user={group() ? undefined : caller()} />
         </Name>
         <Sub>
           <Show when={group()} fallback={<Trans>is calling you</Trans>}>

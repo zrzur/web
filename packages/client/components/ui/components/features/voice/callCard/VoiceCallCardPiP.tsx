@@ -26,6 +26,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { lazyRetry } from "../../../utils/lazyRetry";
 
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { reopenPhoneCall } from "../dmCall/dmCallView";
 import { cardSize } from "./callView";
 import { isPill } from "./floatingDrag";
@@ -146,11 +147,17 @@ function ConnectedUser(props: { size: number }) {
       speaking={isSpeaking()}
       style={{ width: `${props.size}px`, height: `${props.size}px` }}
     >
-      <Avatar
+      <AvatarDecoration
+        decoration={user().user?.style?.decoration}
+        file={user().user?.style?.decoration_file}
         size={props.size}
-        src={user().avatar}
-        fallback={user().username}
-      />
+      >
+        <Avatar
+          size={props.size}
+          src={user().avatar}
+          fallback={user().username}
+        />
+      </AvatarDecoration>
       {/* a small mark in the corner: the face stays visible */}
       <Show when={isMuted()}>
         <MutedMark role="img" aria-label={t`Muted`}>

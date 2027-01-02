@@ -15,6 +15,11 @@ vi.mock("@revolt/ui", () => ({
     <div>{props.children as never}</div>
   ),
 }));
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: { children?: unknown }) => (
+    <>{props.children as never}</>
+  ),
+}));
 vi.mock("@revolt/i18n/errors", () => ({ TranslatedError: () => <span /> }));
 vi.mock("@revolt/markdown/emoji", () => ({ Emoji: () => <span /> }));
 

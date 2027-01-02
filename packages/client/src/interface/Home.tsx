@@ -1,5 +1,6 @@
 import { lazy } from "@revolt/common/lib/lazyPart";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { For, JSX, Show, Suspense, createMemo } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -18,6 +19,7 @@ import {
   themeColours,
   userStyleOf,
 } from "@revolt/ui/components/features/profiles/userStyle";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { Icon, IconName } from "@revolt/ui/icons/Icon";
 
 import { compareNames } from "@revolt/common/lib/arabicFold";
@@ -221,7 +223,16 @@ export function HomePage() {
                           fallback={conversationName(channel)}
                         />
                       </AvatarDecoration>
-                      <span dir="auto">{conversationName(channel)}</span>
+                      <span class={nameRoom} data-name-room="" dir="auto">
+                        <VoiceName
+                          name={conversationName(channel)}
+                          user={
+                            channel.type === "DirectMessage"
+                              ? channel.recipient
+                              : undefined
+                          }
+                        />
+                      </span>
                       <Show when={channel.mentions?.size}>
                         <Count>{channel.mentions!.size}</Count>
                       </Show>
@@ -316,7 +327,9 @@ export function HomePage() {
                           }
                         />
                       </AvatarDecoration>
-                      <span dir="auto">{friend.displayName}</span>
+                      <span class={nameRoom} data-name-room="" dir="auto">
+                        <VoiceName name={friend.displayName} user={friend} />
+                      </span>
                     </FriendChip>
                   )}
                 </For>

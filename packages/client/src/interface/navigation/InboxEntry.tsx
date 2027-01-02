@@ -7,6 +7,9 @@ import { styled } from "styled-system/jsx";
 import { Avatar, IconButton } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import {
   Body,
   Line,
@@ -14,6 +17,7 @@ import {
   When,
   Where,
   usePlace,
+  wearer,
 } from "./MentionsPanel";
 
 /**
@@ -62,18 +66,30 @@ export function InboxEntry(props: {
       >
         {(message) => (
           <Main type="button" onClick={() => props.onOpen(message())}>
-            <Avatar
+            <AvatarDecoration
+              decoration={wearer(message())?.style?.decoration}
+              file={wearer(message())?.style?.decoration_file}
               size={36}
-              src={message().animatedAvatarURL}
-              fallback={message().username}
-            />
+            >
+              <Avatar
+                size={36}
+                src={message().animatedAvatarURL}
+                fallback={message().username}
+              />
+            </AvatarDecoration>
             <Body>
               <Line>
                 <strong
+                  class={nameRoom}
+                  data-name-room=""
                   dir="auto"
                   style={{ color: message().roleColour ?? undefined }}
                 >
-                  {message().username}
+                  <VoiceName
+                    name={message().username}
+                    user={wearer(message())}
+                    member={wearer(message()) ? message().member : undefined}
+                  />
                 </strong>
                 <Show when={props.note}>
                   <When>{props.note}</When>
