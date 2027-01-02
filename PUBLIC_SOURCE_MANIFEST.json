@@ -3544,8 +3544,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/StudioPack.tsx",
-      "sha256": "644469b9aee8c759074a5e249fe2e9bed191efec6382ab5f4c4b04210f156073",
-      "bytes": 57791,
+      "sha256": "d1584d0200d80104aea61217caf7fe2f0e1764cd2966e5b7c478502f4df53ebc",
+      "bytes": 58126,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3610,14 +3610,14 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/pack.test.ts",
-      "sha256": "1aeb1c3be8ba03de64cb6fde717ec0451301f8dbef0b5476666cb89f90f3f9b1",
-      "bytes": 8935,
+      "sha256": "9b0d70df888ed6ef6d452706a85bd1d84e9669760675de4818dca44ca6328e9a",
+      "bytes": 9720,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/packModel.ts",
-      "sha256": "26b8f17dcfe4b9d74448caf788cd65b2867cc5c96e9da5472c547ffae424b697",
-      "bytes": 8509,
+      "sha256": "6b1f17dec4e467e065ef2eae0fd4faef09810224a8c45522a0a5893f092063af",
+      "bytes": 9012,
       "category": "product-source-or-build-manifest"
     },
     {
