@@ -454,11 +454,27 @@ function Lobby(props: { server: Server }) {
               <Small>{relative(message().createdAt.getTime())}</Small>
             </CardHead>
             <NewsBody>
-              <Avatar
+              <AvatarDecoration
+                decoration={
+                  (message().masquerade || message().webhook
+                    ? undefined
+                    : message().author
+                  )?.style?.decoration
+                }
+                file={
+                  (message().masquerade || message().webhook
+                    ? undefined
+                    : message().author
+                  )?.style?.decoration_file
+                }
                 size={36}
-                src={message().avatarURL}
-                fallback={message().username}
-              />
+              >
+                <Avatar
+                  size={36}
+                  src={message().avatarURL}
+                  fallback={message().username}
+                />
+              </AvatarDecoration>
               <div>
                 <strong>{message().username}</strong>
                 <Clamp>
@@ -605,12 +621,24 @@ function Lobby(props: { server: Server }) {
                     title={`${name()} · ${relative(member.joinedAt.getTime())}`}
                     onClick={() => openProfile(member.id.user, member)}
                   >
-                    <Avatar
+                    <AvatarDecoration
+                      decoration={member.user?.style?.decoration}
+                      file={member.user?.style?.decoration_file}
                       size={44}
-                      src={member.avatarURL ?? member.user?.avatarURL}
-                      fallback={name()}
-                    />
-                    <span dir="auto">{name()}</span>
+                    >
+                      <Avatar
+                        size={44}
+                        src={member.avatarURL ?? member.user?.avatarURL}
+                        fallback={name()}
+                      />
+                    </AvatarDecoration>
+                    <span dir="auto">
+                      <VoiceName
+                        name={name()}
+                        user={member.user}
+                        member={member}
+                      />
+                    </span>
                   </Arrival>
                 );
               }}

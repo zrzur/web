@@ -2,6 +2,7 @@ import { Trans } from "@lingui/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
 
 import { Avatar, Column, Dialog, DialogProps, Text } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 
 import { useModals } from "..";
 import { Modals } from "../types";
@@ -37,7 +38,13 @@ export function RemoveTimeoutModal(
       isDisabled={removeTimeout.isPending}
     >
       <Column align>
-        <Avatar src={props.member.user?.animatedAvatarURL} size={64} />
+        <AvatarDecoration
+          decoration={props.member.user?.style?.decoration}
+          file={props.member.user?.style?.decoration_file}
+          size={64}
+        >
+          <Avatar src={props.member.user?.animatedAvatarURL} size={64} />
+        </AvatarDecoration>
         <Text>
           <Trans>
             {props.member.user?.username}'s timeout will be removed and they

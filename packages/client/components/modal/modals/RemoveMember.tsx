@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/solid/macro";
 
 import { Avatar, Column, Dialog, DialogProps, Text } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 
 import { useMutation } from "@tanstack/solid-query";
 import { useModals } from "..";
@@ -40,7 +41,13 @@ export function RemoveMemberModal(
       isDisabled={removeMember.isPending}
     >
       <Column align>
-        <Avatar src={props.user.animatedAvatarURL} size={64} />
+        <AvatarDecoration
+          decoration={props.user?.style?.decoration}
+          file={props.user?.style?.decoration_file}
+          size={64}
+        >
+          <Avatar src={props.user.animatedAvatarURL} size={64} />
+        </AvatarDecoration>
         <Text>
           <Trans>
             Are you sure you want to remove{" "}

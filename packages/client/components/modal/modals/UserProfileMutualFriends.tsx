@@ -3,6 +3,7 @@ import { For } from "solid-js";
 import { Trans } from "@lingui/solid/macro";
 
 import { Avatar, Dialog, DialogProps, List, OverflowingText } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 
 import { useModals } from "..";
 import { Modals } from "../types";
@@ -32,12 +33,19 @@ export function UserProfileMutualFriendsModal(
                 })
               }
             >
-              <Avatar
-                slot="icon"
-                size={36}
-                src={user.animatedAvatarURL}
-                fallback={user.displayName}
-              />
+              <div slot="icon">
+                <AvatarDecoration
+                  decoration={user?.style?.decoration}
+                  file={user?.style?.decoration_file}
+                  size={36}
+                >
+                  <Avatar
+                    size={36}
+                    src={user.animatedAvatarURL}
+                    fallback={user.displayName}
+                  />
+                </AvatarDecoration>
+              </div>
               <OverflowingText>{user.username}</OverflowingText>
             </List.Item>
           )}

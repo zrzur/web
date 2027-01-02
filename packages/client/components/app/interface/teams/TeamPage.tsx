@@ -37,6 +37,7 @@ import { noteTeam, onTeamEvent } from "@revolt/client/teamTags";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { Avatar, Button, Header, TextField } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
 import { TeamShortTag } from "@revolt/ui/components/features/profiles/TeamShortTag";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -778,11 +779,17 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
                 const user = () => personOf(client(), member._id.user);
                 return (
                   <PersonRow data-member={member._id.user}>
-                    <Avatar
+                    <AvatarDecoration
+                      decoration={user()?.style?.decoration}
+                      file={user()?.style?.decoration_file}
                       size={32}
-                      src={user()?.avatarURL}
-                      fallback={nameOf(user())}
-                    />
+                    >
+                      <Avatar
+                        size={32}
+                        src={user()?.avatarURL}
+                        fallback={nameOf(user())}
+                      />
+                    </AvatarDecoration>
                     <div data-who>
                       <PersonButton
                         type="button"

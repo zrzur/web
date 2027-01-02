@@ -1,4 +1,5 @@
 import { useClient } from "@revolt/client";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { joinRefusal } from "@revolt/ui/components/features/voice/rooms/roomAccess";
 import { For, Show } from "solid-js";
 
@@ -86,11 +87,17 @@ export function VoiceRoomModal(
             <For each={users().slice(0, 8)}>
               {(user) => (
                 <Person>
-                  <Avatar
+                  <AvatarDecoration
+                    decoration={user?.user?.style?.decoration}
+                    file={user?.user?.style?.decoration_file}
                     size={48}
-                    src={user?.avatar}
-                    fallback={user?.username}
-                  />
+                  >
+                    <Avatar
+                      size={48}
+                      src={user?.avatar}
+                      fallback={user?.username}
+                    />
+                  </AvatarDecoration>
                   <span dir="auto">{user?.username}</span>
                 </Person>
               )}
