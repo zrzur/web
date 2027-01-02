@@ -11,6 +11,9 @@ const [perks, setPerks] = createSignal<any>({
   limits: { application_votes: true },
 });
 
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: any) => <>{props.children}</>,
+}));
 vi.mock("@revolt/i18n", async () => {
   // the app's date formats, in English
   const { default: dayjs } = await import("dayjs");

@@ -22,6 +22,12 @@ const fake: any = {
   api: {},
 };
 
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: any) => <>{props.children}</>,
+}));
+vi.mock("@revolt/ui/components/features/voice/VoiceName", () => ({
+  VoiceName: (props: any) => <>{props.name}</>,
+}));
 vi.mock("@revolt/client", () => ({ useClient: () => () => fake }));
 vi.mock("@revolt/i18n", () => ({
   timeLocale: () => ["en", { formats: { LT: "HH:mm" } }],
@@ -404,7 +410,9 @@ describe("EventDetail", () => {
       stats.querySelectorAll("[data-testid=event-stats-days] [role=listitem]")
         .length,
     ).toBe(2);
-    expect(stats.textContent).toContain("Only the number is kept, never who it was.");
+    expect(stats.textContent).toContain(
+      "Only the number is kept, never who it was.",
+    );
   });
 
   it("keeps the numbers from people who do not run the event", async () => {

@@ -1,3 +1,4 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import {
   For,
   Match,
@@ -227,11 +228,17 @@ export function NotificationsPhone(props: { onClose: () => void }) {
                     aria-describedby={`${ids}-${user.id}-hint`}
                     onClick={() => openProfile(user)}
                   >
-                    <Avatar
+                    <AvatarDecoration
+                      decoration={user?.style?.decoration}
+                      file={user?.style?.decoration_file}
                       size={44}
-                      src={user.animatedAvatarURL}
-                      fallback={user.displayName}
-                    />
+                    >
+                      <Avatar
+                        size={44}
+                        src={user.animatedAvatarURL}
+                        fallback={user.displayName}
+                      />
+                    </AvatarDecoration>
                     <Text>
                       <p id={`${ids}-${user.id}-line`}>
                         <Trans>
@@ -294,11 +301,17 @@ export function NotificationsPhone(props: { onClose: () => void }) {
                             data-new={isNew(item) ? "" : undefined}
                             onClick={() => open(item)}
                           >
-                            <Avatar
+                            <AvatarDecoration
+                              decoration={item.author?.style?.decoration}
+                              file={item.author?.style?.decoration_file}
                               size={44}
-                              src={item.animatedAvatarURL}
-                              fallback={item.username}
-                            />
+                            >
+                              <Avatar
+                                size={44}
+                                src={item.animatedAvatarURL}
+                                fallback={item.username}
+                              />
+                            </AvatarDecoration>
                             <Text>
                               <p>
                                 <Trans>

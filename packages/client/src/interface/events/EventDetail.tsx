@@ -1,3 +1,5 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import {
   For,
   Match,
@@ -1080,13 +1082,29 @@ function People(props: {
           <For each={people()}>
             {(attendee, index) => (
               <Person data-testid="event-person">
-                <Avatar
+                <AvatarDecoration
+                  decoration={
+                    client().users.get(attendee.user._id)?.style?.decoration
+                  }
+                  file={
+                    client().users.get(attendee.user._id)?.style
+                      ?.decoration_file
+                  }
                   size={36}
-                  src={client().users.get(attendee.user._id)?.avatarURL}
-                  fallback={name(attendee)}
-                />
+                >
+                  <Avatar
+                    size={36}
+                    src={client().users.get(attendee.user._id)?.avatarURL}
+                    fallback={name(attendee)}
+                  />
+                </AvatarDecoration>
                 <PersonText>
-                  <strong dir="auto">{name(attendee)}</strong>
+                  <strong dir="auto">
+                    <VoiceName
+                      name={name(attendee)}
+                      user={client().users.get(attendee.user._id)}
+                    />
+                  </strong>
                   <Show when={filter() === "Waiting"}>
                     <small>
                       <Trans>Number {index() + 1} in line</Trans>

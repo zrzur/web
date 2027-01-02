@@ -1,3 +1,4 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { For, Show, createMemo, createSignal } from "solid-js";
 import { ulid } from "ulid";
 
@@ -266,17 +267,37 @@ export function ForwardMessageModal(
                 <Show
                   when={target.type === "TextChannel"}
                   fallback={
-                    <Avatar
-                      size={32}
-                      src={
-                        target.type === "DirectMessage"
-                          ? target.recipient?.animatedAvatarURL
+                    <AvatarDecoration
+                      decoration={
+                        (target.type === "DirectMessage"
+                          ? target.recipient
                           : target.type === "SavedMessages"
-                            ? target.user?.animatedAvatarURL
-                            : target.iconURL
+                            ? target.user
+                            : undefined
+                        )?.style?.decoration
                       }
-                      fallback={label(target)}
-                    />
+                      file={
+                        (target.type === "DirectMessage"
+                          ? target.recipient
+                          : target.type === "SavedMessages"
+                            ? target.user
+                            : undefined
+                        )?.style?.decoration_file
+                      }
+                      size={32}
+                    >
+                      <Avatar
+                        size={32}
+                        src={
+                          target.type === "DirectMessage"
+                            ? target.recipient?.animatedAvatarURL
+                            : target.type === "SavedMessages"
+                              ? target.user?.animatedAvatarURL
+                              : target.iconURL
+                        }
+                        fallback={label(target)}
+                      />
+                    </AvatarDecoration>
                   }
                 >
                   <ChannelMark aria-hidden="true">

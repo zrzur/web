@@ -26,8 +26,9 @@
   flex-shrink: 0;
 }
 
+/* side by side: one over the other would cut their frames */
 .z-dmcall-join-faces > :not(:first-child) {
-  margin-inline-start: -8px;
+  margin-inline-start: 6px;
 }
 
 .z-dmcall-join-text {

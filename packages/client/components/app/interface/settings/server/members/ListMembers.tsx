@@ -1,4 +1,5 @@
 import { userHandle } from "@revolt/common/lib/userTag";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { For, Match, Show, Switch, createMemo, createSignal } from "solid-js";
 
 import { i18n } from "@lingui/core";
@@ -217,11 +218,17 @@ export function ListServerMembers(props: { server: Server }) {
                   data-timed-out={timedOut() || undefined}
                 >
                   <Who>
-                    <Avatar
-                      src={member.avatarURL ?? user()?.avatarURL}
-                      fallback={member.displayName ?? user()?.username}
+                    <AvatarDecoration
+                      decoration={user()?.style?.decoration}
+                      file={user()?.style?.decoration_file}
                       size={36}
-                    />
+                    >
+                      <Avatar
+                        src={member.avatarURL ?? user()?.avatarURL}
+                        fallback={member.displayName ?? user()?.username}
+                        size={36}
+                      />
+                    </AvatarDecoration>
                     <Names>
                       <strong dir="auto">
                         {member.displayName ??

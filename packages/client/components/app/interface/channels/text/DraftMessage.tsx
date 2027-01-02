@@ -1,3 +1,5 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { For, Match, Show, Switch } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -52,7 +54,8 @@ export function DraftMessage(props: Props) {
   const state = useState();
   const client = useClient();
   const err = useError();
-  const userInfo = () => userInformation(user(), props.channel.server?.member);
+  const member = () => props.channel.server?.member;
+  const userInfo = () => userInformation(user(), member());
 
   // a message that did not go out keeps its buttons in sight: they were
   // only in the right-click menu, and a phone's red message stayed for good
@@ -75,7 +78,15 @@ export function DraftMessage(props: Props) {
       tail={
         props.tail && (!props.draft.replies || props.draft.replies.length === 0)
       }
-      avatar={<Avatar src={userInfo().avatar} size={36} />}
+      avatar={
+        <AvatarDecoration
+          decoration={user()?.style?.decoration}
+          file={user()?.style?.decoration_file}
+          size={36}
+        >
+          <Avatar src={userInfo().avatar} size={36} />
+        </AvatarDecoration>
+      }
       timestamp={
         props.draft.status === "sending" ? (
           <Trans>Sending...</Trans>
@@ -87,7 +98,17 @@ export function DraftMessage(props: Props) {
         )
       }
       sendStatus={props.draft.status === "failed" ? "failed" : "sending"}
-      username={<Username username={userInfo().username} />}
+      username={
+        // as on the message that takes this one's place
+        <div class={nameRoom} data-name-room="">
+          <Username
+            username={userInfo().username}
+            colour={userInfo().colour!}
+            userStyle={user()?.style}
+            roleStyle={member()?.nameStyleRole?.nameStyle}
+          />
+        </div>
+      }
       header={
         <For each={props.draft.replies}>
           {(reply) => (

@@ -1,3 +1,4 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import {
   For,
   Match,
@@ -484,15 +485,26 @@ function Review(props: { server: Server; focus?: string }) {
                     data-testid={`application-row-${application._id}`}
                     onClick={() => open(application)}
                   >
-                    <Avatar
+                    <AvatarDecoration
+                      decoration={
+                        client().users.get(application.user)?.style?.decoration
+                      }
+                      file={
+                        client().users.get(application.user)?.style
+                          ?.decoration_file
+                      }
                       size={36}
-                      src={personAvatar(
-                        client(),
-                        props.server.id,
-                        application.user,
-                      )}
-                      fallback={nameOf(application.user)}
-                    />
+                    >
+                      <Avatar
+                        size={36}
+                        src={personAvatar(
+                          client(),
+                          props.server.id,
+                          application.user,
+                        )}
+                        fallback={nameOf(application.user)}
+                      />
+                    </AvatarDecoration>
                     <RowText>
                       <strong dir="auto">
                         {nameOf(application.user) || t`Someone`}
