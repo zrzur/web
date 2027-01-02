@@ -20,9 +20,13 @@ import {
 import { THEME_PRESETS } from "@revolt/ui/components/features/profiles/userStyleExtras";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { useNameFontLabel, useStyleLabels } from "./styleLabels";
+import {
+  useNameEffectLabel,
+  useNameFontLabel,
+  useStyleLabels,
+} from "./styleLabels";
 
-export { useNameFontLabel, useStyleLabels };
+export { useNameEffectLabel, useNameFontLabel, useStyleLabels };
 
 const sameColours = (a?: string[], b?: string[]) =>
   (a ?? []).join() === (b ?? []).join();
@@ -122,6 +126,7 @@ export function NameStyleForm(props: {
 }) {
   const { t, i18n } = useLingui();
   const fontLabel = useNameFontLabel();
+  const effectLabel = useNameEffectLabel();
   // the look itself is the state: every choice shows at once, in the
   // profile preview too, and Save keeps it
   const font = () => props.value.name_font ?? "default";
@@ -158,10 +163,7 @@ export function NameStyleForm(props: {
   ];
   const effects = (): { id: NameEffect | undefined; label: string }[] => [
     { id: undefined, label: t`No effect` },
-    { id: "halo", label: t`Halo` },
-    { id: "edge", label: t`Edge` },
-    { id: "lifted", label: t`Lifted` },
-    { id: "sheen", label: t`Sheen` },
+    ...NAME_EFFECTS.map((id) => ({ id, label: effectLabel(id)! })),
   ];
   const presets = () =>
     mode() === "solid"
@@ -361,11 +363,16 @@ export function NameStyleForm(props: {
             )}
           </For>
         </NsEffects>
-        <Show when={effect() === "edge" && colour().length >= 2}>
+        <Show
+          when={
+            (effect() === "edge" && colour().length >= 2) ||
+            (effect() === "lifted" && colour().length === 2)
+          }
+        >
           <NsNote>
             <Trans>
-              Edge: the first colour fills the letters, the second draws the
-              border.
+              The first colour fills the letters, the second draws the border or
+              the shadow.
             </Trans>
           </NsNote>
         </Show>
@@ -809,7 +816,7 @@ const NsPreset = styled("button", {
 const NsEffects = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
     gap: "8px",
     [NS_NARROW]: {
       display: "flex",

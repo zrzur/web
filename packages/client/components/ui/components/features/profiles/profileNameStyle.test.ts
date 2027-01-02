@@ -51,7 +51,8 @@ describe("a profile's name", () => {
     expect(css.color).not.toBe("var(--profile-ink, var(--z-fg-primary))");
     expect(
       readableName(
-        [String(css.color)],
+        // the chosen shade, paler still for the neon letters
+        [String(css.color).match(/#[0-9a-f]{6}/)![0]],
         readableTheme(themeColours({ theme: ["#1d2b64"] })!),
       ),
     ).toBe(true);

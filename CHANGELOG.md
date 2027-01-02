@@ -10,6 +10,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 - A voice room named in a message, by a mention or by its address, has a card under the text: its server, its name, who is in it right now, and **Join call**. A room that is full, locked or not open to you says so instead.
 - Widgets for a tall screen, as in the desktop app: a clock, a picture, shortcuts, friends online, who is in voice, chats, coming events and mentions, beside the parts of Zrzur itself. **Arrange Zrzur** (Settings, Screen layout) lifts a part with the mouse or the keyboard, puts parts beside each other, and keeps arrangements under a name.
+- Ten new fonts for display names, each with a character of its own in Latin and in Arabic letters: bubble, hero, castle, rocker, spooky, orbit, journal, block, royal and jolly; script and pixel are drawn anew and look the same on every computer. Effects are new too: **Neon** letters glow from within, **Cartoon** ones are lit from above in an outline, **Pop** stands on a solid shadow in a second colour, and **Jelly** has the gloss of a sweet.
 - **Move from Discord**: sign in, pick your server, see what moves, build it: roles, channels, emoji, stickers, events and matching AutoMod rules. Members who link Discord under Connections get their old roles. Shown only where the server offers it (`features.discord_move`).
 
 ### Security
@@ -30,6 +31,9 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - A bot's card has one shape in every room, as in the desktop app. In a small one, such as the chat beside a call, the whole card is drawn smaller and nothing in it changes place. A row of emoji buttons stays on one line.
 - Avatar frames also show in calls of every size, on a ringing call, under a voice room and in its lobby, in the mentions, saved messages and reminders and among the voters of a poll, where names now have their style too, as on the home page; and a nameplate stands behind its person in the list of conversations.
 - Name styles show in replies, in forum posts, under a voice room and on the tiles of a call too.
+- A frame or nameplate the server was too busy to send leaves nothing in its place and is asked for again after a moment; before, a broken-picture box stood round the face until the page was loaded again.
+- The glow of a name ends softly instead of at the edge of a box, and a nearly black name can be read on the dark theme.
+- Your own picture at the top of the settings wears its frame, and your name its style.
 - The games and soundboard buttons of the small voice panel are filled like the ones beside them.
 - A server named in two scripts shows letters of one: «س», not «سa».
 - The games button of a call is filled like the buttons beside it.

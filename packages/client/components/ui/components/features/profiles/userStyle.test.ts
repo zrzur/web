@@ -7,7 +7,9 @@ import {
   type UserStyle,
   NAME_EFFECTS,
   NAME_FONTS,
+  nameColourForDark,
   nameColourForLight,
+  nameOutline,
   nameStyle,
   nameplateBackground,
   readStoredDrawns,
@@ -135,8 +137,8 @@ describe("user style", () => {
 
   it("matches the server's allow-lists", () => {
     // keep in sync with USER_STYLE_FONTS (Rust)
-    expect(NAME_FONTS).toHaveLength(20);
-    expect(new Set(NAME_FONTS.map((f) => f.id)).size).toBe(20);
+    expect(NAME_FONTS).toHaveLength(30);
+    expect(new Set(NAME_FONTS.map((f) => f.id)).size).toBe(30);
   });
 
   it("keeps every name colour readable on dark surfaces", () => {
@@ -245,7 +247,8 @@ describe("name effects", () => {
       { name_colour: ["#6dd5ed"], name_effect: "halo" },
       { colour: false, ink: "#ec4899" },
     );
-    expect(css.color).toBeUndefined();
+    // neon letters are a pale tint of that colour
+    expect(css.color).toContain("#ec4899");
     expect(css.filter).toBeUndefined();
     expect(css["text-shadow"]).toContain("#ec4899");
   });
@@ -279,6 +282,49 @@ describe("name effects", () => {
       nameStyle({ name_colour: ["#ffffff"] }, { surface: "dark" }).color,
     ).toBe("#ffffff");
     setNameView(still);
+  });
+
+  it("lifts a colour that is lost on the dark page, and only that one", () => {
+    expect(nameColourForDark("#35D0A5")).toBe("#35D0A5");
+    const lifted = nameColourForDark("#101014");
+    expect(contrast(lifted, "#12121C")).toBeGreaterThanOrEqual(3);
+    expect(nameStyle({ name_colour: ["#101014"] }).color).toBe(lifted);
+    // a ring in a second colour makes dark letters read: left as chosen
+    expect(
+      nameStyle({ name_colour: ["#101014", "#ffffff"], name_effect: "edge" })[
+        "background-image"
+      ],
+    ).toContain("#101014");
+  });
+
+  it("gives every effect a look of its own, in one colour and in two", () => {
+    setNameView(still);
+    for (const name_colour of [["#ff5fa8"], ["#ff5fa8", "#4cc9ff"]]) {
+      const looks = NAME_EFFECTS.map((name_effect) =>
+        JSON.stringify(nameStyle({ name_colour, name_effect })),
+      );
+      expect(new Set(looks).size).toBe(NAME_EFFECTS.length);
+    }
+    // the second colour of a pop is its shadow, of a cartoon its ring
+    const pop = nameStyle({
+      name_colour: ["#ffb03a", "#3b2fd0"],
+      name_effect: "lifted",
+    });
+    expect(pop.color).toBe("#ffb03a");
+    expect(pop["text-shadow"]).toContain("#3b2fd0");
+  });
+
+  it("sets a cartoon's line off from its letters, in its own hue", () => {
+    expect(nameOutline("#ffffff", "#101014")).toBe("#ffffff");
+    for (const [line, letters] of NAME_GRADIENTS)
+      expect(contrast(nameOutline(line, letters), letters)).toBeGreaterThan(
+        2.59,
+      );
+  });
+
+  it("leaves room for low letters under a clipped fill, and takes it back", () => {
+    const css = nameStyle({ name_colour: ["#ff5fa8", "#4cc9ff"] });
+    expect(css["margin-block"]).toBe(`-${css["padding-block"]}`);
   });
 
   it("keeps every sheen stop readable on light surfaces", () => {

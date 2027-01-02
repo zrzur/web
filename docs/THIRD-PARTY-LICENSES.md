@@ -2,6 +2,8 @@
 
 Generated from the installed dependency tree, development tools included. Full licence texts are in each package.
 
+The display-name fonts in `packages/client/components/ui/components/features/profiles/nameFonts` are cut down from 24 more OFL-1.1 fonts, listed with their notices beside them.
+
 | Package | Version | Licence |
 |---|---|---|
 | @antfu/utils | 0.7.10 | MIT |

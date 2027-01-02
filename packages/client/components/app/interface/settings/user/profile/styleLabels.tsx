@@ -36,12 +36,35 @@ export function useStyleLabels() {
   };
 }
 
+/** Names of the display-name effects */
+export function useNameEffectLabel() {
+  const { t } = useLingui();
+  return (id: string | undefined) =>
+    ({
+      halo: t({ message: "Neon", context: "name effect" }),
+      edge: t({ message: "Cartoon", context: "name effect" }),
+      lifted: t({ message: "Pop", context: "name effect" }),
+      jelly: t({ message: "Jelly", context: "name effect" }),
+      sheen: t`Sheen`,
+    })[id ?? ""];
+}
+
 /** Names of the display-name fonts */
 export function useNameFontLabel() {
   const { t } = useLingui();
   return (id: string) =>
     ({
       default: t`Default`,
+      bubble: t({ message: "Bubble", context: "font" }),
+      hero: t({ message: "Hero", context: "font" }),
+      castle: t({ message: "Castle", context: "font" }),
+      rocker: t({ message: "Rocker", context: "font" }),
+      spooky: t({ message: "Spooky", context: "font" }),
+      orbit: t({ message: "Orbit", context: "font" }),
+      journal: t({ message: "Journal", context: "font" }),
+      block: t({ message: "Block", context: "font" }),
+      royal: t({ message: "Royal", context: "font" }),
+      jolly: t({ message: "Jolly", context: "font" }),
       bold: t`Bold`,
       serif: t`Serif`,
       mono: t`Mono`,

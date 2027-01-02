@@ -53079,3 +53079,76 @@ msgstr "لم يردّ ديسكورد. حاول مجددًا بعد لحظة."
 #: src/interface/discordMove/DiscordMovePage.tsx
 msgid "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
 msgstr "لم تُفتح صفحة ديسكورد. إن كنت تستخدم تطبيق زرزور لسطح المكتب، ثبّت أحدث إصدار ثم حاول مجددًا."
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Bubble"
+msgstr "فقاعة"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Hero"
+msgstr "بطل"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Castle"
+msgstr "قلعة"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Rocker"
+msgstr "روك"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Spooky"
+msgstr "مخيف"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Orbit"
+msgstr "مدار"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Journal"
+msgstr "دفتر"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Block"
+msgstr "كتل"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Royal"
+msgstr "ملكي"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Jolly"
+msgstr "مرح"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Neon"
+msgstr "نيون"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Cartoon"
+msgstr "كرتون"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Pop"
+msgstr "بارز"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Jelly"
+msgstr "جيلي"
+
+msgid "The first colour fills the letters, the second draws the border or the shadow."
+msgstr "اللون الأول يملأ الحروف، والثاني يرسم الإطار أو الظل."

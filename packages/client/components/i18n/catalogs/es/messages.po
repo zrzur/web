@@ -51237,3 +51237,76 @@ msgstr "Discord no respondió. Inténtalo de nuevo en un momento."
 #: src/interface/discordMove/DiscordMovePage.tsx
 msgid "Discord's page did not open. If you use the Zrzur desktop app, install the latest version, then try again."
 msgstr "La página de Discord no se abrió. Si usas la aplicación de escritorio de Zrzur, instala la última versión y vuelve a intentarlo."
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Bubble"
+msgstr "Burbuja"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Hero"
+msgstr "Héroe"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Castle"
+msgstr "Castillo"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Rocker"
+msgstr "Rockero"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Spooky"
+msgstr "Terrorífico"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Orbit"
+msgstr "Órbita"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Journal"
+msgstr "Diario"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Block"
+msgstr "Bloque"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Royal"
+msgstr "Real"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "font"
+msgid "Jolly"
+msgstr "Alegre"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Neon"
+msgstr "Neón"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Cartoon"
+msgstr "Dibujo animado"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Pop"
+msgstr "Pop"
+
+#: components/app/interface/settings/user/profile/styleLabels.tsx
+msgctxt "name effect"
+msgid "Jelly"
+msgstr "Gelatina"
+
+msgid "The first colour fills the letters, the second draws the border or the shadow."
+msgstr "El primer color rellena las letras; el segundo dibuja el borde o la sombra."

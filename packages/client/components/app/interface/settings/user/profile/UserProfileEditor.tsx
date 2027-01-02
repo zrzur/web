@@ -52,6 +52,7 @@ import {
   LookItem,
   NameStyleForm,
   ThemePicker,
+  useNameEffectLabel,
   useStyleLabels,
 } from "./StyleEditors";
 
@@ -332,6 +333,7 @@ export function UserProfileEditor(props: Props) {
   const frameName = useDesignName(() => style().profile_frame);
   const effectLabel = useEffectLabels();
   const styleLabels = useStyleLabels();
+  const nameEffectWord = useNameEffectLabel();
   const fontLabel = () => {
     const index = NAME_FONTS.findIndex((f) => f.id === style().name_font);
     return index > 0 ? t`Font ` : t`Default font`;
@@ -344,13 +346,7 @@ export function UserProfileEditor(props: Props) {
         : style().name_colour?.length === 1
           ? t`Solid colour`
           : t`No colour`;
-  const nameEffectLabel = () =>
-    ({
-      halo: t`Halo`,
-      edge: t`Edge`,
-      lifted: t`Lifted`,
-      sheen: t`Sheen`,
-    })[style().name_effect ?? ""];
+  const nameEffectLabel = () => nameEffectWord(style().name_effect);
   const shownName = () =>
     editGroup.controls.displayName.value?.trim() || props.user.username;
   const previewTheme = (): JSX.CSSProperties | undefined => {

@@ -4,6 +4,7 @@ import { useInstance } from "@revolt/instance";
 
 import { AvatarDecoratedContext } from "../../design/Avatar";
 
+import { createAskAgain } from "./askAgain";
 import { useDesignMotion } from "./NameplateMotion";
 import {
   communityFileUrl,
@@ -46,6 +47,7 @@ export function AvatarDecoration(props: {
     community() ? communityStillUrl(instance.mediaUrl, props.file) : undefined;
   const movingSrc = () =>
     community() ? communityFileUrl(instance.mediaUrl, props.file) : undefined;
+  const still = createAskAgain(src);
   const playing = () =>
     !!movingSrc() && motion() && (hovered() || !!props.live);
 
@@ -65,12 +67,17 @@ export function AvatarDecoration(props: {
         <AvatarDecoratedContext.Provider value={true}>
           {props.children}
         </AvatarDecoratedContext.Provider>
-        <Show when={src()}>
-          {(url) => (
+        <Show when={still.key()} keyed>
+          {(_key) => (
             <img
               class="z-deco-art"
-              data-hidden={playing() && moving() ? "" : undefined}
-              src={url()}
+              // (until it is in, and if it never comes, there is nothing: no box)
+              data-hidden={
+                !still.loaded() || (playing() && moving()) ? "" : undefined
+              }
+              src={src()}
+              onLoad={still.onLoad}
+              onError={still.onError}
               alt=""
               aria-hidden="true"
               draggable={false}
@@ -86,6 +93,7 @@ export function AvatarDecoration(props: {
         <Show when={playing()}>
           <img
             class="z-deco-art"
+            data-hidden={moving() ? undefined : ""}
             src={movingSrc()}
             alt=""
             aria-hidden="true"
