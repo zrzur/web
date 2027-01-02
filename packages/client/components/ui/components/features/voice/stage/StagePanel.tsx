@@ -9,6 +9,7 @@ import { useError } from "@revolt/i18n";
 import { useUsers } from "@revolt/markdown/users";
 import { Avatar, Button } from "@revolt/ui/components/design";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -196,7 +197,7 @@ export default function StagePanel(props: { channel: Channel }) {
                     fallback={speakers()[index()]?.username}
                   />
                 </AvatarDecoration>
-                <Name>
+                <Name class={nameRoom}>
                   <VoiceName
                     name={speakers()[index()]?.username}
                     user={speakers()[index()]?.user}
@@ -240,7 +241,7 @@ export default function StagePanel(props: { channel: Channel }) {
                     fallback={hands()[index()]?.username}
                   />
                 </AvatarDecoration>
-                <Name>
+                <Name class={nameRoom}>
                   <VoiceName
                     name={hands()[index()]?.username}
                     user={hands()[index()]?.user}
