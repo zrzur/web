@@ -221,7 +221,9 @@
   transition: box-shadow 0.15s ease-out;
 }
 
-.z-dmcall-face > * {
+/* the picture, also inside its worn frame */
+.z-dmcall-face > *,
+.z-dmcall-face > .z-deco > :not(.z-deco-art) {
   width: 100% !important;
   height: 100% !important;
 }

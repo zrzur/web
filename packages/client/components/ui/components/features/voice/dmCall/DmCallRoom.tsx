@@ -51,6 +51,9 @@ import { othersRows } from "../callCard/tileGrid";
 import { ControlButton } from "../callCard/VoiceCallCardActions";
 import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { callStart, useNow } from "./DmCallStage";
 import {
   type PhoneCallView,
@@ -733,12 +736,18 @@ function AloneMember(props: { id: string; ringing: boolean }) {
       }}
     >
       <div class="z-dmcall-face">
-        <Avatar
-          src={user().avatar}
-          fallback={user().username}
+        <AvatarDecoration
+          decoration={user().user?.style?.decoration}
+          file={user().user?.style?.decoration_file}
           size={40}
-          interactive={false}
-        />
+        >
+          <Avatar
+            src={user().avatar}
+            fallback={user().username}
+            size={40}
+            interactive={false}
+          />
+        </AvatarDecoration>
       </div>
     </li>
   );
@@ -811,16 +820,24 @@ function PersonTile(props: { channel: Channel; small?: boolean }) {
       }}
     >
       <div class="z-dmcall-face">
-        <Avatar
-          src={user().avatar}
-          fallback={user().username}
+        <AvatarDecoration
+          decoration={user().user?.style?.decoration}
+          file={user().user?.style?.decoration_file}
           size={props.small ? 32 : 96}
-          interactive={false}
-        />
+        >
+          <Avatar
+            src={user().avatar}
+            fallback={user().username}
+            size={props.small ? 32 : 96}
+            interactive={false}
+          />
+        </AvatarDecoration>
       </div>
       <Show when={!props.small}>
         <div class="z-dmcall-name">
-          <bdi>{user().username}</bdi>
+          <bdi class={nameRoom} data-name-room="">
+            <VoiceName name={user().username} user={user().user} />
+          </bdi>
           <Show when={muted()}>
             <span data-mark="muted" role="img" aria-label={t`Muted`}>
               <Icon name="call-mic-off" size={16} />
@@ -850,15 +867,23 @@ function WaitingTile(props: { id: string; ringing: boolean }) {
       data-dm-call-waiting={props.id}
     >
       <div class="z-dmcall-face">
-        <Avatar
-          src={user().avatar}
-          fallback={user().username}
+        <AvatarDecoration
+          decoration={user().user?.style?.decoration}
+          file={user().user?.style?.decoration_file}
           size={96}
-          interactive={false}
-        />
+        >
+          <Avatar
+            src={user().avatar}
+            fallback={user().username}
+            size={96}
+            interactive={false}
+          />
+        </AvatarDecoration>
       </div>
       <div class="z-dmcall-name">
-        <bdi>{user().username}</bdi>
+        <bdi class={nameRoom} data-name-room="">
+          <VoiceName name={user().username} user={user().user} />
+        </bdi>
       </div>
       <Show when={props.ringing}>
         <span class="z-dmcall-state" role="status">

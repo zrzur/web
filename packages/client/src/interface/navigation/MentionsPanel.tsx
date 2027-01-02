@@ -42,8 +42,15 @@ import { renderSimpleMarkdown } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import { Avatar, CircularProgress, Time, useSnackbar } from "@revolt/ui";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { mentionsList } from "./mentionsCache";
+
+/** Whose look a message wears: nobody's under a masquerade or a webhook */
+export const wearer = (message: Message) =>
+  message.masquerade || message.webhook ? undefined : message.author;
 
 // phones only, and only once it is opened: kept out of the files the app
 // installs up front (scripts/precacheShell.mjs)
@@ -479,18 +486,32 @@ export function MessageRow(props: {
           </>
         }
       >
-        <Avatar
+        <AvatarDecoration
+          decoration={wearer(props.message)?.style?.decoration}
+          file={wearer(props.message)?.style?.decoration_file}
           size={36}
-          src={props.message.animatedAvatarURL}
-          fallback={props.message.username}
-        />
+        >
+          <Avatar
+            size={36}
+            src={props.message.animatedAvatarURL}
+            fallback={props.message.username}
+          />
+        </AvatarDecoration>
         <Body>
           <Line>
             <strong
+              class={nameRoom}
+              data-name-room=""
               dir="auto"
               style={{ color: props.message.roleColour ?? undefined }}
             >
-              {props.message.username}
+              <VoiceName
+                name={props.message.username}
+                user={wearer(props.message)}
+                member={
+                  wearer(props.message) ? props.message.member : undefined
+                }
+              />
             </strong>
             <Show when={props.note}>
               <When>{props.note}</When>
@@ -776,6 +797,8 @@ const DayLabel = styled("h3", {
 const Kind = styled("span", {
   base: {
     flexShrink: 0,
+    // as wide as its word, also alone under the words of a message
+    alignSelf: "flex-start",
     paddingInline: "6px",
     borderRadius: "999px",
     background: "var(--z-bg-input)",

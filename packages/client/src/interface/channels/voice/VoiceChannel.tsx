@@ -27,6 +27,9 @@ import { VoiceChannelCallCardMount } from "@revolt/ui/components/features/voice/
 import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { ChannelHeader } from "../ChannelHeader";
 import { ChannelPageProps } from "../ChannelPage";
 import { pullCallDown } from "./callPull";
@@ -404,12 +407,24 @@ function Unavailable(props: ChannelPageProps) {
             <For each={users()}>
               {(user) => (
                 <Person>
-                  <Avatar
+                  <AvatarDecoration
+                    decoration={user?.user?.style?.decoration}
+                    file={user?.user?.style?.decoration_file}
                     size={48}
-                    src={user?.avatar}
-                    fallback={user?.username}
-                  />
-                  <span dir="auto">{user?.username}</span>
+                  >
+                    <Avatar
+                      size={48}
+                      src={user?.avatar}
+                      fallback={user?.username}
+                    />
+                  </AvatarDecoration>
+                  <span class={nameRoom} data-name-room="" dir="auto">
+                    <VoiceName
+                      name={user?.username}
+                      user={user?.user}
+                      member={user?.member}
+                    />
+                  </span>
                 </Person>
               )}
             </For>
@@ -556,7 +571,8 @@ const Person = styled("div", {
     fontWeight: 600,
     color: "var(--z-fg-secondary)",
     "& > span": {
-      maxWidth: "100%",
+      // the room of a name (nameRoom) comes on top
+      maxWidth: "calc(100% + 16px)",
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
