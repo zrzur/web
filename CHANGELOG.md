@@ -30,6 +30,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - A bot's card has one shape in every room, as in the desktop app. In a small one, such as the chat beside a call, the whole card is drawn smaller and nothing in it changes place. A row of emoji buttons stays on one line.
 - Avatar frames also show in calls of every size, on a ringing call, under a voice room and in its lobby, in the mentions, saved messages and reminders and among the voters of a poll, where names now have their style too, as on the home page; and a nameplate stands behind its person in the list of conversations.
 - Name styles show in replies, in forum posts, under a voice room and on the tiles of a call too.
+- A frame or nameplate the server was too busy to send leaves nothing in its place and is asked for again after a moment; before, a broken-picture box stood round the face until the page was loaded again.
+- The glow of a name ends softly instead of at the edge of a box, and a nearly black name can be read on the dark theme.
 - The games and soundboard buttons of the small voice panel are filled like the ones beside them.
 - A server named in two scripts shows letters of one: «س», not «سa».
 - The games button of a call is filled like the buttons beside it.

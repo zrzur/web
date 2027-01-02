@@ -1,4 +1,5 @@
 import { type JSX, createSignal } from "solid-js";
+import { askAgainAfter } from "./askAgain";
 
 import { saveData } from "../../../../common/lib/saveData";
 
@@ -119,6 +120,23 @@ export function nameColourForLight(hex: string) {
     if (reads(rgb(shade))) return shade;
   }
   return "#000000";
+}
+
+/**
+ * A name colour for dark surfaces: as chosen when it reads at 3:1 on the
+ * app's page, else lightened step by step until it does (black names were
+ * gone in the chat). The same rule as the desktop app's `tone::on_page`.
+ */
+export function nameColourForDark(hex: string) {
+  const base = rgb(hex);
+  const page = luminance(rgb("#12121C")) + 0.05;
+  const reads = (c: number[]) => (luminance(c) + 0.05) / page >= 3;
+  if (reads(base)) return hex;
+  for (let k = 0.02; k < 1; k += 0.02) {
+    const shade = toHex(base.map((v) => v + (255 - v) * k));
+    if (reads(rgb(shade))) return shade;
+  }
+  return "#ffffff";
 }
 
 /**
@@ -320,12 +338,18 @@ export function nameStyle(
   const moving = options.moving && !view.still;
   const own = options.colour !== false;
   const chosen = own ? colours(style.name_colour, NAME_MAX_COLOURS) : [];
-  const list = light ? chosen.map(nameColourForLight) : chosen;
   const effect = (NAME_EFFECTS as readonly string[]).includes(
     style.name_effect ?? "",
   )
     ? (style.name_effect as NameEffect)
     : undefined;
+  // an edge with a colour of its own reads by that ring
+  const ringed = effect === "edge" && chosen.length > 1;
+  const list = light
+    ? chosen.map(nameColourForLight)
+    : ringed
+      ? chosen
+      : chosen.map(nameColourForDark);
 
   const clip = (image: string) => {
     css["background-image"] = image;
@@ -376,17 +400,19 @@ export function nameStyle(
   // a halo is light: on a light surface it comes from the bright colour as
   // chosen, not the darkened letters (a dark blur looks smudged there)
   const shine = own
-    ? (chosen[0] ?? "currentColor")
+    ? ((light ? chosen[0] : list[0]) ?? "currentColor")
     : (options.ink ?? "currentColor");
   // a known plain colour draws round each letter; a gradient's letters are
   // clipped, so its effect is a filter round the drawn letters instead
   const asFilter = clipped || (!own && !options.ink);
   if (effect === "halo") {
+    // it ends inside the room of `nameRoom`: a wider one was cut there and
+    // showed as a faint box round the name
     const near = `color-mix(in srgb, ${shine} ${light ? 60 : 70}%, transparent)`;
     const far = `color-mix(in srgb, ${shine} ${light ? 30 : 40}%, transparent)`;
     if (asFilter)
-      css.filter = `drop-shadow(0 0 4px ${near}) drop-shadow(0 0 10px ${far})`;
-    else css["text-shadow"] = `0 0 6px ${near}, 0 0 14px ${far}`;
+      css.filter = `drop-shadow(0 0 2px ${near}) drop-shadow(0 0 4px ${far})`;
+    else css["text-shadow"] = `0 0 4px ${near}, 0 0 8px ${far}`;
   } else if (effect === "edge") {
     const ring = list[1] ?? `color-mix(in srgb, ${glow} 40%, #000)`;
     const steps = [
@@ -685,40 +711,50 @@ export function plateDrawn(
   if (known !== undefined) return known;
   if (measuring.has(file) || typeof document === "undefined") return undefined;
   measuring.add(file);
-  const img = new Image();
-  // held until it answers: an image nothing refers to may be collected
-  // before it loads, and then it never answers at all
-  loading.set(file, img);
-  let answered = false;
   const done = (drawn: PlateDrawn | null) => {
-    if (answered) return;
-    answered = true;
     loading.delete(file);
     const next = new Map(plateDrawns()).set(file, drawn);
     setPlateDrawns(next);
     if (drawn) saveDrawns(next);
   };
-  // a plate is never held back for long: after 4 s it shows whole
-  setTimeout(() => done(null), 4000);
-  img.crossOrigin = "anonymous";
-  img.decoding = "async";
-  img.onload = () => {
-    try {
-      const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      if (!ctx || !canvas.width || !canvas.height) return done(null);
-      ctx.drawImage(img, 0, 0);
-      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      const box = drawnBox(pixels, canvas.width, canvas.height);
-      done(box ? { width: canvas.width, height: canvas.height, box } : null);
-    } catch {
-      done(null);
-    }
+  const ask = (tries: number) => {
+    const img = new Image();
+    // held until it answers: an image nothing refers to may be collected
+    // before it loads, and then it never answers at all
+    loading.set(file, img);
+    img.crossOrigin = "anonymous";
+    img.decoding = "async";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx || !canvas.width || !canvas.height) return done(null);
+        ctx.drawImage(img, 0, 0);
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const box = drawnBox(pixels, canvas.width, canvas.height);
+        done(box ? { width: canvas.width, height: canvas.height, box } : null);
+      } catch {
+        done(null);
+      }
+    };
+    img.onerror = () => {
+      // there, only not to be read by a page: shown whole. Not there (a busy
+      // server, no line): asked for again, and no plate until it is in
+      const plain = new Image();
+      loading.set(file, plain);
+      plain.onload = () => done(null);
+      plain.onerror = () => {
+        const wait = askAgainAfter(tries);
+        if (wait) setTimeout(() => ask(tries + 1), wait);
+        else done(null);
+      };
+      plain.src = stillUrl;
+    };
+    img.src = stillUrl;
   };
-  img.onerror = () => done(null);
-  img.src = stillUrl;
+  ask(0);
   return undefined;
 }
 

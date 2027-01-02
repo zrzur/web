@@ -7,6 +7,7 @@ import {
   type UserStyle,
   NAME_EFFECTS,
   NAME_FONTS,
+  nameColourForDark,
   nameColourForLight,
   nameStyle,
   nameplateBackground,
@@ -279,6 +280,18 @@ describe("name effects", () => {
       nameStyle({ name_colour: ["#ffffff"] }, { surface: "dark" }).color,
     ).toBe("#ffffff");
     setNameView(still);
+  });
+
+  it("lifts a colour that is lost on the dark page, and only that one", () => {
+    expect(nameColourForDark("#35D0A5")).toBe("#35D0A5");
+    const lifted = nameColourForDark("#101014");
+    expect(contrast(lifted, "#12121C")).toBeGreaterThanOrEqual(3);
+    expect(nameStyle({ name_colour: ["#101014"] }).color).toBe(lifted);
+    // a ring in a second colour makes dark letters read: left as chosen
+    expect(
+      nameStyle({ name_colour: ["#101014", "#ffffff"], name_effect: "edge" })
+        .color,
+    ).toBe("#101014");
   });
 
   it("keeps every sheen stop readable on light surfaces", () => {
