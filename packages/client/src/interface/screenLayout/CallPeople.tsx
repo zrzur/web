@@ -5,6 +5,8 @@
  * or do not hear. Loaded on its own, only in a call.
  */
 import { useSpeaking } from "@revolt/rtc/speaking";
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import {
   RoomContext,
   TrackLoop,
@@ -79,9 +81,17 @@ function Person() {
   return (
     <li class={row} data-speaking={speaking()} data-me={participant.isLocal}>
       <span class={picture}>
-        <Avatar src={avatar()} fallback={name()} size={36} />
+        <AvatarDecoration
+          decoration={user()?.style?.decoration}
+          file={user()?.style?.decoration_file}
+          size={36}
+        >
+          <Avatar src={avatar()} fallback={name()} size={36} />
+        </AvatarDecoration>
       </span>
-      <span class={nameClass}>{name()}</span>
+      <span class={nameClass}>
+        <VoiceName name={name()} user={user()} member={member()} />
+      </span>
       <span class={marks}>
         <Show when={deafened()}>
           <span

@@ -1,3 +1,4 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { For, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -195,11 +196,21 @@ export function ApplicationDetail(props: {
     <Detail data-testid="application-detail">
       <Box data-hero="">
         <Person>
-          <Avatar
+          <AvatarDecoration
+            decoration={
+              client().users.get(application().user)?.style?.decoration
+            }
+            file={
+              client().users.get(application().user)?.style?.decoration_file
+            }
             size={56}
-            src={personAvatar(client(), props.server.id, application().user)}
-            fallback={name()}
-          />
+          >
+            <Avatar
+              size={56}
+              src={personAvatar(client(), props.server.id, application().user)}
+              fallback={name()}
+            />
+          </AvatarDecoration>
           <PersonText>
             <strong dir="auto">{name()}</strong>
             <Show when={application().title}>

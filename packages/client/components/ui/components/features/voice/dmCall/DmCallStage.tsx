@@ -1,3 +1,4 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { For, Show, Suspense, createSignal, onCleanup } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
@@ -91,12 +92,18 @@ function JoinBar(props: { channel: Channel }) {
       <div class="z-dmcall-join-faces" aria-hidden="true">
         <For each={users().slice(0, 4)}>
           {(user) => (
-            <Avatar
+            <AvatarDecoration
+              decoration={user?.user?.style?.decoration}
+              file={user?.user?.style?.decoration_file}
               size={32}
-              src={user?.avatar}
-              fallback={user?.username}
-              interactive={false}
-            />
+            >
+              <Avatar
+                size={32}
+                src={user?.avatar}
+                fallback={user?.username}
+                interactive={false}
+              />
+            </AvatarDecoration>
           )}
         </For>
       </div>

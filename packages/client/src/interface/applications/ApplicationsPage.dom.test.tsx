@@ -15,6 +15,9 @@ const formRequests = new Map<
 >();
 let serverId = "S1";
 
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: any) => <>{props.children}</>,
+}));
 vi.mock("@revolt/client", () => ({
   useClient: () => () => ({
     user: { id: "ME" },
@@ -144,9 +147,9 @@ describe("applications page, opened directly", () => {
 
     forms.resolve({ forms: [], manager: true, reviews: [] });
     await vi.waitFor(() =>
-      expect(root.querySelector('[data-testid="applications-no-forms"]')).not.toBe(
-        null,
-      ),
+      expect(
+        root.querySelector('[data-testid="applications-no-forms"]'),
+      ).not.toBe(null),
     );
     expect(root.querySelector('[data-testid="applications-loading"]')).toBe(
       null,
@@ -188,9 +191,9 @@ describe("applications page, opened directly", () => {
       reviews: [],
     });
     await vi.waitFor(() =>
-      expect(root.querySelector('[data-testid="applications-no-forms"]')).not.toBe(
-        null,
-      ),
+      expect(
+        root.querySelector('[data-testid="applications-no-forms"]'),
+      ).not.toBe(null),
     );
   });
 });

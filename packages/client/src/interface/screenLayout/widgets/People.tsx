@@ -1,4 +1,5 @@
 /** Who is in voice, which friends are online, your conversations */
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { For, Show, createMemo } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -182,13 +183,19 @@ function Friend(props: { user: User }) {
         contextMenu: () => <UserContextMenu user={props.user} />,
       }}
     >
-      <Avatar
+      <AvatarDecoration
+        decoration={props.user?.style?.decoration}
+        file={props.user?.style?.decoration_file}
         size={32}
-        src={props.user.avatarURL}
-        fallback={props.user.displayName}
-        holepunch="bottom-right"
-        overlay={<UserStatus.Graphic status={props.user.presence} />}
-      />
+      >
+        <Avatar
+          size={32}
+          src={props.user.avatarURL}
+          fallback={props.user.displayName}
+          holepunch="bottom-right"
+          overlay={<UserStatus.Graphic status={props.user.presence} />}
+        />
+      </AvatarDecoration>
       <span class={twoLines}>
         <Cut>
           <strong>

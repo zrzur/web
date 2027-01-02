@@ -1,3 +1,5 @@
+import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { createFormControl, createFormGroup } from "solid-forms";
 import { Show, createMemo, createSignal } from "solid-js";
 
@@ -191,12 +193,20 @@ export function CreateGroupModal(
           >
             {(item) => (
               <Row align>
-                <Avatar
-                  src={item.animatedAvatarURL}
-                  fallback={item.displayName}
+                <AvatarDecoration
+                  decoration={item?.style?.decoration}
+                  file={item?.style?.decoration_file}
                   size={32}
-                />{" "}
-                <span>{item.displayName}</span>
+                >
+                  <Avatar
+                    src={item.animatedAvatarURL}
+                    fallback={item.displayName}
+                    size={32}
+                  />
+                </AvatarDecoration>{" "}
+                <span>
+                  <VoiceName name={item.displayName} user={item} />
+                </span>
               </Row>
             )}
           </Form2.VirtualSelect>

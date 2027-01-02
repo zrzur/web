@@ -13,6 +13,11 @@ const draft = vi.hoisted(() => ({
   isFileSpoiler: () => false,
 }));
 
+vi.mock("@revolt/ui/components/features/profiles/AvatarDecoration", () => ({
+  AvatarDecoration: (props: { children?: JSX.Element }) => (
+    <>{props.children}</>
+  ),
+}));
 vi.mock("@revolt/client", () => ({
   useClient: () => () => ({ messages: { get: () => undefined } }),
   useUser: () => () => ({ username: "me" }),
