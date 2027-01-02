@@ -250,8 +250,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "9e0728f0646d6365aa1043bb2a779c8a6719ea54468324e5bc2673e9699ebb71",
-      "bytes": 316288,
+      "sha256": "3841592bf2d397e970c8620dc67ecdb8f641cd9482efe2512d127107dea991aa",
+      "bytes": 316614,
       "category": "public-documentation"
     },
     {
@@ -9705,9 +9705,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/profiles/AvatarDecoration.dom.test.tsx",
+      "sha256": "d4afec1bf134452b5817582a550349a051bf569dee045729d6690fbc97855dd8",
+      "bytes": 1448,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/ui/components/features/profiles/AvatarDecoration.tsx",
-      "sha256": "9f0cf61ef2744f56863a30c9ed04fbc73f1fba72f2d12fe7a3c211c21eca39d5",
-      "bytes": 3283,
+      "sha256": "4194875dcc5e389c29478ac187463497c4d00fb167b1d45fcc73a8543cb69073",
+      "bytes": 3640,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9996,6 +10002,12 @@
       "path": "packages/client/components/ui/components/features/profiles/WornPreviews.tsx",
       "sha256": "eab9a8ce4b747e3e1baa2598693f10203b80db85a3bf374aedec875e079174b6",
       "bytes": 14941,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/profiles/askAgain.ts",
+      "sha256": "61382cd3cf09bee62c8ac10a2359111f370254b83e0781090e9f35dba615a9c8",
+      "bytes": 1606,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10354,14 +10366,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/userStyle.test.ts",
-      "sha256": "49aacfd9d74bd1c2a4b979ad131c2a826305264aa8fcf7a680654ca4547d39fc",
-      "bytes": 14506,
+      "sha256": "7432f89b58f53b68acb5ad00e68f1310453a43f65c2437385067fe59f3eb1ab3",
+      "bytes": 15062,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/userStyle.ts",
-      "sha256": "5982c8d60bdaf9ed947e9afd09c794daf0831783cdf335492bd19c9158233198",
-      "bytes": 25372,
+      "sha256": "6fab3736727daa8245b39ba3f0b25d6e664032e6396d5afb3862dc56d9314416",
+      "bytes": 26716,
       "category": "product-source-or-build-manifest"
     },
     {
