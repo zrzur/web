@@ -10522,8 +10522,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/VoiceChannelPreview.tsx",
-      "sha256": "17e1b0a6163409c5369e0ff801c0c872b8dc80e58b6b677934eaea87fddce580",
-      "bytes": 8213,
+      "sha256": "43014b7dedbf35c87ccbbefc207bb059b9d9ca0381f8168dfa49a67317c909ff",
+      "bytes": 8307,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10906,8 +10906,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/stage/StagePanel.tsx",
-      "sha256": "e16194f9d687bbf3309df648002ca17e47bca92a0a2959cf6ea8e505b9d9c3c9",
-      "bytes": 20753,
+      "sha256": "5756fe8fa5de7462dedcd2774aa3ad37baa03f26a51dac9de0dbf74c1dfde38a",
+      "bytes": 20864,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42016,8 +42016,8 @@
     },
     {
       "path": "packages/client/src/interface/lobby/Lobby.tsx",
-      "sha256": "c65556e1ea18a823cfe399b6c6a96de4566a338e4234c8a0aea32144266599e2",
-      "bytes": 58612,
+      "sha256": "5a71a0641477ca73f5e8e56461e27d24bd6626668bdca7dc5320074081688b14",
+      "bytes": 58789,
       "category": "product-source-or-build-manifest"
     },
     {

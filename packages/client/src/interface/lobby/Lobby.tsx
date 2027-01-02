@@ -35,6 +35,7 @@ import { useState } from "@revolt/state";
 import type { LobbyStep } from "@revolt/state/stores/LobbySteps";
 import { Avatar, Header, UserStatus } from "@revolt/ui";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { VoiceName } from "@revolt/ui/components/features/voice/VoiceName";
 import { SlideState } from "@revolt/ui/components/navigation/SlideDrawer";
 import { GoldFeather } from "@revolt/ui/icons/FeatherIcon";
@@ -632,7 +633,7 @@ function Lobby(props: { server: Server }) {
                         fallback={name()}
                       />
                     </AvatarDecoration>
-                    <span dir="auto">
+                    <span class={nameRoom} dir="auto">
                       <VoiceName
                         name={name()}
                         user={member.user}
@@ -684,7 +685,7 @@ function Lobby(props: { server: Server }) {
                           }
                         />
                       </AvatarDecoration>
-                      <span>
+                      <span class={nameRoom}>
                         <VoiceName
                           name={person.name}
                           user={user()}
@@ -1793,7 +1794,8 @@ const Arrival = styled("button", {
       outlineOffset: "2px",
     },
     "& > span": {
-      maxWidth: "100%",
+      // (with the room of `nameRoom` on both sides)
+      maxWidth: "calc(100% + 16px)",
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
